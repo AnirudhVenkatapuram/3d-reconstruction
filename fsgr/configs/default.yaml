@@ -1,0 +1,36 @@
+# FSGR default knobs.  These mirror the fields on `FsgrModelConfig` in
+# fsgr/config.py and are the ones we expect to tune in ablations.
+#
+# This file is *advisory* -- it is read by scripts/submit_fsgr_pipeline.sh and
+# fsgr/standalone/train_standalone.py, but the Nerfstudio plugin uses the
+# dataclass defaults from fsgr/config.py (which match these numbers).
+
+# Total-loss weights:  Total = alpha * L1_(saliency-weighted) + beta * L_perceptual_VGGT
+alpha: 1.0
+beta: 0.1
+
+# Saliency-driven Adaptive Density Control:
+#   per-Gaussian densify threshold = densify_grad_thresh / (1 + densify_saliency_lambda * mean_saliency)
+densify_saliency_lambda: 2.0
+
+# If True, replace splatfacto's plain L1 with `saliency_weighted_l1` so high-saliency
+# pixels dominate the photometric term.  Set False to ablate the saliency weighting.
+saliency_weighted_l1: true
+
+# Saliency weight for the L1 term: |pred - gt| * (1 + saliency_l1_lambda * saliency)
+saliency_l1_lambda: 1.0
+
+# Which aggregator block index to use for the perceptual loss tokens.
+# -1 means "last block" (deepest semantic features).
+perceptual_token_layer: -1
+
+# VGGT model setup (used by precompute_features.py and at training time).
+# vggt_path is added to sys.path if VGGT isn't already importable.
+vggt_path: /scratch/${USER}/vggt
+vggt_checkpoint: facebook/VGGT-1B  # Hugging Face hub id; can also be a local .pt
+vggt_image_size: 518
+vggt_patch_size: 14
+
+# Cache layout on scratch.
+feature_cache_root: /scratch/${USER}/wriva/wriva_work_exports
+feature_cache_subdir: fsgr_cache

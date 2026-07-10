@@ -1,0 +1,16 @@
+pipeline	capture_bundle	image_stem	psnr	ssim	lpips	primary_tag	secondary_tag	severity_1_to_3	cross_pipeline_compare	notes
+nerfacto_100pct	nerf_100pct	image_000095	—	—	—	blur	foreground_hard	3	shared_hard_view	Extreme difficulty across all pipelines; low-frequency blur on facade and lot.
+nerfacto_100pct	nerf_100pct	image_000093	—	—	—	blur	opacity_artifacts	3	shared_hard_view	4-way worst-5 intersection stem; mushy regions on asphalt and glazing.
+splatfacto_100pct	splat_100pct	image_000095	—	—	—	floaters	opacity_artifacts	3	shared_hard_view	Same stem as NeRF: shard-like Gaussians dominate parking and facade regions.
+splatfacto_100pct	splat_100pct	image_000033	9.145020	0.326033	0.856780	floaters	opacity_artifacts	3	within_pipeline	Worst PSNR in 100% split: amorphous regions; parking surface not planar.
+splatfacto_100pct	splat_100pct	image_000083	9.435167	0.221715	0.849584	floaters	opacity_artifacts	3	within_pipeline	High-contrast fragmented primitives on vehicle and facade.
+nerfacto_75_ds4_i30k	nerf_75pct	image_000056	14.898891	0.352354	0.695173	blur	dynamic_ghost	3	within_pipeline	Human subject replaced by low-frequency blend with ground.
+splatfacto_100pct	splat_100pct	image_000009	15.212558	0.545386	0.365072	dynamic_ghost	sky_ground	2	within_pipeline	Standing subject absent; sky contains bright elongated structures.
+splatfacto_100pct	splat_100pct	image_000024	16.498728	0.342373	0.369446	blur	specular_glass	2	within_pipeline	Window reflections non-physical; leaf-scale detail lost in planting.
+nerfacto_75_ds4_i30k	nerf_75pct	image_000044	14.747893	0.259853	0.750927	blur	opacity_artifacts	3	within_pipeline	Lowest PSNR in NeRF split: color drift in picnic-table region.
+colmap_nerf_100pct	colmap_100pct	image_000091	—	—	—	blur	edge_depth	3	pose_vs_wriva	COLMAP pose error compounds facade blur vs WRIVA row.
+colmap_splat_100pct	colmap_100pct	image_000093	—	—	—	floaters	blur	3	pose_vs_wriva	SfM drift + splat floaters on shared hard stem.
+fsgr_100pct	fsgr_100pct	image_000095	—	—	—	floaters	blur	3	within_pipeline	FSGR underperforms baseline splat on hardest shared view.
+nerfacto_100pct	nerf_100pct	image_000099	—	—	—	blur	edge_depth	3	within_pipeline	Peripheral luminance falloff; chromatic edge fringing.
+splatfacto_100pct	splat_100pct	image_000042	15.030584	0.374499	0.508577	floaters	opacity_artifacts	3	within_pipeline	Dense oriented primitives on asphalt; discontinuous vehicle boundary.
+nerfacto_75_ds4_i30k	nerf_75pct	image_000016	16.469742	0.336058	0.740249	blur	foreground_hard	2	fair_nerf75_vs_splat75	Walkway slabs lack high-frequency texture vs GT.

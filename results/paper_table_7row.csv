@@ -1,0 +1,8 @@
+row,method,pose_source,renderer,psnr,ssim,lpips,status
+1,WRIVA + NeRF,WRIVA export,Nerfacto,15.63 ± 1.91,0.315,0.729,ok
+2,WRIVA + 3DGS,WRIVA export,Splatfacto,14.12 ± 3.39,0.324,0.556,ok
+3,COLMAP + NeRF,COLMAP SfM,Nerfacto,11.45 ± 1.94,0.271,0.866,ok
+4,COLMAP + 3DGS,COLMAP SfM,Splatfacto,11.04 ± 1.19,0.213,0.791,ok
+5,VGGT + NeRF,VGGT feedforward,Nerfacto,—,—,—,pending
+6,VGGT + 3DGS,VGGT feedforward,Splatfacto,—,—,—,pending
+7,FSGR,WRIVA + VGGT features,FSGR,12.66 ± 2.70,0.293,0.649,ok
