@@ -48,17 +48,20 @@ flowchart TB
 
 ## Results (100% training capture)
 
-| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | Status |
-|-----|--------|------|----------|--------|--------|---------|--------|
-| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | **15.63** ± 1.91 | **0.315** | 0.729 | measured |
-| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 14.12 ± 3.39 | 0.324 | **0.556** | measured |
-| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 11.45 ± 1.94 | 0.271 | 0.866 | measured |
-| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 11.04 ± 1.19 | 0.213 | 0.791 | measured |
-| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | — | — | — | pending |
-| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | — | — | — | pending |
-| 7 | FSGR | WRIVA + VGGT features | FSGR | 12.66 ± 2.70 | 0.293 | 0.649 | measured |
+| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
+|-----|--------|------|----------|--------|--------|---------|------------|
+| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | **15.63** ± 1.91 | 0.315 | 0.729 | 0.346* |
+| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 14.12 ± 3.39 | 0.324 | **0.556** | 0.467* |
+| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 11.45 ± 1.94 | 0.271 | 0.866 | 0.674 |
+| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 11.04 ± 1.19 | 0.213 | 0.791 | 0.683 |
+| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | 15.57 ± 1.57 | **0.333** | 0.692 | **0.335** |
+| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | 14.21 ± 2.25 | 0.294 | 0.614 | 0.378 |
+| 7 | FSGR | WRIVA + VGGT features | FSGR | 12.66 ± 2.70 | 0.293 | 0.649 | 0.560 |
 
+\*DreamSim for rows 1–2 is still partial view coverage; PSNR/SSIM/LPIPS use the full 10-view set.  
 Full analysis: [docs/results.md](docs/results.md) · Raw CSV: [results/paper_table_7row.csv](results/paper_table_7row.csv)
+
+**Terminology:** WRIVA / COLMAP / VGGT are **pose sources**. Nerfacto / Splatfacto / FSGR are **view-synthesis methods**. VGGT rows export feedforward poses in a COLMAP-style format for Nerfstudio; they do **not** mean classical COLMAP SfM is run on top of VGGT. FSGR keeps **WRIVA poses** and uses VGGT only as a **feature** prior.
 
 ### Key findings
 
@@ -66,7 +69,7 @@ Full analysis: [docs/results.md](docs/results.md) · Raw CSV: [results/paper_tab
 
    ![PSNR vs LPIPS tradeoff](assets/figures/locked_v2_06_lpips_vs_psnr_bubbles.png)
 
-2. **Pose quality dominates renderer choice** — COLMAP train-only SfM drops ~4 dB vs WRIVA export for both NeRF and splat (rows 3–4 vs 1–2).
+2. **Pose quality dominates renderer choice** — COLMAP train-only SfM drops ~4 dB vs WRIVA export for both NeRF and splat (rows 3–4 vs 1–2). VGGT feedforward poses track WRIVA export closely on this scene (rows 5–6).
 
 3. **Shared hard views** — stems `image_000093`, `image_000095`, `image_000096` appear in the worst-5 PSNR list for all WRIVA-pose runs. Scene difficulty, not pipeline choice, drives these failures.
 

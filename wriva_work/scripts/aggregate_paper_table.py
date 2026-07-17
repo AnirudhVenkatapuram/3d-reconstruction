@@ -115,7 +115,7 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, default=None)
     args = ap.parse_args()
 
-    user = os.environ.get("USER") or os.environ.get("LOGNAME") or "user"
+    user = os.environ.get("USER", "qzf7nj")
     pack = args.pack or Path(f"/scratch/{user}/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100")
     metrics_dir = pack / "metrics_eval_locked_v2_explicit_split"
     out_dir = args.out_dir or (Path(__file__).resolve().parent.parent)

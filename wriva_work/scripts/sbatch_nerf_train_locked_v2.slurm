@@ -4,6 +4,7 @@
 #SBATCH -A spinquest_standard
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 8:00:00
 #SBATCH -J nerf_locked_v2
@@ -14,7 +15,7 @@
 # Nerfacto on protocol-v2 locked packs (transforms_train/val/test.json).
 #
 #   export NERF_PACK=/scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100
-#   sbatch ${REPO_ROOT:-$HOME/nerf}/wriva_work/scripts/sbatch_nerf_train_locked_v2.slurm
+#   sbatch /home/qzf7nj/nerf/wriva_work/scripts/sbatch_nerf_train_locked_v2.slurm
 #
 #   export NERF_PACK=.../t02_v01_s00_input_locked_v2_75
 #   sbatch .../sbatch_nerf_train_locked_v2.slurm
@@ -38,19 +39,14 @@ if [[ ! -f "${NERF_PACK}/transforms_train.json" && ! -f "${NERF_PACK}/transforms
   exit 1
 fi
 
-if [[ -z "${CONDA_BASE}" ]]; then
-  if command -v conda >/dev/null 2>&1; then
-    CONDA_BASE="$(conda info --base)"
-  elif [[ -f "/sfs/weka/applications/202506_build/software/standard/core/miniforge/24.3.0-py3.11/etc/profile.d/conda.sh" ]]; then
-    CONDA_BASE="/sfs/weka/applications/202506_build/software/standard/core/miniforge/24.3.0-py3.11"
-  else
-    echo "CONDA_BASE not set and conda not found." >&2; exit 1
-  fi
-fi
-
+# NOTE: Slurm copies this script to spool; BASH_SOURCE won't resolve the repo dir.
+SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
+# shellcheck source=/dev/null
+source "${SCRIPT_DIR}/resolve_conda_base.sh"
 source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate "${CONDA_ENV}"
+conda_activate_robust "${CONDA_ENV}"
 export PYTHONNOUSERSITE
+python -c "import torch; print('env ok, torch', torch.__version__)"
 
 cd "${NERF_PACK}"
 

@@ -1,7 +1,8 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
+#SBATCH -A ml_at_uva
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 6:00:00
 #SBATCH -J vggt_locked
@@ -30,7 +31,7 @@ CONDA_ENV="${CONDA_ENV:-ns2}"
 VGGT_ENV="${VGGT_ENV:-vggt}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
 # shellcheck source=slurm_common.sh
 source "${SCRIPT_DIR}/slurm_common.sh"
 
@@ -51,6 +52,7 @@ _activate_ns2() {
 
 _activate_vggt() {
   slurm_activate_vggt_env "${VGGT_ENV:-vggt}"
+  export PYTHONPATH="${VGGT_REPO}:${PYTHONPATH:-}"
   module load gcc/11.4.0 2>/dev/null || true
   module load cuda/12.4.1 2>/dev/null || true
 }
@@ -81,13 +83,13 @@ fi
 
 _activate_ns2
 cd "${POSE_EXPORT}"
-if [[ ! -d "images_${DOWNSCALE}" ]]; then
-  mkdir -p "images_${DOWNSCALE}"
-  python3 -c "
+mkdir -p "images_${DOWNSCALE}"
+python3 -c "
 from pathlib import Path
 from PIL import Image
 src = Path('images')
 dst = Path('images_${DOWNSCALE}')
+added = 0
 for p in sorted(src.glob('*')):
     if p.suffix.lower() not in ('.jpg','.jpeg','.png'): continue
     out = dst / p.name
@@ -96,8 +98,9 @@ for p in sorted(src.glob('*')):
     w, h = im.size
     nw, nh = max(1, w // ${DOWNSCALE}), max(1, h // ${DOWNSCALE})
     im.resize((nw, nh), Image.Resampling.LANCZOS).save(out, quality=95)
+    added += 1
+print(f'images_${DOWNSCALE}: {len(list(dst.glob(\"*\")))} files ({added} newly downscaled)')
 "
-fi
 
 if [[ "${TASK}" == "1" ]]; then
   echo y | ns-train nerfacto \

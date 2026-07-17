@@ -57,9 +57,13 @@ Both Nerfacto and Splatfacto train on `nerfstudio-data` with the **same** WRIVA 
 
 **Coverage caveat:** COLMAP may fail to register some views. Current results use 81/85 train and 9/10 test views; `image_000092` lacks a COLMAP pose.
 
-## Pipeline C — VGGT feedforward (rows 5–6, pending)
+## Pipeline C — VGGT feedforward (rows 5–6)
 
-VGGT produces feedforward camera estimates without COLMAP refinement. Poses are exported via [`vggt_sparse_to_transforms.py`](../wriva_work/scripts/vggt_sparse_to_transforms.py) with the same fixed test filenames.
+VGGT produces **feedforward** camera/geometry estimates. The pipeline writes COLMAP-compatible `sparse/` binaries for Nerfstudio export; this is a **format bridge**, not classical COLMAP SfM refinement on top of VGGT.
+
+Poses are exported via [`vggt_sparse_to_transforms.py`](../wriva_work/scripts/vggt_sparse_to_transforms.py) with the same fixed `train_filenames` / `val_filenames` / `test_filenames`. Orchestration: [`sbatch_vggt_locked_v2.slurm`](../wriva_work/scripts/sbatch_vggt_locked_v2.slurm).
+
+**Fairness note:** Prefer train-only VGGT inference (or train-only images in the VGGT bundle) when claiming no holdout leakage. Current public table numbers should be documented against the exact bundle policy used for each run.
 
 ## FSGR (row 7)
 
@@ -71,4 +75,6 @@ Compare 100% vs 75% training capture on **WRIVA-pose rows only**, where val/test
 
 ## Metrics
 
-Per-image PSNR, SSIM, and LPIPS via [`run_nerf_metrics.py`](../wriva_work/scripts/run_nerf_metrics.py). Splatfacto evaluation requires a working gsplat CUDA build on the GPU node.
+- **PSNR / SSIM / LPIPS** — [`run_nerf_metrics.py`](../wriva_work/scripts/run_nerf_metrics.py) (Nerfstudio eval; LPIPS uses TorchMetrics AlexNet by default). Optional `--pair-dir` writes separate GT/pred PNGs for DreamSim.
+- **DreamSim** — [`run_dreamsim_metrics.py`](../wriva_work/scripts/run_dreamsim_metrics.py) in a dedicated env ([`setup_dreamsim_env.sh`](../wriva_work/scripts/setup_dreamsim_env.sh)). Default ensemble scorer; not identical to the WRIVA/ULTRRA OpenCLIP single-branch protocol.
+- Splatfacto evaluation requires a working gsplat CUDA build on the GPU node.

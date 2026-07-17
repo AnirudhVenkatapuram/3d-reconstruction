@@ -93,7 +93,7 @@ def main() -> None:
     )
     args = ap.parse_args()
 
-    user = os.environ.get("USER") or os.environ.get("LOGNAME") or "user"
+    user = os.environ.get("USER", "qzf7nj")
     scratch = Path(f"/scratch/{user}/wriva/wriva_work_exports")
     default100 = scratch / "t02_v01_s00_input_locked_v2_100" / "metrics_eval_locked_v2_explicit_split"
     default75 = scratch / "t02_v01_s00_input_locked_v2_75" / "metrics_eval_locked_v2_explicit_split"

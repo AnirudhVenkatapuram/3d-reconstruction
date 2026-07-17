@@ -2,6 +2,7 @@
 #SBATCH -A spinquest_standard
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 8:00:00
 #SBATCH -J lv2_exsplit
@@ -16,9 +17,9 @@
 # Run patch on scratch packs first (once per pack), then submit this array:
 #   export PACK100=/scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100
 #   export PACK75=/scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_75
-#   python ${REPO_ROOT:-$HOME/nerf}/wriva_work/scripts/patch_locked_pack_split_filenames.py "$PACK100"
+#   python /home/qzf7nj/nerf/wriva_work/scripts/patch_locked_pack_split_filenames.py "$PACK100"
 #   python .../patch_locked_pack_split_filenames.py "$PACK75"
-#   sbatch ${REPO_ROOT:-$HOME/nerf}/wriva_work/scripts/sbatch_locked_v2_retrain_explicit_split_array.slurm
+#   sbatch /home/qzf7nj/nerf/wriva_work/scripts/sbatch_locked_v2_retrain_explicit_split_array.slurm
 #
 # Array tasks:
 #   0 = nerfacto 100%   1 = nerfacto 75%
@@ -37,23 +38,16 @@ SPLAT_TAG="${SPLAT_TAG:-gs_locked_v2_explicit_split}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
 
 echo "=== Job ${SLURM_JOB_ID:-local} array_task=${SLURM_ARRAY_TASK_ID:-?} host=$(hostname) date=$(date -Is) ==="
 
-if [[ -z "${CONDA_BASE}" ]]; then
-  if command -v conda >/dev/null 2>&1; then
-    CONDA_BASE="$(conda info --base)"
-  elif [[ -f "/sfs/weka/applications/202506_build/software/standard/core/miniforge/24.3.0-py3.11/etc/profile.d/conda.sh" ]]; then
-    CONDA_BASE="/sfs/weka/applications/202506_build/software/standard/core/miniforge/24.3.0-py3.11"
-  else
-    echo "CONDA_BASE not set and conda not found." >&2; exit 1
-  fi
-fi
-
+# shellcheck source=/dev/null
+source "${SCRIPT_DIR}/resolve_conda_base.sh"
 source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate "${CONDA_ENV}"
+conda_activate_robust "${CONDA_ENV}"
 export PYTHONNOUSERSITE
+python -c "import torch; print('env ok, torch', torch.__version__)"
 module load gcc/11.4.0 2>/dev/null || true
 module load cuda/12.4.1 2>/dev/null || true
 
@@ -62,6 +56,19 @@ patch_pack() {
   if [[ ! -d "$P" ]]; then
     echo "Missing pack: $P" >&2
     exit 1
+  fi
+  # Skip patch when merged transforms.json already carries explicit split lists
+  # (transforms_train/val/test.json may have been cleaned up).
+  if python - "$P" <<'PY'
+import json, sys
+from pathlib import Path
+d = json.loads((Path(sys.argv[1]) / "transforms.json").read_text())
+ok = all(k in d for k in ("train_filenames", "val_filenames", "test_filenames"))
+sys.exit(0 if ok else 1)
+PY
+  then
+    echo "transforms.json already has explicit split filenames; skipping patch."
+    return 0
   fi
   python "${SCRIPT_DIR}/patch_locked_pack_split_filenames.py" "${P}"
 }

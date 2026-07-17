@@ -53,6 +53,12 @@ def main() -> None:
         help="Eval split: test (default) or val — must match how the dataparser defines splits",
     )
     p.add_argument("--render-dir", type=Path, default=None, help="If set, save eval_*_img_*.png composites like ns-eval")
+    p.add_argument(
+        "--pair-dir",
+        type=Path,
+        default=None,
+        help="If set, save separate gt_XXXX.png / pred_XXXX.png for DreamSim (stem-indexed)",
+    )
     p.add_argument("--output-csv", type=Path, default=None, help="Optional per-image CSV")
     p.add_argument("--top-k", type=int, default=10, help="Include worst-k frames by each metric (0 to disable)")
     p.add_argument(
@@ -84,6 +90,8 @@ def main() -> None:
     rows: List[Dict[str, Any]] = []
     if args.render_dir is not None:
         args.render_dir.mkdir(parents=True, exist_ok=True)
+    if args.pair_dir is not None:
+        args.pair_dir.mkdir(parents=True, exist_ok=True)
 
     image_prefix = "eval"
     if isinstance(data_loader, list):
@@ -129,6 +137,30 @@ def main() -> None:
                     image.permute(2, 0, 1).cpu(),
                     args.render_dir / f"{image_prefix}_{key}_{idx:04d}.png",
                 )
+
+        if args.pair_dir is not None:
+            # Prefer explicit rgb keys; fall back to splitting the composite "img".
+            gt_t = None
+            pred_t = None
+            for gk in ("gt", "ground_truth", "rgb_gt"):
+                if gk in image_dict:
+                    gt_t = image_dict[gk]
+                    break
+            for pk in ("rgb", "predicted", "rgb_pred"):
+                if pk in image_dict:
+                    pred_t = image_dict[pk]
+                    break
+            if (gt_t is None or pred_t is None) and "img" in image_dict:
+                comp = image_dict["img"]
+                # HWC tensor, horizontal GT|pred
+                w = int(comp.shape[1])
+                mid = w // 2
+                gt_t = comp[:, :mid, :]
+                pred_t = comp[:, mid : mid + mid, :]
+            if gt_t is not None and pred_t is not None:
+                stem = Path(img_path).stem
+                save_image(gt_t.permute(2, 0, 1).cpu().clamp(0, 1), args.pair_dir / f"gt_{stem}.png")
+                save_image(pred_t.permute(2, 0, 1).cpu().clamp(0, 1), args.pair_dir / f"pred_{stem}.png")
 
     psnrs = [r["psnr"] for r in rows]
     ssims = [r["ssim"] for r in rows]

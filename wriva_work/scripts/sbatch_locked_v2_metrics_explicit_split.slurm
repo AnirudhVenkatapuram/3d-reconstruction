@@ -28,7 +28,7 @@ INCLUDE_NERFACTO="${INCLUDE_NERFACTO:-1}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
 
 echo "=== Job ${SLURM_JOB_ID:-local} host=$(hostname) date=$(date -Is) ==="
 echo "PACK100=${PACK100} PACK75=${PACK75} SPLAT_SUB=${SPLAT_SUB} NERF_SUB=${NERF_SUB}"

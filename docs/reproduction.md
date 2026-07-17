@@ -104,6 +104,21 @@ python wriva_work/scripts/paired_stems_metrics.py \
   metrics_100pct.json metrics_75pct.json --csv-out paired.csv
 ```
 
+## DreamSim scoring (optional)
+
+```bash
+# One-time env under scratch
+bash wriva_work/scripts/setup_dreamsim_env.sh
+
+# Score saved GT/pred pairs (or Nerfstudio composites) and merge into metrics JSON
+python wriva_work/scripts/run_dreamsim_metrics.py \
+  --pair-dir "$LOCKED_100/metrics_eval_locked_v2_explicit_split/pairs_row1" \
+  --metrics-json "$LOCKED_100/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_100pct.json"
+
+# Or run the 7-row DreamSim Slurm helper
+sbatch wriva_work/scripts/sbatch_dreamsim_7row.slurm
+```
+
 ## Key scripts
 
 | Script | Role |
@@ -112,7 +127,9 @@ python wriva_work/scripts/paired_stems_metrics.py \
 | `run_colmap_train_only_register.py` | COLMAP SfM without test leakage |
 | `colmap_sparse_to_transforms.py` | Export COLMAP poses to Nerfstudio |
 | `vggt_sparse_to_transforms.py` | Export VGGT poses to Nerfstudio |
-| `run_nerf_metrics.py` | Per-image PSNR/SSIM/LPIPS + renders |
+| `run_nerf_metrics.py` | Per-image PSNR/SSIM/LPIPS + renders / `--pair-dir` |
+| `run_dreamsim_metrics.py` | DreamSim distance on GT/pred pairs |
+| `setup_dreamsim_env.sh` | Dedicated DreamSim conda/venv helper |
 | `aggregate_paper_table.py` | Regenerate Table 1 CSV/MD |
 | `plot_locked_v2_figures.py` | Aggregate and per-view figures |
 

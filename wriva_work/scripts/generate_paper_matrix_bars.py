@@ -23,7 +23,7 @@ def read_csv(path):
 
 
 def main():
-    user = os.environ.get("USER") or os.environ.get("LOGNAME") or "user"
+    user = os.environ.get("USER", "qzf7nj")
     pack = Path("/scratch/{}/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/metrics_eval_locked_v2_explicit_split".format(user))
     out_dir = Path(__file__).resolve().parent.parent / "figures_locked_v2"
     out_dir.mkdir(parents=True, exist_ok=True)

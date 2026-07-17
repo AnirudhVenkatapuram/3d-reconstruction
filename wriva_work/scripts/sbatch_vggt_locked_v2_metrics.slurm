@@ -1,7 +1,8 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
+#SBATCH -A ml_at_uva
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 4:00:00
 #SBATCH -J vggt_locked_met
@@ -21,7 +22,7 @@ TOP_K="${TOP_K:-10}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
 # shellcheck source=slurm_common.sh
 source "${SCRIPT_DIR}/slurm_common.sh"
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Submit the full 7-row paper matrix pipeline on locked v2 100% pack.
 #
-#   cd $HOME/nerf && bash wriva_work/scripts/submit_paper_matrix_pipeline.sh
+#   cd /home/qzf7nj/nerf && bash wriva_work/scripts/submit_paper_matrix_pipeline.sh
 #
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-FSGR_DIR="${REPO_ROOT}/fsgr/scripts"
+FSGR_DIR="/home/qzf7nj/nerf/fsgr/scripts"
 : "${USER:=$(whoami)}"
 PACK="${PACK:-/scratch/${USER}/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100}"
 PACK75="${PACK75:-/scratch/${USER}/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_75}"
