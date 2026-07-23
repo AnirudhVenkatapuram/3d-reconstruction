@@ -69,6 +69,71 @@ def partition_frames(
     return train_f, val_f, test_f
 
 
+def partition_frames_interleaved(
+    ordered_frames: List[Dict[str, Any]],
+    test_fraction: float,
+    val_fraction: float,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """
+    Interleaved holdout: every stride-th frame → test, nearby predecessors → val,
+    remainder → train. Easier than contiguous-tail (interpolation-like).
+    """
+    n = len(ordered_frames)
+    if n == 0:
+        return [], [], []
+    n_test = max(1, min(n - 2, int(math.floor(n * test_fraction)))) if n >= 3 else max(1, min(n, int(math.ceil(n * test_fraction))))
+    n_val = max(0, min(n - n_test - 1, int(math.floor(n * val_fraction))))
+    if n_test + n_val >= n:
+        n_val = max(0, n - n_test - 1)
+    if n - n_test - n_val < 1:
+        return ordered_frames, [], []
+
+    stride = max(1, n // n_test)
+    test_idx: List[int] = []
+    for i in range(stride - 1, n, stride):
+        test_idx.append(i)
+        if len(test_idx) >= n_test:
+            break
+    # If still short (edge cases), fill from the end skipping taken.
+    taken = set(test_idx)
+    if len(test_idx) < n_test:
+        for i in range(n - 1, -1, -1):
+            if i in taken:
+                continue
+            test_idx.append(i)
+            taken.add(i)
+            if len(test_idx) >= n_test:
+                break
+    test_idx = sorted(test_idx[:n_test])
+    taken = set(test_idx)
+
+    # Val: prefer the frame immediately before each test frame (nearby).
+    val_idx: List[int] = []
+    for ti in test_idx:
+        cand = ti - 1
+        if cand >= 0 and cand not in taken:
+            val_idx.append(cand)
+            taken.add(cand)
+        if len(val_idx) >= n_val:
+            break
+    if len(val_idx) < n_val:
+        for i in range(n):
+            if i in taken:
+                continue
+            val_idx.append(i)
+            taken.add(i)
+            if len(val_idx) >= n_val:
+                break
+    val_idx = sorted(val_idx[:n_val])
+    taken = set(test_idx) | set(val_idx)
+    train_idx = [i for i in range(n) if i not in taken]
+
+    train_f = [ordered_frames[i] for i in train_idx]
+    val_f = [ordered_frames[i] for i in val_idx]
+    test_f = [ordered_frames[i] for i in test_idx]
+    return train_f, val_f, test_f
+
+
 def subset_train_stems_sorted(train_frames: List[Dict[str, Any]], fraction: float) -> List[Dict[str, Any]]:
     """Deterministic fraction of train: sort by stem, take first ceil(fraction * n)."""
     if not train_frames:
@@ -94,9 +159,12 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0, help="RNG seed for shuffled split mode and 75%% subset")
     ap.add_argument(
         "--split-mode",
-        choices=("sorted", "shuffled"),
+        choices=("sorted", "shuffled", "interleaved"),
         default="sorted",
-        help="sorted: assign train/val/test by sorted stem name; shuffled: permute with --seed first",
+        help=(
+            "sorted: contiguous-tail by stem; shuffled: permute with --seed then contiguous; "
+            "interleaved: every Nth → test, nearby → val (easier holdout)"
+        ),
     )
     ap.add_argument(
         "--train-subset-fraction",
@@ -130,6 +198,10 @@ def main() -> None:
 
     if args.split_mode == "sorted":
         train_full, val_frames, test_frames = partition_frames(
+            sorted_frames, args.test_fraction, args.val_fraction
+        )
+    elif args.split_mode == "interleaved":
+        train_full, val_frames, test_frames = partition_frames_interleaved(
             sorted_frames, args.test_fraction, args.val_fraction
         )
     else:
@@ -184,7 +256,14 @@ def main() -> None:
 
     # Merged transforms.json: include train/val/test_filenames so Nerfstudio's dataparser
     # uses explicit splits (see nerfstudio_dataparser.py) instead of eval_mode=fraction.
-    all_frames_merged = sorted(train_frames + val_frames + test_frames, key=stem_name)
+    seen_stems: set = set()
+    all_frames_merged: List[Dict[str, Any]] = []
+    for fr in sorted(train_frames + val_frames + test_frames, key=stem_name):
+        st = stem_name(fr)
+        if st in seen_stems:
+            continue
+        seen_stems.add(st)
+        all_frames_merged.append(fr)
     merged: Dict[str, Any] = copy_top_level_without_frames(data)
     merged["frames"] = all_frames_merged
     merged["train_filenames"] = [str(fr["file_path"]) for fr in train_frames]
@@ -203,7 +282,11 @@ def main() -> None:
         "train_subset_tag": train_subset_tag,
         "frames": [],
     }
-    for split_name, group in ("train", train_frames), ("val", val_frames), ("test", test_frames):
+    for fr in train_frames:
+        manifest["frames"].append(
+            {"stem": stem_name(fr), "split": "train", "file_path": fr.get("file_path")}
+        )
+    for split_name, group in ("val", val_frames), ("test", test_frames):
         for fr in group:
             manifest["frames"].append(
                 {

@@ -32,12 +32,15 @@ if [[ -z "${DREAMSIM_PYTHON}" ]]; then
   fi
 fi
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DREAMSIM_CACHE_DIR="${DREAMSIM_CACHE_DIR:-/scratch/${USER}/models/dreamsim}"
+# WRIVA/ULTRRA protocol match: open_clip_vitb32. Override with DREAMSIM_TYPE=ensemble if needed.
+DREAMSIM_TYPE="${DREAMSIM_TYPE:-open_clip_vitb32}"
 export DREAMSIM_CACHE_DIR
+export DREAMSIM_TYPE
 
 echo "=== Job ${SLURM_JOB_ID:-local} host=$(hostname) date=$(date -Is) ==="
-echo "MET_DIR=${MET_DIR} ENV=${CONDA_ENV} PYTHON=${DREAMSIM_PYTHON:-conda-activate}"
+echo "MET_DIR=${MET_DIR} ENV=${CONDA_ENV} PYTHON=${DREAMSIM_PYTHON:-conda-activate} TYPE=${DREAMSIM_TYPE}"
 
 module load gcc/11.4.0 2>/dev/null || true
 module load cuda/12.4.1 2>/dev/null || true
@@ -74,11 +77,20 @@ score_one() {
   echo "--- ${LABEL} ---"
   echo "JSON=${JSON}"
 
+  # Suffix sidecars by type so ensemble and open_clip do not overwrite each other.
+  local TYPE_TAG="${DREAMSIM_TYPE}"
+  OUT_JSON="${JSON%.json}_with_dreamsim_${TYPE_TAG}.json"
+  OUT_CSV="${JSON%.json}_with_dreamsim_${TYPE_TAG}.csv"
+  # Also keep legacy _with_dreamsim.json pointing at the current type for aggregators.
+  local LEGACY_JSON="${JSON%.json}_with_dreamsim.json"
+  local LEGACY_CSV="${JSON%.json}_with_dreamsim.csv"
+
   if [[ -n "${PAIR_DIR}" && -d "${PAIR_DIR}" ]] && compgen -G "${PAIR_DIR}/gt_*" >/dev/null; then
     echo "Using pair-dir ${PAIR_DIR}"
     "${PY}" "${SCRIPT_DIR}/run_dreamsim_metrics.py" \
       --pair-dir "${PAIR_DIR}" \
       --metrics-json "${JSON}" \
+      --dreamsim-type "${DREAMSIM_TYPE}" \
       --output-json "${OUT_JSON}" \
       --output-csv "${OUT_CSV}"
   elif [[ -n "${RENDER_DIR}" && -d "${RENDER_DIR}" ]] && compgen -G "${RENDER_DIR}/eval_img_*.png" >/dev/null; then
@@ -87,21 +99,26 @@ score_one() {
       --composite-dir "${RENDER_DIR}" \
       --metrics-json "${JSON}" \
       --stems-from-json \
+      --dreamsim-type "${DREAMSIM_TYPE}" \
       --output-json "${OUT_JSON}" \
       --output-csv "${OUT_CSV}"
   else
     echo "SKIP ${LABEL}: no pair-dir or composite renders" >&2
     return 0
   fi
+  cp -f "${OUT_JSON}" "${LEGACY_JSON}"
+  cp -f "${OUT_CSV}" "${LEGACY_CSV}" 2>/dev/null || true
 }
 
 # label, json glob, render/pair suffix glob
-score_one "wriva_nerf" "nerfacto_explicit_100pct_*.json" "nerfacto_explicit_100pct_*"
-score_one "wriva_3dgs" "splatfacto_explicit_100pct_*.json" "splatfacto_explicit_100pct_*"
-score_one "colmap_nerf" "colmap_nerf_explicit_100pct_*.json" "colmap_nerf_explicit_100pct_*"
-score_one "colmap_3dgs" "colmap_splat_explicit_100pct_*.json" "colmap_splat_explicit_100pct_*"
-score_one "vggt_nerf" "vggt_nerf_explicit_100pct_*.json" "vggt_nerf_explicit_100pct_*"
-score_one "vggt_3dgs" "vggt_splat_explicit_100pct_*.json" "vggt_splat_explicit_100pct_*"
-score_one "fsgr" "fsgr_explicit_100pct_*.json" "fsgr_explicit_100pct_*"
+# MATRIX_LABEL selects metric filename tags (100pct | interleaved).
+MATRIX_LABEL="${MATRIX_LABEL:-100pct}"
+score_one "wriva_nerf" "nerfacto_explicit_${MATRIX_LABEL}_*.json" "nerfacto_explicit_${MATRIX_LABEL}_*"
+score_one "wriva_3dgs" "splatfacto_explicit_${MATRIX_LABEL}_*.json" "splatfacto_explicit_${MATRIX_LABEL}_*"
+score_one "colmap_nerf" "colmap_nerf_explicit_${MATRIX_LABEL}_*.json" "colmap_nerf_explicit_${MATRIX_LABEL}_*"
+score_one "colmap_3dgs" "colmap_splat_explicit_${MATRIX_LABEL}_*.json" "colmap_splat_explicit_${MATRIX_LABEL}_*"
+score_one "vggt_nerf" "vggt_nerf_explicit_${MATRIX_LABEL}_*.json" "vggt_nerf_explicit_${MATRIX_LABEL}_*"
+score_one "vggt_3dgs" "vggt_splat_explicit_${MATRIX_LABEL}_*.json" "vggt_splat_explicit_${MATRIX_LABEL}_*"
+score_one "fsgr" "fsgr_explicit_${MATRIX_LABEL}_*.json" "fsgr_explicit_${MATRIX_LABEL}_*"
 
 echo "=== done ==="

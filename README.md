@@ -18,17 +18,17 @@ Early comparisons mixed two independent axes:
 | **Pose source** | WRIVA export · COLMAP SfM · VGGT feedforward |
 | **View synthesis** | Nerfacto (NeRF) · Splatfacto (3DGS) · FSGR |
 
-Comparing "WRIVA poses + NeRF" against "VGGT bundle + COLMAP + 3DGS" confounds pose error with renderer choice. This benchmark **separates** them using a **locked evaluation protocol**: identical 10 held-out test images (`image_000091`–`image_000100`) for every method.
+Comparing "WRIVA poses + NeRF" against "VGGT bundle + COLMAP + 3DGS" confounds pose error with renderer choice. This benchmark **separates** them with a **locked evaluation protocol**: the same scored views and the same seven method rows at each capture budget.
 
 ```mermaid
 flowchart TB
   subgraph data [Data prep]
     WRIVA[WRIVA IEEE DataPort] --> Export[export_nerfstudio.py]
-    Export --> Splits[Locked splits 85/5/10]
+    Export --> Splits[Capture budgets 100 / 90 / 75]
   end
   subgraph poses [Pose sources]
     Splits --> P1[WRIVA export]
-    Splits --> P2[COLMAP train-only SfM]
+    Splits --> P2[COLMAP SfM]
     Splits --> P3[VGGT feedforward]
   end
   subgraph render [View synthesis]
@@ -40,48 +40,90 @@ flowchart TB
     P3 --> R5[Nerfacto]
     P3 --> R6[Splatfacto]
   end
-  render --> Eval[PSNR / SSIM / LPIPS on 10 test views]
+  render --> Eval[PSNR / SSIM / LPIPS / DreamSim]
   Eval --> Tax[Failure taxonomy]
 ```
 
 ---
 
-## Results (100% training capture)
+## Capture budgets (100% / 90% / 75%)
 
-| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
-|-----|--------|------|----------|--------|--------|---------|------------|
-| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | **15.63** ± 1.91 | 0.315 | 0.729 | 0.346* |
-| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 14.12 ± 3.39 | 0.324 | **0.556** | 0.467* |
-| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 11.45 ± 1.94 | 0.271 | 0.866 | 0.674 |
-| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 11.04 ± 1.19 | 0.213 | 0.791 | 0.683 |
-| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | 15.57 ± 1.57 | **0.333** | 0.692 | **0.335** |
-| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | 14.21 ± 2.25 | 0.294 | 0.614 | 0.378 |
-| 7 | FSGR | WRIVA + VGGT features | FSGR | 12.66 ± 2.70 | 0.293 | 0.649 | 0.560 |
+This work grades **3D scene reconstruction** under different amounts of training capture:
 
-\*DreamSim for rows 1–2 is still partial view coverage; PSNR/SSIM/LPIPS use the full 10-view set.  
-Full analysis: [docs/results.md](docs/results.md) · Raw CSV: [results/paper_table_7row.csv](results/paper_table_7row.csv)
+| Budget | Train policy | What is scored | Role |
+|--------|--------------|----------------|------|
+| **100%** | Full contiguous training pool; val/test held out | Locked test views | Primary full-capture table |
+| **90%** | ~90% of images for training; ~10% **interleaved** held-out test (every ~Nth frame) | Novel-view check without training on those stems | Holdout ablation |
+| **75%** | 75% of the training pool; same held-out val/test as the locked contiguous protocol | Capture-stress ablation | Lower budget |
+
+DreamSim for the **100%** and **90%** tables below uses **`open_clip_vitb32`** (`dreamsim==0.2.1`), matching the WRIVA/ULTRRA scoring protocol.
 
 **Terminology:** WRIVA / COLMAP / VGGT are **pose sources**. Nerfacto / Splatfacto / FSGR are **view-synthesis methods**. VGGT rows export feedforward poses in a COLMAP-style format for Nerfstudio; they do **not** mean classical COLMAP SfM is run on top of VGGT. FSGR keeps **WRIVA poses** and uses VGGT only as a **feature** prior.
 
-### Key findings
+---
 
-1. **NeRF favors PSNR; 3DGS favors LPIPS** — under identical WRIVA poses (rows 1–2), Nerfacto wins mean PSNR (+1.5 dB) while Splatfacto wins LPIPS (−0.17). Neither metric alone captures perceptual quality.
+## Results — 100% (full capture)
 
-   ![PSNR vs LPIPS tradeoff](assets/figures/locked_v2_06_lpips_vs_psnr_bubbles.png)
+Primary table: each method trains on the full contiguous training pool and is scored on the locked test set.
 
-2. **Pose quality dominates renderer choice** — COLMAP train-only SfM drops ~4 dB vs WRIVA export for both NeRF and splat (rows 3–4 vs 1–2). VGGT feedforward poses track WRIVA export closely on this scene (rows 5–6).
+| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
+|-----|--------|------|----------|--------|--------|---------|------------|
+| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | 16.23 | 0.328 | 0.694 | 0.256 |
+| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 23.13 | 0.711 | 0.353 | 0.112 |
+| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 16.63 | 0.359 | 0.673 | 0.264 |
+| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 22.53 | 0.678 | 0.353 | **0.070** |
+| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | 15.88 | 0.326 | 0.691 | 0.283 |
+| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | 21.81 | 0.581 | 0.492 | 0.103 |
+| 7 | FSGR | WRIVA + VGGT features | FSGR | **25.64** | **0.784** | **0.276** | 0.100 |
 
-3. **Shared hard views** — stems `image_000093`, `image_000095`, `image_000096` appear in the worst-5 PSNR list for all WRIVA-pose runs. Scene difficulty, not pipeline choice, drives these failures.
+CSV: [results/paper_table_7row_100pct.csv](results/paper_table_7row_100pct.csv) · Analysis: [docs/results.md](docs/results.md)
 
-   ![Per-view PSNR heatmap](assets/figures/locked_v2_04_psnr_heatmap.png)
+### Key findings (100%)
 
-4. **FSGR underperforms baseline splat** (row 7) — VGGT feature guidance does not compensate for pose or coverage limits on this scene.
+1. **With full capture, 3DGS and FSGR reconstruct the scene far better than NeRF on this facade** — FSGR leads PSNR/SSIM/LPIPS; COLMAP + 3DGS leads DreamSim.
+2. **Pose source matters less under the full training pool** — COLMAP and WRIVA splat rows are close; NeRF rows stay in a lower band (~16 dB / DreamSim ~0.26).
+3. **100% answers “can we build a usable 3D visual from this capture?”** — Use **90%** for a stricter novel-view / missing-frame check.
+
+---
+
+## Results — 90% (~90% train; interleaved holdout)
+
+~10% of frames held out in an **interleaved** pattern (every ~Nth sorted stem → test). Those stems are **not** in `train_filenames`. Same seven methods.
+
+| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
+|-----|--------|------|----------|--------|--------|---------|------------|
+| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | 14.87 | 0.281 | 0.709 | 0.327 |
+| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 13.26 | 0.264 | 0.535 | 0.359 |
+| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 14.78 | 0.285 | 0.699 | 0.283 |
+| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 14.06 | 0.288 | 0.550 | 0.256 |
+| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | **15.21** | 0.281 | 0.692 | **0.269** |
+| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | 13.47 | 0.243 | 0.621 | 0.342 |
+| 7 | FSGR | WRIVA + VGGT features | FSGR | 12.99 | 0.218 | 0.560 | 0.382 |
+
+CSV: [results/paper_table_7row_90pct.csv](results/paper_table_7row_90pct.csv)
+
+Interleaved holdout is much harder than 100% full-capture scoring: PSNR stays ~13–15 dB and DreamSim rises into the ~0.26–0.38 band. This is the novel-view / missing-frame stress test.
+
+---
+
+## Results — 75% (capture stress)
+
+Existing locked protocol: train on **75% of the training pool** only; val/test stems match the locked contiguous holdout. Reported here for WRIVA-pose Nerfacto and Splatfacto (full seven-row 75% matrix not re-run under the new 100%/90% packs).
+
+| Method | Train budget | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
+|--------|--------------|--------|--------|---------|
+| WRIVA + NeRF | 100% pool (legacy holdout) | 15.63 | 0.315 | 0.729 |
+| WRIVA + NeRF | **75%** of train pool | 14.44 | 0.295 | 0.737 |
+| WRIVA + 3DGS | 100% pool (legacy holdout) | 14.12 | 0.324 | 0.556 |
+| WRIVA + 3DGS | **75%** of train pool | 13.41 | 0.307 | 0.565 |
+
+Paired stem deltas: [results/paired_splatfacto_100_vs_75_stems.csv](results/paired_splatfacto_100_vs_75_stems.csv) · Protocol: [docs/evaluation-protocol.md](docs/evaluation-protocol.md)
 
 ---
 
 ## Failure taxonomy
 
-We tag GT|prediction composites with operational failure modes (`floaters`, `blur`, `dynamic_ghost`, `specular_glass`, …) so practitioners can interpret metrics that hide local catastrophes.
+We tag GT|prediction composites with operational failure modes (`floaters`, `blur`, `dynamic_ghost`, `specular_glass`, …) across **100% / 90% / 75%** budgets so practitioners can interpret metrics that hide local catastrophes. Hard stems and failure emphasis differ by protocol (full-capture residual failures vs interleaved holdout vs legacy contiguous 75%).
 
 | NeRF failure style | Splat failure style |
 |--------------------|---------------------|
@@ -89,7 +131,7 @@ We tag GT|prediction composites with operational failure modes (`floaters`, `blu
 | Smeared pedestrians | Absent or texture-replaced subjects |
 | Over-smoothed glass | Non-physical reflection patterns |
 
-Details: [docs/failure-taxonomy.md](docs/failure-taxonomy.md) · Sample tags: [results/failure_taxonomy_sample.tsv](results/failure_taxonomy_sample.tsv)
+Details: [docs/failure-taxonomy.md](docs/failure-taxonomy.md) · Sample tags: [results/failure_taxonomy_sample.tsv](results/failure_taxonomy_sample.tsv) · Panels: [assets/figures/failure_taxonomy/](assets/figures/failure_taxonomy/)
 
 ---
 
@@ -107,8 +149,14 @@ pip install -e ./fsgr
 # Export WRIVA scene → Nerfstudio pack (see data/README.md)
 python scripts/wriva/export_nerfstudio.py "$WRIVA_SCENE" -o "$NERF_PACK" --mode input
 
-# Generate locked splits + run full 7-row matrix
-bash wriva_work/scripts/submit_paper_matrix_pipeline.sh
+# 100% full-capture matrix
+bash wriva_work/scripts/submit_100pct_matrix.sh
+
+# 90% interleaved holdout matrix
+bash wriva_work/scripts/submit_interleaved_matrix.sh
+
+# 75% capture stress (legacy locked contiguous packs)
+bash wriva_work/scripts/submit_locked_v2_explicit_split_pipeline.sh
 ```
 
 Full reproduction guide: [docs/reproduction.md](docs/reproduction.md)

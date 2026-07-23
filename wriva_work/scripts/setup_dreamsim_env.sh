@@ -44,18 +44,28 @@ python -m pip install -U pip
 # Torch CUDA wheel matching Rivanna cuda/12.4 jobs; DreamSim pulls the rest.
 python -m pip install --index-url https://download.pytorch.org/whl/cu124 \
   torch torchvision
-python -m pip install "dreamsim>=0.2.1" pillow tqdm
+python -m pip install "dreamsim==0.2.1" pillow tqdm
+# Record pin for reproducibility (WRIVA/ULTRRA Table 1 protocol uses 0.2.1 + open_clip_vitb32).
+printf '%s\n' 'dreamsim==0.2.1' > "${SCRIPT_DIR}/requirements_dreamsim.txt"
 
 python - <<'PY'
 import os
 from pathlib import Path
 cache = Path(os.environ.get("DREAMSIM_CACHE_DIR", "."))
 cache.mkdir(parents=True, exist_ok=True)
-print(f"Preloading DreamSim weights into {cache} ...")
+import dreamsim as dreamsim_pkg
 from dreamsim import dreamsim
-model, preprocess = dreamsim(pretrained=True, device="cpu", cache_dir=str(cache))
-print("DreamSim load OK:", type(model).__name__)
+print(f"dreamsim version={getattr(dreamsim_pkg, '__version__', 'unknown')}")
+print(f"Preloading DreamSim weights into {cache} ...")
+# Default ensemble + WRIVA/ULTRRA single-branch OpenCLIP.
+for ds_type in ("ensemble", "open_clip_vitb32"):
+    print(f"  loading dreamsim_type={ds_type}")
+    model, preprocess = dreamsim(
+        pretrained=True, dreamsim_type=ds_type, device="cpu", cache_dir=str(cache)
+    )
+    print("  OK:", type(model).__name__)
 PY
 
 echo "Done. Activate with: conda activate ${ENV_NAME}"
+echo "Pinned: dreamsim==0.2.1 (record type open_clip_vitb32 for WRIVA protocol)"
 echo "Weights cache: ${DREAMSIM_CACHE}"

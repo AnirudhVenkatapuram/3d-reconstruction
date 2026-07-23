@@ -26,26 +26,15 @@ SPLIT="${SPLIT:-test}"
 TOP_K="${TOP_K:-10}"
 INCLUDE_NERFACTO="${INCLUDE_NERFACTO:-1}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
-CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=slurm_common.sh
+source "${SCRIPT_DIR}/slurm_common.sh"
 
 echo "=== Job ${SLURM_JOB_ID:-local} host=$(hostname) date=$(date -Is) ==="
 echo "PACK100=${PACK100} PACK75=${PACK75} SPLAT_SUB=${SPLAT_SUB} NERF_SUB=${NERF_SUB}"
 
-if [[ -z "${CONDA_BASE}" ]]; then
-  if command -v conda >/dev/null 2>&1; then
-    CONDA_BASE="$(conda info --base)"
-  elif [[ -f "/sfs/weka/applications/202506_build/software/standard/core/miniforge/24.3.0-py3.11/etc/profile.d/conda.sh" ]]; then
-    CONDA_BASE="/sfs/weka/applications/202506_build/software/standard/core/miniforge/24.3.0-py3.11"
-  else
-    echo "CONDA_BASE not set and conda not found." >&2; exit 1
-  fi
-fi
-
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate "${CONDA_ENV}"
-export PYTHONNOUSERSITE
+slurm_activate_conda "${CONDA_ENV}"
 module load gcc/11.4.0 2>/dev/null || true
 module load cuda/12.4.1 2>/dev/null || true
 
@@ -85,16 +74,17 @@ SPLAT_CFG_75="$(find "${PACK75}/${SPLAT_SUB}" -name config.yml 2>/dev/null | sor
 NERF_CFG_100="$(find "${PACK100}/${NERF_SUB}" -name config.yml 2>/dev/null | sort | tail -1)"
 NERF_CFG_75="$(find "${PACK75}/${NERF_SUB}" -name config.yml 2>/dev/null | sort | tail -1)"
 
-run_metrics "${PACK100}" "splatfacto_explicit_100pct" "${SPLAT_CFG_100}"
-run_metrics "${PACK75}" "splatfacto_explicit_75pct" "${SPLAT_CFG_75}"
+METRIC_SUFFIX="${METRIC_SUFFIX:-}"
+run_metrics "${PACK100}" "splatfacto_explicit_${METRIC_SUFFIX:-100pct}" "${SPLAT_CFG_100}"
+run_metrics "${PACK75}" "splatfacto_explicit_${METRIC_SUFFIX:-75pct}" "${SPLAT_CFG_75}"
 
 if [[ "${INCLUDE_NERFACTO}" == "1" ]]; then
-  run_metrics "${PACK100}" "nerfacto_explicit_100pct" "${NERF_CFG_100}"
-  run_metrics "${PACK75}" "nerfacto_explicit_75pct" "${NERF_CFG_75}"
+  run_metrics "${PACK100}" "nerfacto_explicit_${METRIC_SUFFIX:-100pct}" "${NERF_CFG_100}"
+  run_metrics "${PACK75}" "nerfacto_explicit_${METRIC_SUFFIX:-75pct}" "${NERF_CFG_75}"
 fi
 
-JSON100="${PACK100}/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_100pct_${SLURM_JOB_ID:-local}.json"
-JSON75="${PACK75}/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_75pct_${SLURM_JOB_ID:-local}.json"
+JSON100="${PACK100}/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_${METRIC_SUFFIX:-100pct}_${SLURM_JOB_ID:-local}.json"
+JSON75="${PACK75}/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_${METRIC_SUFFIX:-75pct}_${SLURM_JOB_ID:-local}.json"
 if [[ -f "${JSON100}" && -f "${JSON75}" ]]; then
   python "${SCRIPT_DIR}/paired_stems_metrics.py" "${JSON100}" "${JSON75}" \
     --label-a splat_100 --label-b splat_75 \
@@ -103,8 +93,8 @@ if [[ -f "${JSON100}" && -f "${JSON75}" ]]; then
 fi
 
 if [[ "${INCLUDE_NERFACTO}" == "1" ]]; then
-  NJ100="${PACK100}/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_100pct_${SLURM_JOB_ID:-local}.json"
-  NJ75="${PACK75}/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_75pct_${SLURM_JOB_ID:-local}.json"
+  NJ100="${PACK100}/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_${METRIC_SUFFIX:-100pct}_${SLURM_JOB_ID:-local}.json"
+  NJ75="${PACK75}/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_${METRIC_SUFFIX:-75pct}_${SLURM_JOB_ID:-local}.json"
   if [[ -f "${NJ100}" && -f "${NJ75}" ]]; then
     python "${SCRIPT_DIR}/paired_stems_metrics.py" "${NJ100}" "${NJ75}" \
       --label-a nerf_100 --label-b nerf_75 \

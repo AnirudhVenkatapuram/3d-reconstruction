@@ -104,6 +104,15 @@ def main() -> None:
         help="DreamSim weight cache (default: $DREAMSIM_CACHE_DIR or /scratch/$USER/models/dreamsim)",
     )
     p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument(
+        "--dreamsim-type",
+        type=str,
+        default=None,
+        help=(
+            "DreamSim backbone (default: env DREAMSIM_TYPE or 'ensemble'). "
+            "Use open_clip_vitb32 for WRIVA/ULTRRA protocol match."
+        ),
+    )
     args = p.parse_args()
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -112,6 +121,11 @@ def main() -> None:
         os.environ.get("DREAMSIM_CACHE_DIR", f"/scratch/{user}/models/dreamsim")
     )
     cache.mkdir(parents=True, exist_ok=True)
+    dreamsim_type = (
+        args.dreamsim_type
+        or os.environ.get("DREAMSIM_TYPE")
+        or "ensemble"
+    )
 
     metrics: Optional[Dict[str, Any]] = None
     if args.metrics_json is not None:
@@ -144,10 +158,20 @@ def main() -> None:
     if not pairs_rgb:
         raise SystemExit("No image pairs found to score")
 
-    print(f"Loading DreamSim on {device}, cache={cache}, n={len(pairs_rgb)}")
+    print(
+        f"Loading DreamSim type={dreamsim_type} on {device}, "
+        f"cache={cache}, n={len(pairs_rgb)}"
+    )
+    import dreamsim as dreamsim_pkg
     from dreamsim import dreamsim
 
-    model, preprocess = dreamsim(pretrained=True, device=device, cache_dir=str(cache))
+    dreamsim_version = getattr(dreamsim_pkg, "__version__", "unknown")
+    model, preprocess = dreamsim(
+        pretrained=True,
+        dreamsim_type=dreamsim_type,
+        device=device,
+        cache_dir=str(cache),
+    )
     model.eval()
 
     distances: List[float] = []
@@ -173,8 +197,21 @@ def main() -> None:
     if metrics is None:
         payload: Dict[str, Any] = {
             "num_images": len(rows_out),
-            "aggregate": {"dreamsim": d_mean, "dreamsim_std": d_std},
+            "aggregate": {
+                "dreamsim": d_mean,
+                "dreamsim_std": d_std,
+                "dreamsim_type": dreamsim_type,
+                "dreamsim_version": dreamsim_version,
+            },
             "per_image": rows_out,
+            "dreamsim_source": {
+                "pair_dir": str(args.pair_dir) if args.pair_dir else None,
+                "composite_dir": str(args.composite_dir) if args.composite_dir else None,
+                "device": device,
+                "cache_dir": str(cache),
+                "dreamsim_type": dreamsim_type,
+                "dreamsim_version": dreamsim_version,
+            },
         }
     else:
         payload = dict(metrics)
@@ -212,7 +249,12 @@ def main() -> None:
             "composite_dir": str(args.composite_dir) if args.composite_dir else None,
             "device": device,
             "cache_dir": str(cache),
+            "dreamsim_type": dreamsim_type,
+            "dreamsim_version": dreamsim_version,
         }
+        agg["dreamsim_type"] = dreamsim_type
+        agg["dreamsim_version"] = dreamsim_version
+        payload["aggregate"] = agg
 
     out_json = args.output_json
     if out_json is None:
