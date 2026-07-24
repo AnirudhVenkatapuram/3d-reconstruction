@@ -3,7 +3,7 @@
 Factorial evaluation of **pose sources** × **view synthesizers** on real outdoor imagery from the [WRIVA Public Dataset](https://ieee-dataport.org/open-access/wriva-public-data) (DOI [10.21227/cjk5-gf33](https://doi.org/10.21227/cjk5-gf33)).
 
 **Scene:** Johns Hopkins University Applied Physics Laboratory building (outdoor facade)  
-**Goal:** Document *where and why* each pipeline fails.
+**Goal:** Document *where and how* each pipeline fails.
 
 ![Aggregate metrics — 100% full capture](assets/figures/paper_table_100pct_aggregate_bars.png)
 
