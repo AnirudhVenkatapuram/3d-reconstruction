@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p standard
 #SBATCH -c 2
 #SBATCH -t 0:30:00
 #SBATCH -J ssas_splits

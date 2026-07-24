@@ -9,16 +9,25 @@ slurm_logs/
 outputs/
 renders/
 stress_runs/
+wandb/
 
 *.ckpt
+*.pt
+*.pth
+*.safetensors
 *.npz
 *.log
 .env
+.github_token
+create_github_issues.py
 assignee_mapping.json
 
 # Large / local-only artifacts
 data/**/*
 !data/README.md
+# GT|pred panels include WRIVA frames — keep out of git
+assets/figures/failure_taxonomy/**
+!assets/figures/failure_taxonomy/README.md
 wriva_work/figures_locked_v2/
 wriva_work/*.md
 wriva_work/*.csv
@@ -48,4 +57,3 @@ github/
 # Legacy root copies (canonical in environment/)
 nerfstudio_environment.yml
 nerfstudio_pip_packages.txt
-

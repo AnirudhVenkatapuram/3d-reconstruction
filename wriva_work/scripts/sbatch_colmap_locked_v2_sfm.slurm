@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p standard
 #SBATCH -c 8
 #SBATCH -t 4:00:00
 #SBATCH -J colmap_locked

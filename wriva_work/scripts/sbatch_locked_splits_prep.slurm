@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p standard
 #SBATCH -c 4
 #SBATCH -t 0:30:00
 #SBATCH -J wriva_locked_splits

@@ -6,7 +6,6 @@ Factorial benchmark on the WRIVA Johns Hopkins APL building scene. Capture budge
 |--------|---------|
 | **100%** | Full contiguous training pool; locked test set (primary reconstruction table) |
 | **90%** | ~90% train; interleaved held-out test |
-| **75%** | 75% of contiguous train pool (WRIVA-pose capture stress) |
 
 Two independent axes at each budget:
 
@@ -33,6 +32,8 @@ DreamSim in the 100% and 90% tables is **`open_clip_vitb32`** (`dreamsim==0.2.1`
 
 Source: [`results/paper_table_7row_100pct.csv`](../results/paper_table_7row_100pct.csv)
 
+![100% aggregate metrics](../assets/figures/paper_table_100pct_aggregate_bars.png)
+
 ## Table 2 — 90% interleaved holdout
 
 | Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
@@ -47,22 +48,11 @@ Source: [`results/paper_table_7row_100pct.csv`](../results/paper_table_7row_100p
 
 Source: [`results/paper_table_7row_90pct.csv`](../results/paper_table_7row_90pct.csv)
 
-## Table 3 — 75% capture stress (WRIVA poses)
+![90% aggregate metrics](../assets/figures/paper_table_90pct_aggregate_bars.png)
 
-Same held-out val/test as the locked contiguous protocol; only the training pool shrinks.
+## 75% capture stress
 
-| Method | Train budget | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|--------|--------------|--------|--------|---------|
-| WRIVA + NeRF | Legacy 100% pool holdout | 15.63 | 0.315 | 0.729 |
-| WRIVA + NeRF | **75%** of train pool | 14.44 | 0.295 | 0.737 |
-| WRIVA + 3DGS | Legacy 100% pool holdout | 14.12 | 0.324 | 0.556 |
-| WRIVA + 3DGS | **75%** of train pool | 13.41 | 0.307 | 0.565 |
-
-Source: [`results/paper_table_75pct_wriva.csv`](../results/paper_table_75pct_wriva.csv)
-
-![Capture stress delta](../assets/figures/locked_v2_03_delta_psnr_capture_stress.png)
-
-Paired per-stem deltas: [`results/paired_splatfacto_100_vs_75_stems.csv`](../results/paired_splatfacto_100_vs_75_stems.csv).
+Partial WRIVA-pose NeRF/3DGS runs exist under an **older contiguous holdout** that is not aligned with the 100%/90% packs above. Those numbers are omitted here until a full seven-row 75% matrix is re-run on the current protocol.
 
 ## Key findings
 
@@ -78,23 +68,15 @@ PSNR collapses to ~13–15 dB and DreamSim rises to ~0.26–0.38 across methods.
 
 Under 90%, VGGT + NeRF is among the strongest rows; under 100%, COLMAP + 3DGS and FSGR lead. Do not collapse these into one “winner.”
 
-### 4. 75% capture stress (WRIVA poses)
+### 4. Shared hard views differ by budget
 
-Shrinking the contiguous train pool from 85 → 64 images costs ~1 dB PSNR on WRIVA NeRF/splat under the legacy holdout protocol.
+- **100%:** 5-way worst-5 intersection at **`image_000095`**; NeRF ∩ splat also share 096, 099, 100 — residual `blur` / `floaters` / `dynamic_ghost`.
+- **90% interleaved:** hard stems are **`image_000010`, `image_000070`** (5-way), plus 080 / 090 — holdout extrapolation, not the 100% hard set.
 
-### 5. Shared hard views differ by budget
-
-- **100% (`100pct`):** 5-way worst-5 intersection at **`image_000095`**; NeRF ∩ splat also share 096, 099, 100 — residual `blur` / `floaters` / `dynamic_ghost`. See [`results/worst5_overlap_100pct.md`](../results/worst5_overlap_100pct.md). Panels for **all seven methods**: [`assets/figures/failure_taxonomy/100pct/`](../assets/figures/failure_taxonomy/100pct/).
-- **90% (`interleaved`):** hard stems are **`image_000010`, `image_000070`** (5-way), plus 080 / 090 — holdout extrapolation, not the legacy 093–096 set. See [`results/worst5_overlap_interleaved.md`](../results/worst5_overlap_interleaved.md). Panels for **all seven methods**: [`assets/figures/failure_taxonomy/interleaved/`](../assets/figures/failure_taxonomy/interleaved/).
-- **Legacy contiguous / 75%:** stems **`image_000093`, `image_000095`, `image_000096`** under the old holdout lock — historical taxonomy rows only.
-
-Qualitative tags and GT|pred panels: [`docs/failure-taxonomy.md`](failure-taxonomy.md) · [`assets/figures/failure_taxonomy/`](../assets/figures/failure_taxonomy/).
-
-![Per-view PSNR heatmap](../assets/figures/locked_v2_04_psnr_heatmap.png)
+Qualitative tags: [`docs/failure-taxonomy.md`](failure-taxonomy.md). GT|pred panels are not shipped; see [`assets/figures/failure_taxonomy/README.md`](../assets/figures/failure_taxonomy/README.md).
 
 ## Limitations
 
 - **One scene** — outdoor facade; results may not generalize to indoor or multi-altitude captures
-- **75% seven-row matrix** — currently WRIVA-pose NeRF/splat only under the legacy contiguous lock (not re-run on `interleaved` companions)
+- **75% seven-row matrix** — not yet re-run on the current 100%/90% packs
 - **Static-scene assumption** — dynamic pedestrians and rigs remain a systematic failure mode
-- **Aggregate bars** under `assets/figures/locked_v2_0*.png` may still reflect an older contiguous-holdout aggregate; prefer the CSV tables above for 100%/90% numbers. Taxonomy panels under `assets/figures/failure_taxonomy/` match the reported packs.

@@ -10,6 +10,7 @@ Emits Markdown + CSV delta tables (PSNR / DreamSim) for the 7 paper rows.
 from __future__ import annotations
 
 import argparse
+import getpass
 import csv
 import json
 import os
@@ -123,14 +124,13 @@ def write_protocol_table(rows: List[Dict[str, Any]], title: str, out: Path) -> N
         "",
         "DreamSim type recorded per row when present (prefer `open_clip_vitb32` for WRIVA protocol).",
         "",
-        "| Row | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ | DS type | Status |",
-        "|-----|--------|--------|--------|---------|------------|---------|--------|",
+        "| Row | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ | DS type |",
+        "|-----|--------|--------|--------|---------|------------|---------|",
     ]
     for r in rows:
-        status = "ok" if r["json"] else "missing"
         lines.append(
             f"| {r['row']} | {r['method']} | {fmt(r['psnr'], 2)} | {fmt(r['ssim'])} | "
-            f"{fmt(r['lpips'])} | {fmt(r['dreamsim'])} | {r['dreamsim_type'] or '—'} | {status} |"
+            f"{fmt(r['lpips'])} | {fmt(r['dreamsim'])} | {r['dreamsim_type'] or '—'} |"
         )
     lines.append("")
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -211,7 +211,7 @@ def main() -> None:
     ap.add_argument("--interleaved-label", type=str, default="interleaved")
     args = ap.parse_args()
 
-    user = os.environ.get("USER", "qzf7nj")
+    user = os.environ.get("USER") or getpass.getuser()
     base_exports = Path(f"/scratch/{user}/wriva/wriva_work_exports")
     cont_pack = args.contiguous_pack or (base_exports / "t02_v01_s00_input_locked_v2_100")
     int_pack = args.interleaved_pack or (base_exports / "t02_v01_s00_input_locked_v2_100_interleaved")

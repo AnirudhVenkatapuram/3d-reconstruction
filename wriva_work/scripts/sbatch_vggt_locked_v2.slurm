@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A ml_at_uva
-#SBATCH -p gpu
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=a6000
 #SBATCH -c 4
@@ -31,7 +29,20 @@ CONDA_ENV="${CONDA_ENV:-ns2}"
 VGGT_ENV="${VGGT_ENV:-vggt}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
+# Slurm copies this script to spool; resolve from submit cwd (repo root) or override.
+if [[ -n "${SCRIPT_DIR:-}" ]]; then
+  :
+elif [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${SLURM_SUBMIT_DIR}/wriva_work/scripts"
+elif [[ -n "${NERF_ROOT:-}" ]]; then
+  SCRIPT_DIR="${NERF_ROOT}/wriva_work/scripts"
+else
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SCRIPT_DIR=""
+fi
+if [[ -z "${SCRIPT_DIR}" || ! -f "${SCRIPT_DIR}/resolve_conda_base.sh" ]]; then
+  echo "Set SCRIPT_DIR or NERF_ROOT (or sbatch from repo root) so wriva_work/scripts is found." >&2
+  exit 1
+fi
 # shellcheck source=slurm_common.sh
 source "${SCRIPT_DIR}/slurm_common.sh"
 

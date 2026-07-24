@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Submit the full 7-row paper matrix pipeline on locked v2 100% pack.
 #
-#   cd /home/qzf7nj/nerf && bash wriva_work/scripts/submit_paper_matrix_pipeline.sh
+#   cd /path/to/repo && bash wriva_work/scripts/submit_paper_matrix_pipeline.sh
 #
 set -euo pipefail
 

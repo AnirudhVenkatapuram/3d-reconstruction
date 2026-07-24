@@ -22,15 +22,16 @@ See [`environment/nerfstudio_environment.yml`](../environment/nerfstudio_environ
 ## Configuration
 
 ```bash
-export SCRATCH=/scratch/$USER
-export REPO=$HOME/nerf
-export NERF_PACK=$SCRATCH/wriva/wriva_work_exports/t02_v01_s00_input
-# Prefer locked pack with images/ if the raw export lacks them:
-export SOURCE_PACK=$SCRATCH/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100
-export PACK_100=$SCRATCH/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100
-export PACK_90=$SCRATCH/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100_interleaved
-export PACK_75=$SCRATCH/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_75
+export DATA_ROOT=${DATA_ROOT:-$HOME/wriva}   # or wherever you keep packs
+export REPO=$HOME/nerf   # or path to this clone
+export NERF_PACK=$DATA_ROOT/exports/t02_v01_s00_input
+export SOURCE_PACK=$DATA_ROOT/exports/t02_v01_s00_input_100pct
+export PACK_100=$DATA_ROOT/exports/t02_v01_s00_input_100pct
+export PACK_90=$DATA_ROOT/exports/t02_v01_s00_input_90pct
+export PACK_75=$DATA_ROOT/exports/t02_v01_s00_input_75pct
 ```
+
+Pass your cluster account/partition at submit time if required (e.g. `sbatch -A … -p … script.slurm`).
 
 ## Step 1 — Export WRIVA data
 
@@ -68,7 +69,7 @@ bash wriva_work/scripts/submit_100pct_matrix.sh
 # 90% interleaved
 bash wriva_work/scripts/submit_interleaved_matrix.sh
 
-# 75% / legacy locked contiguous WRIVA rows
+# 75% capture stress (optional)
 bash wriva_work/scripts/submit_locked_v2_explicit_split_pipeline.sh
 ```
 
@@ -112,14 +113,14 @@ cd fsgr && pytest -q
 cd ssas && pytest -q
 ```
 
-## Output layout (on scratch)
+## Output layout
 
 ```text
-$PACK_100/   # ..._locked_v2_100
-$PACK_90/    # ..._interleaved
-$PACK_75/    # ..._locked_v2_75
+$PACK_100/   # 100% full capture
+$PACK_90/    # 90% interleaved
+$PACK_75/    # 75% train subset
 ├── transforms.json
 ├── split_manifest_v2.json
 ├── outputs_*/ gs_*/ pose_exports/
-└── metrics_eval_locked_v2_explicit_split/
+└── metrics_eval_*/
 ```

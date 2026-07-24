@@ -2,15 +2,14 @@
 
 Qualitative analysis tags failure modes so practitioners can interpret metrics that hide local catastrophes. Primary contribution for the paper's qualitative section.
 
-**Talking points (Neil meeting):** On this outdoor facade, **the same hard stems fail across pose sources**, but **NeRF and 3DGS fail with different looks** — NeRF goes mushy (`blur` / `dynamic_ghost`); splatters go sharp and wrong (`floaters`). Under **100%**, residual ghosts and illegible text survive even when aggregate PSNR looks strong (especially splat/FSGR). Under **90% interleaved**, holdout stems `010`/`070` are a 5-way catastrophe and **FSGR / VGGT splat collapse hardest**. Pose source mainly **modulates severity**, not the tag vocabulary. Start with panels `100pct/*_image_000095_gt_pred.png` and `interleaved/*_image_000010_gt_pred.png` (all seven methods).
+**Summary:** On this outdoor facade, **the same hard stems fail across pose sources**, but **NeRF and 3DGS fail with different looks** — NeRF goes mushy (`blur` / `dynamic_ghost`); splatters go sharp and wrong (`floaters`). Under **100%**, residual ghosts and illegible text survive even when aggregate PSNR looks strong (especially splat/FSGR). Under **90% interleaved**, holdout stems `010`/`070` are a 5-way catastrophe and **FSGR / VGGT splat collapse hardest**. Pose source mainly **modulates severity**, not the tag vocabulary. Representative stems: `100pct` / `image_000095` and `interleaved` / `image_000010` (all seven methods).
 
 ## Why taxonomy matters
 
 Aggregate PSNR on 10 test views can mask **catastrophic local failures** — floaters in empty space, erased pedestrians, illegible signage. We tag GT|prediction composites with operational definitions so failures are **discriminable in text**.
 
 - Sample tagged rows: [`results/failure_taxonomy_sample.tsv`](../results/failure_taxonomy_sample.tsv) (includes a `protocol` column; VGGT and COLMAP NeRF rows included)
-- Curated GT|pred panels: [`assets/figures/failure_taxonomy/100pct/`](../assets/figures/failure_taxonomy/100pct/) · [`interleaved/`](../assets/figures/failure_taxonomy/interleaved/)
-- Reproducible copy script: [`wriva_work/scripts/curate_failure_taxonomy_panels.py`](../wriva_work/scripts/curate_failure_taxonomy_panels.py)
+- GT|pred panels are **not shipped** (they include WRIVA ground truth). Regenerate outside the repo with [`wriva_work/scripts/curate_failure_taxonomy_panels.py`](../wriva_work/scripts/curate_failure_taxonomy_panels.py); see [`assets/figures/failure_taxonomy/README.md`](../assets/figures/failure_taxonomy/README.md).
 
 ## Qualitative findings
 
@@ -50,9 +49,8 @@ Filenames: `{method}_image_{stem}_gt_pred.png` with `method` ∈ `nerfacto`, `sp
 |------------|------------------|
 | `100pct` | **100%** — full contiguous training pool (primary reconstruction table) |
 | `interleaved` | **90%** — interleaved held-out test stems |
-| `legacy_contiguous_holdout` | Old contiguous holdout “100% pool” and **75%** under that lock |
 
-Tag vocabulary below is reusable across all protocols; failure *emphasis* differs by budget (residual fidelity vs holdout extrapolation vs capture stress).
+Tag vocabulary below is reusable across budgets; failure *emphasis* differs (residual fidelity vs holdout extrapolation).
 
 ## Primary tags
 
@@ -91,11 +89,11 @@ Failures under the full training pool: residual `blur`, `floaters`, `dynamic_gho
 | **`image_000093`** | MP2 entrance; photographer `dynamic_ghost` + glazing |
 | **`image_000099`** | Splat worst PSNR under 100%; streak floaters |
 
-**Pairwise (worst-5 PSNR):** NeRF ∩ splat = **4 stems** (095, 096, 099, 100). Full table: [`results/worst5_overlap_100pct.md`](../results/worst5_overlap_100pct.md). Panels: [`assets/figures/failure_taxonomy/100pct/`](../assets/figures/failure_taxonomy/100pct/).
+**Pairwise (worst-5 PSNR):** NeRF ∩ splat = **4 stems** (095, 096, 099, 100).
 
 ### 90% — `interleaved` (holdout extrapolation)
 
-Test stems are **held out** (`010, 020, …, 100`). Failures emphasize **missing-frame extrapolation**: worse floaters/blur, pose compounding, missing geometry. Hard stems are **not** the legacy 093/095/096 set. Curated panels cover **all seven methods** on `010` and `070`.
+Test stems are **held out** (`010, 020, …, 100`). Failures emphasize **missing-frame extrapolation**: worse floaters/blur, pose compounding, missing geometry. Hard stems are **not** the 100% 093/095/096 set. Curated panels cover **all seven methods** on `010` and `070`.
 
 | Stem | Notes |
 |------|-------|
@@ -104,29 +102,7 @@ Test stems are **held out** (`010, 020, …, 100`). Failures emphasize **missing
 | **`image_000080`** | NeRF ∩ splat worst-5 |
 | **`image_000090`** | Worst splat PSNR under interleaved |
 
-**Pairwise (worst-5 PSNR):** NeRF ∩ splat = **3 stems** (010, 070, 080). Full table: [`results/worst5_overlap_interleaved.md`](../results/worst5_overlap_interleaved.md). Panels: [`assets/figures/failure_taxonomy/interleaved/`](../assets/figures/failure_taxonomy/interleaved/).
-
-### 75% — legacy contiguous capture stress
-
-75% remains the **legacy contiguous holdout** column (same locked val/test as the old “100% train pool” protocol). Tagged sample rows use `protocol=legacy_contiguous_holdout` (`nerfacto_75_ds4_i30k`). It is **not** a companion to `100pct` / `interleaved` packs.
-
-### Legacy contiguous holdout (historical)
-
-Worst-5 PSNR overlap under the **old** contiguous holdout (NeRF + splat, full train pool vs 75%) — do not cite as today’s 100%/90% tables:
-
-| Stem | Notes |
-|------|-------|
-| **`image_000093`** | 4-way intersection; asphalt + glazing failures |
-| **`image_000095`** | Extreme difficulty; opening example for "metrics hide local failure" |
-| **`image_000096`** | 4-way intersection; wide field + dynamic content |
-
-**4-way intersection:** `image_000093`, `image_000095`, `image_000096`
-
-**Pairwise (legacy worst-5 PSNR):**
-
-- NeRF 100% ∩ Splat 100%: **4 stems** (093, 095, 096, 100)
-- NeRF 100% ∩ NeRF 75%: **4 stems** (093, 095, 096, 099)
-- Splat 100% ∩ Splat 75%: **4 stems** (093, 094, 095, 096)
+**Pairwise (worst-5 PSNR):** NeRF ∩ splat = **3 stems** (010, 070, 080).
 
 ## Symptom → tag quick reference
 
@@ -142,5 +118,4 @@ Worst-5 PSNR overlap under the **old** contiguous holdout (NeRF + splat, full tr
 1. Sort by **LPIPS** (higher = often worse perceptually), not only PSNR
 2. Read **worst-k lists** in metrics JSON — means hide outliers
 3. Inspect the **same stem** across pipelines when poses align
-4. For capture stress, use **paired stems** on locked packs (all 10 test views shared)
-5. Match the **protocol** — 100% residual failures ≠ 90% holdout stems ≠ legacy contiguous hard views
+4. Match the **protocol** — 100% residual failures ≠ 90% holdout stems

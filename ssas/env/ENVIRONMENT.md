@@ -1,4 +1,4 @@
-# SSAS Rivanna environments
+# SSAS environments
 
 | Env | Purpose |
 |-----|---------|
@@ -10,42 +10,42 @@
 ## Create
 
 ```bash
-# One-time: move caches off home (see HOME_DISK_MIGRATION.md)
-bash /home/qzf7nj/nerf/ssas/env/migrate_home_to_scratch.sh --execute
-echo 'source ~/nerf/ssas/env/scratch_paths.sh' >> ~/.bashrc
+# Optional overrides (defaults are under $HOME):
+#   export SSAS_MODEL_ROOT=...   # DINOv3 / MASt3R / DreamSim weights
+#   export MAST3R_SRC=...        # MASt3R clone
+#   export CONDA_ENVS_PATH=...   # if you install envs outside conda's default
 
-source ~/nerf/ssas/env/scratch_paths.sh
-bash ~/nerf/ssas/env/setup_ssas_envs.sh all
+bash ssas/env/setup_ssas_envs.sh all
 ```
-
-Envs install under `/scratch/$USER/conda/envs/` when `scratch_paths.sh` is sourced.
 
 If `fpsample` / nerfstudio pip fails with `No such file ... ~/.local/bin/ninja`, install build tools in the active env:
 
 ```bash
-conda activate /scratch/$USER/conda/envs/ssas
+conda activate ssas
 unset CMAKE_MAKE_PROGRAM
 conda install -y -c conda-forge ninja cmake cxx-compiler
 pip install "nerfstudio>=1.1.0" "gsplat>=1.0.0" torchmetrics
 ```
 
-## Slurm modules (GPU jobs)
+## GPU jobs
+
+Load a CUDA-capable toolchain as appropriate for your cluster, then:
 
 ```bash
-module load gcc/11.4.0
-module load cuda/12.4.1
 export PYTHONNOUSERSITE=1
 ```
 
-## Model weights (scratch)
+## Model weights
 
-- `/scratch/$USER/models/dinov3/`
-- `/scratch/$USER/models/mast3r/`
-- `/scratch/$USER/models/dreamsim/` (eval optional)
+Defaults (override with `SSAS_MODEL_ROOT`):
+
+- `$SSAS_MODEL_ROOT/dinov3/`
+- `$SSAS_MODEL_ROOT/mast3r/`
+- `$SSAS_MODEL_ROOT/dreamsim/` (eval optional)
 
 ## MASt3R source
 
-Default clone path: `/scratch/$USER/src/mast3r` (override `MAST3R_SRC`).
+Default clone path: `$MAST3R_SRC` (default `$HOME/src/mast3r`).
 
 ## Verify
 

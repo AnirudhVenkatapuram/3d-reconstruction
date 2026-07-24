@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # Submit VGGT rows 5–6 only (locked v2 100% pack).
 #
-#   cd /home/qzf7nj/nerf && bash wriva_work/scripts/submit_vggt_rows_5_6.sh
+#   cd /path/to/repo && bash wriva_work/scripts/submit_vggt_rows_5_6.sh
 #
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 : "${USER:=$(whoami)}"
-: "${SLURM_ACCOUNT:=ml_at_uva}"
 PACK="${PACK:-/scratch/${USER}/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100}"
 VGGT_REPO="${VGGT_REPO:-/scratch/${USER}/vggt}"
 
@@ -20,16 +19,16 @@ fi
 cd "${REPO_ROOT}"
 mkdir -p slurm_logs
 
-VGGT_INF="$(sbatch --parsable -A "${SLURM_ACCOUNT}" \
+VGGT_INF="$(sbatch --parsable \
   --export=PACK="${PACK}",LABEL=100pct,VGGT_REPO="${VGGT_REPO}" \
   --array=0 "${SCRIPT_DIR}/sbatch_vggt_locked_v2.slurm")"
-VGGT_NERF="$(sbatch --parsable -A "${SLURM_ACCOUNT}" --dependency=afterok:${VGGT_INF} \
+VGGT_NERF="$(sbatch --parsable --dependency=afterok:${VGGT_INF} \
   --export=PACK="${PACK}",LABEL=100pct,VGGT_REPO="${VGGT_REPO}" \
   --array=1 "${SCRIPT_DIR}/sbatch_vggt_locked_v2.slurm")"
-VGGT_SPLAT="$(sbatch --parsable -A "${SLURM_ACCOUNT}" --dependency=afterok:${VGGT_INF} \
+VGGT_SPLAT="$(sbatch --parsable --dependency=afterok:${VGGT_INF} \
   --export=PACK="${PACK}",LABEL=100pct,VGGT_REPO="${VGGT_REPO}" \
   --array=2 "${SCRIPT_DIR}/sbatch_vggt_locked_v2.slurm")"
-VGGT_MET="$(sbatch --parsable -A "${SLURM_ACCOUNT}" --dependency=afterok:${VGGT_NERF}:${VGGT_SPLAT} \
+VGGT_MET="$(sbatch --parsable --dependency=afterok:${VGGT_NERF}:${VGGT_SPLAT} \
   --export=PACK="${PACK}",LABEL=100pct \
   "${SCRIPT_DIR}/sbatch_vggt_locked_v2_metrics.slurm")"
 

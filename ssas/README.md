@@ -13,11 +13,11 @@ bash ssas/env/setup_ssas_envs.sh all
 ## A1 pack workflow (primary benchmark)
 
 ```bash
-export SCENE=/scratch/$USER/wriva/tier1/varying-altitudes/t04_v01_s02_r06_VaryingAltitudes_A01
-export PACK=/scratch/$USER/wriva/wriva_work_exports/t04_v01_s02_input
+export SCENE=${WRIVA_ROOT:-./wriva}/tier1/varying-altitudes/t04_v01_s02_r06_VaryingAltitudes_A01
+export PACK=${WRIVA_ROOT:-./wriva}/wriva_work_exports/t04_v01_s02_input
 
 # Export + splits
-python github/jhapl-nerf/scripts/wriva/export_nerfstudio.py "$SCENE" -o "$PACK" --mode input
+python scripts/wriva/export_nerfstudio.py "$SCENE" -o "$PACK" --mode input
 ssas-build-splits --pack "$PACK" --profile cross_altitude --scene "$SCENE"
 
 # Precompute

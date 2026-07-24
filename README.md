@@ -5,7 +5,9 @@ Factorial evaluation of **pose sources** × **view synthesizers** on real outdoo
 **Scene:** Johns Hopkins University Applied Physics Laboratory building (outdoor facade)  
 **Goal:** Document *where and why* each pipeline fails.
 
-![Aggregate metrics on locked 10-view test set](assets/figures/locked_v2_01_aggregate_bars.png)
+![Aggregate metrics — 100% full capture](assets/figures/paper_table_100pct_aggregate_bars.png)
+
+![Aggregate metrics — 90% interleaved holdout](assets/figures/paper_table_90pct_aggregate_bars.png)
 
 ---
 
@@ -18,7 +20,7 @@ Early comparisons mixed two independent axes:
 | **Pose source** | WRIVA export · COLMAP SfM · VGGT feedforward |
 | **View synthesis** | Nerfacto (NeRF) · Splatfacto (3DGS) · FSGR |
 
-Comparing "WRIVA poses + NeRF" against "VGGT bundle + COLMAP + 3DGS" confounds pose error with renderer choice. This benchmark **separates** them with a **locked evaluation protocol**: the same scored views and the same seven method rows at each capture budget.
+Comparing "WRIVA poses + NeRF" against "VGGT bundle + COLMAP + 3DGS" confounds pose error with renderer choice. This benchmark **separates** them with a **fixed evaluation protocol**: the same scored views and the same seven method rows at each capture budget.
 
 ```mermaid
 flowchart TB
@@ -54,7 +56,7 @@ This work grades **3D scene reconstruction** under different amounts of training
 |--------|--------------|----------------|------|
 | **100%** | Full contiguous training pool; val/test held out | Locked test views | Primary full-capture table |
 | **90%** | ~90% of images for training; ~10% **interleaved** held-out test (every ~Nth frame) | Novel-view check without training on those stems | Holdout ablation |
-| **75%** | 75% of the training pool; same held-out val/test as the locked contiguous protocol | Capture-stress ablation | Lower budget |
+| **75%** | 75% of the training pool; same held-out val/test as the contiguous protocol | Capture-stress ablation | Lower budget |
 
 DreamSim for the **100%** and **90%** tables below uses **`open_clip_vitb32`** (`dreamsim==0.2.1`), matching the WRIVA/ULTRRA scoring protocol.
 
@@ -64,7 +66,7 @@ DreamSim for the **100%** and **90%** tables below uses **`open_clip_vitb32`** (
 
 ## Results — 100% (full capture)
 
-Primary table: each method trains on the full contiguous training pool and is scored on the locked test set.
+Primary table: each method trains on the full contiguous training pool and is scored on the same held-out test views.
 
 | Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
 |-----|--------|------|----------|--------|--------|---------|------------|
@@ -108,22 +110,13 @@ Interleaved holdout is much harder than 100% full-capture scoring: PSNR stays ~1
 
 ## Results — 75% (capture stress)
 
-Existing locked protocol: train on **75% of the training pool** only; val/test stems match the locked contiguous holdout. Reported here for WRIVA-pose Nerfacto and Splatfacto (full seven-row 75% matrix not re-run under the new 100%/90% packs).
-
-| Method | Train budget | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|--------|--------------|--------|--------|---------|
-| WRIVA + NeRF | 100% pool (legacy holdout) | 15.63 | 0.315 | 0.729 |
-| WRIVA + NeRF | **75%** of train pool | 14.44 | 0.295 | 0.737 |
-| WRIVA + 3DGS | 100% pool (legacy holdout) | 14.12 | 0.324 | 0.556 |
-| WRIVA + 3DGS | **75%** of train pool | 13.41 | 0.307 | 0.565 |
-
-Paired stem deltas: [results/paired_splatfacto_100_vs_75_stems.csv](results/paired_splatfacto_100_vs_75_stems.csv) · Protocol: [docs/evaluation-protocol.md](docs/evaluation-protocol.md)
+A WRIVA-pose NeRF/3DGS run at 75% of the training pool exists under an older contiguous holdout. Those numbers are **not** comparable to the 100%/90% tables above (different eval lock), so they are not published as a primary CSV until the full seven-row 75% matrix is re-run on the current packs. See [docs/reproduction.md](docs/reproduction.md).
 
 ---
 
 ## Failure taxonomy
 
-We tag GT|prediction composites with operational failure modes (`floaters`, `blur`, `dynamic_ghost`, `specular_glass`, …) across **100% / 90% / 75%** budgets so practitioners can interpret metrics that hide local catastrophes. Hard stems and failure emphasis differ by protocol (full-capture residual failures vs interleaved holdout vs legacy contiguous 75%).
+We tag GT|prediction composites with operational failure modes (`floaters`, `blur`, `dynamic_ghost`, `specular_glass`, …) across capture budgets so practitioners can interpret metrics that hide local catastrophes. Hard stems differ by protocol (full-capture residual failures vs interleaved holdout).
 
 | NeRF failure style | Splat failure style |
 |--------------------|---------------------|
@@ -131,7 +124,7 @@ We tag GT|prediction composites with operational failure modes (`floaters`, `blu
 | Smeared pedestrians | Absent or texture-replaced subjects |
 | Over-smoothed glass | Non-physical reflection patterns |
 
-Details: [docs/failure-taxonomy.md](docs/failure-taxonomy.md) · Sample tags: [results/failure_taxonomy_sample.tsv](results/failure_taxonomy_sample.tsv) · Panels: [assets/figures/failure_taxonomy/](assets/figures/failure_taxonomy/)
+Details: [docs/failure-taxonomy.md](docs/failure-taxonomy.md) · Sample tags: [results/failure_taxonomy_sample.tsv](results/failure_taxonomy_sample.tsv) · Panels: regenerate locally ([assets/figures/failure_taxonomy/README.md](assets/figures/failure_taxonomy/README.md); not shipped)
 
 ---
 
@@ -154,12 +147,9 @@ bash wriva_work/scripts/submit_100pct_matrix.sh
 
 # 90% interleaved holdout matrix
 bash wriva_work/scripts/submit_interleaved_matrix.sh
-
-# 75% capture stress (legacy locked contiguous packs)
-bash wriva_work/scripts/submit_locked_v2_explicit_split_pipeline.sh
 ```
 
-Full reproduction guide: [docs/reproduction.md](docs/reproduction.md)
+Full reproduction guide (including optional 75% capture stress): [docs/reproduction.md](docs/reproduction.md)
 
 ---
 
@@ -167,9 +157,9 @@ Full reproduction guide: [docs/reproduction.md](docs/reproduction.md)
 
 ```
 ├── docs/                  # Evaluation protocol, results, taxonomy, reproduction
-├── assets/figures/        # Measured result figures
+├── assets/figures/        # Measured result figures (100% / 90% aggregate bars)
 ├── results/               # Table CSV + taxonomy sample
-├── wriva_work/scripts/    # Locked-split pipeline, COLMAP, metrics, plotting
+├── wriva_work/scripts/    # Train/eval pipelines, COLMAP, metrics, plotting
 ├── fsgr/                  # Feature-Steered Gaussian Refinement (row 7)
 ├── ssas/                  # Related: Spatio-Semantic Anchor Splatting extension
 ├── scripts/wriva/         # WRIVA → Nerfstudio export

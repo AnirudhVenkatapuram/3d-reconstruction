@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p gpu
 #SBATCH --gres=gpu:1
 #SBATCH -c 4
 #SBATCH -t 2:00:00

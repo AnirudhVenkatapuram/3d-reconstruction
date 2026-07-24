@@ -11,6 +11,7 @@ Requires: matplotlib, numpy (no pandas).
 from __future__ import annotations
 
 import argparse
+import getpass
 import csv
 import os
 from pathlib import Path
@@ -93,7 +94,7 @@ def main() -> None:
     )
     args = ap.parse_args()
 
-    user = os.environ.get("USER", "qzf7nj")
+    user = os.environ.get("USER") or getpass.getuser()
     scratch = Path(f"/scratch/{user}/wriva/wriva_work_exports")
     default100 = scratch / "t02_v01_s00_input_locked_v2_100" / "metrics_eval_locked_v2_explicit_split"
     default75 = scratch / "t02_v01_s00_input_locked_v2_75" / "metrics_eval_locked_v2_explicit_split"

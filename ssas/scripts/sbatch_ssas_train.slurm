@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p gpu
 #SBATCH --gres=gpu:1
 #SBATCH -c 4
 #SBATCH -t 8:00:00
@@ -11,21 +9,17 @@
 set -euo pipefail
 PACK="${NERF_PACK:-${PACK:?}}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# shellcheck source=../env/scratch_paths.sh
-source "${SCRIPT_DIR}/env/scratch_paths.sh"
 MAX_ITER="${MAX_ITER:-30000}"
 DOWNSCALE="${DOWNSCALE:-4}"
 OUTPUT_TAG="${OUTPUT_TAG:-outputs_ssas_crossalt_i30k}"
 CONDA_ENV="${CONDA_ENV:-ssas}"
 source "$(conda info --base)/etc/profile.d/conda.sh"
-if [[ -d "${CONDA_ENVS_PATH}/${CONDA_ENV}" ]]; then
+if [[ -n "${CONDA_ENVS_PATH:-}" && -d "${CONDA_ENVS_PATH}/${CONDA_ENV}" ]]; then
   conda activate "${CONDA_ENVS_PATH}/${CONDA_ENV}"
 else
   conda activate "${CONDA_ENV}"
 fi
 export PYTHONNOUSERSITE=1
-module load gcc/11.4.0 2>/dev/null || true
-module load cuda/12.4.1 2>/dev/null || true
 cd "${PACK}"
 DS_DIR="${PACK}/images_${DOWNSCALE}"
 if [[ ! -d "${DS_DIR}" ]]; then

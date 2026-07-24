@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p gpu
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=a6000
 #SBATCH -c 4
@@ -14,7 +12,7 @@
 # Point init: Nerfstudio default for transforms (no COLMAP leakage).
 #
 #   export NERF_PACK=/scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100
-#   sbatch /home/qzf7nj/nerf/wriva_work/scripts/sbatch_splatfacto_locked_v2.slurm
+#   sbatch wriva_work/scripts/sbatch_splatfacto_locked_v2.slurm
 #
 set -euo pipefail
 
@@ -35,8 +33,20 @@ if [[ ! -f "${NERF_PACK}/transforms_train.json" && ! -f "${NERF_PACK}/transforms
   exit 1
 fi
 
-# NOTE: Slurm copies this script to spool; BASH_SOURCE won't resolve the repo dir.
-SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
+# Slurm copies this script to spool; resolve from submit cwd (repo root) or override.
+if [[ -n "${SCRIPT_DIR:-}" ]]; then
+  :
+elif [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${SLURM_SUBMIT_DIR}/wriva_work/scripts"
+elif [[ -n "${NERF_ROOT:-}" ]]; then
+  SCRIPT_DIR="${NERF_ROOT}/wriva_work/scripts"
+else
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SCRIPT_DIR=""
+fi
+if [[ -z "${SCRIPT_DIR}" || ! -f "${SCRIPT_DIR}/resolve_conda_base.sh" ]]; then
+  echo "Set SCRIPT_DIR or NERF_ROOT (or sbatch from repo root) so wriva_work/scripts is found." >&2
+  exit 1
+fi
 # shellcheck source=/dev/null
 source "${SCRIPT_DIR}/resolve_conda_base.sh"
 source "${CONDA_BASE}/etc/profile.d/conda.sh"

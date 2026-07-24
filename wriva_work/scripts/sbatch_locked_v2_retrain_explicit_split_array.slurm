@@ -1,6 +1,4 @@
 #!/bin/bash
-#SBATCH -A spinquest_standard
-#SBATCH -p gpu
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=a6000
 #SBATCH -c 4
@@ -17,9 +15,9 @@
 # Run patch on scratch packs first (once per pack), then submit this array:
 #   export PACK100=/scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100
 #   export PACK75=/scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_75
-#   python /home/qzf7nj/nerf/wriva_work/scripts/patch_locked_pack_split_filenames.py "$PACK100"
+#   python wriva_work/scripts/patch_locked_pack_split_filenames.py "$PACK100"
 #   python .../patch_locked_pack_split_filenames.py "$PACK75"
-#   sbatch /home/qzf7nj/nerf/wriva_work/scripts/sbatch_locked_v2_retrain_explicit_split_array.slurm
+#   sbatch wriva_work/scripts/sbatch_locked_v2_retrain_explicit_split_array.slurm
 #
 # Array tasks:
 #   0 = nerfacto 100%   1 = nerfacto 75%
@@ -38,7 +36,20 @@ SPLAT_TAG="${SPLAT_TAG:-gs_locked_v2_explicit_split}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="/home/qzf7nj/nerf/wriva_work/scripts"
+# Slurm copies this script to spool; resolve from submit cwd (repo root) or override.
+if [[ -n "${SCRIPT_DIR:-}" ]]; then
+  :
+elif [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${SLURM_SUBMIT_DIR}/wriva_work/scripts"
+elif [[ -n "${NERF_ROOT:-}" ]]; then
+  SCRIPT_DIR="${NERF_ROOT}/wriva_work/scripts"
+else
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SCRIPT_DIR=""
+fi
+if [[ -z "${SCRIPT_DIR}" || ! -f "${SCRIPT_DIR}/resolve_conda_base.sh" ]]; then
+  echo "Set SCRIPT_DIR or NERF_ROOT (or sbatch from repo root) so wriva_work/scripts is found." >&2
+  exit 1
+fi
 
 echo "=== Job ${SLURM_JOB_ID:-local} array_task=${SLURM_ARRAY_TASK_ID:-?} host=$(hostname) date=$(date -Is) ==="
 

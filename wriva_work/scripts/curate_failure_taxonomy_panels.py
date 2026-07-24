@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Copy GT|pred eval composites from scratch metrics dirs into
-assets/figures/failure_taxonomy/{protocol}/ as
-  {method}_image_{stem}_gt_pred.png
+Copy GT|pred eval composites from scratch metrics dirs into a local
+assets root (default: $FAILURE_TAXONOMY_ROOT, else refuse the in-repo path)
+as {method}_image_{stem}_gt_pred.png
 
 Stem order is taken from a metrics JSON per_image list (same order as eval_img_NNNN.png).
 
 Examples:
+  # Panels include WRIVA GT — keep outside the git tree
+  export FAILURE_TAXONOMY_ROOT=$HOME/nerf/local_artifacts/failure_taxonomy
+
   # Published 100% table panels (full-capture factorial; pack path may still say train_incl_test)
   python curate_failure_taxonomy_panels.py \\
     --pack /scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100_train_incl_test \\
@@ -23,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -133,7 +137,7 @@ def main() -> None:
         "--out-protocol",
         type=str,
         required=True,
-        help="Subdir under assets/figures/failure_taxonomy (e.g. 100pct, interleaved)",
+        help="Subdir under the assets root (e.g. 100pct, interleaved)",
     )
     ap.add_argument("--stems", nargs="+", required=True, help="image_stem values to curate")
     ap.add_argument(
@@ -146,13 +150,33 @@ def main() -> None:
         "--assets-root",
         type=Path,
         default=None,
-        help="Default: <repo>/assets/figures/failure_taxonomy",
+        help="Output root (default: $FAILURE_TAXONOMY_ROOT). Not written into the git tree by default.",
     )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     repo = Path(__file__).resolve().parents[2]
-    assets_root = args.assets_root or (repo / "assets" / "figures" / "failure_taxonomy")
+    env_root = os.environ.get("FAILURE_TAXONOMY_ROOT")
+    if args.assets_root is not None:
+        assets_root = args.assets_root
+    elif env_root:
+        assets_root = Path(env_root)
+    else:
+        raise SystemExit(
+            "Set FAILURE_TAXONOMY_ROOT or pass --assets-root to a path outside the git tree "
+            "(GT halves include WRIVA imagery and are not shipped in-repo). "
+            f"Example: export FAILURE_TAXONOMY_ROOT={Path.home()}/nerf/local_artifacts/failure_taxonomy"
+        )
+    assets_root = assets_root.resolve()
+    try:
+        assets_root.relative_to(repo.resolve())
+    except ValueError:
+        pass
+    else:
+        raise SystemExit(
+            f"Refusing to write GT|pred panels under the repo ({assets_root}). "
+            "Use FAILURE_TAXONOMY_ROOT / --assets-root outside the git tree."
+        )
 
     copied = curate(
         pack=args.pack.resolve(),

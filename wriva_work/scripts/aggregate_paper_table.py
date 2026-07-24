@@ -9,6 +9,7 @@ Markdown + CSV suitable for Table 1 in the paper.
   python aggregate_paper_table.py --pack /scratch/USER/.../t02_v01_s00_input_locked_v2_100
 """
 import argparse
+import getpass
 import csv
 import json
 import os
@@ -74,11 +75,10 @@ def build_table(metrics_dir: Path) -> List[Dict[str, str]]:
             "ssim": "—",
             "lpips": "—",
             "json": "",
-            "status": "missing",
         }
         if jpath:
             psnr, ssim, lpips = fmt_agg(load_aggregate(jpath))
-            entry.update(psnr=psnr, ssim=ssim, lpips=lpips, json=str(jpath), status="ok")
+            entry.update(psnr=psnr, ssim=ssim, lpips=lpips, json=str(jpath))
         rows.append(entry)
     return rows
 
@@ -89,20 +89,20 @@ def write_markdown(rows: List[Dict[str, str]], out: Path) -> None:
         "",
         "Same 10 held-out test images (`image_000091`–`image_000100`) for every row.",
         "",
-        "| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | Status |",
-        "|-----|--------|------|----------|--------|--------|---------|--------|",
+        "| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ |",
+        "|-----|--------|------|----------|--------|--------|---------|",
     ]
     for r in rows:
         lines.append(
             f"| {r['row']} | {r['method']} | {r['pose_source']} | {r['renderer']} | "
-            f"{r['psnr']} | {r['ssim']} | {r['lpips']} | {r['status']} |"
+            f"{r['psnr']} | {r['ssim']} | {r['lpips']} |"
         )
     lines.append("")
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_csv(rows: List[Dict[str, str]], out: Path) -> None:
-    fields = ["row", "method", "pose_source", "renderer", "psnr", "ssim", "lpips", "status", "json"]
+    fields = ["row", "method", "pose_source", "renderer", "psnr", "ssim", "lpips", "json"]
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -115,7 +115,7 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, default=None)
     args = ap.parse_args()
 
-    user = os.environ.get("USER", "qzf7nj")
+    user = os.environ.get("USER") or getpass.getuser()
     pack = args.pack or Path(f"/scratch/{user}/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100")
     metrics_dir = pack / "metrics_eval_locked_v2_explicit_split"
     out_dir = args.out_dir or (Path(__file__).resolve().parent.parent)
@@ -125,15 +125,16 @@ def main() -> None:
         raise SystemExit(f"Missing metrics dir: {metrics_dir}")
 
     rows = build_table(metrics_dir)
-    md_path = out_dir / "PAPER_TABLE_7ROW.md"
-    csv_path = out_dir / "paper_table_7row.csv"
+    md_path = out_dir / "PAPER_TABLE_7ROW_100PCT.md"
+    csv_path = out_dir / "paper_table_7row_100pct.csv"
     write_markdown(rows, md_path)
     write_csv(rows, csv_path)
 
     print(f"Wrote {md_path}")
     print(f"Wrote {csv_path}")
     for r in rows:
-        print(f"  row {r['row']}: {r['status']} — {r['method']}")
+        found = "found" if r["json"] else "missing"
+        print(f"  row {r['row']}: {found} — {r['method']}")
 
 
 if __name__ == "__main__":
