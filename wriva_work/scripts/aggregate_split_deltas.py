@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Compare contiguous locked v2 (100%) vs interleaved (90%) metrics.
+Topology ablation tables: contiguous (nested-style) vs interleaved holdout.
 
-Emits Markdown + CSV delta tables (PSNR / DreamSim) for the 7 paper rows.
+IMPORTANT: These protocols score DIFFERENT test stems. Deltas are for
+topology narrative only — never treat them as nested capture-budget effects.
+For nested 100/90/75 tables use aggregate_nested_budget_tables.py instead.
 
   python aggregate_split_deltas.py
   python aggregate_split_deltas.py --dreamsim-type open_clip_vitb32
@@ -26,7 +28,7 @@ ROW_SPECS: List[Tuple[int, str, str]] = [
     (4, "COLMAP + 3DGS", "colmap_splat_explicit_{label}"),
     (5, "VGGT + NeRF", "vggt_nerf_explicit_{label}"),
     (6, "VGGT + 3DGS", "vggt_splat_explicit_{label}"),
-    (7, "FSGR", "fsgr_explicit_{label}"),
+    (7, "FSGR (appendix)", "fsgr_explicit_{label}"),
 ]
 
 
@@ -221,16 +223,27 @@ def main() -> None:
     cont = collect_pack(cont_pack, args.contiguous_label, args.dreamsim_type)
     intl = collect_pack(int_pack, args.interleaved_label, args.dreamsim_type)
 
-    write_protocol_table(cont, "Paper table — 100% full capture", out_dir / "PAPER_TABLE_100PCT.md")
-    write_protocol_table(intl, "Paper table — interleaved holdout", out_dir / "PAPER_TABLE_INTERLEAVED.md")
+    write_protocol_table(cont, "Topology — contiguous (legacy / nested-style)", out_dir / "PAPER_TABLE_TOPOLOGY_CONTIGUOUS.md")
+    write_protocol_table(intl, "Topology ablation — interleaved holdout", out_dir / "PAPER_TABLE_INTERLEAVED.md")
 
-    write_delta_md(cont, intl, "interleaved", out_dir / "PAPER_TABLE_DELTA_INTERLEAVED.md")
-    write_delta_csv(cont, intl, "interleaved", out_dir / "paper_table_delta_interleaved.csv")
+    # Keep legacy filenames but warn in markdown that this is NOT a capture-budget delta.
+    write_delta_md(cont, intl, "topology_interleaved", out_dir / "PAPER_TABLE_DELTA_INTERLEAVED.md")
+    write_delta_csv(cont, intl, "topology_interleaved", out_dir / "paper_table_delta_interleaved.csv")
 
-    print(f"Wrote tables under {out_dir}")
+    warn = out_dir / "PAPER_TABLE_DELTA_INTERLEAVED.md"
+    if warn.is_file():
+        body = warn.read_text(encoding="utf-8")
+        banner = (
+            "> **Not a capture-budget delta.** Contiguous vs interleaved score different "
+            "test stems. Use `aggregate_nested_budget_tables.py` for nested 100/90/75.\n\n"
+        )
+        if "Not a capture-budget delta" not in body:
+            warn.write_text(banner + body, encoding="utf-8")
+
+    print(f"Wrote topology tables under {out_dir}")
     for name, rows in (
-        ("100pct", cont),
-        ("interleaved", intl),
+        ("contiguous", cont),
+        ("topology_interleaved", intl),
     ):
         n_ok = sum(1 for r in rows if r["json"])
         print(f"  {name}: {n_ok}/7 rows with metrics JSON")

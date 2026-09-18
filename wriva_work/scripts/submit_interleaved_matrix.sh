@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Interleaved holdout matrix (all 7 rows; ~90% train).
+# Topology ablation: interleaved holdout matrix (NOT a "90% capture" budget).
+# Test stems differ from nested-budget packs — do not subtract aggregates.
+#
+# For nested 100/90/75 capture budgets use submit_nested_budget_matrix.sh.
 #
 #   cd jhapl-nerf && bash wriva_work/scripts/submit_interleaved_matrix.sh
 #

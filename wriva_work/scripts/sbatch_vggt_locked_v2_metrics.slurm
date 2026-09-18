@@ -20,13 +20,13 @@ TOP_K="${TOP_K:-10}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-# Slurm copies this script to spool; resolve from submit cwd (repo root) or override.
-if [[ -n "${SCRIPT_DIR:-}" ]]; then
-  :
-elif [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
+# Prefer SLURM_SUBMIT_DIR over a possibly-stale exported SCRIPT_DIR.
+if [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
   SCRIPT_DIR="${SLURM_SUBMIT_DIR}/wriva_work/scripts"
-elif [[ -n "${NERF_ROOT:-}" ]]; then
+elif [[ -n "${NERF_ROOT:-}" && -d "${NERF_ROOT}/wriva_work/scripts" ]]; then
   SCRIPT_DIR="${NERF_ROOT}/wriva_work/scripts"
+elif [[ -n "${SCRIPT_DIR:-}" && -f "${SCRIPT_DIR}/slurm_common.sh" ]]; then
+  :
 else
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SCRIPT_DIR=""
 fi

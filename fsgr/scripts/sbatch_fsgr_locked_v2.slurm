@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 8:00:00
 #SBATCH -J fsgr_locked_v2
@@ -33,9 +34,21 @@ SALIENCY_WEIGHTED_L1="${SALIENCY_WEIGHTED_L1:-True}"
 VGGT_CHECKPOINT="${VGGT_CHECKPOINT:-facebook/VGGT-1B}"
 VGGT_PATH="${VGGT_PATH:-/scratch/${USER}/vggt}"
 
+# shellcheck source=resolve_fsgr_paths.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/resolve_fsgr_paths.sh" 2>/dev/null || true
+if [[ -n "${SLURM_SUBMIT_DIR:-}" && -f "${SLURM_SUBMIT_DIR}/fsgr/scripts/resolve_fsgr_paths.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "${SLURM_SUBMIT_DIR}/fsgr/scripts/resolve_fsgr_paths.sh"
+elif [[ -n "${NERF_ROOT:-}" && -f "${NERF_ROOT}/fsgr/scripts/resolve_fsgr_paths.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "${NERF_ROOT}/fsgr/scripts/resolve_fsgr_paths.sh"
+fi
+resolve_fsgr_paths
+
 echo "=== Job ${SLURM_JOB_ID:-local} host=$(hostname) date=$(date -Is) ==="
 echo "NERF_PACK=${NERF_PACK} MAX_ITER=${MAX_ITER} DOWNSCALE=${DOWNSCALE} OUTPUT_TAG=${OUTPUT_TAG}"
-echo "CACHE_DIR=${CACHE_DIR}"
+echo "CACHE_DIR=${CACHE_DIR} REPO_ROOT=${REPO_ROOT}"
+echo "beta=${BETA} dens=${DENS_LAMBDA} sal_l1=${SAL_L1_LAMBDA} weighted=${SALIENCY_WEIGHTED_L1} percept=${ENABLE_PERCEPTUAL}"
 
 if [[ ! -f "${NERF_PACK}/transforms.json" ]]; then
   echo "Missing ${NERF_PACK}/transforms.json" >&2
@@ -47,7 +60,7 @@ if [[ ! -d "${CACHE_DIR}" ]]; then
 fi
 
 # shellcheck source=slurm_common.sh
-source "${REPO_ROOT:-$HOME/nerf}/wriva_work/scripts/slurm_common.sh"
+source "${WRIVA_SCRIPTS}/slurm_common.sh"
 slurm_activate_conda "${CONDA_ENV:-ns2}"
 module load gcc/11.4.0 2>/dev/null || true
 module load cuda/12.4.1 2>/dev/null || true

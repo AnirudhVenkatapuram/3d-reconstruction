@@ -173,6 +173,14 @@ def main() -> None:
         help="If set (e.g. 0.75), train split uses only this fraction of train frames (capture stress)",
     )
     ap.add_argument(
+        "--train-includes-eval",
+        action="store_true",
+        help=(
+            "Upper-bound / leak experiment: keep val_filenames and test_filenames unchanged, "
+            "but set train_filenames = train ∪ val ∪ test so the model sees eval views"
+        ),
+    )
+    ap.add_argument(
         "--copy-images",
         action="store_true",
         help="Copy required images from pack_dir/images to out/images (default: symlink if same filesystem)",
@@ -224,6 +232,14 @@ def main() -> None:
             "train_subset_count": len(train_frames),
         }
 
+    train_includes_eval = bool(args.train_includes_eval)
+    eval_only_stems: List[str] = []
+    if train_includes_eval:
+        # Keep eval lists unchanged; expand train pool to include val+test (intentional leak).
+        by_stem = {stem_name(fr): fr for fr in train_frames + val_frames + test_frames}
+        eval_only_stems = [stem_name(fr) for fr in val_frames + test_frames]
+        train_frames = [by_stem[s] for s in sorted(by_stem.keys())]
+
     out_dir = args.out.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     img_out = out_dir / "images"
@@ -256,6 +272,7 @@ def main() -> None:
 
     # Merged transforms.json: include train/val/test_filenames so Nerfstudio's dataparser
     # uses explicit splits (see nerfstudio_dataparser.py) instead of eval_mode=fraction.
+    # Deduplicate frames by stem (train-includes-eval would otherwise triple-list eval frames).
     seen_stems: set = set()
     all_frames_merged: List[Dict[str, Any]] = []
     for fr in sorted(train_frames + val_frames + test_frames, key=stem_name):
@@ -280,11 +297,19 @@ def main() -> None:
         "test_fraction": args.test_fraction,
         "val_fraction": args.val_fraction,
         "train_subset_tag": train_subset_tag,
+        "train_includes_eval": train_includes_eval,
+        "eval_stems_also_in_train": eval_only_stems if train_includes_eval else [],
         "frames": [],
     }
+    # Manifest "split" reflects eval role for val/test; train list may also contain those stems
+    # when train_includes_eval is set (documented in train_includes_eval / eval_stems_also_in_train).
+    seen_eval = {stem_name(fr) for fr in val_frames + test_frames}
     for fr in train_frames:
+        st = stem_name(fr)
+        if train_includes_eval and st in seen_eval:
+            continue  # recorded under val/test below; also listed in eval_stems_also_in_train
         manifest["frames"].append(
-            {"stem": stem_name(fr), "split": "train", "file_path": fr.get("file_path")}
+            {"stem": st, "split": "train", "file_path": fr.get("file_path")}
         )
     for split_name, group in ("val", val_frames), ("test", test_frames):
         for fr in group:
@@ -300,6 +325,8 @@ def main() -> None:
 
     print(f"Wrote {out_dir}")
     print(f"  train={len(train_frames)} val={len(val_frames)} test={len(test_frames)}")
+    if train_includes_eval:
+        print(f"  train_includes_eval=1 (eval stems also in train_filenames: {len(eval_only_stems)})")
     print(f"  manifest: {out_dir / 'split_manifest_v2.json'}")
 
 

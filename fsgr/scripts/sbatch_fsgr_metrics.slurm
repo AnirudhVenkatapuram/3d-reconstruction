@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 4:00:00
 #SBATCH -J fsgr_metrics
@@ -27,11 +28,24 @@ CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
 
+if [[ -n "${SLURM_SUBMIT_DIR:-}" && -f "${SLURM_SUBMIT_DIR}/fsgr/scripts/resolve_fsgr_paths.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "${SLURM_SUBMIT_DIR}/fsgr/scripts/resolve_fsgr_paths.sh"
+elif [[ -n "${NERF_ROOT:-}" && -f "${NERF_ROOT}/fsgr/scripts/resolve_fsgr_paths.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "${NERF_ROOT}/fsgr/scripts/resolve_fsgr_paths.sh"
+else
+  # shellcheck source=resolve_fsgr_paths.sh
+  source "$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/resolve_fsgr_paths.sh"
+fi
+resolve_fsgr_paths
+WRIVA_SCRIPTS="${WRIVA_SCRIPTS:-${REPO_ROOT}/wriva_work/scripts}"
+
 echo "=== Job ${SLURM_JOB_ID:-local} host=$(hostname) date=$(date -Is) ==="
-echo "PACK=${PACK} LABEL=${LABEL} OUTPUT_TAG=${OUTPUT_TAG}"
+echo "PACK=${PACK} LABEL=${LABEL} OUTPUT_TAG=${OUTPUT_TAG} REPO_ROOT=${REPO_ROOT}"
 
 # shellcheck source=slurm_common.sh
-source "${REPO_ROOT:-$HOME/nerf}/wriva_work/scripts/slurm_common.sh"
+source "${WRIVA_SCRIPTS}/slurm_common.sh"
 slurm_activate_conda "${CONDA_ENV:-ns2}"
 module load gcc/11.4.0 2>/dev/null || true
 module load cuda/12.4.1 2>/dev/null || true

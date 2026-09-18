@@ -30,7 +30,17 @@ if [[ -z "${DREAMSIM_PYTHON}" ]]; then
   fi
 fi
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${SLURM_SUBMIT_DIR}/wriva_work/scripts"
+elif [[ -n "${NERF_ROOT:-}" && -d "${NERF_ROOT}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${NERF_ROOT}/wriva_work/scripts"
+else
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SCRIPT_DIR=""
+fi
+if [[ -z "${SCRIPT_DIR}" || ! -f "${SCRIPT_DIR}/resolve_conda_base.sh" ]]; then
+  echo "Set NERF_ROOT or sbatch from repo root so wriva_work/scripts is found." >&2
+  exit 1
+fi
 DREAMSIM_CACHE_DIR="${DREAMSIM_CACHE_DIR:-/scratch/${USER}/models/dreamsim}"
 # WRIVA/ULTRRA protocol match: open_clip_vitb32. Override with DREAMSIM_TYPE=ensemble if needed.
 DREAMSIM_TYPE="${DREAMSIM_TYPE:-open_clip_vitb32}"
@@ -109,14 +119,19 @@ score_one() {
 }
 
 # label, json glob, render/pair suffix glob
-# MATRIX_LABEL selects metric filename tags (100pct | interleaved).
+# MATRIX_LABEL selects metric filename tags (100pct | interleaved | nested_100pct).
+# Paper 2 FSGR passes MATRIX_LABEL=fsgr_<proto>_<variant> (full metrics stem prefix).
 MATRIX_LABEL="${MATRIX_LABEL:-100pct}"
-score_one "wriva_nerf" "nerfacto_explicit_${MATRIX_LABEL}_*.json" "nerfacto_explicit_${MATRIX_LABEL}_*"
-score_one "wriva_3dgs" "splatfacto_explicit_${MATRIX_LABEL}_*.json" "splatfacto_explicit_${MATRIX_LABEL}_*"
-score_one "colmap_nerf" "colmap_nerf_explicit_${MATRIX_LABEL}_*.json" "colmap_nerf_explicit_${MATRIX_LABEL}_*"
-score_one "colmap_3dgs" "colmap_splat_explicit_${MATRIX_LABEL}_*.json" "colmap_splat_explicit_${MATRIX_LABEL}_*"
-score_one "vggt_nerf" "vggt_nerf_explicit_${MATRIX_LABEL}_*.json" "vggt_nerf_explicit_${MATRIX_LABEL}_*"
-score_one "vggt_3dgs" "vggt_splat_explicit_${MATRIX_LABEL}_*.json" "vggt_splat_explicit_${MATRIX_LABEL}_*"
-score_one "fsgr" "fsgr_explicit_${MATRIX_LABEL}_*.json" "fsgr_explicit_${MATRIX_LABEL}_*"
+if [[ "${MATRIX_LABEL}" == fsgr_* ]]; then
+  score_one "fsgr" "${MATRIX_LABEL}_*.json" "${MATRIX_LABEL}_*"
+else
+  score_one "wriva_nerf" "nerfacto_explicit_${MATRIX_LABEL}_*.json" "nerfacto_explicit_${MATRIX_LABEL}_*"
+  score_one "wriva_3dgs" "splatfacto_explicit_${MATRIX_LABEL}_*.json" "splatfacto_explicit_${MATRIX_LABEL}_*"
+  score_one "colmap_nerf" "colmap_nerf_explicit_${MATRIX_LABEL}_*.json" "colmap_nerf_explicit_${MATRIX_LABEL}_*"
+  score_one "colmap_3dgs" "colmap_splat_explicit_${MATRIX_LABEL}_*.json" "colmap_splat_explicit_${MATRIX_LABEL}_*"
+  score_one "vggt_nerf" "vggt_nerf_explicit_${MATRIX_LABEL}_*.json" "vggt_nerf_explicit_${MATRIX_LABEL}_*"
+  score_one "vggt_3dgs" "vggt_splat_explicit_${MATRIX_LABEL}_*.json" "vggt_splat_explicit_${MATRIX_LABEL}_*"
+  score_one "fsgr" "fsgr_explicit_${MATRIX_LABEL}_*.json" "fsgr_explicit_${MATRIX_LABEL}_*"
+fi
 
 echo "=== done ==="

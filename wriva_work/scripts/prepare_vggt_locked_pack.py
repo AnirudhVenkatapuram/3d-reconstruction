@@ -19,7 +19,13 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent.parent
-VGGT_PREP = REPO_ROOT / "github" / "jhapl-nerf" / "scripts" / "vggt" / "prepare_vggt_from_transforms.py"
+# Prefer in-repo path (jhapl-nerf/scripts/vggt/...). Fall back to monorepo layout
+# where this file lived under nerf/wriva_work/scripts.
+_CANDIDATES = (
+    REPO_ROOT / "scripts" / "vggt" / "prepare_vggt_from_transforms.py",
+    REPO_ROOT / "github" / "jhapl-nerf" / "scripts" / "vggt" / "prepare_vggt_from_transforms.py",
+)
+VGGT_PREP = next((p for p in _CANDIDATES if p.is_file()), _CANDIDATES[0])
 
 
 def load_splits(pack: Path) -> tuple[list[str], list[str], list[str]]:

@@ -2,7 +2,7 @@
 
 Qualitative analysis tags failure modes so practitioners can interpret metrics that hide local catastrophes. Primary contribution for the paper's qualitative section.
 
-**Summary:** On this outdoor facade, **the same hard stems fail across pose sources**, but **NeRF and 3DGS fail with different looks** — NeRF goes mushy (`blur` / `dynamic_ghost`); splatters go sharp and wrong (`floaters`). Under **100%**, residual ghosts and illegible text survive even when aggregate PSNR looks strong (especially splat/FSGR). Under **90% interleaved**, holdout stems `010`/`070` are a 5-way catastrophe and **FSGR / VGGT splat collapse hardest**. Pose source mainly **modulates severity**, not the tag vocabulary. Representative stems: `100pct` / `image_000095` and `interleaved` / `image_000010` (all seven methods).
+**Summary:** On this outdoor facade, **the same hard stems fail across pose sources**, but **NeRF and 3DGS fail with different looks** — NeRF goes mushy (`blur` / `dynamic_ghost`); splatters go sharp and wrong (`floaters`). Under **nested 100%**, residual ghosts and illegible text survive even when aggregate PSNR looks strong. Under **topology interleaved** holdout, stems `010`/`070` are a 5-way catastrophe and **FSGR / VGGT splat collapse hardest**. Pose source mainly **modulates severity**, not the tag vocabulary. Representative stems: `nested_100` / `image_000095` and `topology_interleaved` / `image_000010`.
 
 ## Why taxonomy matters
 
@@ -15,7 +15,7 @@ Aggregate PSNR on 10 test views can mask **catastrophic local failures** — flo
 
 ### Same stem, different failure style (WRIVA NeRF vs splat)
 
-On **`image_000095`** / **`image_000096`** (100%) and **`image_000010`** / **`image_000070`** (90%), NeRF and splat share hard views but not appearance:
+On **`image_000095`** / **`image_000096`** (nested contiguous) and **`image_000010`** / **`image_000070`** (topology interleaved), NeRF and splat share hard views but not appearance:
 
 | | NeRF | 3DGS / FSGR |
 |--|------|-------------|
@@ -29,28 +29,31 @@ Canonical pairs: `nerfacto_image_000095_gt_pred.png` vs `splatfacto_image_000095
 
 Swapping the pose source **does not invent a new failure look**. COLMAP and VGGT NeRF rows still read as `blur` + `dynamic_ghost`; COLMAP/VGGT splat rows still read as `floaters`. What changes is severity and debris density — e.g. VGGT splat on interleaved `010` (~9.9 dB) is worse than WRIVA splat on the same stem; COLMAP splat buries the expectant-mothers sign under green/brown floaters (`pose_vs_wriva` tags in the TSV).
 
-### 100% residual vs 90% holdout
+### Nested residual vs topology holdout
 
-- **100%:** failures are **residual fidelity** on shared hard stems (`095` is in the multi-pipeline worst-5 set). Aggregate leaders (FSGR, splat) still show pedestrian ghosts and floaters on those views — metrics hide local catastrophe.
-- **90% interleaved:** failures are **missing-frame extrapolation**. Hard stems jump to `010`/`070` (picnic courtyard / MP2 sign). FSGR’s worst tagged stem (~8.5 dB on `010`) is a needle-floater wipeout — feature steering that helped at 100% does **not** fix holdout.
+- **Nested 100% / 90% / 75%:** failures are **residual fidelity** on the **same** locked test stems (`095` is in the multi-pipeline worst-5 set). Compare budgets only within this nest.
+- **Topology interleaved:** failures are **missing-frame extrapolation**. Hard stems jump to `010`/`070`. Label figures `topology_interleaved` — not “90% capture.”
 
-### Panel checklist (all seven methods)
+### Panel checklist
 
-| Budget | Primary stem (all 7) | Style-contrast extra |
-|--------|----------------------|----------------------|
-| 100% | `image_000095` | NeRF vs splat on `096` (also `093`, `099`) |
-| 90% | `image_000010` and `image_000070` | NeRF vs splat on `080` / `090` |
+| Protocol | Primary stem | Style-contrast extra |
+|----------|--------------|----------------------|
+| `nested_100` / `nested_90` / `nested_75` | `image_000095` (same stem across budgets) | NeRF vs splat on `096` (also `093`, `099`); mild success e.g. severity-1 stem |
+| `topology_interleaved` | `image_000010` and `image_000070` | NeRF vs splat on `080` / `090` |
 
 Filenames: `{method}_image_{stem}_gt_pred.png` with `method` ∈ `nerfacto`, `splatfacto`, `colmap_nerf`, `colmap_splat`, `vggt_nerf`, `vggt_splat`, `fsgr`.
 
 ## Protocol column
 
-| `protocol` | Budget / meaning |
-|------------|------------------|
-| `100pct` | **100%** — full contiguous training pool (primary reconstruction table) |
-| `interleaved` | **90%** — interleaved held-out test stems |
+| `protocol` | Meaning |
+|------------|---------|
+| `nested_100` | Nested 100% train (locked val/test) |
+| `nested_90` | Nested 90% train subset (same val/test) |
+| `nested_75` | Nested 75% train subset (same val/test) |
+| `topology_interleaved` | Interleaved holdout topology ablation |
+| `100pct` / `interleaved` | Legacy aliases in older TSV rows |
 
-Tag vocabulary below is reusable across budgets; failure *emphasis* differs (residual fidelity vs holdout extrapolation).
+Tag vocabulary below is reusable across protocols; failure *emphasis* differs (residual fidelity vs holdout extrapolation).
 
 ## Primary tags
 

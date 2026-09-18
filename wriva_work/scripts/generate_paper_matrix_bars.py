@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 100%/90% aggregate bar charts from results/*.csv into assets/figures/."""
+"""Generate nested-budget (and optional topology) aggregate bar charts."""
 from __future__ import annotations
 
 import argparse
@@ -21,6 +21,7 @@ COLORS = {
     "VGGT + NeRF": "#bc4749",
     "VGGT + 3DGS": "#ee9b00",
     "FSGR": "#6a4c93",
+    "FSGR (appendix)": "#6a4c93",
 }
 
 METRICS = (
@@ -33,10 +34,20 @@ METRICS = (
 
 def load_rows(path: Path):
     with path.open(newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    # Skip empty metric rows (jobs not finished yet)
+    out = []
+    for r in rows:
+        if not r.get("psnr"):
+            continue
+        out.append(r)
+    return out
 
 
 def plot_table(rows, title: str, out_path: Path) -> None:
+    if not rows:
+        print(f"SKIP {out_path.name}: no rows with metrics yet")
+        return
     labels = [r["method"] for r in rows]
     colors = [COLORS.get(m, "#444444") for m in labels]
     setup_style()
@@ -68,16 +79,51 @@ def main() -> None:
         type=Path,
         default=Path(__file__).resolve().parents[2] / "assets" / "figures",
     )
+    ap.add_argument(
+        "--include-legacy-topology",
+        action="store_true",
+        help="Also plot legacy paper_table_7row_100pct/90pct CSVs as topology charts",
+    )
     args = ap.parse_args()
 
-    specs = (
-        ("paper_table_7row_100pct.csv", "Seven-row factorial — 100% full capture", "paper_table_100pct_aggregate_bars.png"),
-        ("paper_table_7row_90pct.csv", "Seven-row factorial — 90% interleaved holdout", "paper_table_90pct_aggregate_bars.png"),
-    )
+    specs = [
+        (
+            "paper_table_nested_100pct.csv",
+            "Nested 100% train — locked val/test",
+            "paper_table_nested_100pct_aggregate_bars.png",
+        ),
+        (
+            "paper_table_nested_90pct.csv",
+            "Nested 90% train — same locked val/test",
+            "paper_table_nested_90pct_aggregate_bars.png",
+        ),
+        (
+            "paper_table_nested_75pct.csv",
+            "Nested 75% train — same locked val/test",
+            "paper_table_nested_75pct_aggregate_bars.png",
+        ),
+    ]
+    if args.include_legacy_topology:
+        specs.extend(
+            [
+                (
+                    "paper_table_7row_100pct.csv",
+                    "Topology: contiguous (legacy)",
+                    "paper_table_100pct_aggregate_bars.png",
+                ),
+                (
+                    "paper_table_7row_90pct.csv",
+                    "Topology ablation: interleaved (legacy mislabeled 90%)",
+                    "paper_table_90pct_aggregate_bars.png",
+                ),
+            ]
+        )
+
     for csv_name, title, out_name in specs:
         csv_path = args.results_dir / csv_name
         if not csv_path.is_file():
-            raise SystemExit(f"Missing {csv_path}")
+            print(f"SKIP missing {csv_path}")
+            continue
         plot_table(load_rows(csv_path), title, args.out_dir / out_name)
 
 

@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=a6000
 #SBATCH -c 4
 #SBATCH -t 2:00:00
 #SBATCH -J fsgr_precompute
@@ -28,10 +29,22 @@ CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
 
+if [[ -n "${SLURM_SUBMIT_DIR:-}" && -f "${SLURM_SUBMIT_DIR}/fsgr/scripts/resolve_fsgr_paths.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "${SLURM_SUBMIT_DIR}/fsgr/scripts/resolve_fsgr_paths.sh"
+elif [[ -n "${NERF_ROOT:-}" && -f "${NERF_ROOT}/fsgr/scripts/resolve_fsgr_paths.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "${NERF_ROOT}/fsgr/scripts/resolve_fsgr_paths.sh"
+else
+  # shellcheck source=resolve_fsgr_paths.sh
+  source "$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/resolve_fsgr_paths.sh"
+fi
+resolve_fsgr_paths
+
 echo "=== Job ${SLURM_JOB_ID:-local} host=$(hostname) date=$(date -Is) ==="
 echo "NERF_PACK=${NERF_PACK}"
 echo "CACHE_DIR=${CACHE_DIR}"
-echo "VGGT_CHECKPOINT=${VGGT_CHECKPOINT}  VGGT_PATH=${VGGT_PATH}"
+echo "VGGT_CHECKPOINT=${VGGT_CHECKPOINT}  VGGT_PATH=${VGGT_PATH} REPO_ROOT=${REPO_ROOT}"
 
 if [[ ! -f "${NERF_PACK}/transforms.json" ]]; then
   echo "Missing ${NERF_PACK}/transforms.json" >&2
@@ -39,7 +52,7 @@ if [[ ! -f "${NERF_PACK}/transforms.json" ]]; then
 fi
 
 # shellcheck source=slurm_common.sh
-source "${REPO_ROOT:-$HOME/nerf}/wriva_work/scripts/slurm_common.sh"
+source "${WRIVA_SCRIPTS}/slurm_common.sh"
 
 slurm_activate_conda "${CONDA_ENV:-ns2}"
 module load gcc/11.4.0 2>/dev/null || true
@@ -57,6 +70,10 @@ python -m fsgr.precompute_features \
   --device cuda \
   ${ALL_FRAMES_FLAG}
 
-echo "Cache contents:"
-ls -la "${CACHE_DIR}" | head -20
+echo "Cache contents (sample):"
+# Avoid SIGPIPE under `set -o pipefail` when head closes early.
+set +o pipefail
+ls -la "${CACHE_DIR}" | head -20 || true
+set -o pipefail
+echo "Cache npz count: $(ls -1 "${CACHE_DIR}"/*.npz 2>/dev/null | wc -l)"
 echo "=== done ==="

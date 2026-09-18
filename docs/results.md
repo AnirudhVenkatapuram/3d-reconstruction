@@ -1,82 +1,130 @@
 # Results
 
-Factorial benchmark on the WRIVA Johns Hopkins APL building scene. Capture budgets:
+Factorial benchmark on WRIVA outdoor scenes. **DreamSim** (`open_clip_vitb32`) is the primary metric. FSGR is a separate study outside the 3×2.
 
-| Budget | Meaning |
-|--------|---------|
-| **100%** | Full contiguous training pool; locked test set (primary reconstruction table) |
-| **90%** | ~90% train; interleaved held-out test |
+**Framing:** pose source × renderer × capture budget **interact**. Numbers below are directional summaries; CSVs under [`results/`](../results/) are authoritative.
 
-Two independent axes at each budget:
+## Protocols
 
-| Axis | Options |
-|------|---------|
-| **Pose / calibration source** | WRIVA export · COLMAP SfM · VGGT feedforward |
-| **View synthesis** | Nerfacto (NeRF) · Splatfacto (3DGS) · FSGR (feature-steered splat) |
+| Protocol | Meaning | Comparable across budgets? |
+|----------|---------|----------------------------|
+| **Nested holdout** | Same locked val/test; train pool shrinks | Yes — same test stems |
+| **train_incl** | Val/test stems also in `train_filenames` (scene recreation) | Yes within this protocol |
+| **Topology: interleaved** | Different test placement | **No** — do not subtract vs nested tables |
 
-VGGT rows use **VGGT-derived poses** exported in a COLMAP-style sparse format for Nerfstudio. They are **not** “COLMAP SfM on top of VGGT” unless a separate classical SfM stage is explicitly run. FSGR uses **WRIVA poses** plus a VGGT **feature cache** (not VGGT poses).
+```bash
+python wriva_work/scripts/aggregate_nested_budget_tables.py
+# train_incl / t04: pass --pack100/--pack90/--pack75 + --out-dir/--results-dir
+python wriva_work/scripts/aggregate_fsgr_paper2.py
+```
 
-DreamSim in the 100% and 90% tables is **`open_clip_vitb32`** (`dreamsim==0.2.1`).
+---
 
-## Table 1 — 100% full capture
+## Scene `t02` — novel-view nested holdout
 
-| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
-|-----|--------|------|----------|--------|--------|---------|------------|
-| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | 16.23 | 0.328 | 0.694 | 0.256 |
-| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 23.13 | 0.711 | 0.353 | 0.112 |
-| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 16.63 | 0.359 | 0.673 | 0.264 |
-| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 22.53 | 0.678 | 0.353 | **0.070** |
-| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | 15.88 | 0.326 | 0.691 | 0.283 |
-| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | 21.81 | 0.581 | 0.492 | 0.103 |
-| 7 | FSGR | WRIVA + VGGT features | FSGR | **25.64** | **0.784** | **0.276** | 0.100 |
+Train pools 85 / 77 / 64; locked test `image_000091`–`image_000100`.
 
-Source: [`results/paper_table_7row_100pct.csv`](../results/paper_table_7row_100pct.csv)
+CSVs: [`nested_100`](../results/paper_table_nested_100pct.csv) · [`nested_90`](../results/paper_table_nested_90pct.csv) · [`nested_75`](../results/paper_table_nested_75pct.csv)
 
-![100% aggregate metrics](../assets/figures/paper_table_100pct_aggregate_bars.png)
+### Nested 100% (mean ± std)
 
-## Table 2 — 90% interleaved holdout
+| Row | Method | PSNR ↑ | DreamSim ↓ |
+|-----|--------|--------|------------|
+| 1 | WRIVA + NeRF | 15.30 ± 1.74 | 0.359 ± 0.122 |
+| 2 | WRIVA + 3DGS | 14.23 ± 2.67 | 0.403 ± 0.174 |
+| 3 | COLMAP + NeRF | 15.03 ± 1.95 | 0.334 ± 0.088 |
+| 4 | COLMAP + 3DGS | 14.88 ± 1.63 | **0.276 ± 0.102** |
+| 5 | VGGT + NeRF | 15.78 ± 1.27 | 0.351 ± 0.112 |
+| 6 | VGGT + 3DGS | 14.78 ± 1.98 | 0.291 ± 0.152 |
 
-| Row | Method | Pose | Renderer | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ |
-|-----|--------|------|----------|--------|--------|---------|------------|
-| 1 | WRIVA + NeRF | WRIVA export | Nerfacto | 14.87 | 0.281 | 0.709 | 0.327 |
-| 2 | WRIVA + 3DGS | WRIVA export | Splatfacto | 13.26 | 0.264 | 0.535 | 0.359 |
-| 3 | COLMAP + NeRF | COLMAP SfM | Nerfacto | 14.78 | 0.285 | 0.699 | 0.283 |
-| 4 | COLMAP + 3DGS | COLMAP SfM | Splatfacto | 14.06 | 0.288 | 0.550 | 0.256 |
-| 5 | VGGT + NeRF | VGGT feedforward | Nerfacto | **15.21** | 0.281 | 0.692 | **0.269** |
-| 6 | VGGT + 3DGS | VGGT feedforward | Splatfacto | 13.47 | 0.243 | 0.621 | 0.342 |
-| 7 | FSGR | WRIVA + VGGT features | FSGR | 12.99 | 0.218 | 0.560 | 0.382 |
+### DreamSim ladder (same test stems)
 
-Source: [`results/paper_table_7row_90pct.csv`](../results/paper_table_7row_90pct.csv)
+| Method | 100% | 90% | 75% |
+|--------|------|-----|-----|
+| WRIVA + NeRF | 0.359 | 0.407 | 0.404 |
+| WRIVA + 3DGS | 0.403 | 0.416 | 0.383 |
+| COLMAP + NeRF | 0.334 | 0.333 | 0.336 |
+| COLMAP + 3DGS | **0.276** | **0.296** | 0.330 |
+| VGGT + NeRF | 0.351 | 0.358 | 0.356 |
+| VGGT + 3DGS | 0.291 | 0.314 | **0.300** |
 
-![90% aggregate metrics](../assets/figures/paper_table_90pct_aggregate_bars.png)
+Under locked holdout, **pose × renderer interact**: COLMAP+3DGS leads DreamSim at 100%/90%; WRIVA+3DGS is not automatically best. Shrinking train 100→75 degrades COLMAP splat DreamSim monotonically; other rows move less smoothly.
 
-## 75% capture stress
+Pose errors vs WRIVA: [`POSE_ERRORS_NESTED_100.md`](../wriva_work/POSE_ERRORS_NESTED_100.md).
 
-Partial WRIVA-pose NeRF/3DGS runs exist under an **older contiguous holdout** that is not aligned with the 100%/90% packs above. Those numbers are omitted here until a full seven-row 75% matrix is re-run on the current protocol.
+---
 
-## Key findings
+## Scene `t02` — scene recreation (`train_incl`)
 
-### 1. Full-capture (100%) reconstruction is strong for splat / FSGR
+Same nested budgets; eval stems also appear in training. CSVs: [`results/train_incl/`](../results/train_incl/).
 
-Under the full training pool, FSGR and 3DGS reach ~22–26 dB PSNR and DreamSim ~0.07–0.11. NeRF stays near ~16 dB / DreamSim ~0.26. For **scene reconstruction from the full capture**, renderer choice dominates.
+| Method | DreamSim 100% | 90% | 75% |
+|--------|---------------|-----|-----|
+| WRIVA + NeRF | 0.288 | 0.302 | 0.278 |
+| WRIVA + 3DGS | 0.102 | 0.109 | **0.049** |
+| COLMAP + NeRF | 0.287 | 0.290 | 0.279 |
+| COLMAP + 3DGS | 0.113 | 0.120 | 0.053 |
+| VGGT + NeRF | 0.235 | 0.288 | 0.305 |
+| VGGT + 3DGS | **0.084** | **0.101** | 0.083 |
 
-### 2. Interleaved 90% holdout is much harder
+Dense recreation favors **3DGS** over NeRF by a large margin on this facade. Absolute DreamSim is much lower than holdout (easier task), so do not mix protocol numbers.
 
-PSNR collapses to ~13–15 dB and DreamSim rises to ~0.26–0.38 across methods. Novel-view / missing-frame stress remains significant even with interleaved (easier than contiguous-tail) holdouts.
+---
 
-### 3. Pose quality matters most under holdout, less under 100%
+## Scene `t04` — varying altitude (`train_incl`)
 
-Under 90%, VGGT + NeRF is among the strongest rows; under 100%, COLMAP + 3DGS and FSGR lead. Do not collapse these into one “winner.”
+Same-campus altitude-stress capture. CSVs: [`results/t04_train_incl/`](../results/t04_train_incl/).
 
-### 4. Shared hard views differ by budget
+| Method | DreamSim 100% | 90% | 75% |
+|--------|---------------|-----|-----|
+| WRIVA + NeRF | 0.596 | 0.615 | 0.598 |
+| WRIVA + 3DGS | 0.217 | 0.220 | 0.184 |
+| COLMAP + NeRF | 0.326 | 0.376 | 0.387 |
+| COLMAP + 3DGS | **0.067** | **0.056** | **0.033** |
+| VGGT + NeRF | 0.687 | 0.667 | 0.684 |
+| VGGT + 3DGS | 0.401 | 0.244 | 0.374 |
 
-- **100%:** 5-way worst-5 intersection at **`image_000095`**; NeRF ∩ splat also share 096, 099, 100 — residual `blur` / `floaters` / `dynamic_ghost`.
-- **90% interleaved:** hard stems are **`image_000010`, `image_000070`** (5-way), plus 080 / 090 — holdout extrapolation, not the 100% hard set.
+**COLMAP coverage.** Incremental SfM on `t04` typically produces multiple disconnected models; export keeps the largest (~⅓ of train images registered into that component). COLMAP rows therefore evaluate a **registered subset**, not the full flight. Strong DreamSim on that subset coexists with incomplete coverage — useful evidence that pose source and capture geometry interact.
 
-Qualitative tags: [`docs/failure-taxonomy.md`](failure-taxonomy.md). GT|pred panels are not shipped; see [`assets/figures/failure_taxonomy/README.md`](../assets/figures/failure_taxonomy/README.md).
+---
 
-## Limitations
+## Topology ablation (interleaved)
 
-- **One scene** — outdoor facade; results may not generalize to indoor or multi-altitude captures
-- **75% seven-row matrix** — not yet re-run on the current 100%/90% packs
-- **Static-scene assumption** — dynamic pedestrians and rigs remain a systematic failure mode
+Different test stems from nested packs. Historical topology tables:
+
+| File | Role |
+|------|------|
+| [`paper_table_7row_100pct.csv`](../results/paper_table_7row_100pct.csv) | Older contiguous / dense-style table |
+| [`paper_table_7row_90pct.csv`](../results/paper_table_7row_90pct.csv) | Interleaved holdout (legacy “90%” label) |
+
+Use these only for **topology** narrative. Do not treat “100% − 90%” as a capture-budget delta.
+
+---
+
+## FSGR study (outside the 3×2)
+
+Matched WRIVA poses; ablations A0–A4 on `train_incl` vs interleaved. Primary finding: **plain Splatfacto (A0)** remains the best DreamSim on dense recreation; full FSGR (A4) and densify-heavy settings often worsen it. Some components change the dense↔missing-view gap without beating A0 on recreation.
+
+| Variant | DreamSim train_incl | DreamSim interleaved |
+|---------|---------------------|----------------------|
+| A0 Splatfacto | **0.102** | 0.359 |
+| A1 saliency L1 | 0.130 | **0.312** |
+| A2 densify | 0.161 | 0.328 |
+| A3 perceptual | 0.122 | 0.332 |
+| A4 full FSGR | 0.201 | 0.339 |
+
+Details: [paper2-fsgr.md](paper2-fsgr.md) · CSVs: [`paper2_fsgr_*.csv`](../results/).
+
+---
+
+## Key takeaways
+
+1. **Pose × renderer interact** under locked holdout — winning cells change with capture budget and scene.
+2. **Nested 100/90/75** is the capture-budget ladder; interleaved is a separate topology stress.
+3. **train_incl** answers a different question (recreation) with much stronger absolute 3DGS numbers.
+4. **Altitude variation** stresses COLMAP coverage; report registration rate with metrics.
+5. **FSGR** is best read as a component / boundary study, not as a drop-in winner over Splatfacto.
+
+## Failure taxonomy
+
+See [failure-taxonomy.md](failure-taxonomy.md). Qualitative panels live under `$FAILURE_TAXONOMY_ROOT` (GT halves not shipped).

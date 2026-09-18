@@ -23,7 +23,17 @@ TOP_K="${TOP_K:-10}"
 CONDA_ENV="${CONDA_ENV:-ns2}"
 CONDA_BASE="${CONDA_BASE:-}"
 PYTHONNOUSERSITE="${PYTHONNOUSERSITE:-1}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${SLURM_SUBMIT_DIR:-}" && -d "${SLURM_SUBMIT_DIR}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${SLURM_SUBMIT_DIR}/wriva_work/scripts"
+elif [[ -n "${NERF_ROOT:-}" && -d "${NERF_ROOT}/wriva_work/scripts" ]]; then
+  SCRIPT_DIR="${NERF_ROOT}/wriva_work/scripts"
+else
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SCRIPT_DIR=""
+fi
+if [[ -z "${SCRIPT_DIR}" || ! -f "${SCRIPT_DIR}/slurm_common.sh" ]]; then
+  echo "Set NERF_ROOT or sbatch from repo root so wriva_work/scripts is found." >&2
+  exit 1
+fi
 # shellcheck source=slurm_common.sh
 source "${SCRIPT_DIR}/slurm_common.sh"
 

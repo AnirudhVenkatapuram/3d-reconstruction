@@ -10,16 +10,16 @@ Examples:
   # Panels include WRIVA GT — keep outside the git tree
   export FAILURE_TAXONOMY_ROOT=$HOME/nerf/local_artifacts/failure_taxonomy
 
-  # Published 100% table panels (full-capture factorial; pack path may still say train_incl_test)
+  # Nested 100% (primary style-contrast stems)
   python curate_failure_taxonomy_panels.py \\
-    --pack /scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100_train_incl_test \\
-    --label train_incl_test --out-protocol 100pct \\
+    --pack /scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_nested_100 \\
+    --label nested_100pct --out-protocol nested_100 \\
     --stems image_000095 image_000096
 
-  # 90% interleaved
+  # Topology interleaved (NOT a capture budget)
   python curate_failure_taxonomy_panels.py \\
     --pack /scratch/$USER/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100_interleaved \\
-    --label interleaved --out-protocol interleaved \\
+    --label interleaved --out-protocol topology_interleaved \\
     --stems image_000010 image_000070
 """
 from __future__ import annotations
