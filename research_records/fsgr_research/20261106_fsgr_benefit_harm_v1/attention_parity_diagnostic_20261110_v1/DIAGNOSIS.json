@@ -1,0 +1,134 @@
+{
+  "status": "DIAGNOSTIC_ONLY_FROZEN_GATE_REMAINS_FAILED",
+  "initial_shape": [
+    119416,
+    3
+  ],
+  "optimizer_groups": [
+    {
+      "lr": 0.005,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-15,
+      "weight_decay": 0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "params": [
+        0
+      ]
+    }
+  ],
+  "CPU_replay": [
+    {
+      "policy": "aligned",
+      "max_CPU_GPU_parameter_error": 4.76837158203125e-07,
+      "mean_error": 2.8617044497969424e-11
+    },
+    {
+      "policy": "permuted",
+      "max_CPU_GPU_parameter_error": 4.76837158203125e-07,
+      "mean_error": 3.2610119465870113e-11
+    },
+    {
+      "policy": "uniform",
+      "max_CPU_GPU_parameter_error": 4.76837158203125e-07,
+      "mean_error": 2.795153171419873e-11
+    },
+    {
+      "policy": "error_only",
+      "max_CPU_GPU_parameter_error": 4.76837158203125e-07,
+      "mean_error": 2.928255554701664e-11
+    }
+  ],
+  "comparisons": [
+    {
+      "policy": "permuted",
+      "entries_exceeding_frozen_limit": [
+        {
+          "index": [
+            110687,
+            0
+          ],
+          "observed_parameter_difference": -0.00018453598022460938,
+          "CPU_replay_parameter_difference": -0.00018453598022460938,
+          "aligned_gradient": -3.021925225788098e-14,
+          "other_gradient": -3.206360890228681e-14
+        },
+        {
+          "index": [
+            110687,
+            1
+          ],
+          "observed_parameter_difference": -0.00013399124145507812,
+          "CPU_replay_parameter_difference": -0.00013399124145507812,
+          "aligned_gradient": -7.48962371478366e-15,
+          "other_gradient": -7.946733515098916e-15
+        }
+      ],
+      "max_abs_diff": 0.00018453598022460938,
+      "mean_abs_diff": 1.6258474566654968e-09
+    },
+    {
+      "policy": "uniform",
+      "entries_exceeding_frozen_limit": [
+        {
+          "index": [
+            110687,
+            0
+          ],
+          "observed_parameter_difference": -0.00018453598022460938,
+          "CPU_replay_parameter_difference": -0.00018453598022460938,
+          "aligned_gradient": -3.021925225788098e-14,
+          "other_gradient": -3.206360890228681e-14
+        },
+        {
+          "index": [
+            110687,
+            1
+          ],
+          "observed_parameter_difference": -0.00013399124145507812,
+          "CPU_replay_parameter_difference": -0.00013399124145507812,
+          "aligned_gradient": -7.48962371478366e-15,
+          "other_gradient": -7.946733515098916e-15
+        }
+      ],
+      "max_abs_diff": 0.00018453598022460938,
+      "mean_abs_diff": 1.6258474566654968e-09
+    },
+    {
+      "policy": "error_only",
+      "entries_exceeding_frozen_limit": [
+        {
+          "index": [
+            110687,
+            0
+          ],
+          "observed_parameter_difference": -0.00018453598022460938,
+          "CPU_replay_parameter_difference": -0.00018453598022460938,
+          "aligned_gradient": -3.021925225788098e-14,
+          "other_gradient": -3.206360890228681e-14
+        },
+        {
+          "index": [
+            110687,
+            1
+          ],
+          "observed_parameter_difference": -0.00013399124145507812,
+          "CPU_replay_parameter_difference": -0.00013399124145507812,
+          "aligned_gradient": -7.48962371478366e-15,
+          "other_gradient": -7.946733515098916e-15
+        }
+      ],
+      "max_abs_diff": 0.00018453598022460938,
+      "mean_abs_diff": 1.6245164102812737e-09
+    }
+  ],
+  "slurm_job": "22767124",
+  "limit": "CPU Adam replay cannot establish GPU kernel causation or replace the frozen numerical gate."
+}

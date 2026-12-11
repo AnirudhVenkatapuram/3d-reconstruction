@@ -1,0 +1,3526 @@
+{
+  "job_id": "22611866",
+  "scope": "observed FSGR Git-tracked and nonignored untracked files; not dependency or release lock",
+  "files": [
+    {
+      "path": "fsgr/FSGR_architecture.png",
+      "bytes": 273720,
+      "sha256": "0fc92cb90df901eac7589b6a833a0a4add7777dc701b90a4bcba755f5c282515"
+    },
+    {
+      "path": "fsgr/README.md",
+      "bytes": 10015,
+      "sha256": "6d4fb376b37338446fe7e6b228d9042699a024a59dab3be466c6c420c380bbc9"
+    },
+    {
+      "path": "fsgr/assets/fsgr_architecture.png",
+      "bytes": 1005075,
+      "sha256": "c44f6b0e2501c44ba5e7da9285d0f91e8fcca3e6795f1be662d8d6ce73d4b60b"
+    },
+    {
+      "path": "fsgr/configs/default.yaml",
+      "bytes": 1641,
+      "sha256": "fbbcc37bf4618e7627e2cc703e6783e5c415390bc8bd51a98ddefb5ecbc2af7f"
+    },
+    {
+      "path": "fsgr/configs/depth_control.yaml",
+      "bytes": 534,
+      "sha256": "3ca2ed0a606ad3da26247867027a3287bb6d6930bc61c8a7fa042a411c185c54"
+    },
+    {
+      "path": "fsgr/configs/residual_candidate.yaml",
+      "bytes": 863,
+      "sha256": "4ba6d4a96276f70e65216c20491630f036af08476a3b5dcc2f721cf1289927ff"
+    },
+    {
+      "path": "fsgr/configs/wd_r_comparator.yaml",
+      "bytes": 475,
+      "sha256": "04c95858c940e901fbe52981d24c258ec6f4618c8845ef2fec3f485ffecab09e"
+    },
+    {
+      "path": "fsgr/configs/wd_r_residual_candidate.yaml",
+      "bytes": 584,
+      "sha256": "528340e3d438b86fdacdca5517f858004fc87973d7c7c7492244b1089dffe2a9"
+    },
+    {
+      "path": "fsgr/docs/architecture_research_audit_20261028.md",
+      "bytes": 23351,
+      "sha256": "7f96e601dd8f21491fd8b093fb448fbc5d66e6a8b197f9ebd02a46cc511ad1ec"
+    },
+    {
+      "path": "fsgr/docs/attention_followup_protocol_20261028.md",
+      "bytes": 4118,
+      "sha256": "1eb4f5fe869560adb4c526fc95fc0d0f9540fbac9f84f886b4a214912a850859"
+    },
+    {
+      "path": "fsgr/docs/attention_next_mechanism_note_20261028.md",
+      "bytes": 3541,
+      "sha256": "f59eaa1fd7ef31414bf8717041d1924e221330894bd1ba902d7c44db2ab66daa"
+    },
+    {
+      "path": "fsgr/docs/component_attribution_protocol_20261101.md",
+      "bytes": 6430,
+      "sha256": "eecfbb72741182ce180c7c20c0ada095c5b26082ada2171f359641882f99f306"
+    },
+    {
+      "path": "fsgr/docs/conditional_dropout_next_steps_20261029.md",
+      "bytes": 4760,
+      "sha256": "d9724b741932fb8aa7649d54283095eac0d265c3761764b1f85ff7f60886f3a9"
+    },
+    {
+      "path": "fsgr/docs/dropout_attention_protocol_20261029.md",
+      "bytes": 4717,
+      "sha256": "293a3cc52f3a47ec3f45f425541c4377be15349fefe06550889a2e4bf66a435c"
+    },
+    {
+      "path": "fsgr/docs/dropout_attribution_protocol_20261029.md",
+      "bytes": 3352,
+      "sha256": "bfae477a98b4f9aa3f2f19666dc544e2096a86a43d677c480c35b694b25954b0"
+    },
+    {
+      "path": "fsgr/docs/evidence_based_revision.md",
+      "bytes": 11891,
+      "sha256": "c9075c33aa47dcb40173d4207d44691e86b0635b7e0bc7647a32cf1913b415cc"
+    },
+    {
+      "path": "fsgr/docs/exploratory_region_metrics_20261028.md",
+      "bytes": 1902,
+      "sha256": "0ac1bd9bc58fb0c2a1f0b9ec99820f947622513f1cf9dec3587d6af47a19a31c"
+    },
+    {
+      "path": "fsgr/docs/fsgr_attention_architecture_20261028.svg",
+      "bytes": 9923,
+      "sha256": "b4e64a20d09f2b6cc602d93e1ed97251e0f2e9b5317287f4b9c0468efdc3c4ed"
+    },
+    {
+      "path": "fsgr/docs/global_attention_t02_protocol_20261028.md",
+      "bytes": 8572,
+      "sha256": "a9b5490881eba4bba0aa59733c7745470139746c5feb065138e09768ec56c83e"
+    },
+    {
+      "path": "fsgr/docs/heldout_important_regions_protocol_20261028.md",
+      "bytes": 5168,
+      "sha256": "e355e94c3560e7e45e3191090cd374f42f0311af7422f75aa356a5753d4073e0"
+    },
+    {
+      "path": "fsgr/docs/paired_training_control.md",
+      "bytes": 4270,
+      "sha256": "61e5ea6a758311eeb57f5e81302c9ae84618432d5025955c222b74afaf33bace"
+    },
+    {
+      "path": "fsgr/docs/quota_attention_protocol_20261028.md",
+      "bytes": 4395,
+      "sha256": "1a42ab95583310268c6d8c511d55e20abb213384f18840e6953db169911e3dca"
+    },
+    {
+      "path": "fsgr/docs/remaining_tests_protocol_20261029.md",
+      "bytes": 5696,
+      "sha256": "fc8f9f2cc09e9e8651074c41ef046beecb1be056194b866ae0246fed29973fb9"
+    },
+    {
+      "path": "fsgr/docs/shift_mechanism_protocol_20261029.md",
+      "bytes": 2744,
+      "sha256": "fca9862fecf6847d0d4245ce5d98b6867b7db1abae095f280c78c49dfc52b80d"
+    },
+    {
+      "path": "fsgr/docs/wriva_geometry_control.md",
+      "bytes": 6731,
+      "sha256": "33273edb83ca115383bf4818a2d98c11be5a33cc650c4835dab4caff32c274de"
+    },
+    {
+      "path": "fsgr/fsgr/__init__.py",
+      "bytes": 443,
+      "sha256": "5c32cc87ef9677b96f52953e21ff02faddd9c4312bb827950150a801ff1d5b4a"
+    },
+    {
+      "path": "fsgr/fsgr/config.py",
+      "bytes": 5734,
+      "sha256": "04a41b00d752f2f2ac5bb9215ca7ad748cd603c8637aca6d47a694871b88a937"
+    },
+    {
+      "path": "fsgr/fsgr/depth_guidance.py",
+      "bytes": 4556,
+      "sha256": "af8a3383137ac3a89511541e6ab4ecb21a8868853716c03f6d0a32943c041549"
+    },
+    {
+      "path": "fsgr/fsgr/feature_cache.py",
+      "bytes": 6168,
+      "sha256": "be2d66fdfb3b002016b4bf0e5f73667afc4ee67e86cad23517832525532b11e8"
+    },
+    {
+      "path": "fsgr/fsgr/feature_extraction.py",
+      "bytes": 8930,
+      "sha256": "acb70fb75001a2b294411568330bc43c745c3275e7370c4655b2fdfa17268f12"
+    },
+    {
+      "path": "fsgr/fsgr/feature_steered_strategy.py",
+      "bytes": 10690,
+      "sha256": "425487fc9f286037e04cfb843508717d91b711763f9b3aeb67d2020c935d047b"
+    },
+    {
+      "path": "fsgr/fsgr/losses.py",
+      "bytes": 5261,
+      "sha256": "f53fed294b84f06d72c5675cb5ca565329d9b3b4d4ff9f88e67861d2c4e848d4"
+    },
+    {
+      "path": "fsgr/fsgr/method_config.py",
+      "bytes": 3837,
+      "sha256": "23350650f23d575dba08e7a8f7fa87aa907d0099061cb0d4dd6b360f3b7ae5b5"
+    },
+    {
+      "path": "fsgr/fsgr/model.py",
+      "bytes": 28247,
+      "sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+    },
+    {
+      "path": "fsgr/fsgr/perceptual_objectives.py",
+      "bytes": 1768,
+      "sha256": "200d12a188b877f97de5b687a70aa0df29519f75ffcef6dc409a7825108159e0"
+    },
+    {
+      "path": "fsgr/fsgr/precompute_features.py",
+      "bytes": 8810,
+      "sha256": "b74811c7fa16a3891c5923060a4ee774f40674ac5c9a4a17f2619b0dcde5ba97"
+    },
+    {
+      "path": "fsgr/fsgr/research/__init__.py",
+      "bytes": 75,
+      "sha256": "340e47f743462895aafcb887f6c73ca56a8a57ac07e7004ae5416c199b595865"
+    },
+    {
+      "path": "fsgr/fsgr/research/appearance.py",
+      "bytes": 3116,
+      "sha256": "fff0bfc702c14b38ba169015e3c6b95d1620281cab9cc44b71ed1306b368b6a2"
+    },
+    {
+      "path": "fsgr/fsgr/research/attention_priority.py",
+      "bytes": 7040,
+      "sha256": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410"
+    },
+    {
+      "path": "fsgr/fsgr/research/camera_clearance.py",
+      "bytes": 1048,
+      "sha256": "f8a1f9a9a6ebccf74a699cfffb06283f828ab1ce2678d82df8179271a2b789b0"
+    },
+    {
+      "path": "fsgr/fsgr/research/controls.py",
+      "bytes": 18463,
+      "sha256": "30cc84e2388be584fe81d0a39f58d2d132e6d498852102046aaeea149c354afa"
+    },
+    {
+      "path": "fsgr/fsgr/research/depth_geometry.py",
+      "bytes": 2506,
+      "sha256": "0b536bf132a31e1c7e992a215a9a1efad6ab06658ed19d0655da1d56bdce6ddb"
+    },
+    {
+      "path": "fsgr/fsgr/research/depth_rendering.py",
+      "bytes": 1996,
+      "sha256": "9b3adc88fe5a41cdecc6518b0a5ee1bbf4b973ddd4eacf344da9c46113cbe5bf"
+    },
+    {
+      "path": "fsgr/fsgr/research/dropout_screen.py",
+      "bytes": 1506,
+      "sha256": "e23befbe43180607d50f2023501bccce22beac574f54dfbd70e58c2469bebe16"
+    },
+    {
+      "path": "fsgr/fsgr/research/footprint.py",
+      "bytes": 15257,
+      "sha256": "46fb53ffaa78d1edbf5d86244cb3f60d470f5e130c2b5a081ffac1aca1355e3a"
+    },
+    {
+      "path": "fsgr/fsgr/research/free_space.py",
+      "bytes": 2767,
+      "sha256": "97bff9ca377e52cfc53d57a0ba9efe0ca860130eb2939c69342ccdbee6a4cea1"
+    },
+    {
+      "path": "fsgr/fsgr/research/gaussian_dropout.py",
+      "bytes": 1473,
+      "sha256": "c870aef0a49a60e585db62c6609c350b7aad0018dd7843a59b61376167a7d0bb"
+    },
+    {
+      "path": "fsgr/fsgr/research/geometry_initialization.py",
+      "bytes": 2091,
+      "sha256": "bfe56f9b6e3a36d81f10fb0be6111f83ac9eb2cdf09f7dc41784cf3f9efd4dab"
+    },
+    {
+      "path": "fsgr/fsgr/research/global_attention.py",
+      "bytes": 12469,
+      "sha256": "f87d93c052f721f97c5c76443779364ed454bb2a247f873448d12259c491fb97"
+    },
+    {
+      "path": "fsgr/fsgr/research/guide_maps.py",
+      "bytes": 2383,
+      "sha256": "e4ae52930edb9fb141d3ffa791491609a648841d3353cdf1e23b19e1e91a21a9"
+    },
+    {
+      "path": "fsgr/fsgr/research/joint_refinement.py",
+      "bytes": 10405,
+      "sha256": "7249709330eecdaedfb4264495b3746cafca322629f7d68c3db747246bd06b4b"
+    },
+    {
+      "path": "fsgr/fsgr/research/paired_state.py",
+      "bytes": 4003,
+      "sha256": "e733bb8f134d1078953b3ef4a95577b8ac6e7857370f6d7ce714440e9b6ae6c0"
+    },
+    {
+      "path": "fsgr/fsgr/research/pilot.py",
+      "bytes": 16045,
+      "sha256": "674e714434fa417c4092c39c563fa47c6d58e3596f93bb6ffb2c0fae7c895cfd"
+    },
+    {
+      "path": "fsgr/fsgr/research/quota_allocation.py",
+      "bytes": 4582,
+      "sha256": "e6689cf35d86132d49b86c7681d2804903cd41e84e87866f9a277f5159cac03e"
+    },
+    {
+      "path": "fsgr/fsgr/research/render_consistency.py",
+      "bytes": 758,
+      "sha256": "29d12591a6516465cf1ef79a903431eff6aeb0dd42056e52d6c7b9348ebc7a28"
+    },
+    {
+      "path": "fsgr/fsgr/research/rendering.py",
+      "bytes": 2724,
+      "sha256": "316c3158c13949bb0adf00910fb3aeceda941c936d55f97f8bc9022c7835dd00"
+    },
+    {
+      "path": "fsgr/fsgr/research/shift_controls.py",
+      "bytes": 1462,
+      "sha256": "a82517c780c58a51ec490913203b0b1128aebf1273f61e28c0d6167c199da512"
+    },
+    {
+      "path": "fsgr/fsgr/research/shift_diagnostics.py",
+      "bytes": 1141,
+      "sha256": "bfaab7c5396954f623afc9838659354b7953bc822e64a032e65d8163d18760e6"
+    },
+    {
+      "path": "fsgr/fsgr/research/spatial.py",
+      "bytes": 6751,
+      "sha256": "48acd755ac288dee32f46b3e6124da987293f4e06e91eda7abe180b8297a4c5c"
+    },
+    {
+      "path": "fsgr/fsgr/research/topology_replay.py",
+      "bytes": 9015,
+      "sha256": "2d8f8f3fad910c237920e7451efe7d0ee2670edd2ebc9cb81f16b64c2f074a65"
+    },
+    {
+      "path": "fsgr/fsgr/residual_guidance.py",
+      "bytes": 5875,
+      "sha256": "cdffcca472bd629caee6ef665b0f4309fbcc70a2164be3258f6f4ffc9ca6c1f8"
+    },
+    {
+      "path": "fsgr/fsgr/standalone/__init__.py",
+      "bytes": 262,
+      "sha256": "985a5fed7f59667c6450b686a153209c4e17ce760aae427f30c9c3bc972cce4c"
+    },
+    {
+      "path": "fsgr/fsgr/standalone/data.py",
+      "bytes": 4727,
+      "sha256": "ba04bace2b71d29a74350b726a7fcf20c1ff2f8ec1ea5010824ee67b6d2eb9ed"
+    },
+    {
+      "path": "fsgr/fsgr/standalone/render_standalone.py",
+      "bytes": 2286,
+      "sha256": "73af3afb0c207df803f090a6f5afec5a83fbd436e90800947ec8aeb919b70e69"
+    },
+    {
+      "path": "fsgr/fsgr/standalone/train_standalone.py",
+      "bytes": 8118,
+      "sha256": "cf61a697ddf5f5ee61035756a66142c2371e5acd9ebce7a49c6c539f380b2789"
+    },
+    {
+      "path": "fsgr/fsgr/vggt_backbone.py",
+      "bytes": 5092,
+      "sha256": "07dacb545ce0ee916762c1aad3c3a10ecd7c3f60a5e32e22336e48bae1ec3306"
+    },
+    {
+      "path": "fsgr/pyproject.toml",
+      "bytes": 1057,
+      "sha256": "4f91125bc1036e8dbf908656871fe98837d9158fe748066584f016c382d62675"
+    },
+    {
+      "path": "fsgr/scripts/advance_bounded_study.py",
+      "bytes": 5026,
+      "sha256": "b37d04c59c7cdf93fdf8429c50ca090994e74aac2690fc947387d584618209c9"
+    },
+    {
+      "path": "fsgr/scripts/advance_evidence_revision.py",
+      "bytes": 9777,
+      "sha256": "67d5c16e793f390558c938f24361a535d87b26f9d42d0fd076d8c514f8f17bd7"
+    },
+    {
+      "path": "fsgr/scripts/analyze_reliable_allocation.py",
+      "bytes": 13503,
+      "sha256": "b3c8238986fbf33967dd6f3a516be59836299e4da3e187ef41d586de7d5d8842"
+    },
+    {
+      "path": "fsgr/scripts/analyze_shift_maps.py",
+      "bytes": 6999,
+      "sha256": "301bbf525f93c60b4ce575c5c59778b20811ff8f1189359420c7eb4db0b3949a"
+    },
+    {
+      "path": "fsgr/scripts/attention_followup.py",
+      "bytes": 20681,
+      "sha256": "07a33a39bd6182a30cf3c473e0c31176ada064f77e49eef410e4c48c108b2474"
+    },
+    {
+      "path": "fsgr/scripts/audit_joint_refinement_results.py",
+      "bytes": 23758,
+      "sha256": "927161d6e54e34c6c9df2f8e500ba8dc9ec537b5eddbd70ce8e6bbc8e9b279f0"
+    },
+    {
+      "path": "fsgr/scripts/audit_topology_replay.py",
+      "bytes": 4980,
+      "sha256": "d1131be1e6cbe0e89713eadf1f41e3ff6a8a1ceecebe5e4b89e501e871982672"
+    },
+    {
+      "path": "fsgr/scripts/build_allocation_terminal_report.py",
+      "bytes": 27999,
+      "sha256": "ff419294015051983e72ee854510ebb2987f58126237e6bad8a79074c0725fda"
+    },
+    {
+      "path": "fsgr/scripts/build_attention_progress_review.py",
+      "bytes": 10935,
+      "sha256": "cd0659b471ba72ebb238b09a494b07c2c4f023fd2c5ab5bd940ab042cfcf5447"
+    },
+    {
+      "path": "fsgr/scripts/build_reference_roi_review.py",
+      "bytes": 8191,
+      "sha256": "2b25e2d6afa8bc93f5822942c2cdf6acb46e9b14470f66637c643c0940a3815d"
+    },
+    {
+      "path": "fsgr/scripts/build_shift_mechanism_review.py",
+      "bytes": 23816,
+      "sha256": "dde9c9f850bfc8079a4f43736bafba7858924c1cc581ed7dfdc861f337b14698"
+    },
+    {
+      "path": "fsgr/scripts/collect_bounded_pilot.py",
+      "bytes": 6946,
+      "sha256": "fdeb2581ab74b619ba498a94b94d18e1e9228cab86e34a05f24a2d1cfefde447"
+    },
+    {
+      "path": "fsgr/scripts/collect_camera_clearance.py",
+      "bytes": 5304,
+      "sha256": "80f2a78a064e3f2e04a2570cbad05f5df91cf71b372dd6c4794ac2527fa579b6"
+    },
+    {
+      "path": "fsgr/scripts/collect_depth_confirmation.py",
+      "bytes": 5933,
+      "sha256": "61608f10024083bf10bf02a5ba99c1bfc676fc4cec77bc7fc3e395f3d9abf4a7"
+    },
+    {
+      "path": "fsgr/scripts/collect_depth_control.py",
+      "bytes": 3706,
+      "sha256": "554b84096b8db98da4ef022fe84fbb607d75d98cf86a46563262e517148385de"
+    },
+    {
+      "path": "fsgr/scripts/collect_depth_routing_confirmation.py",
+      "bytes": 5796,
+      "sha256": "87337fc312d2cf8a4991a19976c8c202517b19c5cfb33815e50653d8ec8583b0"
+    },
+    {
+      "path": "fsgr/scripts/collect_evidence_revision.py",
+      "bytes": 11067,
+      "sha256": "0fbc12c3643e20fba08152a87a4a33ec2ff7046beb8735967d13b55dab37e8b5"
+    },
+    {
+      "path": "fsgr/scripts/collect_free_space_control.py",
+      "bytes": 3521,
+      "sha256": "5e5cd83660067fae0d628360d48ed317dc9383b67880c871af9d983b09df6efe"
+    },
+    {
+      "path": "fsgr/scripts/collect_geometry_initialization.py",
+      "bytes": 3363,
+      "sha256": "e50b9cf0050c4938eed4ed9faca9f4dbfdcac975b4f6214f4ebeb7359d6d14f3"
+    },
+    {
+      "path": "fsgr/scripts/collect_paired_free_space.py",
+      "bytes": 7587,
+      "sha256": "39e45435e83ecfcc6b4e23234715e070d11152bc1c749fafeee04f77c78b2451"
+    },
+    {
+      "path": "fsgr/scripts/collect_rank_confirmation.py",
+      "bytes": 4706,
+      "sha256": "798b51291c3373d19a814b345645d3d7ec3d5d26413c749dbd66fab0ee9f1f67"
+    },
+    {
+      "path": "fsgr/scripts/collect_validation_budget_pilot.py",
+      "bytes": 6363,
+      "sha256": "1365d13a35d7aec976e9e86a3409609dbc9ad9dd24bcf60453a5fc7ed5b31067"
+    },
+    {
+      "path": "fsgr/scripts/collect_wriva_saliency.py",
+      "bytes": 5854,
+      "sha256": "8a1697c301c04414444a34bd11cf916d5a5da2257baba23ba5a6ef6a64b3b48b"
+    },
+    {
+      "path": "fsgr/scripts/compare_baseline_traces.py",
+      "bytes": 2557,
+      "sha256": "ada8f2fb0f9edbfec32783ba6a8847130550055eec9ffd9f1aa4908d066d4502"
+    },
+    {
+      "path": "fsgr/scripts/complete_component_interactions.py",
+      "bytes": 9872,
+      "sha256": "74d058d371f99742dd7b24fadf9e83efb9d4e577aca31be435e7334c1e1b2471"
+    },
+    {
+      "path": "fsgr/scripts/complete_feature_budget_study.py",
+      "bytes": 11319,
+      "sha256": "f7d4cf2fa52729342778a6d10f0c3f4634eac15879891354121223b72021b51c"
+    },
+    {
+      "path": "fsgr/scripts/consistency_attention_study.py",
+      "bytes": 9468,
+      "sha256": "0ff5683eeab44157b06856e6bde77f58e1ecce97e596101ad546e1401f34caf3"
+    },
+    {
+      "path": "fsgr/scripts/derive_evidence_guides.py",
+      "bytes": 3372,
+      "sha256": "bbfde657eee1f12d5ce8756f9f6068e7a60b377273971cb72f8171a1eaa1c3aa"
+    },
+    {
+      "path": "fsgr/scripts/dropout_attention_study.py",
+      "bytes": 7660,
+      "sha256": "11653ccf0e10251d60468f514b7c82b0177dbac6fba2dfc7898510e8cb94438a"
+    },
+    {
+      "path": "fsgr/scripts/dropout_attribution_study.py",
+      "bytes": 2658,
+      "sha256": "5227d041442c3a8f9ae376126e3e580a234b7ee35d8294e9a3a6368de5cbf4a5"
+    },
+    {
+      "path": "fsgr/scripts/dropout_transport_study.py",
+      "bytes": 2711,
+      "sha256": "872d15037d548408e5cd76b23a08ec9ea777f2c5809d0a2608370907f92a993b"
+    },
+    {
+      "path": "fsgr/scripts/evaluate_vggt_validation_reference.py",
+      "bytes": 7248,
+      "sha256": "5af5d6dabf16b1e35031661d11ab2c66e10d797f3d89288cde300c98e26b892e"
+    },
+    {
+      "path": "fsgr/scripts/evidence_revision_pilot.py",
+      "bytes": 13706,
+      "sha256": "5d5837f74d0fbe7e88452e0e9f645b21f08efe1511dfe2635c32e07d36f792f2"
+    },
+    {
+      "path": "fsgr/scripts/joint_refinement_pilot.py",
+      "bytes": 20720,
+      "sha256": "ed61065586e4ffc3eedc8f5b20af37534cdb59178d33030e2313bb13651ef92e"
+    },
+    {
+      "path": "fsgr/scripts/make_evidence_panels.py",
+      "bytes": 5005,
+      "sha256": "7ef54e2dab0e4c38eca20e083015ce51f6512e041e70601a98a96b59f6adb89a"
+    },
+    {
+      "path": "fsgr/scripts/paired_growth_attribution.py",
+      "bytes": 12900,
+      "sha256": "19196286ed7b1af618a370b10822a4d5896ca1ca7d8bcd4ff236a6955d0f3419"
+    },
+    {
+      "path": "fsgr/scripts/paired_shift_study.py",
+      "bytes": 23873,
+      "sha256": "230299cb15d5a562a62c3db74df5f022d57145364d9b7a0944cb70e30acd13c3"
+    },
+    {
+      "path": "fsgr/scripts/paper2_baseline_controls.py",
+      "bytes": 18130,
+      "sha256": "e2dd99833aa4dbb3adeb0bea5bfc74cc05c9fe12aac1f1d359ccfca4a7a1092a"
+    },
+    {
+      "path": "fsgr/scripts/prepare_depth_prior.py",
+      "bytes": 6845,
+      "sha256": "67f0b659fa117540b30054c301446de7e51518080226bafeb1f1e982f7b095b8"
+    },
+    {
+      "path": "fsgr/scripts/prepare_evidence_guides.py",
+      "bytes": 2171,
+      "sha256": "c5a13cc22166e93e8ef98e9f0dffa9d77336cc9a23d516d354b37eac33f20c33"
+    },
+    {
+      "path": "fsgr/scripts/prepare_global_attention_cache.py",
+      "bytes": 17359,
+      "sha256": "fdf487aee6d7ca0f4155f4520bb352e2d69a986517d58814b9d234aec5e9a24b"
+    },
+    {
+      "path": "fsgr/scripts/prepare_recreation_budget_pilot.py",
+      "bytes": 9868,
+      "sha256": "7d11364f0cff681e12d3fc2d544f8933553d518d916a7860b3d4d0da900c6165"
+    },
+    {
+      "path": "fsgr/scripts/prepare_validation_budget_pilot.py",
+      "bytes": 15538,
+      "sha256": "590df57e6a28734c61d325ae3088caaa1676afef89ee27dbbc0c3d2ede695fd2"
+    },
+    {
+      "path": "fsgr/scripts/probe_camera_alignment.py",
+      "bytes": 10853,
+      "sha256": "2e42ddef74068014bbe632740415db614f374473dc72c4cf7e9bec1826df1c13"
+    },
+    {
+      "path": "fsgr/scripts/probe_guide_equivariance.py",
+      "bytes": 5400,
+      "sha256": "d014abe574da229f881c9df7a4308674fa119368f9d4cae173c54783a5e1f969"
+    },
+    {
+      "path": "fsgr/scripts/probe_locked_camera_clearance.py",
+      "bytes": 7115,
+      "sha256": "7660ea2973896b4df36f71579b58eee605d364f036361fec2c6432ad3a740238"
+    },
+    {
+      "path": "fsgr/scripts/probe_render_geometry.py",
+      "bytes": 4650,
+      "sha256": "89d8afd5bce127dee239c380637276b23eda722eb8274238ca2f7b129587e51f"
+    },
+    {
+      "path": "fsgr/scripts/probe_vggt_depth.py",
+      "bytes": 7469,
+      "sha256": "c8967dd757c2561dae6705aeff4fba3903c442f12fb0093081c7d940693a468a"
+    },
+    {
+      "path": "fsgr/scripts/quota_attention_study.py",
+      "bytes": 6308,
+      "sha256": "1839a79191337b5616bda1c582d9da1fcc5a076c6dbb392bf81012e19877f47e"
+    },
+    {
+      "path": "fsgr/scripts/render_evidence_sweeps.py",
+      "bytes": 9767,
+      "sha256": "37acb829af37e6e686cae888c4e04890949baaf8e3f2e583e21d007e4b1d9990"
+    },
+    {
+      "path": "fsgr/scripts/replay_shift_models.py",
+      "bytes": 9072,
+      "sha256": "8dfbfc481c85d0e5c9e2a5452a797e86883597058c1bf12abf638e23cb7a7966"
+    },
+    {
+      "path": "fsgr/scripts/resolve_fsgr_paths.sh",
+      "bytes": 1233,
+      "sha256": "91522914190c946350fc57e404c3d94aa4c79193c22939f5847cac16208c3e9c"
+    },
+    {
+      "path": "fsgr/scripts/run_canonical_components.py",
+      "bytes": 22323,
+      "sha256": "0898d9047e8721e69898a61f990dd85b3e34ea3b9fd71450c7bb3c3ab3d7f4c4"
+    },
+    {
+      "path": "fsgr/scripts/run_depth_control.py",
+      "bytes": 7836,
+      "sha256": "0f1c2d0b1788448d5a87afe320681f1175f91578167024667d90ad2afcd37f88"
+    },
+    {
+      "path": "fsgr/scripts/run_free_space_control.py",
+      "bytes": 6943,
+      "sha256": "6b4063b0a813652d747fec86108790b480f54bafc5aec02a2d6a7b7de610bc17"
+    },
+    {
+      "path": "fsgr/scripts/run_fsgr_corrected_job.py",
+      "bytes": 8776,
+      "sha256": "a3a576061dae2c7564fb4f92145eb1570b1c4bce917c2a5ed6726a41da8d742c"
+    },
+    {
+      "path": "fsgr/scripts/run_geometry_initialization.py",
+      "bytes": 5054,
+      "sha256": "d39ac72824b584eb8db370d4374c891b87b9c6e61f9530bd2164f7640fd50d91"
+    },
+    {
+      "path": "fsgr/scripts/run_global_attention_ablation.py",
+      "bytes": 13336,
+      "sha256": "8071b2f218f1a0490b3f9344228939b4fe6438b1e1b40043de6a8524e13ce6a4"
+    },
+    {
+      "path": "fsgr/scripts/run_native_repeat_control.py",
+      "bytes": 2160,
+      "sha256": "71d44b826b23bf5a3142f298c7998165e43d98805c07cc5f7734f1ca51cd48b2"
+    },
+    {
+      "path": "fsgr/scripts/run_paired_free_space.py",
+      "bytes": 10904,
+      "sha256": "f1c40f002013f123942993e143eafa6693e346e67a2a49b40fc2b76fae190134"
+    },
+    {
+      "path": "fsgr/scripts/sbatch_bounded_pilot.slurm",
+      "bytes": 1005,
+      "sha256": "f86a7ac4fb99ca5a34c90c4acf9400a9fefeb8237969f7805b194699bf47c440"
+    },
+    {
+      "path": "fsgr/scripts/sbatch_fsgr_corrected.slurm",
+      "bytes": 1641,
+      "sha256": "5ca3d6bc540346d763fd52dbc6b29ca06ace61d427f78fc63279fbd43eb8b15b"
+    },
+    {
+      "path": "fsgr/scripts/sbatch_fsgr_locked_v2.slurm",
+      "bytes": 4332,
+      "sha256": "07e5f615b767f2498684288b0e5f398bddd6d950c0f0b5f72198a64c4a9d5c92"
+    },
+    {
+      "path": "fsgr/scripts/sbatch_fsgr_metrics.slurm",
+      "bytes": 3267,
+      "sha256": "5ea5e3ea3e80575ace501488eacde082bbb981559fa02fa9a494f302ce4dfe17"
+    },
+    {
+      "path": "fsgr/scripts/sbatch_fsgr_precompute.slurm",
+      "bytes": 2687,
+      "sha256": "7159a3a015459e92717de225f5501fb9961e1dade449c2034b3d77f2741d37aa"
+    },
+    {
+      "path": "fsgr/scripts/score_shift_counterfactuals.py",
+      "bytes": 5721,
+      "sha256": "d6ec8a0eb3613d4932568bbcfbe1aa960973d42bf18bdc2bc553ace415c03e5c"
+    },
+    {
+      "path": "fsgr/scripts/score_structural_crops.py",
+      "bytes": 7538,
+      "sha256": "61d22c4c161033dadf652d5635cf09d6a903c0402b16923e3da0bfccd42be776"
+    },
+    {
+      "path": "fsgr/scripts/submit_bounded_pilot.py",
+      "bytes": 6154,
+      "sha256": "ebc4e9006772785c8178d907e54595be5adf07b4b502fbd85eef8686f1dccd15"
+    },
+    {
+      "path": "fsgr/scripts/submit_canonical_components.py",
+      "bytes": 18306,
+      "sha256": "f627e3a7b9d96fff2b4e8fa97509cc4f29d9494f3e5784b47c2154497b6e03b0"
+    },
+    {
+      "path": "fsgr/scripts/submit_depth_controls.py",
+      "bytes": 12890,
+      "sha256": "a11628c2c7252fe8ffdf75b2713e8346bc5a17bb47b5c90d860e78c4f69378b1"
+    },
+    {
+      "path": "fsgr/scripts/submit_evidence_revision.py",
+      "bytes": 14076,
+      "sha256": "d1958fe21c06e174588670f20b242d3d7bfbcad71a75fa822a5699768f9f4fb8"
+    },
+    {
+      "path": "fsgr/scripts/submit_fsgr_corrected.py",
+      "bytes": 8503,
+      "sha256": "a0db423ed8f24943e25b40e0ea6eadaacf7f64fd443be831700ba52a224c4db6"
+    },
+    {
+      "path": "fsgr/scripts/submit_fsgr_paper2.sh",
+      "bytes": 6742,
+      "sha256": "7c74b6a8e7cfe19a0b813a2a83f85a129f38a3f0afc2e00ab4d91ee4001129da"
+    },
+    {
+      "path": "fsgr/scripts/submit_fsgr_pipeline.sh",
+      "bytes": 1328,
+      "sha256": "e348843fd26aeb0f091aa1b4879033a724d18e7ce76be0db8bb28c66a5833ec2"
+    },
+    {
+      "path": "fsgr/scripts/submit_global_attention_ablation.py",
+      "bytes": 26273,
+      "sha256": "dad68407581d37638143946ea086f100a9f49e15b0c77358d33d0a77217729bb"
+    },
+    {
+      "path": "fsgr/scripts/submit_rank_replication.py",
+      "bytes": 8200,
+      "sha256": "d5eed657b44bb83b9ded307e48c189365ae508529a45997ab15cff0ea12f0a0b"
+    },
+    {
+      "path": "fsgr/scripts/test_validation_budget_pilot.py",
+      "bytes": 7024,
+      "sha256": "a66b8d16d3c4a30249731ad6b164666e41a6b3f65966a3615f77334c75d30d59"
+    },
+    {
+      "path": "fsgr/scripts/topology_replay_pilot.py",
+      "bytes": 13609,
+      "sha256": "e4bd4312e74a55d3b5ea41f222d4ab8e63fb48e042f5a219ce1a08f07e76d9a5"
+    },
+    {
+      "path": "fsgr/scripts/validate_depth_control.py",
+      "bytes": 3098,
+      "sha256": "8e865fa45d527bc805411addc1003f3086fa79d66b95c730625dd8e5320662a2"
+    },
+    {
+      "path": "fsgr/scripts/verify_depth_canaries.py",
+      "bytes": 1420,
+      "sha256": "c7111a2d9fbfc6e69f5832cef0a236584245f986d1b428881ab636584375ff59"
+    },
+    {
+      "path": "fsgr/tests/conftest.py",
+      "bytes": 4667,
+      "sha256": "2848824c531f2da533e8902c9dae199f618a038d6e8d4677f0a287b9afc43ee2"
+    },
+    {
+      "path": "fsgr/tests/research/test_appearance.py",
+      "bytes": 1862,
+      "sha256": "392acb594fa82df53d7167aee46f9f54e6970fc31c205518cb511946612b1988"
+    },
+    {
+      "path": "fsgr/tests/research/test_attention_priority.py",
+      "bytes": 5666,
+      "sha256": "5c7ba40f4ffc4cc13845c507d82d92dabe41b25e17edb3167951ced434064028"
+    },
+    {
+      "path": "fsgr/tests/research/test_camera_clearance.py",
+      "bytes": 808,
+      "sha256": "f13860bf66345e46c3c64707904d9bb44ee190d8d4fee5a4d78a5ebeead8b0fa"
+    },
+    {
+      "path": "fsgr/tests/research/test_controls.py",
+      "bytes": 7377,
+      "sha256": "f2bb16d76dea05c1c646011178d84ab32dca85145fe462c56a2b89f0ea20fbce"
+    },
+    {
+      "path": "fsgr/tests/research/test_depth_geometry.py",
+      "bytes": 1431,
+      "sha256": "688b49e1c0ab224127ed2dab79a4db3ed19f103b76ed8ee7987d9f61c1d787bb"
+    },
+    {
+      "path": "fsgr/tests/research/test_depth_rendering.py",
+      "bytes": 1386,
+      "sha256": "f4b67856187636311b291a5f06eaa409defcc460b3da06110ee1044aabc5c523"
+    },
+    {
+      "path": "fsgr/tests/research/test_dropout_screen.py",
+      "bytes": 1333,
+      "sha256": "ff23d11960154f1122d011411db8de4df0a35e95e2bcd03947f92541eba5acef"
+    },
+    {
+      "path": "fsgr/tests/research/test_footprint.py",
+      "bytes": 6314,
+      "sha256": "ab4532724f37b83414ea0c17aee3c541edd2f7b53de04e2ae474dac94c27caae"
+    },
+    {
+      "path": "fsgr/tests/research/test_free_space.py",
+      "bytes": 2749,
+      "sha256": "41b91535341fd9586e81d0c5251c6e7a6f2a174723fd59e11399edb5fb6e26b7"
+    },
+    {
+      "path": "fsgr/tests/research/test_gaussian_dropout.py",
+      "bytes": 2084,
+      "sha256": "bc9af3ce15242429c97716c7b7aa9ed2c5cef5a971646dda9311ecfc8db47f2e"
+    },
+    {
+      "path": "fsgr/tests/research/test_geometry_initialization.py",
+      "bytes": 1548,
+      "sha256": "db942bb2d313161f2adec95fa1520c29b4b5e343170c7b79f2a1ec460b6814e6"
+    },
+    {
+      "path": "fsgr/tests/research/test_global_attention.py",
+      "bytes": 11097,
+      "sha256": "9d789b875b50090b47b11111429e74ee43f1f1892e594245ef7f5cc53af38642"
+    },
+    {
+      "path": "fsgr/tests/research/test_guide_maps.py",
+      "bytes": 1815,
+      "sha256": "6c316d9c366a3fdfc7c67b64477d06e42968c9a3eab4b7432d0b23060720d24a"
+    },
+    {
+      "path": "fsgr/tests/research/test_guide_targets.py",
+      "bytes": 969,
+      "sha256": "4cd9f92800f075f51447b064b1cb7e70c66390bac87b47b5fa845384b750e84e"
+    },
+    {
+      "path": "fsgr/tests/research/test_joint_refinement.py",
+      "bytes": 5617,
+      "sha256": "090978d53bdfc267f6fd8c47268364914e4a86d1794b78e08752756b4eec9607"
+    },
+    {
+      "path": "fsgr/tests/research/test_paired_state.py",
+      "bytes": 2308,
+      "sha256": "65d99bf3202190d5c8458182fc7830e1cea70b559e1dd69e3bf0cfecd044be7c"
+    },
+    {
+      "path": "fsgr/tests/research/test_quota_allocation.py",
+      "bytes": 3045,
+      "sha256": "cdcadf08bd29368cb4eda66a3147930af364820b2f3a1d08831facedc32747a4"
+    },
+    {
+      "path": "fsgr/tests/research/test_render_consistency.py",
+      "bytes": 1469,
+      "sha256": "c3f355c18315eaee6cfad1953cc2531febab51ff4886dcc218e17f2863b8d6c1"
+    },
+    {
+      "path": "fsgr/tests/research/test_rendering.py",
+      "bytes": 1736,
+      "sha256": "320c98cb93b44bba05128b092573cd9021bed2f338ad677823623e04e376128f"
+    },
+    {
+      "path": "fsgr/tests/research/test_reused_submission.py",
+      "bytes": 1598,
+      "sha256": "279e911eb69c0c47f5c22747e6096c91ceee2fb650b51d71f46685249391601a"
+    },
+    {
+      "path": "fsgr/tests/research/test_shift_controls.py",
+      "bytes": 1699,
+      "sha256": "e470a8c078460ded40531bf948e2e72a823b90f60502d69bc3c04d286ddd435a"
+    },
+    {
+      "path": "fsgr/tests/research/test_shift_diagnostics.py",
+      "bytes": 1346,
+      "sha256": "b03734088f4c5ee954004f8347e42612acbd4eafd002458d92b82c4bbfefd5ff"
+    },
+    {
+      "path": "fsgr/tests/research/test_spatial.py",
+      "bytes": 2541,
+      "sha256": "04b8e8d52b10bb576e7c0887098f7e391cccbb34a1fe16a24238bb316a6431e0"
+    },
+    {
+      "path": "fsgr/tests/research/test_study_gate.py",
+      "bytes": 5766,
+      "sha256": "4b0551b0fa0b9155266cfbbbbff312881af769de11c291507b5b896d2cc96db2"
+    },
+    {
+      "path": "fsgr/tests/research/test_topology_replay.py",
+      "bytes": 3117,
+      "sha256": "593d34e52a68a043e771d7c4354fad56d0b81564409af981da4bc892c345349f"
+    },
+    {
+      "path": "fsgr/tests/test_attention_followup.py",
+      "bytes": 2250,
+      "sha256": "bc1dba395f2f969bdc5e78e385db11c199ccb1622542007ab30bff7d76c5e2f6"
+    },
+    {
+      "path": "fsgr/tests/test_canonical_components.py",
+      "bytes": 7154,
+      "sha256": "279e5a54e970aeb42271b4816da847b0b4150395048a848862d85ac2d22433a1"
+    },
+    {
+      "path": "fsgr/tests/test_corrected_submission.py",
+      "bytes": 3112,
+      "sha256": "4321598a2df18909d7084a0ccd8a8d9b984f30cf93991339a505a91440e219e8"
+    },
+    {
+      "path": "fsgr/tests/test_depth_confirmation.py",
+      "bytes": 1965,
+      "sha256": "4e20ebf83316a03bc05758355207b046b6e922e5399a94542c439e5f68badfe3"
+    },
+    {
+      "path": "fsgr/tests/test_depth_guidance.py",
+      "bytes": 2336,
+      "sha256": "9b2d911f851bbae146b769c2dcefc750fbe90af8c02a1741ca316c7e344ab04a"
+    },
+    {
+      "path": "fsgr/tests/test_evidence_screen.py",
+      "bytes": 6120,
+      "sha256": "acd53ececee8c9730effe9f3c58f4f510f5acb819f34a205c7ea9605d1e591aa"
+    },
+    {
+      "path": "fsgr/tests/test_feature_cache.py",
+      "bytes": 3482,
+      "sha256": "2b8fe0899752961168e54f8d948c5edf429a5d029ea2d669271b7587ad1a4678"
+    },
+    {
+      "path": "fsgr/tests/test_feature_extraction.py",
+      "bytes": 2920,
+      "sha256": "af36e3c566212efe9d151d69fc8d47499d9f6f7e928b102212152b2bf863bb9b"
+    },
+    {
+      "path": "fsgr/tests/test_feature_steered_strategy.py",
+      "bytes": 4287,
+      "sha256": "1bb892b7678a1847961d39a271ce7284a9d51eed5233fed418e754392c1134ef"
+    },
+    {
+      "path": "fsgr/tests/test_global_attention_ablation.py",
+      "bytes": 14943,
+      "sha256": "3bf90c0f0e9d990c5a2d8e77d149313a25324a6f0cc8ca8c2663216e81dfb32f"
+    },
+    {
+      "path": "fsgr/tests/test_losses.py",
+      "bytes": 3343,
+      "sha256": "ccb64f45ba0a2ba6ec334e962107f6a610ae90795ac35d9d28504ce984a747f5"
+    },
+    {
+      "path": "fsgr/tests/test_method_registration.py",
+      "bytes": 1127,
+      "sha256": "82975db684911322da5d92ccfdad8c3690999662e5a1546f70f9aa551b44b50a"
+    },
+    {
+      "path": "fsgr/tests/test_model_loss_dict.py",
+      "bytes": 2262,
+      "sha256": "7c8e45863852ecf1f6b05b9c55b4d337dec00e8cadb85064b23c216149d47c3f"
+    },
+    {
+      "path": "fsgr/tests/test_model_perceptual_path.py",
+      "bytes": 7389,
+      "sha256": "f4bb002bc6aa5d81a9227da2f6242b31ce6c604a1af64a380c8d4677c03f0e8b"
+    },
+    {
+      "path": "fsgr/tests/test_paired_collection.py",
+      "bytes": 2654,
+      "sha256": "956c0f2daac23119d070b65e3da5f97887a72f1f87bd26c8f0f835239b8bf179"
+    },
+    {
+      "path": "fsgr/tests/test_perceptual_objectives.py",
+      "bytes": 1224,
+      "sha256": "c745fd9c1352765217b25ab376f090405ea8513c3d8b93c289a6570dbe68c892"
+    },
+    {
+      "path": "fsgr/tests/test_precompute_cli.py",
+      "bytes": 4466,
+      "sha256": "0744ddf2b65c435f190facbbae0004230af4a85171c66fb269af34cba213f959"
+    },
+    {
+      "path": "fsgr/tests/test_rank_replication.py",
+      "bytes": 1049,
+      "sha256": "5de30febd1588439241db7365596f81d5e9581037f5876102a176f70392f8a69"
+    },
+    {
+      "path": "fsgr/tests/test_residual_guidance.py",
+      "bytes": 10700,
+      "sha256": "daffe6106b932195aa363c6e39a3b25f4c61ec3f254fe62084d364129e054f94"
+    },
+    {
+      "path": "fsgr/tests/test_standalone_smoke.py",
+      "bytes": 4011,
+      "sha256": "c6f039506c06d332803bfd8cc42946efead82a77e02971a47e06339599979682"
+    },
+    {
+      "path": "fsgr/tests/test_vggt_backbone.py",
+      "bytes": 3226,
+      "sha256": "a76384fb0587d4c9c75704ef121adcc05f4d4ecbdfbccdf8e5fd94ba91e79109"
+    },
+    {
+      "path": "fsgr/tests/test_wriva_screen.py",
+      "bytes": 1010,
+      "sha256": "6903d3350e4b777c3167c080bc4fdcb6dd7bbd86f78248f94ef91d3796525a13"
+    }
+  ],
+  "issues": [],
+  "head": "7b23eefc710032a5151ad9688b456d2aeb85d20b",
+  "git_status": [
+    " M fsgr/README.md",
+    " M fsgr/configs/default.yaml",
+    " M fsgr/fsgr/config.py",
+    " M fsgr/fsgr/feature_cache.py",
+    " M fsgr/fsgr/feature_extraction.py",
+    " M fsgr/fsgr/feature_steered_strategy.py",
+    " M fsgr/fsgr/losses.py",
+    " M fsgr/fsgr/model.py",
+    " M fsgr/fsgr/precompute_features.py",
+    " M fsgr/fsgr/vggt_backbone.py",
+    " M fsgr/tests/test_feature_cache.py",
+    " M fsgr/tests/test_feature_steered_strategy.py",
+    " M fsgr/tests/test_losses.py",
+    " M fsgr/tests/test_precompute_cli.py",
+    "?? fsgr/FSGR_architecture.png",
+    "?? fsgr/configs/depth_control.yaml",
+    "?? fsgr/configs/residual_candidate.yaml",
+    "?? fsgr/configs/wd_r_comparator.yaml",
+    "?? fsgr/configs/wd_r_residual_candidate.yaml",
+    "?? fsgr/docs/",
+    "?? fsgr/fsgr/depth_guidance.py",
+    "?? fsgr/fsgr/perceptual_objectives.py",
+    "?? fsgr/fsgr/research/",
+    "?? fsgr/fsgr/residual_guidance.py",
+    "?? fsgr/scripts/advance_bounded_study.py",
+    "?? fsgr/scripts/advance_evidence_revision.py",
+    "?? fsgr/scripts/analyze_reliable_allocation.py",
+    "?? fsgr/scripts/analyze_shift_maps.py",
+    "?? fsgr/scripts/attention_followup.py",
+    "?? fsgr/scripts/audit_joint_refinement_results.py",
+    "?? fsgr/scripts/audit_topology_replay.py",
+    "?? fsgr/scripts/build_allocation_terminal_report.py",
+    "?? fsgr/scripts/build_attention_progress_review.py",
+    "?? fsgr/scripts/build_reference_roi_review.py",
+    "?? fsgr/scripts/build_shift_mechanism_review.py",
+    "?? fsgr/scripts/collect_bounded_pilot.py",
+    "?? fsgr/scripts/collect_camera_clearance.py",
+    "?? fsgr/scripts/collect_depth_confirmation.py",
+    "?? fsgr/scripts/collect_depth_control.py",
+    "?? fsgr/scripts/collect_depth_routing_confirmation.py",
+    "?? fsgr/scripts/collect_evidence_revision.py",
+    "?? fsgr/scripts/collect_free_space_control.py",
+    "?? fsgr/scripts/collect_geometry_initialization.py",
+    "?? fsgr/scripts/collect_paired_free_space.py",
+    "?? fsgr/scripts/collect_rank_confirmation.py",
+    "?? fsgr/scripts/collect_validation_budget_pilot.py",
+    "?? fsgr/scripts/collect_wriva_saliency.py",
+    "?? fsgr/scripts/compare_baseline_traces.py",
+    "?? fsgr/scripts/complete_component_interactions.py",
+    "?? fsgr/scripts/complete_feature_budget_study.py",
+    "?? fsgr/scripts/consistency_attention_study.py",
+    "?? fsgr/scripts/derive_evidence_guides.py",
+    "?? fsgr/scripts/dropout_attention_study.py",
+    "?? fsgr/scripts/dropout_attribution_study.py",
+    "?? fsgr/scripts/dropout_transport_study.py",
+    "?? fsgr/scripts/evaluate_vggt_validation_reference.py",
+    "?? fsgr/scripts/evidence_revision_pilot.py",
+    "?? fsgr/scripts/joint_refinement_pilot.py",
+    "?? fsgr/scripts/make_evidence_panels.py",
+    "?? fsgr/scripts/paired_growth_attribution.py",
+    "?? fsgr/scripts/paired_shift_study.py",
+    "?? fsgr/scripts/paper2_baseline_controls.py",
+    "?? fsgr/scripts/prepare_depth_prior.py",
+    "?? fsgr/scripts/prepare_evidence_guides.py",
+    "?? fsgr/scripts/prepare_global_attention_cache.py",
+    "?? fsgr/scripts/prepare_recreation_budget_pilot.py",
+    "?? fsgr/scripts/prepare_validation_budget_pilot.py",
+    "?? fsgr/scripts/probe_camera_alignment.py",
+    "?? fsgr/scripts/probe_guide_equivariance.py",
+    "?? fsgr/scripts/probe_locked_camera_clearance.py",
+    "?? fsgr/scripts/probe_render_geometry.py",
+    "?? fsgr/scripts/probe_vggt_depth.py",
+    "?? fsgr/scripts/quota_attention_study.py",
+    "?? fsgr/scripts/render_evidence_sweeps.py",
+    "?? fsgr/scripts/replay_shift_models.py",
+    "?? fsgr/scripts/run_canonical_components.py",
+    "?? fsgr/scripts/run_depth_control.py",
+    "?? fsgr/scripts/run_free_space_control.py",
+    "?? fsgr/scripts/run_fsgr_corrected_job.py",
+    "?? fsgr/scripts/run_geometry_initialization.py",
+    "?? fsgr/scripts/run_global_attention_ablation.py",
+    "?? fsgr/scripts/run_native_repeat_control.py",
+    "?? fsgr/scripts/run_paired_free_space.py",
+    "?? fsgr/scripts/sbatch_bounded_pilot.slurm",
+    "?? fsgr/scripts/sbatch_fsgr_corrected.slurm",
+    "?? fsgr/scripts/score_shift_counterfactuals.py",
+    "?? fsgr/scripts/score_structural_crops.py",
+    "?? fsgr/scripts/submit_bounded_pilot.py",
+    "?? fsgr/scripts/submit_canonical_components.py",
+    "?? fsgr/scripts/submit_depth_controls.py",
+    "?? fsgr/scripts/submit_evidence_revision.py",
+    "?? fsgr/scripts/submit_fsgr_corrected.py",
+    "?? fsgr/scripts/submit_global_attention_ablation.py",
+    "?? fsgr/scripts/submit_rank_replication.py",
+    "?? fsgr/scripts/test_validation_budget_pilot.py",
+    "?? fsgr/scripts/topology_replay_pilot.py",
+    "?? fsgr/scripts/validate_depth_control.py",
+    "?? fsgr/scripts/verify_depth_canaries.py",
+    "?? fsgr/tests/research/",
+    "?? fsgr/tests/test_attention_followup.py",
+    "?? fsgr/tests/test_canonical_components.py",
+    "?? fsgr/tests/test_corrected_submission.py",
+    "?? fsgr/tests/test_depth_confirmation.py",
+    "?? fsgr/tests/test_depth_guidance.py",
+    "?? fsgr/tests/test_evidence_screen.py",
+    "?? fsgr/tests/test_global_attention_ablation.py",
+    "?? fsgr/tests/test_model_perceptual_path.py",
+    "?? fsgr/tests/test_paired_collection.py",
+    "?? fsgr/tests/test_perceptual_objectives.py",
+    "?? fsgr/tests/test_rank_replication.py",
+    "?? fsgr/tests/test_residual_guidance.py",
+    "?? fsgr/tests/test_vggt_backbone.py",
+    "?? fsgr/tests/test_wriva_screen.py"
+  ],
+  "python": {
+    "executable": "/home/qzf7nj/.conda/envs/ns2/bin/python",
+    "version": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:45:40) [GCC 14.3.0]"
+  },
+  "packages": [
+    {
+      "name": "absl-py",
+      "version": "2.1.0"
+    },
+    {
+      "name": "absl-py",
+      "version": "2.4.0"
+    },
+    {
+      "name": "accelerate",
+      "version": "1.10.1"
+    },
+    {
+      "name": "accelerate",
+      "version": "1.11.0"
+    },
+    {
+      "name": "addict",
+      "version": "2.4.0"
+    },
+    {
+      "name": "addict",
+      "version": "2.4.0"
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.4.3"
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.6.1"
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.10.10"
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.13.1"
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.3.1"
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.7.0"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.7.0"
+    },
+    {
+      "name": "antlr4-python3-runtime",
+      "version": "4.9.3"
+    },
+    {
+      "name": "anyio",
+      "version": "4.11.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.13.0"
+    },
+    {
+      "name": "appdirs",
+      "version": "1.4.4"
+    },
+    {
+      "name": "appdirs",
+      "version": "1.4.4"
+    },
+    {
+      "name": "argon2-cffi",
+      "version": "25.1.0"
+    },
+    {
+      "name": "argon2-cffi",
+      "version": "25.1.0"
+    },
+    {
+      "name": "argon2-cffi-bindings",
+      "version": "25.1.0"
+    },
+    {
+      "name": "argon2-cffi-bindings",
+      "version": "25.1.0"
+    },
+    {
+      "name": "arrow",
+      "version": "1.3.0"
+    },
+    {
+      "name": "arrow",
+      "version": "1.4.0"
+    },
+    {
+      "name": "AstroClip",
+      "version": "0.1.dev190+ge6c23e0"
+    },
+    {
+      "name": "astropy-iers-data",
+      "version": "0.2024.11.4.0.33.34"
+    },
+    {
+      "name": "asttokens",
+      "version": "3.0.0"
+    },
+    {
+      "name": "asttokens",
+      "version": "3.0.1"
+    },
+    {
+      "name": "astunparse",
+      "version": "1.6.3"
+    },
+    {
+      "name": "async-lru",
+      "version": "2.0.5"
+    },
+    {
+      "name": "async-lru",
+      "version": "2.3.0"
+    },
+    {
+      "name": "attrdict",
+      "version": "2.0.1"
+    },
+    {
+      "name": "attrs",
+      "version": "24.2.0"
+    },
+    {
+      "name": "attrs",
+      "version": "25.4.0"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "av",
+      "version": "16.0.1"
+    },
+    {
+      "name": "av",
+      "version": "17.0.0"
+    },
+    {
+      "name": "babel",
+      "version": "2.17.0"
+    },
+    {
+      "name": "babel",
+      "version": "2.18.0"
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.14.2"
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.14.3"
+    },
+    {
+      "name": "bidict",
+      "version": "0.23.1"
+    },
+    {
+      "name": "bidict",
+      "version": "0.23.1"
+    },
+    {
+      "name": "bitsandbytes",
+      "version": "0.44.1"
+    },
+    {
+      "name": "bkm10",
+      "version": "1.2.5"
+    },
+    {
+      "name": "bleach",
+      "version": "6.2.0"
+    },
+    {
+      "name": "bleach",
+      "version": "6.3.0"
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0"
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0"
+    },
+    {
+      "name": "cachetools",
+      "version": "6.2.1"
+    },
+    {
+      "name": "cachetools",
+      "version": "7.0.5"
+    },
+    {
+      "name": "certifi",
+      "version": "2025.10.5"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.2.25"
+    },
+    {
+      "name": "cffi",
+      "version": "2.0.0"
+    },
+    {
+      "name": "cffi",
+      "version": "2.0.0"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.4"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.7"
+    },
+    {
+      "name": "click",
+      "version": "8.3.2"
+    },
+    {
+      "name": "cmake",
+      "version": "3.30.5"
+    },
+    {
+      "name": "cmake",
+      "version": "4.3.1"
+    },
+    {
+      "name": "codecarbon",
+      "version": "3.0.6"
+    },
+    {
+      "name": "colorlog",
+      "version": "6.10.1"
+    },
+    {
+      "name": "colorlog",
+      "version": "6.10.1"
+    },
+    {
+      "name": "comet_ml",
+      "version": "3.53.2"
+    },
+    {
+      "name": "comet_ml",
+      "version": "3.57.3"
+    },
+    {
+      "name": "comm",
+      "version": "0.2.3"
+    },
+    {
+      "name": "comm",
+      "version": "0.2.3"
+    },
+    {
+      "name": "ConfigArgParse",
+      "version": "1.7.1"
+    },
+    {
+      "name": "ConfigArgParse",
+      "version": "1.7.5"
+    },
+    {
+      "name": "configobj",
+      "version": "5.0.9"
+    },
+    {
+      "name": "configobj",
+      "version": "5.0.9"
+    },
+    {
+      "name": "contourpy",
+      "version": "1.3.3"
+    },
+    {
+      "name": "coverage",
+      "version": "7.11.0"
+    },
+    {
+      "name": "cppyy",
+      "version": "3.5.0"
+    },
+    {
+      "name": "cppyy-backend",
+      "version": "1.15.3"
+    },
+    {
+      "name": "cppyy-cling",
+      "version": "6.32.8"
+    },
+    {
+      "name": "CPyCppyy",
+      "version": "1.13.0"
+    },
+    {
+      "name": "cryptography",
+      "version": "46.0.6"
+    },
+    {
+      "name": "cupy-cuda11x",
+      "version": "13.3.0"
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1"
+    },
+    {
+      "name": "dash",
+      "version": "3.2.0"
+    },
+    {
+      "name": "dash",
+      "version": "4.1.0"
+    },
+    {
+      "name": "datasets",
+      "version": "4.3.0"
+    },
+    {
+      "name": "debugpy",
+      "version": "1.8.17"
+    },
+    {
+      "name": "debugpy",
+      "version": "1.8.20"
+    },
+    {
+      "name": "decorator",
+      "version": "5.2.1"
+    },
+    {
+      "name": "decorator",
+      "version": "5.2.1"
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1"
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1"
+    },
+    {
+      "name": "descartes",
+      "version": "1.1.0"
+    },
+    {
+      "name": "descartes",
+      "version": "1.1.0"
+    },
+    {
+      "name": "dill",
+      "version": "0.4.0"
+    },
+    {
+      "name": "dill",
+      "version": "0.4.1"
+    },
+    {
+      "name": "dnspython",
+      "version": "2.7.0"
+    },
+    {
+      "name": "docker-pycreds",
+      "version": "0.4.0"
+    },
+    {
+      "name": "docstring_parser",
+      "version": "0.16"
+    },
+    {
+      "name": "docstring_parser",
+      "version": "0.17.0"
+    },
+    {
+      "name": "dulwich",
+      "version": "0.24.7"
+    },
+    {
+      "name": "dulwich",
+      "version": "0.25.2"
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2"
+    },
+    {
+      "name": "embreex",
+      "version": "2.17.7.post7"
+    },
+    {
+      "name": "embreex",
+      "version": "2.17.7.post7"
+    },
+    {
+      "name": "emcee",
+      "version": "3.1.6"
+    },
+    {
+      "name": "eventlet",
+      "version": "0.37.0"
+    },
+    {
+      "name": "everett",
+      "version": "3.1.0"
+    },
+    {
+      "name": "everett",
+      "version": "3.1.0"
+    },
+    {
+      "name": "executing",
+      "version": "2.2.1"
+    },
+    {
+      "name": "executing",
+      "version": "2.2.1"
+    },
+    {
+      "name": "fairlearn",
+      "version": "0.12.0"
+    },
+    {
+      "name": "fastjsonschema",
+      "version": "2.21.2"
+    },
+    {
+      "name": "fastjsonschema",
+      "version": "2.21.2"
+    },
+    {
+      "name": "fastrlock",
+      "version": "0.8.2"
+    },
+    {
+      "name": "fief-client",
+      "version": "0.20.0"
+    },
+    {
+      "name": "filelock",
+      "version": "3.19.1"
+    },
+    {
+      "name": "filelock",
+      "version": "3.20.0"
+    },
+    {
+      "name": "filelock",
+      "version": "3.25.2"
+    },
+    {
+      "name": "fire",
+      "version": "0.7.1"
+    },
+    {
+      "name": "fire",
+      "version": "0.7.1"
+    },
+    {
+      "name": "Flask",
+      "version": "3.1.2"
+    },
+    {
+      "name": "Flask",
+      "version": "3.1.3"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "24.3.25"
+    },
+    {
+      "name": "fonttools",
+      "version": "4.62.1"
+    },
+    {
+      "name": "fpdf",
+      "version": "1.7.2"
+    },
+    {
+      "name": "fpsample",
+      "version": "0.3.3"
+    },
+    {
+      "name": "fpsample",
+      "version": "1.0.2"
+    },
+    {
+      "name": "fqdn",
+      "version": "1.5.1"
+    },
+    {
+      "name": "fqdn",
+      "version": "1.5.1"
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.5.0"
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0"
+    },
+    {
+      "name": "fsgr",
+      "version": "0.1.0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2025.9.0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.2.0"
+    },
+    {
+      "name": "gast",
+      "version": "0.6.0"
+    },
+    {
+      "name": "gdown",
+      "version": "5.2.0"
+    },
+    {
+      "name": "gdown",
+      "version": "5.2.1"
+    },
+    {
+      "name": "gitdb",
+      "version": "4.0.11"
+    },
+    {
+      "name": "gitdb",
+      "version": "4.0.12"
+    },
+    {
+      "name": "GitPython",
+      "version": "3.1.43"
+    },
+    {
+      "name": "GitPython",
+      "version": "3.1.46"
+    },
+    {
+      "name": "google-pasta",
+      "version": "0.2.0"
+    },
+    {
+      "name": "greenlet",
+      "version": "3.1.1"
+    },
+    {
+      "name": "grpcio",
+      "version": "1.66.1"
+    },
+    {
+      "name": "grpcio",
+      "version": "1.80.0"
+    },
+    {
+      "name": "gsplat",
+      "version": "1.4.0"
+    },
+    {
+      "name": "gsplat",
+      "version": "1.4.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "h5py",
+      "version": "3.11.0"
+    },
+    {
+      "name": "h5py",
+      "version": "3.16.0"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.1.10"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpx",
+      "version": "0.27.2"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "0.35.3"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "0.36.0"
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "1.14.0"
+    },
+    {
+      "name": "hydra-core",
+      "version": "1.3.2"
+    },
+    {
+      "name": "idna",
+      "version": "3.11"
+    },
+    {
+      "name": "idna",
+      "version": "3.11"
+    },
+    {
+      "name": "ImageIO",
+      "version": "2.37.3"
+    },
+    {
+      "name": "importlib_metadata",
+      "version": "9.0.0"
+    },
+    {
+      "name": "importlib_resources",
+      "version": "6.4.5"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.0.0"
+    },
+    {
+      "name": "ipykernel",
+      "version": "7.0.1"
+    },
+    {
+      "name": "ipykernel",
+      "version": "7.2.0"
+    },
+    {
+      "name": "ipython",
+      "version": "9.10.1"
+    },
+    {
+      "name": "ipython",
+      "version": "9.6.0"
+    },
+    {
+      "name": "ipython_pygments_lexers",
+      "version": "1.1.1"
+    },
+    {
+      "name": "ipython_pygments_lexers",
+      "version": "1.1.1"
+    },
+    {
+      "name": "ipywidgets",
+      "version": "8.1.7"
+    },
+    {
+      "name": "ipywidgets",
+      "version": "8.1.8"
+    },
+    {
+      "name": "isoduration",
+      "version": "20.11.0"
+    },
+    {
+      "name": "isoduration",
+      "version": "20.11.0"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0"
+    },
+    {
+      "name": "jaxtyping",
+      "version": "0.3.3"
+    },
+    {
+      "name": "jaxtyping",
+      "version": "0.3.9"
+    },
+    {
+      "name": "jedi",
+      "version": "0.19.2"
+    },
+    {
+      "name": "jedi",
+      "version": "0.19.2"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "joblib",
+      "version": "1.5.3"
+    },
+    {
+      "name": "json5",
+      "version": "0.12.1"
+    },
+    {
+      "name": "json5",
+      "version": "0.14.0"
+    },
+    {
+      "name": "jsonargparse",
+      "version": "4.33.2"
+    },
+    {
+      "name": "jsonpointer",
+      "version": "3.1.1"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.25.1"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "jupyter",
+      "version": "1.1.1"
+    },
+    {
+      "name": "jupyter-console",
+      "version": "6.6.3"
+    },
+    {
+      "name": "jupyter-events",
+      "version": "0.12.0"
+    },
+    {
+      "name": "jupyter-events",
+      "version": "0.12.0"
+    },
+    {
+      "name": "jupyter-lsp",
+      "version": "2.3.0"
+    },
+    {
+      "name": "jupyter-lsp",
+      "version": "2.3.1"
+    },
+    {
+      "name": "jupyter_client",
+      "version": "8.6.3"
+    },
+    {
+      "name": "jupyter_client",
+      "version": "8.8.0"
+    },
+    {
+      "name": "jupyter_core",
+      "version": "5.9.1"
+    },
+    {
+      "name": "jupyter_core",
+      "version": "5.9.1"
+    },
+    {
+      "name": "jupyter_server",
+      "version": "2.17.0"
+    },
+    {
+      "name": "jupyter_server",
+      "version": "2.17.0"
+    },
+    {
+      "name": "jupyter_server_terminals",
+      "version": "0.5.3"
+    },
+    {
+      "name": "jupyter_server_terminals",
+      "version": "0.5.4"
+    },
+    {
+      "name": "jupyterlab",
+      "version": "4.4.10"
+    },
+    {
+      "name": "jupyterlab",
+      "version": "4.5.6"
+    },
+    {
+      "name": "jupyterlab_pygments",
+      "version": "0.3.0"
+    },
+    {
+      "name": "jupyterlab_pygments",
+      "version": "0.3.0"
+    },
+    {
+      "name": "jupyterlab_server",
+      "version": "2.28.0"
+    },
+    {
+      "name": "jupyterlab_server",
+      "version": "2.28.0"
+    },
+    {
+      "name": "jupyterlab_widgets",
+      "version": "3.0.15"
+    },
+    {
+      "name": "jupyterlab_widgets",
+      "version": "3.0.16"
+    },
+    {
+      "name": "jwcrypto",
+      "version": "1.5.6"
+    },
+    {
+      "name": "keras",
+      "version": "3.5.0"
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.0"
+    },
+    {
+      "name": "lark",
+      "version": "1.3.0"
+    },
+    {
+      "name": "lark",
+      "version": "1.3.1"
+    },
+    {
+      "name": "lazy-loader",
+      "version": "0.5"
+    },
+    {
+      "name": "libclang",
+      "version": "18.1.1"
+    },
+    {
+      "name": "lightning-utilities",
+      "version": "0.11.8"
+    },
+    {
+      "name": "lightning-utilities",
+      "version": "0.15.3"
+    },
+    {
+      "name": "lit",
+      "version": "18.1.8"
+    },
+    {
+      "name": "lxml",
+      "version": "6.0.2"
+    },
+    {
+      "name": "lxml",
+      "version": "6.0.2"
+    },
+    {
+      "name": "manifold3d",
+      "version": "3.2.1"
+    },
+    {
+      "name": "manifold3d",
+      "version": "3.4.1"
+    },
+    {
+      "name": "mapbox_earcut",
+      "version": "1.0.3"
+    },
+    {
+      "name": "mapbox_earcut",
+      "version": "2.0.0"
+    },
+    {
+      "name": "Markdown",
+      "version": "3.10.2"
+    },
+    {
+      "name": "Markdown",
+      "version": "3.9"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "3.0.0"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.0.0"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "2.1.5"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.10.8"
+    },
+    {
+      "name": "matplotlib-inline",
+      "version": "0.2.1"
+    },
+    {
+      "name": "matplotlib-inline",
+      "version": "0.2.1"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2"
+    },
+    {
+      "name": "mediapy",
+      "version": "1.2.4"
+    },
+    {
+      "name": "mediapy",
+      "version": "1.2.6"
+    },
+    {
+      "name": "mistune",
+      "version": "3.1.4"
+    },
+    {
+      "name": "mistune",
+      "version": "3.2.0"
+    },
+    {
+      "name": "ml-dtypes",
+      "version": "0.4.1"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "name": "msgpack",
+      "version": "1.1.2"
+    },
+    {
+      "name": "msgpack",
+      "version": "1.1.2"
+    },
+    {
+      "name": "msgpack-numpy",
+      "version": "0.4.8"
+    },
+    {
+      "name": "msgpack-numpy",
+      "version": "0.4.8"
+    },
+    {
+      "name": "msgspec",
+      "version": "0.19.0"
+    },
+    {
+      "name": "msgspec",
+      "version": "0.20.0"
+    },
+    {
+      "name": "multidict",
+      "version": "6.1.0"
+    },
+    {
+      "name": "multidict",
+      "version": "6.7.0"
+    },
+    {
+      "name": "multiprocess",
+      "version": "0.70.18"
+    },
+    {
+      "name": "multiprocess",
+      "version": "0.70.19"
+    },
+    {
+      "name": "namex",
+      "version": "0.0.8"
+    },
+    {
+      "name": "narwhals",
+      "version": "2.18.1"
+    },
+    {
+      "name": "narwhals",
+      "version": "2.9.0"
+    },
+    {
+      "name": "nbclient",
+      "version": "0.10.2"
+    },
+    {
+      "name": "nbclient",
+      "version": "0.10.4"
+    },
+    {
+      "name": "nbconvert",
+      "version": "7.16.6"
+    },
+    {
+      "name": "nbconvert",
+      "version": "7.17.0"
+    },
+    {
+      "name": "nbformat",
+      "version": "5.10.4"
+    },
+    {
+      "name": "nbformat",
+      "version": "5.10.4"
+    },
+    {
+      "name": "nerfacc",
+      "version": "0.5.2"
+    },
+    {
+      "name": "nerfacc",
+      "version": "0.5.2"
+    },
+    {
+      "name": "nerfstudio",
+      "version": "1.1.5"
+    },
+    {
+      "name": "nest-asyncio",
+      "version": "1.6.0"
+    },
+    {
+      "name": "nest-asyncio",
+      "version": "1.6.0"
+    },
+    {
+      "name": "networkx",
+      "version": "3.5"
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1"
+    },
+    {
+      "name": "ninja",
+      "version": "1.11.1.1"
+    },
+    {
+      "name": "ninja",
+      "version": "1.13.0"
+    },
+    {
+      "name": "nodeenv",
+      "version": "1.10.0"
+    },
+    {
+      "name": "nodeenv",
+      "version": "1.9.1"
+    },
+    {
+      "name": "notebook",
+      "version": "7.4.7"
+    },
+    {
+      "name": "notebook_shim",
+      "version": "0.2.4"
+    },
+    {
+      "name": "notebook_shim",
+      "version": "0.2.4"
+    },
+    {
+      "name": "numpy",
+      "version": "1.26.4"
+    },
+    {
+      "name": "numpy",
+      "version": "1.26.4"
+    },
+    {
+      "name": "nuscenes-devkit",
+      "version": "1.2.0"
+    },
+    {
+      "name": "nuscenes-devkit",
+      "version": "1.2.0"
+    },
+    {
+      "name": "nvidia-cublas-cu11",
+      "version": "11.11.3.6"
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "version": "12.4.5.8"
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "version": "12.4.5.8"
+    },
+    {
+      "name": "nvidia-cuda-cupti-cu11",
+      "version": "11.8.87"
+    },
+    {
+      "name": "nvidia-cuda-cupti-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-cuda-cupti-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-cuda-cupti-cu12",
+      "version": "12.8.90"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc-cu11",
+      "version": "11.8.89"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.8.93"
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu11",
+      "version": "11.8.89"
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-cudnn-cu11",
+      "version": "9.1.0.70"
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "version": "9.1.0.70"
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "version": "9.1.0.70"
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "version": "9.10.2.21"
+    },
+    {
+      "name": "nvidia-cufft-cu11",
+      "version": "10.9.0.58"
+    },
+    {
+      "name": "nvidia-cufft-cu12",
+      "version": "11.2.1.3"
+    },
+    {
+      "name": "nvidia-cufft-cu12",
+      "version": "11.2.1.3"
+    },
+    {
+      "name": "nvidia-cufile-cu12",
+      "version": "1.13.1.3"
+    },
+    {
+      "name": "nvidia-curand-cu11",
+      "version": "10.3.0.86"
+    },
+    {
+      "name": "nvidia-curand-cu12",
+      "version": "10.3.5.147"
+    },
+    {
+      "name": "nvidia-curand-cu12",
+      "version": "10.3.5.147"
+    },
+    {
+      "name": "nvidia-cusolver-cu11",
+      "version": "11.4.1.48"
+    },
+    {
+      "name": "nvidia-cusolver-cu12",
+      "version": "11.6.1.9"
+    },
+    {
+      "name": "nvidia-cusolver-cu12",
+      "version": "11.6.1.9"
+    },
+    {
+      "name": "nvidia-cusparse-cu11",
+      "version": "11.7.5.86"
+    },
+    {
+      "name": "nvidia-cusparse-cu12",
+      "version": "12.3.1.170"
+    },
+    {
+      "name": "nvidia-cusparse-cu12",
+      "version": "12.3.1.170"
+    },
+    {
+      "name": "nvidia-cusparselt-cu12",
+      "version": "0.6.2"
+    },
+    {
+      "name": "nvidia-cusparselt-cu12",
+      "version": "0.6.2"
+    },
+    {
+      "name": "nvidia-cusparselt-cu12",
+      "version": "0.7.1"
+    },
+    {
+      "name": "nvidia-ml-py",
+      "version": "13.580.82"
+    },
+    {
+      "name": "nvidia-nccl-cu11",
+      "version": "2.21.5"
+    },
+    {
+      "name": "nvidia-nccl-cu12",
+      "version": "2.21.5"
+    },
+    {
+      "name": "nvidia-nccl-cu12",
+      "version": "2.21.5"
+    },
+    {
+      "name": "nvidia-nvjitlink-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-nvjitlink-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-nvjitlink-cu12",
+      "version": "12.8.93"
+    },
+    {
+      "name": "nvidia-nvshmem-cu12",
+      "version": "3.3.20"
+    },
+    {
+      "name": "nvidia-nvtx-cu11",
+      "version": "11.8.86"
+    },
+    {
+      "name": "nvidia-nvtx-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-nvtx-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-nvtx-cu12",
+      "version": "12.8.90"
+    },
+    {
+      "name": "omegaconf",
+      "version": "2.3.0"
+    },
+    {
+      "name": "opacus",
+      "version": "1.5.3"
+    },
+    {
+      "name": "open3d",
+      "version": "0.18.0"
+    },
+    {
+      "name": "open3d",
+      "version": "0.18.0"
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "4.10.0.84"
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "4.10.0.84"
+    },
+    {
+      "name": "opt-einsum",
+      "version": "3.3.0"
+    },
+    {
+      "name": "optree",
+      "version": "0.15.0"
+    },
+    {
+      "name": "outcome",
+      "version": "1.3.0.post0"
+    },
+    {
+      "name": "overrides",
+      "version": "7.7.0"
+    },
+    {
+      "name": "overrides",
+      "version": "7.7.0"
+    },
+    {
+      "name": "packaging",
+      "version": "25.0"
+    },
+    {
+      "name": "packaging",
+      "version": "26.0"
+    },
+    {
+      "name": "pandas",
+      "version": "2.3.1"
+    },
+    {
+      "name": "pandas",
+      "version": "2.3.3"
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.2"
+    },
+    {
+      "name": "pandocfilters",
+      "version": "1.5.1"
+    },
+    {
+      "name": "pandocfilters",
+      "version": "1.5.1"
+    },
+    {
+      "name": "parameterized",
+      "version": "0.9.0"
+    },
+    {
+      "name": "parameterized",
+      "version": "0.9.0"
+    },
+    {
+      "name": "parso",
+      "version": "0.8.5"
+    },
+    {
+      "name": "parso",
+      "version": "0.8.6"
+    },
+    {
+      "name": "pathos",
+      "version": "0.3.4"
+    },
+    {
+      "name": "pathos",
+      "version": "0.3.5"
+    },
+    {
+      "name": "peft",
+      "version": "0.17.1"
+    },
+    {
+      "name": "pexpect",
+      "version": "4.9.0"
+    },
+    {
+      "name": "pexpect",
+      "version": "4.9.0"
+    },
+    {
+      "name": "pillow",
+      "version": "11.3.0"
+    },
+    {
+      "name": "pillow",
+      "version": "12.1.1"
+    },
+    {
+      "name": "pip",
+      "version": "26.0.1"
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.9.4"
+    },
+    {
+      "name": "plotly",
+      "version": "6.3.1"
+    },
+    {
+      "name": "plotly",
+      "version": "6.6.0"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.5.0"
+    },
+    {
+      "name": "plyfile",
+      "version": "1.1.3"
+    },
+    {
+      "name": "plyfile",
+      "version": "1.1.3"
+    },
+    {
+      "name": "pox",
+      "version": "0.3.6"
+    },
+    {
+      "name": "pox",
+      "version": "0.3.7"
+    },
+    {
+      "name": "ppft",
+      "version": "1.7.7"
+    },
+    {
+      "name": "ppft",
+      "version": "1.7.8"
+    },
+    {
+      "name": "prometheus_client",
+      "version": "0.23.1"
+    },
+    {
+      "name": "prometheus_client",
+      "version": "0.24.1"
+    },
+    {
+      "name": "prompt_toolkit",
+      "version": "3.0.52"
+    },
+    {
+      "name": "prompt_toolkit",
+      "version": "3.0.52"
+    },
+    {
+      "name": "propcache",
+      "version": "0.2.0"
+    },
+    {
+      "name": "propcache",
+      "version": "0.4.1"
+    },
+    {
+      "name": "protobuf",
+      "version": "3.20.3"
+    },
+    {
+      "name": "protobuf",
+      "version": "3.20.3"
+    },
+    {
+      "name": "psutil",
+      "version": "7.1.0"
+    },
+    {
+      "name": "psutil",
+      "version": "7.1.1"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2"
+    },
+    {
+      "name": "ptyprocess",
+      "version": "0.7.0"
+    },
+    {
+      "name": "ptyprocess",
+      "version": "0.7.0"
+    },
+    {
+      "name": "pure_eval",
+      "version": "0.2.3"
+    },
+    {
+      "name": "pure_eval",
+      "version": "0.2.3"
+    },
+    {
+      "name": "py-cpuinfo",
+      "version": "9.0.0"
+    },
+    {
+      "name": "pyarrow",
+      "version": "21.0.0"
+    },
+    {
+      "name": "pybind11",
+      "version": "3.0.3"
+    },
+    {
+      "name": "pycocotools",
+      "version": "2.0.10"
+    },
+    {
+      "name": "pycocotools",
+      "version": "2.0.11"
+    },
+    {
+      "name": "pycollada",
+      "version": "0.9.2"
+    },
+    {
+      "name": "pycollada",
+      "version": "0.9.3"
+    },
+    {
+      "name": "pycolmap",
+      "version": "3.10.0"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.11.10"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.12.5"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.33.2"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.41.5"
+    },
+    {
+      "name": "pyerfa",
+      "version": "2.0.1.4"
+    },
+    {
+      "name": "PyGithub",
+      "version": "2.8.1"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.18.0"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.20.0"
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.10.1"
+    },
+    {
+      "name": "pyliblzfse",
+      "version": "0.4.1"
+    },
+    {
+      "name": "pyliblzfse",
+      "version": "0.4.1"
+    },
+    {
+      "name": "pymap3d",
+      "version": "3.2.0"
+    },
+    {
+      "name": "pymeshlab",
+      "version": "2022.2.post3"
+    },
+    {
+      "name": "pymeshlab",
+      "version": "2022.2.post3"
+    },
+    {
+      "name": "PyNaCl",
+      "version": "1.6.1"
+    },
+    {
+      "name": "pyngrok",
+      "version": "7.4.1"
+    },
+    {
+      "name": "pyngrok",
+      "version": "8.0.0"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.2"
+    },
+    {
+      "name": "pyquaternion",
+      "version": "0.9.9"
+    },
+    {
+      "name": "pyquaternion",
+      "version": "0.9.9"
+    },
+    {
+      "name": "pyro-api",
+      "version": "0.1.2"
+    },
+    {
+      "name": "PySocks",
+      "version": "1.7.1"
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.3"
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.0.0"
+    },
+    {
+      "name": "pytest-html",
+      "version": "4.1.1"
+    },
+    {
+      "name": "pytest-metadata",
+      "version": "3.1.1"
+    },
+    {
+      "name": "python-box",
+      "version": "6.1.0"
+    },
+    {
+      "name": "python-box",
+      "version": "6.1.0"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.1.1"
+    },
+    {
+      "name": "python-engineio",
+      "version": "4.12.3"
+    },
+    {
+      "name": "python-engineio",
+      "version": "4.13.1"
+    },
+    {
+      "name": "python-json-logger",
+      "version": "4.0.0"
+    },
+    {
+      "name": "python-json-logger",
+      "version": "4.1.0"
+    },
+    {
+      "name": "python-socketio",
+      "version": "5.14.2"
+    },
+    {
+      "name": "python-socketio",
+      "version": "5.16.1"
+    },
+    {
+      "name": "pytorch-msssim",
+      "version": "1.0.0"
+    },
+    {
+      "name": "pytorch-msssim",
+      "version": "1.0.0"
+    },
+    {
+      "name": "pytz",
+      "version": "2025.2"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3"
+    },
+    {
+      "name": "pyzmq",
+      "version": "27.1.0"
+    },
+    {
+      "name": "pyzmq",
+      "version": "27.1.0"
+    },
+    {
+      "name": "questionary",
+      "version": "2.1.1"
+    },
+    {
+      "name": "RapidFuzz",
+      "version": "3.14.1"
+    },
+    {
+      "name": "rawpy",
+      "version": "0.25.1"
+    },
+    {
+      "name": "rawpy",
+      "version": "0.26.1"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "regex",
+      "version": "2025.10.23"
+    },
+    {
+      "name": "regex",
+      "version": "2025.9.18"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.3"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.5"
+    },
+    {
+      "name": "requests",
+      "version": "2.33.1"
+    },
+    {
+      "name": "requests-toolbelt",
+      "version": "1.0.0"
+    },
+    {
+      "name": "requests-toolbelt",
+      "version": "1.0.0"
+    },
+    {
+      "name": "retrying",
+      "version": "1.4.2"
+    },
+    {
+      "name": "retrying",
+      "version": "1.4.2"
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4"
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4"
+    },
+    {
+      "name": "rfc3986-validator",
+      "version": "0.1.1"
+    },
+    {
+      "name": "rfc3986-validator",
+      "version": "0.1.1"
+    },
+    {
+      "name": "rfc3987-syntax",
+      "version": "1.1.0"
+    },
+    {
+      "name": "rfc3987-syntax",
+      "version": "1.1.0"
+    },
+    {
+      "name": "rich",
+      "version": "13.8.1"
+    },
+    {
+      "name": "rich",
+      "version": "14.3.3"
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.28.0"
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.30.0"
+    },
+    {
+      "name": "rtree",
+      "version": "1.4.1"
+    },
+    {
+      "name": "rtree",
+      "version": "1.4.1"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.6.2"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.7.0"
+    },
+    {
+      "name": "scikit-image",
+      "version": "0.26.0"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.8.0"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.1"
+    },
+    {
+      "name": "selenium",
+      "version": "4.37.0"
+    },
+    {
+      "name": "semantic-version",
+      "version": "2.10.0"
+    },
+    {
+      "name": "semantic-version",
+      "version": "2.10.0"
+    },
+    {
+      "name": "Send2Trash",
+      "version": "1.8.3"
+    },
+    {
+      "name": "Send2Trash",
+      "version": "2.1.0"
+    },
+    {
+      "name": "sentry-sdk",
+      "version": "2.18.0"
+    },
+    {
+      "name": "sentry-sdk",
+      "version": "2.57.0"
+    },
+    {
+      "name": "setproctitle",
+      "version": "1.3.3"
+    },
+    {
+      "name": "setuptools",
+      "version": "80.10.2"
+    },
+    {
+      "name": "shapely",
+      "version": "2.0.7"
+    },
+    {
+      "name": "shapely",
+      "version": "2.0.7"
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4"
+    },
+    {
+      "name": "shtab",
+      "version": "1.7.2"
+    },
+    {
+      "name": "simple-websocket",
+      "version": "1.1.0"
+    },
+    {
+      "name": "simple-websocket",
+      "version": "1.1.0"
+    },
+    {
+      "name": "simplejson",
+      "version": "3.20.2"
+    },
+    {
+      "name": "simplejson",
+      "version": "3.20.2"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "smmap",
+      "version": "5.0.1"
+    },
+    {
+      "name": "smmap",
+      "version": "5.0.3"
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1"
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0"
+    },
+    {
+      "name": "soupsieve",
+      "version": "2.8"
+    },
+    {
+      "name": "soupsieve",
+      "version": "2.8.3"
+    },
+    {
+      "name": "speclite",
+      "version": "0.20"
+    },
+    {
+      "name": "splines",
+      "version": "0.3.0"
+    },
+    {
+      "name": "splines",
+      "version": "0.3.0"
+    },
+    {
+      "name": "stack-data",
+      "version": "0.6.3"
+    },
+    {
+      "name": "stack-data",
+      "version": "0.6.3"
+    },
+    {
+      "name": "svg.path",
+      "version": "7.0"
+    },
+    {
+      "name": "svg.path",
+      "version": "7.0"
+    },
+    {
+      "name": "sympy",
+      "version": "1.13.1"
+    },
+    {
+      "name": "sympy",
+      "version": "1.13.1"
+    },
+    {
+      "name": "tenacity",
+      "version": "9.0.0"
+    },
+    {
+      "name": "tensorboard",
+      "version": "2.17.1"
+    },
+    {
+      "name": "tensorboard",
+      "version": "2.20.0"
+    },
+    {
+      "name": "tensorboard-data-server",
+      "version": "0.7.2"
+    },
+    {
+      "name": "tensorboard-data-server",
+      "version": "0.7.2"
+    },
+    {
+      "name": "tensorboardX",
+      "version": "2.6.2.2"
+    },
+    {
+      "name": "tensorflow-io-gcs-filesystem",
+      "version": "0.37.1"
+    },
+    {
+      "name": "tensorly",
+      "version": "0.9.0"
+    },
+    {
+      "name": "tensorly",
+      "version": "0.9.0"
+    },
+    {
+      "name": "termcolor",
+      "version": "3.1.0"
+    },
+    {
+      "name": "termcolor",
+      "version": "3.3.0"
+    },
+    {
+      "name": "terminado",
+      "version": "0.18.1"
+    },
+    {
+      "name": "terminado",
+      "version": "0.18.1"
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.6.0"
+    },
+    {
+      "name": "tifffile",
+      "version": "2026.3.3"
+    },
+    {
+      "name": "timm",
+      "version": "0.6.7"
+    },
+    {
+      "name": "timm",
+      "version": "0.6.7"
+    },
+    {
+      "name": "tinycss2",
+      "version": "1.4.0"
+    },
+    {
+      "name": "tinycss2",
+      "version": "1.4.0"
+    },
+    {
+      "name": "tinycudann",
+      "version": "2.0"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.20.3"
+    },
+    {
+      "name": "torch",
+      "version": "2.6.0+cu124"
+    },
+    {
+      "name": "torch-fidelity",
+      "version": "0.3.0"
+    },
+    {
+      "name": "torch_fidelity",
+      "version": "0.4.0"
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.6.0+cu118"
+    },
+    {
+      "name": "torchmetrics",
+      "version": "1.8.2"
+    },
+    {
+      "name": "torchmetrics",
+      "version": "1.9.0"
+    },
+    {
+      "name": "torchvision",
+      "version": "0.21.0+cu124"
+    },
+    {
+      "name": "tornado",
+      "version": "6.5.5"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.0"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.1"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.3"
+    },
+    {
+      "name": "traitlets",
+      "version": "5.14.3"
+    },
+    {
+      "name": "traitlets",
+      "version": "5.14.3"
+    },
+    {
+      "name": "transformers",
+      "version": "4.46.3"
+    },
+    {
+      "name": "trimesh",
+      "version": "4.11.5"
+    },
+    {
+      "name": "trimesh",
+      "version": "4.9.0"
+    },
+    {
+      "name": "trio",
+      "version": "0.31.0"
+    },
+    {
+      "name": "trio-websocket",
+      "version": "0.12.2"
+    },
+    {
+      "name": "triton",
+      "version": "3.2.0"
+    },
+    {
+      "name": "typeguard",
+      "version": "4.4.4"
+    },
+    {
+      "name": "typeguard",
+      "version": "4.5.1"
+    },
+    {
+      "name": "typer",
+      "version": "0.19.2"
+    },
+    {
+      "name": "types-python-dateutil",
+      "version": "2.9.0.20250822"
+    },
+    {
+      "name": "typeshed_client",
+      "version": "2.7.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.2"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.2"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "tyro",
+      "version": "0.9.35"
+    },
+    {
+      "name": "tyro",
+      "version": "1.0.12"
+    },
+    {
+      "name": "tzdata",
+      "version": "2025.2"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.1"
+    },
+    {
+      "name": "uri-template",
+      "version": "1.3.0"
+    },
+    {
+      "name": "uri-template",
+      "version": "1.3.0"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.5.0"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.6.3"
+    },
+    {
+      "name": "vhacdx",
+      "version": "0.0.10"
+    },
+    {
+      "name": "vhacdx",
+      "version": "0.0.9"
+    },
+    {
+      "name": "viser",
+      "version": "0.2.7"
+    },
+    {
+      "name": "viser",
+      "version": "0.2.7"
+    },
+    {
+      "name": "wadler_lindig",
+      "version": "0.1.7"
+    },
+    {
+      "name": "wadler_lindig",
+      "version": "0.1.7"
+    },
+    {
+      "name": "wandb",
+      "version": "0.18.6"
+    },
+    {
+      "name": "wandb",
+      "version": "0.25.0"
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.2.14"
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.6.0"
+    },
+    {
+      "name": "webcolors",
+      "version": "24.11.1"
+    },
+    {
+      "name": "webcolors",
+      "version": "25.10.0"
+    },
+    {
+      "name": "webdriver-manager",
+      "version": "4.0.2"
+    },
+    {
+      "name": "webencodings",
+      "version": "0.5.1"
+    },
+    {
+      "name": "webencodings",
+      "version": "0.5.1"
+    },
+    {
+      "name": "websocket-client",
+      "version": "1.9.0"
+    },
+    {
+      "name": "websocket-client",
+      "version": "1.9.0"
+    },
+    {
+      "name": "websockets",
+      "version": "15.0.1"
+    },
+    {
+      "name": "websockets",
+      "version": "16.0"
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.3"
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.8"
+    },
+    {
+      "name": "wheel",
+      "version": "0.46.3"
+    },
+    {
+      "name": "widgetsnbextension",
+      "version": "4.0.14"
+    },
+    {
+      "name": "widgetsnbextension",
+      "version": "4.0.15"
+    },
+    {
+      "name": "wrapt",
+      "version": "2.0.0"
+    },
+    {
+      "name": "wrapt",
+      "version": "2.1.2"
+    },
+    {
+      "name": "wsproto",
+      "version": "1.2.0"
+    },
+    {
+      "name": "wsproto",
+      "version": "1.3.2"
+    },
+    {
+      "name": "wurlitzer",
+      "version": "3.1.1"
+    },
+    {
+      "name": "wurlitzer",
+      "version": "3.1.1"
+    },
+    {
+      "name": "xatlas",
+      "version": "0.0.11"
+    },
+    {
+      "name": "xatlas",
+      "version": "0.0.11"
+    },
+    {
+      "name": "xxhash",
+      "version": "3.5.0"
+    },
+    {
+      "name": "xxhash",
+      "version": "3.6.0"
+    },
+    {
+      "name": "xxhash",
+      "version": "3.6.0"
+    },
+    {
+      "name": "yarl",
+      "version": "1.17.1"
+    },
+    {
+      "name": "yarl",
+      "version": "1.22.0"
+    },
+    {
+      "name": "yaspin",
+      "version": "3.2.0"
+    },
+    {
+      "name": "yourdfpy",
+      "version": "0.0.58"
+    },
+    {
+      "name": "yourdfpy",
+      "version": "0.0.60"
+    },
+    {
+      "name": "zeus-mcmc",
+      "version": "2.5.4"
+    },
+    {
+      "name": "zipp",
+      "version": "3.23.0"
+    }
+  ],
+  "status": "PASS_INVENTORY_ONLY",
+  "completed_utc": "2026-11-07T16:06:28.203212+00:00"
+}

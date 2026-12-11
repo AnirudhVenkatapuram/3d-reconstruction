@@ -1,0 +1,70 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "authority": "PLAN.md; this is an incomplete implementation worksheet, not a release receipt",
+  "full_fit_final_step": 29999,
+  "intermediate_steps": [
+    5000,
+    15000
+  ],
+  "scenes": [
+    "t02",
+    "t04"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "practical_margin_mean_dreamsim": 0.005,
+  "practical_margin_tail_dreamsim": 0.01,
+  "required_before_freeze": [
+    "pinned source and environment hashes",
+    "verified input and teacher-context hashes and exposure ledger",
+    "concrete runnable implementation and same-state correctness tests",
+    "exact camera, transform, mask, shift and RNG semantics",
+    "row-level task resource and source/input hashes",
+    "complete restore and first RGB/photometry check",
+    "CPU prepare, correctness, release, collection and accounting DAG"
+  ],
+  "phase": "U3",
+  "history_cross": {
+    "cases": 4,
+    "donors": [
+      "U2 Z repeat0",
+      "U2 A repeat0"
+    ],
+    "feature": [
+      "off",
+      "on"
+    ],
+    "execution_repeats": [
+      0,
+      1
+    ],
+    "full_fits": 32
+  },
+  "local_forks": {
+    "cases": 4,
+    "event_states_per_case": 2,
+    "event_target_steps": [
+      3000,
+      10000
+    ],
+    "arms": [
+      "gradient ranked",
+      "gradient ranked repeat",
+      "aligned ranked",
+      "shifted ranked",
+      "uniform random"
+    ],
+    "steps_without_further_topology": 500,
+    "short_forks": 40
+  },
+  "gpu_hour_cap": 38,
+  "probe_limit": 4,
+  "pending": [
+    "pin actual refinement event steps",
+    "prescribe clone/split/prune eligibility, tie breaks, operation order and lineage/child correspondence",
+    "validate legal common candidate pools and typed event schedule",
+    "prove common-wrapper replay with feature cross and RNG matching"
+  ]
+}

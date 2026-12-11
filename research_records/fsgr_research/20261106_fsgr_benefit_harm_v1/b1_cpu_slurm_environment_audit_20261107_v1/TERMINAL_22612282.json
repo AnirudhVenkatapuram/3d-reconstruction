@@ -1,0 +1,39 @@
+{
+  "account": "ml_at_uva",
+  "alloc_tres": "billing=2,cpu=1,mem=2G,node=1",
+  "elapsed_seconds": 3,
+  "exit_code": "0:0",
+  "gpu_used": false,
+  "job_id": "22612282",
+  "job_state": "COMPLETED",
+  "partition": "standard-rivanna",
+  "sacct": {
+    "argv": [
+      "sacct",
+      "-X",
+      "-P",
+      "-n",
+      "-j",
+      "22612282",
+      "--format=JobIDRaw,State,ElapsedRaw,AllocTRES,ExitCode,Account,Partition"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "22612282|COMPLETED|3|billing=2,cpu=1,mem=2G,node=1|0:0|ml_at_uva|standard-rivanna\n"
+  },
+  "scope": "CPU audit only; no GPU/A6000 or preemption evidence",
+  "squeue": {
+    "argv": [
+      "squeue",
+      "-h",
+      "-j",
+      "22612282",
+      "-o",
+      "%i|%T"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "status": "TERMINAL_CPU_ACCOUNTING_OBSERVED"
+}

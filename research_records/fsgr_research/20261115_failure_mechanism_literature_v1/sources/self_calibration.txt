@@ -1,0 +1,29 @@
+ICCV 2025 Open Access Repository
+ICCV 2025 open access
+These ICCV 2025 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+Self-Calibrating Gaussian Splatting for Large Field-of-View Reconstruction
+Youming Deng, Wenqi Xian, Guandao Yang, Leonidas Guibas, Gordon Wetzstein, Steve Marschner, Paul Debevec; Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2025, pp. 25124-25133
+Abstract
+Large field-of-view (FOV) cameras can simplify and accelerate scene capture because they provide complete coverage with fewer views. However, existing reconstruction pipelines fail to take full advantage of large-FOV input data because they convert input views to perspective images, resulting in stretching that prevents the use of the full image. Additionally, they calibrate lenses using models that do not accurately fit real fisheye lenses in the periphery. We present a new reconstruction pipeline based on Gaussian Splatting that uses a flexible lens model and supports fields of view approaching 180 degrees. We represent lens distortion with a hybrid neural field based on an Invertible ResNet and use a cubemap to render wide-FOV images while retaining the efficiency of the Gaussian Splatting pipeline. Our system jointly optimizes lens distortion, camera intrinsics, camera poses, and scene representations using a loss measured directly against the original input pixels. We present extensive experiments on both synthetic and real-world scenes, demonstrating that our model accurately fits real-world fisheye lenses and that our end-to-end self-calibration approach provides higher-quality reconstructions than existing methods. More details and videos can be found at the project page: https://denghilbert.github.io/self-cali/.
+Related Material
+[pdf]
+[supp]
+[arXiv]
+[bibtex]
+@InProceedings{Deng_2025_ICCV,
+author    = {Deng, Youming and Xian, Wenqi and Yang, Guandao and Guibas, Leonidas and Wetzstein, Gordon and Marschner, Steve and Debevec, Paul},
+title     = {Self-Calibrating Gaussian Splatting for Large Field-of-View Reconstruction},
+booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+month     = {October},
+year      = {2025},
+pages     = {25124-25133}
+}

@@ -1,0 +1,71 @@
+{
+  "preflight_checks": [
+    {
+      "budget": 100,
+      "track": "reconstruction",
+      "counts": {
+        "train": 47,
+        "val": 0,
+        "test": 3
+      },
+      "overlap": 3,
+      "sha256": "9445775e345230145699a84a4e1a21d7ff86d5d5efa199c57d11b5c0677f2356"
+    },
+    {
+      "budget": 100,
+      "track": "heldout",
+      "counts": {
+        "train": 44,
+        "val": 0,
+        "test": 3
+      },
+      "overlap": 0,
+      "sha256": "0462cedd7694251c3fce665c14de82980bd5ee1f3901e776cbd5abbf1f880a0d"
+    },
+    {
+      "budget": 90,
+      "track": "reconstruction",
+      "counts": {
+        "train": 45,
+        "val": 0,
+        "test": 3
+      },
+      "overlap": 3,
+      "sha256": "9944ddd9a9a9b39842f198e83ac4f2f47ea2319776746fdd25bd7076f0b8c365"
+    },
+    {
+      "budget": 90,
+      "track": "heldout",
+      "counts": {
+        "train": 42,
+        "val": 0,
+        "test": 3
+      },
+      "overlap": 0,
+      "sha256": "8365e2339a7d623654df0e21f71c19c72da9e043f422c4cedbb22dfa4eda0f29"
+    },
+    {
+      "budget": 75,
+      "track": "reconstruction",
+      "counts": {
+        "train": 35,
+        "val": 0,
+        "test": 3
+      },
+      "overlap": 3,
+      "sha256": "7deed0eec5634bba279836514b87561d7956402cec1af2a07a72d9ce9b9a9205"
+    },
+    {
+      "budget": 75,
+      "track": "heldout",
+      "counts": {
+        "train": 32,
+        "val": 0,
+        "test": 3
+      },
+      "overlap": 0,
+      "sha256": "43332a703bfcc64c0dd8b7778a43a2cb3b6cbeb623481826fc9e8a91d965d72a"
+    }
+  ],
+  "native_manager_checks": "Both VanillaDataManager and FullImageDatamanager initialized on CPU at 75% for both tracks; native val split remains empty"
+}

@@ -1,0 +1,74 @@
+{
+  "jobs": {
+    "canary": "22080635",
+    "pilot": "22080637",
+    "report": "22080639"
+  },
+  "attempts": [
+    {
+      "key": "canary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:30:00",
+        "--job-name=fsgr_evidence_canary",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/source/scripts/canary.sh"
+      ],
+      "stdout": "22080635\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "pilot",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=01:00:00",
+        "--job-name=fsgr_evidence_pilot",
+        "--array=0-3%1",
+        "--dependency=afterok:22080635",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/source/scripts/pilot.sh"
+      ],
+      "stdout": "22080637\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "report",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:05:00",
+        "--job-name=fsgr_evidence_report",
+        "--dependency=afterany:22080637",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/source/scripts/collect_evidence_revision.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1"
+      ],
+      "stdout": "22080639\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}

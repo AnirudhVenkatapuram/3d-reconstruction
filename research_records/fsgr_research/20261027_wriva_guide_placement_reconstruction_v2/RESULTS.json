@@ -1,0 +1,340 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 88.12378433533013,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.650387954711913,
+        "ssim": 0.7351519465446472,
+        "lpips": 0.31908809542655947,
+        "dreamsim": 0.05057446956634522,
+        "dreamsim_std": 0.040368293734315816,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "fsgr_disabled": {
+      "status": "complete",
+      "training_seconds": 88.38647676259279,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.650270843505858,
+        "ssim": 0.7351550579071044,
+        "lpips": 0.3190669775009155,
+        "dreamsim": 0.050622403621673584,
+        "dreamsim_std": 0.040374191212482737,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_05": {
+      "status": "complete",
+      "training_seconds": 481.66630864236504,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.655422592163085,
+        "ssim": 0.7352338433265686,
+        "lpips": 0.31900693774223327,
+        "dreamsim": 0.05046210289001465,
+        "dreamsim_std": 0.040533336501513556,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_10": {
+      "status": "complete",
+      "training_seconds": 502.99265646375716,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.658195114135744,
+        "ssim": 0.7352690935134888,
+        "lpips": 0.318971186876297,
+        "dreamsim": 0.05035268068313599,
+        "dreamsim_std": 0.040296964800032364,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_rank": {
+      "status": "complete",
+      "training_seconds": 97.02361791394651,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.658377838134765,
+        "ssim": 0.7352265596389771,
+        "lpips": 0.31897920966148374,
+        "dreamsim": 0.050145971775054934,
+        "dreamsim_std": 0.0399162287608163,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "feature_contrast": {
+      "status": "complete",
+      "training_seconds": 96.71423650253564,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.641540908813475,
+        "ssim": 0.7350986003875732,
+        "lpips": 0.3192160606384277,
+        "dreamsim": 0.05078481435775757,
+        "dreamsim_std": 0.040312491931822764,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "rgb_edges": {
+      "status": "complete",
+      "training_seconds": 97.24183145817369,
+      "initial_gaussians": 897804,
+      "final_gaussians": 897804,
+      "aggregate": {
+        "psnr": 24.65341987609863,
+        "ssim": 0.7350300788879395,
+        "lpips": 0.31920105814933775,
+        "dreamsim": 0.050647616386413574,
+        "dreamsim_std": 0.040192961071082355,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "fsgr_disabled": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": false
+    },
+    "saliency_05": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      }
+    },
+    "saliency_10": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": true,
+      "vs_disabled": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      }
+    },
+    "saliency_rank": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 1.0,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": true,
+      "vs_disabled": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      }
+    },
+    "feature_contrast": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.0,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.0,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_saliency_rank": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_rgb_edges": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "feature_value_qualified": false
+    },
+    "rgb_edges": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      }
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "fsgr_disabled": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_05": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_10": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_rank": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "feature_contrast": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "rgb_edges": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/human_review/index.html"
+}

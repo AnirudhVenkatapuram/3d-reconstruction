@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-10-28T22:44:01.782641+00:00",
+  "capture": "t04",
+  "training_images": 255,
+  "validation_images": 15,
+  "reporting_images": 30,
+  "teacher_student_targets_excluded": true,
+  "reporting_test_scored": false,
+  "fixed_methods_before_t04_results": true,
+  "scope": "Transport original lambda.25 methods unchanged across captures at the same campus; not independent-site replication; quota architecture is a separate experiment.",
+  "pins": {
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/scripts/submit_global_attention_ablation.py": "dad68407581d37638143946ea086f100a9f49e15b0c77358d33d0a77217729bb",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/scripts/run_global_attention_ablation.py": "8071b2f218f1a0490b3f9344228939b4fe6438b1e1b40043de6a8524e13ce6a4",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/fsgr/research/attention_priority.py": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/PLAN.json": "8e767d2c7fef6ea981a2fe3920380c95427e24c57fd380ee5bc434d42cfdd21e"
+  },
+  "command": [
+    "/home/qzf7nj/.conda/envs/ns2/bin/python",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t04_attention_transport_release_v1/source/submit_global_attention_ablation.py",
+    "--prepare",
+    "--submit",
+    "--repo",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf",
+    "--stage",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_attention_transport_v1",
+    "--cache-manifest",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/cache_manifest.json",
+    "--canary-concurrency",
+    "3",
+    "--full-concurrency",
+    "3",
+    "--arms",
+    "native",
+    "disabled",
+    "attention_adc",
+    "error_adc",
+    "attention_error_adc",
+    "shifted_attention_error_adc"
+  ],
+  "cache_job": "22125599",
+  "training_stage": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_attention_transport_v1",
+  "account": "ml_at_uva"
+}

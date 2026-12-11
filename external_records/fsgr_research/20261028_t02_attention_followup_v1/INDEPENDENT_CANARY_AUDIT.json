@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "task": {
+        "seed": 42,
+        "arm": "shifted_attention_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "audit_sha256": "b02441743854d08fbe4735fcf7d060a2c3825ae005f421eada421806ca58c5d2",
+      "final_gaussians": 41965,
+      "seconds": 25.491785283200443
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "magnitude_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "audit_sha256": "b6a2a4904d2976a0bd932888ae1d03063cd0c3eaa3c522ac1b319cc56283fab2",
+      "final_gaussians": 41974,
+      "seconds": 27.32856660708785
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "uniform_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "audit_sha256": "7297b633fa94685936bdef85d6a40cdf1f3e6190ff40c57b1079d0e0cbfde973",
+      "final_gaussians": 41981,
+      "seconds": 25.943313877098262
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "template_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "audit_sha256": "04469af069798cb39146547043be4ec3ab6d22228f3508afa7f43cbf0a44878e",
+      "final_gaussians": 41973,
+      "seconds": 24.87200495041907
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "attention_l0125",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "audit_sha256": "4de466cf2531dfb694fc8ead712f00f97eff2711e02989e947c47a08bd3dfd51",
+      "final_gaussians": 41943,
+      "seconds": 24.80286866147071
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "attention_l05",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "audit_sha256": "682f573f5d5228d3f270ffca6ebbe15946c2a440dc9d4dd02ba7e1b68e0dec41",
+      "final_gaussians": 41964,
+      "seconds": 25.037540134973824
+    }
+  ],
+  "no_quality_based_selection": true,
+  "matched_initial_states": true,
+  "reporting_test_scored": false,
+  "matches_original_native_initial_state": true,
+  "full_runs_not_manually_released": true
+}

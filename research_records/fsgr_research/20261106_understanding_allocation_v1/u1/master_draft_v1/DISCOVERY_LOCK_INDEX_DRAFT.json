@@ -1,0 +1,20 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "training_and_teacher_rows": {
+    "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/discovery_lock_draft_v1/DISCOVERY_ROWS_DRAFT.json",
+    "sha256": "ae28aacd459be57587a36df64cec6841eb99d9672b5e3559fb5a3832fae3a3fe"
+  },
+  "validation_hashes": {
+    "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/discovery_validation_hash_v1/RESULTS.json",
+    "sha256": "29ed65c810198fd2e37360f051b5a7072b1365cf7d9ece4ff69e32a611179ae5",
+    "slurm_job_id": "22560181",
+    "accounting_state": "COMPLETED",
+    "exit_code": "0:0"
+  },
+  "warnings": [
+    "Expected prior audit hashes are not a new full-byte rehash of training/teacher sources.",
+    "Validation images are scored only after correctness release; no rendered outcomes examined.",
+    "Candidate source changed since some draft hashes were generated: regenerate full locks once source is frozen.",
+    "Historical reporting-test images are excluded from U2 discovery scoring."
+  ]
+}

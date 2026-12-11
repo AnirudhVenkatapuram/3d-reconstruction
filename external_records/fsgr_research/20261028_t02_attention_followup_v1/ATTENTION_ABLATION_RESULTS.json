@@ -1,0 +1,2480 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "task": {
+        "seed": 42,
+        "arm": "shifted_attention_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "10102eed0070e80388694ad40b5c67add08759991df0aff8d52b5a5b6b03a742",
+      "final_gaussians": 1273459,
+      "seconds": 1071.15918677859,
+      "peak_allocated_bytes": 3370466816,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.63343563079834,
+        "ssim": 0.35945643186569215,
+        "lpips": 0.5520596027374267,
+        "dreamsim": 0.331641411781311,
+        "dreamsim_std": 0.12347347859064368,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.916190147399902,
+          "ssim": 0.29207098484039307,
+          "lpips": 0.4935958981513977,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "96a6ed0ff1ee41657eee889cd0df197adfff8b53a440c2e91966913224e52c12",
+          "dreamsim": 0.1672964096069336
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.461400985717773,
+          "ssim": 0.28677380084991455,
+          "lpips": 0.5508765578269958,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "44715e00f520ca2238919c385fed195615af5c3e372129ce129fcfceb700a02d",
+          "dreamsim": 0.3663170337677002
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.926814079284668,
+          "ssim": 0.5556636452674866,
+          "lpips": 0.6448407173156738,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "25ead8538b8b1bce0b1743ebef073e4837a6758394b25930708cb320ed66885b",
+          "dreamsim": 0.5321838855743408
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.409411430358887,
+          "ssim": 0.38839825987815857,
+          "lpips": 0.5787693858146667,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "3ef5067bd01fd578edc7f7ab33902cef11f4011aa4993b23edd1f3c4e11159c4",
+          "dreamsim": 0.34762489795684814
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.453361511230469,
+          "ssim": 0.27437546849250793,
+          "lpips": 0.49221545457839966,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "76b686f562cf78235a8c92342a016bcfff55ecc9a975c497b9053a869e45599a",
+          "dreamsim": 0.24478483200073242
+        }
+      ],
+      "validation_metric_sha256": "5a42b34b4252f578d43f2f57e8317f26bea32fae338fd7ef84603fabcfee8760"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "magnitude_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "eed1f412e17187073f1e578cbb2575af49faecedd2010bb041a6afecade10a90",
+      "final_gaussians": 1308617,
+      "seconds": 1064.1496936380863,
+      "peak_allocated_bytes": 2373044736,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.625736236572266,
+        "ssim": 0.3686091184616089,
+        "lpips": 0.5761706948280334,
+        "dreamsim": 0.360683798789978,
+        "dreamsim_std": 0.177397145644111,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.155811309814453,
+          "ssim": 0.3073151111602783,
+          "lpips": 0.48587727546691895,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "6e289156bac20c75795cd674dd824c4a7bb5d13d116f45e0a36c8bc4700f3086",
+          "dreamsim": 0.15076088905334473
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.443458557128906,
+          "ssim": 0.2963031828403473,
+          "lpips": 0.5530560612678528,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "ab86f97353c505b80b883d5910d813524c2e98cdfeb1e380df41ffce624ffc7d",
+          "dreamsim": 0.3985123038291931
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.531364440917969,
+          "ssim": 0.598103940486908,
+          "lpips": 0.745598316192627,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "629c88c719f4213423a1d4d4ba6dda16b2b8a953f5c449e53dc0be18e2349688",
+          "dreamsim": 0.656029224395752
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.674358367919922,
+          "ssim": 0.37080416083335876,
+          "lpips": 0.5963160991668701,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "76254686b94f0c435cb67efff498a1b4f39dcbc5d983ab39c30d50e07451d657",
+          "dreamsim": 0.39132362604141235
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.323688507080078,
+          "ssim": 0.2705191969871521,
+          "lpips": 0.5000057220458984,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "e7a2502609be9c98f3b4d19d4f9455587fc47f6d1e916f24a32749125eb88c37",
+          "dreamsim": 0.206792950630188
+        }
+      ],
+      "validation_metric_sha256": "bfef459ee0a7cd477b7d414b9d55268aadba33c504cfaaeb29bc642e8be7cc22"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "uniform_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "4ec7bf0cb28b23d1507a518b374cdcc514192c53add975a6955f5411d5c33fda",
+      "final_gaussians": 1401592,
+      "seconds": 1000.5411840872839,
+      "peak_allocated_bytes": 3959760384,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.238279151916505,
+        "ssim": 0.3611899435520172,
+        "lpips": 0.5359841287136078,
+        "dreamsim": 0.2932927250862122,
+        "dreamsim_std": 0.10434840440963121,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.422473907470703,
+          "ssim": 0.29975253343582153,
+          "lpips": 0.48031941056251526,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "469dd397eb3be931ca4a88a9e49341e1da8f08c905a41bd9570962af1b179c1a",
+          "dreamsim": 0.14354246854782104
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.699359893798828,
+          "ssim": 0.29368460178375244,
+          "lpips": 0.5511564016342163,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "8827b7e16b6fe452913ebca2ff5c8335ec96fe76e81b578b866a401616467cf8",
+          "dreamsim": 0.4081451892852783
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.742055892944336,
+          "ssim": 0.5577282309532166,
+          "lpips": 0.5768634676933289,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "927ddf79ee6c57144a266c3e9187d8187ad43b724d0bce1535c50017cd271e57",
+          "dreamsim": 0.2920535206794739
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.972308158874512,
+          "ssim": 0.3757278025150299,
+          "lpips": 0.5788611173629761,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "31cca928fcbac71fde6f8cc4e3e7cae3d8d6a481925ce55bd62b26f0d7531b94",
+          "dreamsim": 0.4066823720932007
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.35519790649414,
+          "ssim": 0.2790565490722656,
+          "lpips": 0.49272024631500244,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "15944a0f495c3c02a6988428b55aca63336e57638031194095258665f98b5db9",
+          "dreamsim": 0.21604007482528687
+        }
+      ],
+      "validation_metric_sha256": "502fc7a5b1d2f2efd53360235638aca39a8c1d0af1e45b63003ac53cacad3db1"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "template_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "a8d20165bd1a3753c8a15635a0c8c209a21102cbb286163028f4d15a71b1a805",
+      "final_gaussians": 1324970,
+      "seconds": 1047.9979507392272,
+      "peak_allocated_bytes": 3430363648,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.95209617614746,
+        "ssim": 0.361566960811615,
+        "lpips": 0.5337839126586914,
+        "dreamsim": 0.26319769620895384,
+        "dreamsim_std": 0.0847040540625398,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.279619216918945,
+          "ssim": 0.3027173578739166,
+          "lpips": 0.4727398753166199,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "1e5947db282a5a8c1c5b284819ee5692210ceb2d6f3a35d02996b583235701e9",
+          "dreamsim": 0.15293890237808228
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.482964515686035,
+          "ssim": 0.2928844392299652,
+          "lpips": 0.552000880241394,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "2bf09ed6a65de7944f72c4e8707583a52e1034112474d1914394f68393d1d903",
+          "dreamsim": 0.3822352886199951
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.408791542053223,
+          "ssim": 0.5432357788085938,
+          "lpips": 0.5900302529335022,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "ebf2d6e01bddff59edca17f2c6ebe00b7c5a155e9a450c6fe8df0e3734c64145",
+          "dreamsim": 0.27388012409210205
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.815573692321777,
+          "ssim": 0.3942372500896454,
+          "lpips": 0.5631586313247681,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "57c07cc58c56d9f4d23c33c8b86d93ec543019234e15673842c135fc0ab6381f",
+          "dreamsim": 0.3214503526687622
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 13.773531913757324,
+          "ssim": 0.274759978055954,
+          "lpips": 0.49098992347717285,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "74c1d301ef9b22c2c44502188f7076a50de94b6b0f5ad9cc42ed69e850941d4d",
+          "dreamsim": 0.18548381328582764
+        }
+      ],
+      "validation_metric_sha256": "7b43df0501d6d4bea793212b1fa591f74d2e432488db217caddaee7a890c811d"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "attention_l0125",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "8fd25e8fabab0b70dcf4d58670b1f58a4d42179a78eb00c1525302f50069e6cf",
+      "final_gaussians": 1446552,
+      "seconds": 1093.549983099103,
+      "peak_allocated_bytes": 3631164416,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.4522554397583,
+        "ssim": 0.3650675654411316,
+        "lpips": 0.5276262640953064,
+        "dreamsim": 0.26999794244766234,
+        "dreamsim_std": 0.09651938655211076,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.38010025024414,
+          "ssim": 0.30368751287460327,
+          "lpips": 0.4839484989643097,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "2ccd5dd4ba7082fbc9119b9e678b634ba12f6a92c18e7426f9843d093263c50b",
+          "dreamsim": 0.16078221797943115
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.816248893737793,
+          "ssim": 0.2972719967365265,
+          "lpips": 0.5512464046478271,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "ab02d06bf1847082acef6b29c7775ae230ca33b7e30c167d7014176ef06fd0ab",
+          "dreamsim": 0.40322691202163696
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.747037887573242,
+          "ssim": 0.5705011487007141,
+          "lpips": 0.5312824249267578,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "80380eed13a74d78609700b6d03e70981410345e1d72bb8c348333a97704794f",
+          "dreamsim": 0.18772625923156738
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.371849060058594,
+          "ssim": 0.37848058342933655,
+          "lpips": 0.5742822289466858,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "1d3f1c6c91f1e5be80ea856fea43d4b99b7e357480f8bede14d9eb76103a5034",
+          "dreamsim": 0.36407434940338135
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 13.946041107177734,
+          "ssim": 0.27539658546447754,
+          "lpips": 0.49737176299095154,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "b324c4547babddbee66d1f10d2fb89fb1aa5323c4c04ee9ca253127e979e1c1a",
+          "dreamsim": 0.23417997360229492
+        }
+      ],
+      "validation_metric_sha256": "0caf59820cfce02afe1abf2b27a1b76d7cf9cd7fec0bb4bc9b16337fac1363c8"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "attention_l05",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "c0520774194cdc73acff051c74e97f2a3be6a3028ba58b8a79ed34808f32bd33",
+      "final_gaussians": 1563507,
+      "seconds": 1143.4102112669498,
+      "peak_allocated_bytes": 3896078336,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.027029609680175,
+        "ssim": 0.36398974657058714,
+        "lpips": 0.5383958756923676,
+        "dreamsim": 0.28463021516799925,
+        "dreamsim_std": 0.08834566334700836,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.903684616088867,
+          "ssim": 0.29921576380729675,
+          "lpips": 0.4745183289051056,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "d2ae3b1ad9176d15923cd0324fe0c3454c0f571249074b733f466f6a4a42081d",
+          "dreamsim": 0.17101943492889404
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.29369068145752,
+          "ssim": 0.2917802333831787,
+          "lpips": 0.5399803519248962,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "f6834b51f03406ba6a371dc5d5e5e41b86a8da8cb2521a2fd0d1dab93e4ad2ca",
+          "dreamsim": 0.3555009365081787
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.27640151977539,
+          "ssim": 0.5857623815536499,
+          "lpips": 0.5933265686035156,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "89cc9781569b2fbc802558387c43c6dfee462756289cb0466a3fd4b4c695f7a7",
+          "dreamsim": 0.29991602897644043
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.679244041442871,
+          "ssim": 0.3724663555622101,
+          "lpips": 0.597374677658081,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "b23b5c5987f0a629b9e3ba934826f931ffe5cc719bf00999e11c92e7f675e89c",
+          "dreamsim": 0.3995605707168579
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 13.98212718963623,
+          "ssim": 0.27072399854660034,
+          "lpips": 0.48677945137023926,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "d38ecbd9ca2f108803faa4dffc90a6aed68e40e32d62c17e7cddab509012ac6f",
+          "dreamsim": 0.19715410470962524
+        }
+      ],
+      "validation_metric_sha256": "58314f1d5e911fa29046e42030a6badff756530fd44ab2bd24ccd8baeb05d06e"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "shifted_attention_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "d1a183e307ecf474d0178d4b696444a6c86021af3694b996bb1a39b540c25290",
+      "final_gaussians": 1415691,
+      "seconds": 1107.1620516441762,
+      "peak_allocated_bytes": 3844810240,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.091594314575195,
+        "ssim": 0.3588745653629303,
+        "lpips": 0.5468652546405792,
+        "dreamsim": 0.27786893844604493,
+        "dreamsim_std": 0.08572556377944329,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.044506072998047,
+          "ssim": 0.2959290146827698,
+          "lpips": 0.4880705773830414,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "b240ec41fe97b9230171e411b4e4467b5df2ea9c9616a67305dd77c5f3eb6b91",
+          "dreamsim": 0.13718348741531372
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.626745223999023,
+          "ssim": 0.2960631847381592,
+          "lpips": 0.5489414930343628,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "1918fb87615bdb37b73720cfa926d92fa11195523532fe9883e87e229fbec5ae",
+          "dreamsim": 0.34584659337997437
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.065675735473633,
+          "ssim": 0.5364229083061218,
+          "lpips": 0.6459802985191345,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "55d67c0e54074eb66e220565eb87843de906be2fd62cde44829d49fc0bab46b1",
+          "dreamsim": 0.37920719385147095
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.4071683883667,
+          "ssim": 0.3894781470298767,
+          "lpips": 0.5486024022102356,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "89e600abcc71b88543baa17154183b29b0fd1e688bad38a5485379c005d914ec",
+          "dreamsim": 0.29229140281677246
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.313876152038574,
+          "ssim": 0.276479572057724,
+          "lpips": 0.5027315020561218,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "89f44abaeeecd289936e877c3e8c454027068bbad001442bed2819e6f65fc8fb",
+          "dreamsim": 0.23481601476669312
+        }
+      ],
+      "validation_metric_sha256": "3864bba685c3e7e3163dc06a66e89235fe7e2222f405677301f6dd9bd73d6935"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "magnitude_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "f4e84f9919824838fd9d986d1661fdcb11b7885091e6116ac9b2fd75133dabee",
+      "final_gaussians": 1419200,
+      "seconds": 990.8328728247434,
+      "peak_allocated_bytes": 4056168448,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.338486671447754,
+        "ssim": 0.3627579867839813,
+        "lpips": 0.5724116206169129,
+        "dreamsim": 0.3319935917854309,
+        "dreamsim_std": 0.10913342873033745,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.925567626953125,
+          "ssim": 0.29597848653793335,
+          "lpips": 0.49936342239379883,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "5ccae9bd2be696a678d4a5cd0fe7f7e5b81a96f036e1f119b8da4553c043a016",
+          "dreamsim": 0.17680537700653076
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.218926429748535,
+          "ssim": 0.28117820620536804,
+          "lpips": 0.5564407706260681,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "546a00736005b618427303ef6f0216495eb2d368d5328d81bbd6f0eb57af8c6c",
+          "dreamsim": 0.39633888006210327
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.611326217651367,
+          "ssim": 0.5609764456748962,
+          "lpips": 0.6860892176628113,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "2ecd1588df18b9fe0839dcf0d0dccb186c7b222ebcf672eda67081d2ddb4ea99",
+          "dreamsim": 0.42856866121292114
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 13.535487174987793,
+          "ssim": 0.39834344387054443,
+          "lpips": 0.6283579468727112,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "a0ac49f5367b5e79eecd86633924af38d4331344437b0e53ec59e72a557004c6",
+          "dreamsim": 0.4339694380760193
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.40112590789795,
+          "ssim": 0.27731335163116455,
+          "lpips": 0.4918067455291748,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "c45775a2144c4925c7de60b5db2a0bf0bfe89c89cd9cadc7d5de970e63f58eca",
+          "dreamsim": 0.22428560256958008
+        }
+      ],
+      "validation_metric_sha256": "d317dfd73cd5b93b4d0add9918920e7da5f9cef93504891521c1f90a5968c5fe"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "uniform_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "c7825e94be7c65fd89c423267928a7e8850d3dd16f00a3565c9d002812cd37f2",
+      "final_gaussians": 1318147,
+      "seconds": 985.3336308710277,
+      "peak_allocated_bytes": 3134296064,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.696748161315918,
+        "ssim": 0.363652241230011,
+        "lpips": 0.5488407790660859,
+        "dreamsim": 0.3325082778930664,
+        "dreamsim_std": 0.14248093128934022,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.326536178588867,
+          "ssim": 0.30005311965942383,
+          "lpips": 0.4830024242401123,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "e4092fffd070657411cee33506d52e8df60c31ead9e200f8717d0550b52e1a65",
+          "dreamsim": 0.12376224994659424
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.731789588928223,
+          "ssim": 0.2901409864425659,
+          "lpips": 0.5440261363983154,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "45b69d84e56d1d84e6438437a5e67fa3c3b99ab6d1332c9fb74bbd83c5cdb680",
+          "dreamsim": 0.3627798557281494
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.760518074035645,
+          "ssim": 0.5723364353179932,
+          "lpips": 0.629949688911438,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "0166d37af12ac518f0e32a106686560e9e1543a450d2453c291da2a147626633",
+          "dreamsim": 0.5103767514228821
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.482818603515625,
+          "ssim": 0.3818627595901489,
+          "lpips": 0.5983662009239197,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "a9c23089e920c1fe4a1f5760a6efc52c44f0ac6c5b429543c1448ecf6ee09e61",
+          "dreamsim": 0.445451021194458
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.18207836151123,
+          "ssim": 0.2738679051399231,
+          "lpips": 0.4888594448566437,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "57b245e247f2538b249b5a791b09f239c0b4706516d5a4be98d2652fffb4d73d",
+          "dreamsim": 0.2201715111732483
+        }
+      ],
+      "validation_metric_sha256": "e8967f29f3503fe8b8ef40f85f5233a431c9b2688ecd0e1300a1ae0b524a1ee6"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "template_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "a77fda974b24d1ef6d003dba2b1da468d89a6fcbd5491df6ca9b2be64fd06da8",
+      "final_gaussians": 1269102,
+      "seconds": 1040.7634658338502,
+      "peak_allocated_bytes": 3159318016,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.98620891571045,
+        "ssim": 0.3666232168674469,
+        "lpips": 0.5625897884368897,
+        "dreamsim": 0.3602899193763733,
+        "dreamsim_std": 0.1684614617341734,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.00600814819336,
+          "ssim": 0.2928021550178528,
+          "lpips": 0.48232322931289673,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "27c03389662b50cd50a1b57dd0f597877a8de8360195254ae862f9d12310128a",
+          "dreamsim": 0.15770530700683594
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.348904609680176,
+          "ssim": 0.28489604592323303,
+          "lpips": 0.5467160940170288,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "69848ba148b4071a58b1fdc85656948141ac800a5437734f7a31254ff3a9bffd",
+          "dreamsim": 0.3701275587081909
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.163829803466797,
+          "ssim": 0.5993697047233582,
+          "lpips": 0.7065587043762207,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "3d157c239ba231d793f78ea0b788466ea237bfea9a722cf35b722e0a873058b8",
+          "dreamsim": 0.6446292996406555
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.983275413513184,
+          "ssim": 0.3807816803455353,
+          "lpips": 0.5835418701171875,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "88655acd726b7e64247861f50230171a37c7ab3e91a2711415bac83b5abef8e2",
+          "dreamsim": 0.40313780307769775
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.42902660369873,
+          "ssim": 0.27526649832725525,
+          "lpips": 0.4938090443611145,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "0d31b6a05edc9ecf10401e03665aced0c016681aea8beecc9b8648c1afb1efd8",
+          "dreamsim": 0.22584962844848633
+        }
+      ],
+      "validation_metric_sha256": "1efff497a9f8d2830297ffe6e79cb08e15aec6da383ba05e0b5f3df4373299b6"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "attention_l0125",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "592754f071d9c1afa6bc275445345cfee9204f434eeccd13c60a7081321e4d16",
+      "final_gaussians": 1306936,
+      "seconds": 1054.300187734887,
+      "peak_allocated_bytes": 3368356864,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.787071990966798,
+        "ssim": 0.36763960123062134,
+        "lpips": 0.5544675469398499,
+        "dreamsim": 0.31462587118148805,
+        "dreamsim_std": 0.15060535346425136,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.297327041625977,
+          "ssim": 0.30278608202934265,
+          "lpips": 0.47821375727653503,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "be7592e53e260d59666bceb9e13e88c05ae6a0cdc833ce24bfce1d4f5ff676df",
+          "dreamsim": 0.12634479999542236
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.57723617553711,
+          "ssim": 0.2901472747325897,
+          "lpips": 0.5621621608734131,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "963dce78774477c6f18382a5f4dd5a1fc3ea968f71d7b325e81b14878d86d298",
+          "dreamsim": 0.3731198310852051
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 14.049915313720703,
+          "ssim": 0.5663783550262451,
+          "lpips": 0.6567113399505615,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "79a88d2feac5b89b17794088ced4810f8a35f5797ad69887b3b7c98f841d30b4",
+          "dreamsim": 0.541797399520874
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.579367637634277,
+          "ssim": 0.39990538358688354,
+          "lpips": 0.5836865305900574,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "f60f5db8cbb064e5672f40367b44adb59f82bfd92654e30f64de3a16dcaf12e9",
+          "dreamsim": 0.36130082607269287
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.431513786315918,
+          "ssim": 0.27898091077804565,
+          "lpips": 0.49156394600868225,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "4fdfa0739bfc636531e01688b8b7d80a26a630287a2ec3e041fb9bf50afec925",
+          "dreamsim": 0.17056649923324585
+        }
+      ],
+      "validation_metric_sha256": "887fccc4bc87f4688c3fe2f97dd4170469f582406d6cb4c03a728e11fddbf925"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "attention_l05",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "d0b7f8aa66e373d0687e9de41a5134b8b0b67b002aea5d7640f9dd027535c606",
+      "final_gaussians": 1491068,
+      "seconds": 1109.6172554111108,
+      "peak_allocated_bytes": 3682230272,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.937572860717774,
+        "ssim": 0.353192937374115,
+        "lpips": 0.5364886462688446,
+        "dreamsim": 0.2784085631370544,
+        "dreamsim_std": 0.09474505737560997,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.020273208618164,
+          "ssim": 0.2891828417778015,
+          "lpips": 0.4737889766693115,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "5a735088a5dc6b6d97afcc9ceeba8d2843bc80ac0e15842d190b36d280250ae6",
+          "dreamsim": 0.17215609550476074
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.330607414245605,
+          "ssim": 0.2846011519432068,
+          "lpips": 0.5500101447105408,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "68b113da6d2eb4847c80a5a5ac02531cf26df2c885300534ccf23dbd5db161d7",
+          "dreamsim": 0.37174755334854126
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.65469741821289,
+          "ssim": 0.5467594265937805,
+          "lpips": 0.5652346014976501,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "1344fc4acb13f3598a0584b77fcc0cba14f8201ce60eb9dea4c5f69052924e6f",
+          "dreamsim": 0.25035929679870605
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.45072078704834,
+          "ssim": 0.3744719624519348,
+          "lpips": 0.6111409664154053,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "fcb4ca80ef7b3f6f722762a9e04f416dd7655e12d829fd8b7171c3afa741bcc7",
+          "dreamsim": 0.4067223072052002
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.231565475463867,
+          "ssim": 0.2709493041038513,
+          "lpips": 0.4822685420513153,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "1f2840e5874ba21f80314bd867e98d30a409ec7b39accfc1272415bbdc578ed0",
+          "dreamsim": 0.19105756282806396
+        }
+      ],
+      "validation_metric_sha256": "6c4727fa5d0b507957871fb058fa203298e2a4cd9d106b0b133139ff1ef0c946"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "shifted_attention_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "1940575b02e407b1a995acb20d9eacc4a48a243c4418bad2d5bf2dd4110ab0eb",
+      "final_gaussians": 1385689,
+      "seconds": 1075.235484527424,
+      "peak_allocated_bytes": 3935752192,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.281324577331542,
+        "ssim": 0.3554378092288971,
+        "lpips": 0.5847242712974549,
+        "dreamsim": 0.3432702898979187,
+        "dreamsim_std": 0.16055821346589422,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.10444450378418,
+          "ssim": 0.29923826456069946,
+          "lpips": 0.4985327124595642,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "9d481a6f3fbc76a3f6c023bd56a4aa6aab054978996c1a2341d5761fba0bf726",
+          "dreamsim": 0.15817904472351074
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.524395942687988,
+          "ssim": 0.29535287618637085,
+          "lpips": 0.5505802035331726,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "52157002b531d7905be205e3e34ef0033a9c5b035e4b76064ec31bef902c2089",
+          "dreamsim": 0.3751993775367737
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 12.753079414367676,
+          "ssim": 0.5452648401260376,
+          "lpips": 0.7643004059791565,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "7e42541c893461ef88376f0e1e79323c6a9df4e5a34224783088e7ced1a8dcc9",
+          "dreamsim": 0.5987671613693237
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 13.858443260192871,
+          "ssim": 0.36936330795288086,
+          "lpips": 0.6042770743370056,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "b8249a39936c9af3edd6ef1c0c49b633a16413e7a8c6905e4c3e0a70a2321e1d",
+          "dreamsim": 0.39957761764526367
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.166259765625,
+          "ssim": 0.2679697573184967,
+          "lpips": 0.5059309601783752,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "016e51c7c43c953ab8f183d7732437a22be46cff7db391b6f9e6f935ea739192",
+          "dreamsim": 0.18462824821472168
+        }
+      ],
+      "validation_metric_sha256": "4e9be36cf8d099dd526f8ff83b3a35d3fbf0c5593b70e3c864076481efae765d"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "magnitude_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "617821b0f8a2a79fc8cfa3dd8103e82a99161ad94204bb425e99c7f2ec86bc3d",
+      "final_gaussians": 1322427,
+      "seconds": 1059.1500871926546,
+      "peak_allocated_bytes": 3462578176,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.982749748229981,
+        "ssim": 0.3638225317001343,
+        "lpips": 0.5419182360172272,
+        "dreamsim": 0.2938622713088989,
+        "dreamsim_std": 0.1177550939780946,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.869221687316895,
+          "ssim": 0.29912278056144714,
+          "lpips": 0.4904828369617462,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "fb4407efb5062345d5de6924e0af77bf57edcbf08912b3bdb33c631f89b1c306",
+          "dreamsim": 0.15299272537231445
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.472783088684082,
+          "ssim": 0.28803905844688416,
+          "lpips": 0.5640836358070374,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "72299af265ee64f4ffc4e0d7f819e0b4878cb9d4e8b6cecf9858f5f1e7153c0f",
+          "dreamsim": 0.4020848274230957
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.347572326660156,
+          "ssim": 0.5863893628120422,
+          "lpips": 0.5450415015220642,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "0bfd97a07b1264ae502daf5da49a6d63f148f3cffb4bfe2f670a70015f51a1f1",
+          "dreamsim": 0.26788079738616943
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 13.74928092956543,
+          "ssim": 0.3646112084388733,
+          "lpips": 0.6124186515808105,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "9d9a3dccaa40cbe0b60e8d1dd1be45cd26c3ff444cc0393c0ec5659afd9d8575",
+          "dreamsim": 0.45618265867233276
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.47489070892334,
+          "ssim": 0.28095024824142456,
+          "lpips": 0.49756455421447754,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "385a35e8d9b413f62149b21ede003de657ac61b27bf28ee8d948b109850e46db",
+          "dreamsim": 0.19017034769058228
+        }
+      ],
+      "validation_metric_sha256": "4c9f7e9bfbe1d430815cf3150579554e8afe10c2f3f3bed299a5313716227067"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "uniform_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "bfc414a55150857a88caa9291e87fe0f8d74065095e9f2dc703a60c067fa00ca",
+      "final_gaussians": 1399073,
+      "seconds": 1009.6937824795023,
+      "peak_allocated_bytes": 4565231616,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.097253227233887,
+        "ssim": 0.3650009512901306,
+        "lpips": 0.5305643975734711,
+        "dreamsim": 0.270068085193634,
+        "dreamsim_std": 0.09499741094127127,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.041868209838867,
+          "ssim": 0.3014436662197113,
+          "lpips": 0.496116578578949,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "08cf9d63159eb0838cf79f585c059c30e640c2ddbb8846051673c6d81f02def6",
+          "dreamsim": 0.21603608131408691
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.597394943237305,
+          "ssim": 0.2933175265789032,
+          "lpips": 0.5616971254348755,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "0538249487fc1ac85f560c7de32be6e1b27ca47749c674049bbd721cd066e3c0",
+          "dreamsim": 0.3962542414665222
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 17.023906707763672,
+          "ssim": 0.579917311668396,
+          "lpips": 0.49972251057624817,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "b0827dcfa1d210eff881feedef47010aca1241f226ab5ffaa2bf711d5a021b7f",
+          "dreamsim": 0.16205406188964844
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.080716133117676,
+          "ssim": 0.3801403045654297,
+          "lpips": 0.5970486402511597,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "f0125ec8d646e02e2a7985fd80f5c5942a20beb7580b585c36104bc8cd7bab8c",
+          "dreamsim": 0.3715747594833374
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 13.742380142211914,
+          "ssim": 0.2701859474182129,
+          "lpips": 0.49823713302612305,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "43a2e9aba34793234e848dfe825a4196e435dc48cb2cc61f6b564d45fd3e3490",
+          "dreamsim": 0.2044212818145752
+        }
+      ],
+      "validation_metric_sha256": "7fa3fcfee0065493153f17858558ba9abd56872b19802a7b05ee7d86488ffee6"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "template_adc",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "617bb99484822bc602a728c45e8d02d4e5f7fff8ea38a1ec6cf5e88a42883e34",
+      "final_gaussians": 1357668,
+      "seconds": 1057.0826426763088,
+      "peak_allocated_bytes": 3289033216,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.155989074707032,
+        "ssim": 0.36645007133483887,
+        "lpips": 0.5365906596183777,
+        "dreamsim": 0.2910769939422607,
+        "dreamsim_std": 0.08893380587753236,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.954712867736816,
+          "ssim": 0.29596614837646484,
+          "lpips": 0.4937364459037781,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "6e807b5960b066b85aba66c60b405d220d6a38780bccd92160c98f087c49110c",
+          "dreamsim": 0.1904314160346985
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.537601470947266,
+          "ssim": 0.28749969601631165,
+          "lpips": 0.5512902140617371,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "c780cade5fff5a798997694faf5566cee6a90a6feefcce237cefaee53dca7a09",
+          "dreamsim": 0.37614917755126953
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.707706451416016,
+          "ssim": 0.5854714512825012,
+          "lpips": 0.5676544904708862,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "433df09b213e85de4106613d21234c9d051d53370bb43083bdfd9e9c4af20321",
+          "dreamsim": 0.29865407943725586
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.098337173461914,
+          "ssim": 0.3841559588909149,
+          "lpips": 0.5738558173179626,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "979072220cee4156a34d7c3ce9e97bee9cb0722dd488e8253c836e7c5b8806ae",
+          "dreamsim": 0.40017014741897583
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.481587409973145,
+          "ssim": 0.2791571021080017,
+          "lpips": 0.4964163303375244,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "6d52804ecc28352c9796f7b040b0b485f3492ecfe2331eaed2204dc1736fef3d",
+          "dreamsim": 0.189980149269104
+        }
+      ],
+      "validation_metric_sha256": "54e0ed9ee83589371899839c6cb181a5a2898076e7286492180f741daea971a6"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "attention_l0125",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "15066edf273e1a351100d6c04118668aba83644a22387ae26277dbe8aa2f3d03",
+      "final_gaussians": 1422445,
+      "seconds": 1095.4052183572203,
+      "peak_allocated_bytes": 3448220672,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.262363815307618,
+        "ssim": 0.36481050252914426,
+        "lpips": 0.5379897117614746,
+        "dreamsim": 0.29786221981048583,
+        "dreamsim_std": 0.09260011999614726,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.952597618103027,
+          "ssim": 0.2957271933555603,
+          "lpips": 0.49807149171829224,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "3bfd620e62c98bbd12436736bcab6f64cb54494d16f470a10d908a108d74c314",
+          "dreamsim": 0.20627975463867188
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.366328239440918,
+          "ssim": 0.2880641520023346,
+          "lpips": 0.558173656463623,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "5fa5e7f4a4d272a686328ff4c20545c6db1f265ab1cbfff4e60ab79b00c33ad8",
+          "dreamsim": 0.39772284030914307
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.437950134277344,
+          "ssim": 0.5690985321998596,
+          "lpips": 0.5409767031669617,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "0d45e6acb0d3eb08176d479a98d5e37d9d51638b783b09a1d1d3c1d770d4d2b1",
+          "dreamsim": 0.27707409858703613
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.162558555603027,
+          "ssim": 0.39121684432029724,
+          "lpips": 0.5975432991981506,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "ea6dca3fbac0a0682ce220773b799342b30bd990367c2a73bd040e4377e2eaff",
+          "dreamsim": 0.4136708974838257
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.39238452911377,
+          "ssim": 0.2799457907676697,
+          "lpips": 0.49518340826034546,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "f7ffd62843f40452edc09c68ba2a61475aaea693f3febe3a4559b4304f6450f8",
+          "dreamsim": 0.19456350803375244
+        }
+      ],
+      "validation_metric_sha256": "910408e703d8755d2d272ab6a80c04f6348b16d3ebabd0594f1eaff38fbd79ec"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "attention_l05",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "ed143b02d505ad115bdf013e4b2b6260ee62fb4370b04ac24379c31d49ea8f72",
+      "final_gaussians": 1585946,
+      "seconds": 1057.1090169623494,
+      "peak_allocated_bytes": 3883295232,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.58574562072754,
+        "ssim": 0.3574134767055511,
+        "lpips": 0.5462429702281952,
+        "dreamsim": 0.31772230863571166,
+        "dreamsim_std": 0.1232639654019463,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.204286575317383,
+          "ssim": 0.29899200797080994,
+          "lpips": 0.4739992320537567,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "2481a5b3db5c6c16d90e2b0b0a6564c7615d5180d4537b0d333e37f3aa16ba21",
+          "dreamsim": 0.15661156177520752
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.415433883666992,
+          "ssim": 0.2830853760242462,
+          "lpips": 0.5463791489601135,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "818cd188db5b51963d272fe62dc7a3e82c888b52f04c49b4fd44c540bd634a99",
+          "dreamsim": 0.3801196217536926
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.272948265075684,
+          "ssim": 0.5725135803222656,
+          "lpips": 0.5861397385597229,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "9a695f2c5c313058ea13a0304204c1058bd47082d6d4a486a01fc352ececdc49",
+          "dreamsim": 0.42768657207489014
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 12.970117568969727,
+          "ssim": 0.3639737665653229,
+          "lpips": 0.6420632600784302,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "2d9ceb048dda66d0cf3f3f9bc3a8f6adb5b09c3d59e55c942cc0e3893c3cf90c",
+          "dreamsim": 0.4424128532409668
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.06594181060791,
+          "ssim": 0.2685026526451111,
+          "lpips": 0.48263347148895264,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "d9c5cc24905e3d2ce7dd81cb3edcadd49e15301fdb3ad7b9fb9e619761a0f9c6",
+          "dreamsim": 0.18178093433380127
+        }
+      ],
+      "validation_metric_sha256": "e8fac82994e7f364a235c705ba8abe5d667e0132eb97323094086204348da101"
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "seed": 42,
+      "arm": "shifted_attention_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.029042387008667014,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.016535520553588867
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.03219527006149292
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.12384533882141113
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.04369872808456421
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.037991881370544434
+        }
+      ],
+      "gaussian_delta": -35158
+    },
+    {
+      "seed": 42,
+      "arm": "magnitude_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": 0.029042387008667014,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.016535520553588867
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.03219527006149292
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.12384533882141113
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.04369872808456421
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.037991881370544434
+        }
+      ],
+      "gaussian_delta": 35158
+    },
+    {
+      "seed": 42,
+      "arm": "uniform_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.06739107370376585,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.007218420505523682
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.009632885456085205
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.3639757037162781
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.01535874605178833
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.009247124195098877
+        }
+      ],
+      "gaussian_delta": 92975
+    },
+    {
+      "seed": 42,
+      "arm": "uniform_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.03834868669509883,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.02375394105911255
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.041828155517578125
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.24013036489486694
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.05905747413635254
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.028744757175445557
+        }
+      ],
+      "gaussian_delta": 128133
+    },
+    {
+      "seed": 42,
+      "arm": "template_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.09748610258102419,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.002178013324737549
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.016277015209197998
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.3821491003036499
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.06987327337265015
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.02130913734436035
+        }
+      ],
+      "gaussian_delta": 16353
+    },
+    {
+      "seed": 42,
+      "arm": "template_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.06844371557235718,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.014357507228851318
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.015918254852294922
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.25830376148223877
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.026174545288085938
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.059301018714904785
+        }
+      ],
+      "gaussian_delta": 51511
+    },
+    {
+      "seed": 42,
+      "arm": "attention_l0125",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.09068585634231568,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.010021328926086426
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.004714608192443848
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.46830296516418457
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.027249276638031006
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.027387022972106934
+        }
+      ],
+      "gaussian_delta": 137935
+    },
+    {
+      "seed": 42,
+      "arm": "attention_l0125",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.06164346933364867,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.006514191627502441
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.03690987825393677
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.34445762634277344
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.016449451446533203
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.0106048583984375
+        }
+      ],
+      "gaussian_delta": 173093
+    },
+    {
+      "seed": 42,
+      "arm": "attention_l05",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.07605358362197878,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.020258545875549316
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.043011367321014404
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.3561131954193115
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.008236944675445557
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.009638845920562744
+        }
+      ],
+      "gaussian_delta": 254890
+    },
+    {
+      "seed": 42,
+      "arm": "attention_l05",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.04701119661331177,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.0037230253219604492
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.010816097259521484
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.2322678565979004
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.051935672760009766
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.04763072729110718
+        }
+      ],
+      "gaussian_delta": 290048
+    },
+    {
+      "seed": 43,
+      "arm": "shifted_attention_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.054124653339385986,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.03962188959121704
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.050492286682128906
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.049361467361450195
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.14167803525924683
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.010530412197113037
+        }
+      ],
+      "gaussian_delta": -3509
+    },
+    {
+      "seed": 43,
+      "arm": "magnitude_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": 0.054124653339385986,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.03962188959121704
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.050492286682128906
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.049361467361450195
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.14167803525924683
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.010530412197113037
+        }
+      ],
+      "gaussian_delta": 3509
+    },
+    {
+      "seed": 43,
+      "arm": "uniform_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": 0.000514686107635498,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.05304312705993652
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.03355902433395386
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.08180809020996094
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.01148158311843872
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.004114091396331787
+        }
+      ],
+      "gaussian_delta": -101053
+    },
+    {
+      "seed": 43,
+      "arm": "uniform_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": 0.054639339447021484,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.013421237468719482
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.01693326234817505
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.13116955757141113
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.15315961837768555
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.014644503593444824
+        }
+      ],
+      "gaussian_delta": -97544
+    },
+    {
+      "seed": 43,
+      "arm": "template_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": 0.02829632759094236,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.019100069999694824
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.026211321353912354
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.21606063842773438
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.030831634998321533
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.00156402587890625
+        }
+      ],
+      "gaussian_delta": -150098
+    },
+    {
+      "seed": 43,
+      "arm": "template_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": 0.08242098093032835,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.020521819591522217
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.024280965328216553
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.26542210578918457
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.11084640026092529
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.008966386318206787
+        }
+      ],
+      "gaussian_delta": -146589
+    },
+    {
+      "seed": 43,
+      "arm": "attention_l0125",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.01736772060394287,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.0504605770111084
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.023219048976898193
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.11322873830795288
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.07266861200332642
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.05371910333633423
+        }
+      ],
+      "gaussian_delta": -112264
+    },
+    {
+      "seed": 43,
+      "arm": "attention_l0125",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": 0.036756932735443115,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.010838687419891357
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.027273237705230713
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.16259020566940308
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.06900942325592041
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.06424951553344727
+        }
+      ],
+      "gaussian_delta": -108755
+    },
+    {
+      "seed": 43,
+      "arm": "attention_l05",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.0535850286483765,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.0046492815017700195
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.02459132671356201
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.1782093644142151
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.027247130870819092
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.03322803974151611
+        }
+      ],
+      "gaussian_delta": 71868
+    },
+    {
+      "seed": 43,
+      "arm": "attention_l05",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": 0.0005396246910094882,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.03497260808944702
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.025900959968566895
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.1288478970527649
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.11443090438842773
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.04375845193862915
+        }
+      ],
+      "gaussian_delta": 75377
+    },
+    {
+      "seed": 44,
+      "arm": "shifted_attention_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": 0.049408018589019775,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.005186319351196289
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.02688544988632202
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.3308863639831543
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.05660504102706909
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.005542099475860596
+        }
+      ],
+      "gaussian_delta": 63262
+    },
+    {
+      "seed": 44,
+      "arm": "magnitude_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.049408018589019775,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.005186319351196289
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.02688544988632202
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.3308863639831543
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.05660504102706909
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.005542099475860596
+        }
+      ],
+      "gaussian_delta": -63262
+    },
+    {
+      "seed": 44,
+      "arm": "uniform_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.023794186115264904,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.06304335594177246
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.005830585956573486
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.105826735496521
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.08460789918899536
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.01425093412399292
+        }
+      ],
+      "gaussian_delta": 76646
+    },
+    {
+      "seed": 44,
+      "arm": "uniform_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.07320220470428468,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.05785703659057617
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.021054863929748535
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.4367130994796753
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.02800285816192627
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.019793033599853516
+        }
+      ],
+      "gaussian_delta": 13384
+    },
+    {
+      "seed": 44,
+      "arm": "template_adc",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": -0.0027852773666381947,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.03743869066238403
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.025935649871826172
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.030773282051086426
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.056012511253356934
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.00019019842147827148
+        }
+      ],
+      "gaussian_delta": 35241
+    },
+    {
+      "seed": 44,
+      "arm": "template_adc",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.05219329595565797,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.032252371311187744
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.0009498000144958496
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.30011308193206787
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.0005925297737121582
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.005351901054382324
+        }
+      ],
+      "gaussian_delta": -28021
+    },
+    {
+      "seed": 44,
+      "arm": "attention_l0125",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": 0.003999948501586914,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.05328702926635742
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.004361987113952637
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.0091933012008667
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.04251176118850708
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.004393160343170166
+        }
+      ],
+      "gaussian_delta": 100018
+    },
+    {
+      "seed": 44,
+      "arm": "attention_l0125",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.04540807008743286,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.04810070991516113
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.022523462772369385
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.3216930627822876
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.014093279838562012
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": 0.009935259819030762
+        }
+      ],
+      "gaussian_delta": 36756
+    },
+    {
+      "seed": 44,
+      "arm": "attention_l05",
+      "control": "magnitude_adc",
+      "dreamsim_mean_delta": 0.023860037326812744,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": 0.0036188364028930664
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": -0.021965205669403076
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": 0.1598057746887207
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": -0.013769805431365967
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.008389413356781006
+        }
+      ],
+      "gaussian_delta": 263519
+    },
+    {
+      "seed": 44,
+      "arm": "attention_l05",
+      "control": "shifted_attention_adc",
+      "dreamsim_mean_delta": -0.02554798126220703,
+      "per_view": [
+        {
+          "image_stem": "image_000020",
+          "dreamsim_delta": -0.0015674829483032227
+        },
+        {
+          "image_stem": "image_000050",
+          "dreamsim_delta": 0.004920244216918945
+        },
+        {
+          "image_stem": "image_000055",
+          "dreamsim_delta": -0.1710805892944336
+        },
+        {
+          "image_stem": "image_000061",
+          "dreamsim_delta": 0.042835235595703125
+        },
+        {
+          "image_stem": "image_000076",
+          "dreamsim_delta": -0.00284731388092041
+        }
+      ],
+      "gaussian_delta": 200257
+    }
+  ],
+  "reporting_test_scored": false,
+  "evaluation_images_intentionally_in_training": false,
+  "independent_validation": true,
+  "automatic_method_promotion": false,
+  "significance_claim": false,
+  "source_sha256": {
+    "ATTENTION_DERIVATION.json": "680e85bcc00fb92fba094e8ab953a5a21779b7279c7202f046aed969e73a7e6e",
+    "scripts/paper1_v2_dreamsim.py": "e238721428019244a602c1238fc54fa128a9dc12636ce4e72436ff207085d622",
+    "scripts/paper1_v2_run.py": "68f99a6f3b5cc54b0b74c3d01307675045e1d3741752d41ed3eac17548e42e86",
+    "scripts/submit_global_attention_ablation.py": "d1c03f59feee19daf1723816cc97c8206f8fc0f02b4dfeba71e537aae8cfa713",
+    "scripts/run_canonical_components.py": "0898d9047e8721e69898a61f990dd85b3e34ea3b9fd71450c7bb3c3ab3d7f4c4",
+    "scripts/attention_followup.py": "6ddb48cac0d71073252c25e812495004ab52e9c1b1f13a3716d93d266130aa6c",
+    "scripts/submit_canonical_components.py": "f627e3a7b9d96fff2b4e8fa97509cc4f29d9494f3e5784b47c2154497b6e03b0",
+    "scripts/run_attention_components_derived.py": "4093e9796c0c67caf0945b0501148fa13bacb0f5c871d05e894479c4399ca3bf",
+    "scripts/validate_depth_control.py": "8e865fa45d527bc805411addc1003f3086fa79d66b95c730625dd8e5320662a2",
+    "scripts/run_global_attention_ablation.py": "fe2205a9a83f0bea394f9ad4b5539352f0bea5f6d8c7004c61bc1441fb9f6eec",
+    "python/fsgr/perceptual_objectives.py": "200d12a188b877f97de5b687a70aa0df29519f75ffcef6dc409a7825108159e0",
+    "python/fsgr/depth_guidance.py": "af8a3383137ac3a89511541e6ab4ecb21a8868853716c03f6d0a32943c041549",
+    "python/fsgr/feature_steered_strategy.py": "425487fc9f286037e04cfb843508717d91b711763f9b3aeb67d2020c935d047b",
+    "python/fsgr/config.py": "04a41b00d752f2f2ac5bb9215ca7ad748cd603c8637aca6d47a694871b88a937",
+    "python/fsgr/method_config.py": "23350650f23d575dba08e7a8f7fa87aa907d0099061cb0d4dd6b360f3b7ae5b5",
+    "python/fsgr/precompute_features.py": "b74811c7fa16a3891c5923060a4ee774f40674ac5c9a4a17f2619b0dcde5ba97",
+    "python/fsgr/residual_guidance.py": "cdffcca472bd629caee6ef665b0f4309fbcc70a2164be3258f6f4ffc9ca6c1f8",
+    "python/fsgr/__init__.py": "5c32cc87ef9677b96f52953e21ff02faddd9c4312bb827950150a801ff1d5b4a",
+    "python/fsgr/losses.py": "f53fed294b84f06d72c5675cb5ca565329d9b3b4d4ff9f88e67861d2c4e848d4",
+    "python/fsgr/feature_cache.py": "be2d66fdfb3b002016b4bf0e5f73667afc4ee67e86cad23517832525532b11e8",
+    "python/fsgr/model.py": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64",
+    "python/fsgr/feature_extraction.py": "acb70fb75001a2b294411568330bc43c745c3275e7370c4655b2fdfa17268f12",
+    "python/fsgr/vggt_backbone.py": "07dacb545ce0ee916762c1aad3c3a10ecd7c3f60a5e32e22336e48bae1ec3306",
+    "python/fsgr/research/camera_clearance.py": "f8a1f9a9a6ebccf74a699cfffb06283f828ab1ce2678d82df8179271a2b789b0",
+    "python/fsgr/research/geometry_initialization.py": "bfe56f9b6e3a36d81f10fb0be6111f83ac9eb2cdf09f7dc41784cf3f9efd4dab",
+    "python/fsgr/research/guide_maps.py": "e4ae52930edb9fb141d3ffa791491609a648841d3353cdf1e23b19e1e91a21a9",
+    "python/fsgr/research/controls.py": "30cc84e2388be584fe81d0a39f58d2d132e6d498852102046aaeea149c354afa",
+    "python/fsgr/research/rendering.py": "316c3158c13949bb0adf00910fb3aeceda941c936d55f97f8bc9022c7835dd00",
+    "python/fsgr/research/footprint.py": "46fb53ffaa78d1edbf5d86244cb3f60d470f5e130c2b5a081ffac1aca1355e3a",
+    "python/fsgr/research/attention_priority.py": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410",
+    "python/fsgr/research/paired_state.py": "e733bb8f134d1078953b3ef4a95577b8ac6e7857370f6d7ce714440e9b6ae6c0",
+    "python/fsgr/research/depth_rendering.py": "9b3adc88fe5a41cdecc6518b0a5ee1bbf4b973ddd4eacf344da9c46113cbe5bf",
+    "python/fsgr/research/depth_geometry.py": "0b536bf132a31e1c7e992a215a9a1efad6ab06658ed19d0655da1d56bdce6ddb",
+    "python/fsgr/research/free_space.py": "97bff9ca377e52cfc53d57a0ba9efe0ca860130eb2939c69342ccdbee6a4cea1",
+    "python/fsgr/research/__init__.py": "340e47f743462895aafcb887f6c73ca56a8a57ac07e7004ae5416c199b595865",
+    "python/fsgr/research/appearance.py": "fff0bfc702c14b38ba169015e3c6b95d1620281cab9cc44b71ed1306b368b6a2",
+    "python/fsgr/research/spatial.py": "48acd755ac288dee32f46b3e6124da987293f4e06e91eda7abe180b8297a4c5c",
+    "python/fsgr/research/pilot.py": "674e714434fa417c4092c39c563fa47c6d58e3596f93bb6ffb2c0fae7c895cfd",
+    "python/fsgr/standalone/render_standalone.py": "73af3afb0c207df803f090a6f5afec5a83fbd436e90800947ec8aeb919b70e69",
+    "python/fsgr/standalone/train_standalone.py": "cf61a697ddf5f5ee61035756a66142c2371e5acd9ebce7a49c6c539f380b2789",
+    "python/fsgr/standalone/data.py": "ba04bace2b71d29a74350b726a7fcf20c1ff2f8ec1ea5010824ee67b6d2eb9ed",
+    "python/fsgr/standalone/__init__.py": "985a5fed7f59667c6450b686a153209c4e17ce760aae427f30c9c3bc972cce4c",
+    "python/vggt/dependency/projection.py": "000536f56bdaa25b6f53b388c385d97f828e7b17f47d45dfd9deeeca702732c7",
+    "python/vggt/dependency/distortion.py": "d95ab35395ea5887138e0855599298a91d55bb9c49e0c4025af5f2e1879bf5e8",
+    "python/vggt/dependency/track_predict.py": "8ee1dc033ef059a895c8176625e13d7bcef135a59c1bb30b6ecf75c8a09fc628",
+    "python/vggt/dependency/vggsfm_tracker.py": "6ca09da1d20e4fd2aceb3e7a0ea240738d5d2a766ce5d378ee548a41bf64b283",
+    "python/vggt/dependency/vggsfm_utils.py": "6a5bf8d2a669672aae8cfc4e66192a065a3f64268792fe5b64f86fe326d1b569",
+    "python/vggt/dependency/np_to_pycolmap.py": "bbb233d3a36aad00a89caf252ecc7e3ba6518bbd3c9be32eaf3efe46ef3a3b3d",
+    "python/vggt/dependency/__init__.py": "3302fe9db9c9a08956c81e3ee7a3cd3fde0e830ab65f692cc89959c984464da1",
+    "python/vggt/dependency/track_modules/blocks.py": "52f7c528830c57131393a33c3a0a2add6af27e04f77b754cf2c636cccaedc0e4",
+    "python/vggt/dependency/track_modules/utils.py": "d6f2f2c87000d96c6e744e658c338416dbd05626b8df66b9c979132e4ab25d3a",
+    "python/vggt/dependency/track_modules/base_track_predictor.py": "55dae69b226352e4a7d78fc4444a45d3b9decb054c78785ad09a9ea3943779e7",
+    "python/vggt/dependency/track_modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python/vggt/dependency/track_modules/track_refine.py": "9eb0f1be662c2665402b61980001f118e61d4b02e051caf1f0de7c9e1b38ae37",
+    "python/vggt/dependency/track_modules/modules.py": "3fed3272583f4ff98e149105439548f75221f7fab49d34a140571fb630ba0629",
+    "python/vggt/heads/head_act.py": "428bdb087f457b809a66e22d7d01147c1cb4dab43bb0d98bc61c7f05d8383a1e",
+    "python/vggt/heads/utils.py": "2dce4c0dca1974a5250cc5d5d95bd3417e3ba9494978437a12d5ab6bbff4d4df",
+    "python/vggt/heads/dpt_head.py": "b83ff030043f2ba808afb0c0ebc2f40f1d2ddc9d0b4b847bdfd53670f2d03e17",
+    "python/vggt/heads/camera_head.py": "d177f3d64d53210209b7bbb8496faaaec91f3fc51d04a4ee8d9d6b70f053e132",
+    "python/vggt/heads/track_head.py": "5838f10401ad4c614e5608314f7b27b9195af8839e8bbb3321bfb6aad41a3e59",
+    "python/vggt/heads/track_modules/base_track_predictor.py": "8afb4311f71b74a85a2faf12386e72a782678e8d5e223a95645b951e6fbae185",
+    "python/vggt/heads/track_modules/modules.py": "3b86a7580cee368ddb97a37a879b82943a8f82ca539979ecdd3218c27a4aa811",
+    "python/vggt/heads/track_modules/__init__.py": "3cb62676c3fad403516673b2e99cdb6cbc0b71f814c3bb7f551bfa1e8495e062",
+    "python/vggt/heads/track_modules/utils.py": "0480f9c7a452310affc4cf4566c6ba37fde80675c476123ee61a4eab121f4917",
+    "python/vggt/heads/track_modules/blocks.py": "7c00a9edec0c4ce0ba773063ba72e578004731dc3f9a6386478f2c1d2f06e948",
+    "python/vggt/layers/swiglu_ffn.py": "af287ee5b7e6a2a5608ed78cf8d392a00191718825a3889c224ccaa0fd914089",
+    "python/vggt/layers/layer_scale.py": "83586eaa81ef11828b1001f3dd85747ba362df23ddb57c8454b2eba279f5a558",
+    "python/vggt/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+    "python/vggt/layers/attention.py": "883b82b8fd1d833e4b7060a97cff44aa677288e2f91415763d0deac48d111469",
+    "python/vggt/layers/vision_transformer.py": "857932a5a7cf8fa062535464b4831493544715cdfb729648a83a10098a5eae87",
+    "python/vggt/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+    "python/vggt/layers/block.py": "4f2303fb83b63655d17aac7d4937772093dcc5b27c73b6ea2f727a4068131b51",
+    "python/vggt/layers/rope.py": "c56b073724f4d56cc531e381835a2c3dc348f192aefd9e855e3e59ab3c7d6641",
+    "python/vggt/layers/patch_embed.py": "c2543ec293951d081db662b2125027625f6e632971630facaa7f911c2377d335",
+    "python/vggt/layers/__init__.py": "e3c28c7b775165b6844000eb69f44d104d6c3803ac7da5d59f6ac3ecfb46d9d8",
+    "python/vggt/models/vggt.py": "dbc92d6214882161d9042b1bc60cc932a9fd6bb609fc913d14906328f7833607",
+    "python/vggt/models/aggregator.py": "c994d7231eda2380f208355a64bce3cd7c4b97ef06393355e632415bfc1513e5",
+    "python/vggt/utils/load_fn.py": "d57b7a16c2e04333a2e68d365aa21f1dd61759e984f744cbcbe6b66d787f37ef",
+    "python/vggt/utils/pose_enc.py": "845fc3a46cb851bebf0720b8fc2b9f34334ae8e11f1982376ba59f90ff18f22b",
+    "python/vggt/utils/rotation.py": "ad3a904e243c6654f0aa5f1d0206ace5f2d61011bc1bf8f492b40e0b76cb2070",
+    "python/vggt/utils/visual_track.py": "b6b6103f62dfa470565100a1c6166c87fad234fcef75ffb78af70157ac2746de",
+    "python/vggt/utils/helper.py": "5182cf8d6a35b9100922d8056c6d91cdfda2b53ff5dde21c061e976e47ef0bb0",
+    "python/vggt/utils/geometry.py": "c6f505182e4e926629c04adbdf633eb80238da3a3c87eb8337b6f130ab01ab93"
+  },
+  "plan_sha256": "acf0b9bcb789c95d172ecc346e8f97be7ae6893b9f66669ebb07988dca6a8e81"
+}

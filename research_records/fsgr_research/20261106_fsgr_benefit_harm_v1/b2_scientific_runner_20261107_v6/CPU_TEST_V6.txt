@@ -1,0 +1,37 @@
+test_bad_digest_missing_key_dtype_and_class (test_attestation.Attestation.test_bad_digest_missing_key_dtype_and_class) ... ok
+test_blocked_public_entry (test_attestation.Attestation.test_blocked_public_entry) ... ok
+test_exact_tensors_keys_and_rng (test_attestation.Attestation.test_exact_tensors_keys_and_rng) ... ok
+test_mutation_and_modes_refused (test_attestation.Attestation.test_mutation_and_modes_refused) ... ok
+test_exact_teacher_bound_to_authority (test_teacher_bound.Binding.test_exact_teacher_bound_to_authority) ... ok
+test_public_attestation_not_caller_authorized (test_teacher_bound.Binding.test_public_attestation_not_caller_authorized) ... ok
+test_public_entry_blocked (test_training_bound.TestTrainingBinding.test_public_entry_blocked) ... ok
+test_teacher_attested_once_before_return_and_rejected_on_mismatch (test_training_bound.TestTrainingBinding.test_teacher_attested_once_before_return_and_rejected_on_mismatch) ... ok
+test_all_release_barriers_fail (test_fit_core.FitTests.test_all_release_barriers_fail) ... ok
+test_all_routes (test_fit_core.FitTests.test_all_routes) ... ok
+test_bad_model_step_refused (test_fit_core.FitTests.test_bad_model_step_refused) ... ok
+test_bad_schedule_refused (test_fit_core.FitTests.test_bad_schedule_refused) ... ok
+test_entry_refuses (test_fit_core.FitTests.test_entry_refuses) ... ok
+test_full_schedule_and_callback_order (test_fit_core.FitTests.test_full_schedule_and_callback_order) ... ok
+test_bad_prefix_prevents_scope_and_save (test_wiring.Wiring.test_bad_prefix_prevents_scope_and_save) ... ok
+test_each_arm_executes_order_and_saves (test_wiring.Wiring.test_each_arm_executes_order_and_saves) ... ok
+test_failure_receipt (test_wiring.Wiring.test_failure_receipt) ... ok
+test_config_comparison_authority_unset (test_preflight.Preflight.test_config_comparison_authority_unset) ... ok
+test_layout_config_computed_exactly (test_preflight.Preflight.test_layout_config_computed_exactly) ... ok
+test_rejects_setup_escape_or_symlink (test_preflight.Preflight.test_rejects_setup_escape_or_symlink) ... ok
+test_unreleased_entry_receipt (test_preflight.Preflight.test_unreleased_entry_receipt) ... ok
+test_native_path_derivation_copy_does_not_mutate_config (test_native_save.NativeSave.test_native_path_derivation_copy_does_not_mutate_config) ... ok
+test_native_saver_latest_only_with_empty_directory (test_native_save.NativeSave.test_native_saver_latest_only_with_empty_directory) ... ok
+test_preexisting_file_prevents_native_deletion (test_native_save.NativeSave.test_preexisting_file_prevents_native_deletion) ... ok
+test_partial_teacher_refused_before_native_load (test_setup_hook.NativeSetup.test_partial_teacher_refused_before_native_load) ... ok
+test_prefix_native_setup (test_setup_hook.NativeSetup.test_prefix_native_setup) ... Done loading Nerfstudio checkpoint from /tmp/tmpp5ukos_z/step-000001000.ckpt
+ok
+test_release_block (test_setup_hook.NativeSetup.test_release_block) ... ok
+test_source_identity_rejects_modified_or_unpinned_class (test_setup_hook.NativeSetup.test_source_identity_rejects_modified_or_unpinned_class) ... ok
+test_teacher_native_setup (test_setup_hook.NativeSetup.test_teacher_native_setup) ... Done loading Nerfstudio checkpoint from /tmp/tmpe63mnrkk/step-000000123.ckpt
+ok
+test_wrong_mode_refuses_and_removes_hook (test_setup_hook.NativeSetup.test_wrong_mode_refuses_and_removes_hook) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.017s
+
+OK

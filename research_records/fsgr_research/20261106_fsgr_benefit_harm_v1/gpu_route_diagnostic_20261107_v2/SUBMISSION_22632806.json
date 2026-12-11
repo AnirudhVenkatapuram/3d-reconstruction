@@ -1,0 +1,19 @@
+{
+  "job_id": "22632806",
+  "submitted_utc": "2026-11-07T19:51:55.796144+00:00",
+  "account": "ml_at_uva",
+  "partition": "gpu",
+  "constraint": "a6000",
+  "gpus": 1,
+  "limit_minutes": 20,
+  "recovery_for": "22632696",
+  "files_sha256": {
+    "probe.py": "027301cc8063baf8e6d969a457ac6976a18f834affb1b7ac679c5e2fb85781d4",
+    "route_contract.py": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c",
+    "route_adapter.py": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335",
+    "probe.slurm": "453b7dd52fa6a09fbc8d2891a2b97ec5e833019630053000ed2fd6cebd57840e",
+    "SPEC.json": "de0ce9852a3c1dff1f45c3f539939abca9c02e7f84e5a26393ba9f7da4d9ea21",
+    "SOURCE.sha256": "e803a0d16477bd414ac58380bcb44e234f2d70337a31ecbb5045ebb6218ca377"
+  },
+  "scientific_release": false
+}

@@ -1,0 +1,20 @@
+{
+  "phase": "B1",
+  "job_id": "22623410",
+  "status": "PASS_CPU_RECOVERY_ONLY",
+  "tasks": [
+    "t02_s42_N",
+    "t02_s42_Z",
+    "t02_s43_N",
+    "t02_s43_Z",
+    "t04_s42_N",
+    "t04_s42_Z",
+    "t04_s43_N",
+    "t04_s43_Z"
+  ],
+  "events_path": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_failed_recovery_20261107_v1/AUDIT_22623410/events.jsonl",
+  "events_sha256": "24a6256bc3ad02cb98ce58218c0db8af5a9208c9c6a7904a810ed6cd0dddddc6",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22623410|b2_live_config_audit|COMPLETED|0:0|00:04:33|billing=2,cpu=1,mem=8G,node=1\n",
+  "gpu_hours": 0,
+  "scope": "Eight failed N/Z v5-derived pure CPU configs only, no real setup, GPU or scientific release. The original 16 C-arm passes and all failed N/Z records remain preserved."
+}

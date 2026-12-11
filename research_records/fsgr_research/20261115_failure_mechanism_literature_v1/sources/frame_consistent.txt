@@ -1,0 +1,647 @@
+Frame-Consistent Feed-Forward 3D Gaussian Splatting from Sparse Unposed Images
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+arXiv is now an independent nonprofit!
+Learn more
+×
+Back to arXiv
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+1 Introduction
+2 Related Work
+2.1 Radiance Field Representation
+2.2 Feed-Forward Pose and Geometry Estimation
+2.3 Feed-Forward Gaussian Reconstruction
+3 Preliminaries
+3.1 Feed-Forward Pose Estimation with VGGT
+3.2 Feed-Forward Reconstruction with TokenGS
+4 Method
+4.1 Pose Analysis
+Rotation Analysis via Procrustes Alignment.
+Translation Scale Analysis.
+Robustness of the ratio estimate.
+4.2 Deterministic Integration
+4.3 Coordinate Convention Conversion
+4.4 Frame Consistency
+4.5 Scale Correction
+5 Experiments
+5.1 Setup
+Datasets.
+Backbone and poses.
+Pose settings.
+Metrics.
+Baseline.
+5.2 Main Results
+Inference cost.
+5.3 Component Ablation
+5.4 Intrinsics
+5.5 Qualitative Results
+6 Conclusion
+Why not joint training?
+Limitations.
+References
+License: CC BY 4.0
+arXiv:2610.23039v1 [cs.CV] 16 Oct 2026
+Frame-Consistent Feed-Forward 3D Gaussian Splatting from Sparse Unposed Images
+Vinasirajan Viruthshaan
+Affiliation: University of Moratuwa
+Email: viruthshaanv.20@uom.lk
+Ranga Rodrigo
+Affiliation: University of Moratuwa
+Email: ranga@uom.lk
+Feed-forward Gaussian models have made novel view synthesis almost instantaneous. Feed-forward methods predict Gaussians directly, either in two stages or in a single merged pass. Using two separately trained models is attractive because each can specialize in its own objective: one for accurate pose estimation and the other for high-quality reconstruction, rather than forcing a single jointly trained network to compromise between the two. A natural instantiation pairs a frozen pose estimator, VGGT, with a frozen reconstruction backbone, TokenGS. Prior work, such as VGGT-X and 3R-GS, also adopts a two-stage design, but attributes the resulting quality degradation to noisy pose estimates and introduces learned refinement. We show that this is not the primary source of the problem. Through per-camera analysis across 107 scenes from two datasets, DL3DV and MipNeRF360, using COLMAP poses as the reference, we find that the rotation error after alignment is small (median 1.6∘1.6^{\circ}), whereas the translation scale is offset by a large, dataset-consistent factor. Controlled ablations over 140 DL3DV scenes show that the primary obstacles are two integration failures rather than pose error: a coordinate-frame inconsistency and a translation-scale mismatch, both of which can be corrected deterministically. With these fixes, a frozen VGGT driving a frozen TokenGS achieves 22.4722.47 PSNR, within 0.510.51 dB of the COLMAP reference, with no additional training, when poses are estimated from all scene views. In the sparse setting, where reconstruction uses only four context images under the standard pose-free protocol, the same pipeline matches this all-view quality, yielding a fully COLMAP-free pipeline without any refinement step.
+1 Introduction
+With 3D Gaussian Splatting (3DGS) [9], recent advances aim to make explicit reconstruction faster and more reliable without degrading quality.
+Feed-forward Gaussian methods [29, 11, 8, 5, 20] use feed-forward networks, MLPs and transformers to predict Gaussians directly, with small or no refinement iterations, which makes reconstruction faster. Conventional 3DGS [9] instead does reconstruction in two stages: during the first stage, COLMAP [18] estimates the poses, during the second stage it initializes the Gaussians and refines them with iterative optimization.
+Recent feed-forward methods fall into two families by how the pose and reconstruction components are trained. One family trains a single network end-to-end: NoPoSplat [29], AnySplat [7], TokenSplat [11], SelfSplat [8], PF3plat [5], and Uni3R [20] jointly learn geometry and Gaussian prediction, so that pose estimation and reconstruction are optimized together within one model. The other family composes separately-trained models: VGGT-X [13] and 3R-GS [6] take poses from a pretrained geometry estimator and add a distinct learned refinement or optimization stage on top. Our work belongs to the latter family structurally, but connects two frozen pretrained models through deterministic operations alone, with no refinement or training.
+Given images and poses, TokenGS [17] unlike other feed-forward GS methods, predicts a fixed number of Gaussians, without other models that change the number of Gaussians based on image content. Its transformer architecture uses poses as Plücker ray embeddings to fuse with the image patches. But it requires already estimated poses, which is a blocker for using the model as a direct feed-forward pipeline that predicts Gaussians from unposed images. An easy integration is to use a direct pose estimator such as VGGT [22] , MASt3R [10], or DUSt3R [24] to predict the pose. In this way we can use two separately trained large models, each for its specific objective: one for pose accuracy, one for good reconstruction. However, directly integrating the estimated context view poses degrades reconstruction quality substantially [13, 6], which raises concerns about the pose quality of these pose estimators.
+Prior work largely addresses the degradation from imperfect geometric initialization through learned or optimization-based refinement. VGGT-X [13] keeps the VGGT [22] predictions fixed and applies adaptive global alignment using XFeat correspondences, jointly refining the camera parameters with an epipolar loss, followed by MCMC-based 3DGS training with joint pose optimization. 3R-GS [6] initializes from MASt3R-SfM [2] poses and addresses their imperfect initialization through MCMC-based pose optimization, an MLP-based global pose refiner, and a rendering-free epipolar geometric constraint. VGGS [27], in contrast, leverages VGGT’s multi-view geometric priors for sparse-view surface reconstruction, using an anchor-calibrated depth estimation scheme and a relative-depth consistency loss to align VGGT’s depth predictions to the underlying surface. While it also contends with misalignment in VGGT’s outputs, its focus is depth-level surface fidelity rather than the coordinate-frame and scale mismatch we identify when composing VGGT poses with a reconstruction backbone.
+Instead, we investigate the actual source of this mismatch, rather than fixing it implicitly with a refinement network. Through controlled analysis, we find that the failure is not caused by pose inaccuracy. After alignment, VGGT’s rotation error is small, while its translations are offset from the backbone’s expected distribution by a large, systematic scale factor. Our controlled ablation over 140 DL3DV scenes shows that the major obstacles to merging VGGT and TokenGS are not pose errors, but two integration failures: coordinate-frame inconsistency and translation-scale mismatch, both of which admit deterministic fixes. With frame consistency and scale correction, we compose two frozen pretrained models (VGGT and TokenGS) with no retraining or fine-tuning. When VGGT estimates poses from all scene views, the composition reaches within 0.51 dB of the COLMAP-initialized baseline. The same fixes hold in the sparse setting, where VGGT estimates poses from only the context views, maintaining quality with no per-scene optimization.
+In summary, our contributions are:
+•
+We diagnose two integration failures in two-stage feed-forward 3DGS systems: coordinate frame inconsistency and translation scale mismatch, and show via controlled ablation that these, not pose error, cause the quality collapse when connecting frozen feed-forward pose and
+reconstruction models.
+•
+We provide a per-camera error decomposition across 107 scenes (DL3DV [12], MipNeRF360 [1]): rotation error is small (median 1.6∘1.6^{\circ}), while translation scale is offset by a large, dataset-consistent factor (approximately 7×7\times).
+•
+We introduce deterministic, training-free fixes, frame consistency and scale correction, reaching 22.4722.47 PSNR on 140 DL3DV [12] scenes, within 0.510.51 dB of the COLMAP [18] reference, with poses estimated from all scene views, while maintaining the same inference speed.
+•
+We show the fixes hold in the sparse setting: whereas the result above estimates poses from all scene views, here VGGT processes only the 4 context views together with one target at a time (the standard pose-free protocol), yet reconstruction quality is maintained, giving a fully COLMAP-free pipeline.
+2 Related Work
+2.1 Radiance Field Representation
+Figure 1: Our training-free composition pipeline.
+A frozen VGGT estimates camera poses, and a frozen TokenGS
+reconstructs 3D Gaussians; the two are connected by three
+deterministic, training-free operations. All input views
+(the four context images and the target) pass through VGGT
+in a single forward pass so that every camera pose lies in
+one shared coordinate frame. The predicted poses are then
+corrected by convention conversion, frame-consistent
+inference, and scale correction before conditioning TokenGS.
+Reconstruction uses only the four context images (bottom
+path); the target image is included solely to estimate its
+pose in the shared frame. No component is trained or
+fine-tuned.
+Radiance field reconstruction has developed along two main lines: implicit representations such as NeRF [15], and explicit ones such as 3DGS [9]. Both typically rely on COLMAP [18] to initialize camera poses. Given the posed images, an implicit network is trained to represent the scene, or explicit primitives learn features that represent it, in both cases optimized independently for each scene.
+Because this per scene optimization is slow, reconstructing a scene takes considerable time, which is prohibitive for real time applications. Subsequent work reduces this cost through faster optimization and compact representations [14, 3, 4], but the dependence on COLMAP [18] poses and per scene optimization remains. With the advancement of transformers, several methods predict pose and reconstruction in a single forward pass. We review these methods in the following subsections.
+2.2 Feed-Forward Pose and Geometry Estimation
+As networks become more powerful, 3D pose estimation can be solved directly by a neural network, almost entirely removing the time-consuming post-processing. DUSt3R [24], MASt3R [10], and VGGT [22] have shown results comparable to SfM based methods [18, 19, 23].
+However, DUSt3R [24] and MASt3R [10] process only two images at a time and rely on post-processing to reconstruct larger sets, fusing pairwise reconstructions into a global one. VGGT [22] instead processes one, a few, or even hundreds of views jointly in a single forward pass, achieving higher pose accuracy and often outperforming optimization-based alternatives without further processing.
+We build on VGGT as a state-of-the-art feed-forward pose estimator; independent evaluations [26] report its reliability in sparse-view settings. VGGT [22] expresses all cameras in the coordinate frame of the first input view and is trained with scale-normalized supervision: two properties central to the integration failures we analyze in Section 4.
+2.3 Feed-Forward Gaussian Reconstruction
+A growing body of work builds Gaussian reconstruction on top of feed-forward geometry models [22, 10, 24]. These methods fall into two groups by how they use poses.
+Unified feed-forward networks. One group trains a single network end-to-end to output Gaussians directly from unposed images. AnySplat [7] adopts a VGGT-inspired geometry transformer and retrains it to jointly predict Gaussians and camera poses, while TokenSplat [11] trains a unified architecture with learnable camera tokens and an asymmetric decoder for joint pose and Gaussian estimation. SelfSplat [8] learns pose and Gaussian prediction jointly in a self-supervised manner, using a matching-aware pose network and depth refinement to couple geometry and reconstruction without ground-truth poses.
+Pose estimator with per-scene optimization or refinement. A second group takes geometry or poses from a feed-forward estimator and then applies classical iterative optimization or learned refinement. VGGT-X [13] augments VGGT with adaptive global alignment (via XFeat correspondences and an epipolar objective) and robust MCMC-3DGS training for dense-view synthesis, and 3R-GS [6] adds an MLP-based global pose refiner and a rendering-free epipolar constraint to MASt3R-SfM initializations. Both attribute the difficulty to imperfect or noisy pose estimates: VGGT-X frames VGGT’s outputs as degrading initialization-sensitive training and reports that a gap to COLMAP persists even after adaptive alignment. VGGS [27] instead uses VGGT’s geometric priors for a different task, sparse-view surface reconstruction, calibrating depth against multi-view anchors with a relative-depth consistency loss; its concern is depth-level surface fidelity rather than the coordinate-frame and scale mismatch we identify.
+Common to these methods is the assumption that feed-forward geometry cannot be used as is: unified networks resolve this by retraining, while the second group relies on per scene optimization or learned refinement on top of a separate estimator. Whether two independently pretrained feed-forward models: a pose estimator and a reconstruction backbone, can be connected directly and kept frozen has not been studied. We show that they can. The obstacles are coordinate frame inconsistency and translation scale mismatch, and once these are addressed deterministically, frozen VGGT poses drive a frozen TokenGS to within 0.51 dB of the COLMAP reference with no training, and the same fixes hold in the sparse setting.
+3 Preliminaries
+3.1 Feed-Forward Pose Estimation with VGGT
+Given NN input images {Ii}i=1N\{I_{i}\}_{i=1}^{N}, VGGT [22] jointly regresses camera extrinsics {Ei}i=1N\{E_{i}\}_{i=1}^{N}, camera intrinsics {Ki}i=1N\{K_{i}\}_{i=1}^{N}, dense depth maps, and point maps. It tokenizes each image with a DINOv2 [16] encoder and appends a learnable camera token to each frame’s tokens. These tokens are processed through alternating frame-wise and global attention layers, after which the attended camera tokens are decoded into camera poses by a separate head. In this work, we use only VGGT’s predicted camera parameters.
+Two properties of VGGT are central to our analysis. First, VGGT predicts all camera extrinsics, point maps, and depth maps in the coordinate frame of the first input camera: the first camera is assigned the identity pose (zero translation, no rotation), and all other cameras are expressed relative to it. This internal reference frame is unrelated to the world frame of any external reconstruction such as COLMAP [18]. Second, VGGT is trained with scale normalized supervision: each training scene’s ground truth is normalized by the average distance of its 3D points to the origin, so that camera translations and geometry share a canonical unit scale. Rather than applying this normalization as a post-processing step, VGGT is trained to emit predictions already in this canonical scale. As a consequence, the scale of VGGT’s predicted translations is tied to its internal normalization rather than to any external reference: the root cause, as we show in Section 4.1, of the translation scale mismatch when VGGT poses are supplied to a reconstruction backbone trained on differently scaled poses.
+3.2 Feed-Forward Reconstruction with TokenGS
+Because its poses come from structure-from-motion, TokenGS implicitly assumes camera translations follow the coordinate convention and scale distribution of SfM reconstruction. This assumption is not unique to TokenGS: any feed-forward reconstruction backbone trained on posed images inherits the frame convention and scale of its training poses. When poses from a different source, with a different convention and scale—such as VGGT’s internally normalized output—are supplied at inference, they may fall outside this expected distribution even when geometrically correct. We use TokenGS as a representative, state-of-the-art instance of this class; the integration failures we analyze arise from the general mismatch between how feed-forward pose estimators and reconstruction backbones define coordinate frames and scale.
+Figure 2: VGGT vs. COLMAP pose error decomposition.
+Left: rotation error after convention alignment is small
+(median 1.60∘1.60^{\circ} on DL3DV, 1.32∘1.32^{\circ} on MipNeRF360).
+Right: the translation scale ratio is large and
+consistent (median 7.07.0 on DL3DV), far from the ideal
+ratio of 1.01.0. For typical scenes, rotation error is small; the dominant systematic offset is scale.
+4 Method
+4.1 Pose Analysis
+Rotation Analysis via Procrustes Alignment.
+VGGT and COLMAP predict camera poses in independent world frames, so their extrinsics cannot be compared directly. To isolate per-camera rotation error, we first align the two pose sets with a similarity transform (Sim(3): a shared scale, rotation, and translation) fitted by Procrustes alignment on the camera centers, then measure rotation after this alignment.
+Given VGGT camera-to-world poses {PiV}i=1N\{P_{i}^{V}\}_{i=1}^{N} and COLMAP poses {PiC}i=1N\{P_{i}^{C}\}_{i=1}^{N}, we solve for the similarity transform (s,𝐑,𝐭)(s,\mathbf{R},\mathbf{t}) that best aligns the VGGT camera centers to COLMAP:
+min⁡∑i=1Ns,𝐑,𝐭⁡‖s​𝐑𝐜iV+𝐭−𝐜iC‖2,\min_{s,\mathbf{R},\mathbf{t}}\sum_{i=1}^{N}\left\|s\mathbf{R}\mathbf{c}_{i}^{V}+\mathbf{t}-\mathbf{c}_{i}^{C}\right\|^{2},
+(1)
+where scale s∈ℝ+s\in\mathbb{R}^{+}, rotation 𝐑∈S​O​(3)\mathbf{R}\in SO(3), translation 𝐭∈ℝ3\mathbf{t}\in\mathbb{R}^{3} and 𝐜i=Pi[:3,3]\mathbf{c}_{i}=P_{i}[:3,3] is the ii-th camera center. Eq. (1) is solved in closed form by the Umeyama
+algorithm [21], which returns the optimal
+(s,𝐑,𝐭)(s,\mathbf{R},\mathbf{t}) from the two sets of camera centers. After solving for (s,𝐑,𝐭)(s,\mathbf{R},\mathbf{t}), we apply the recovered rotation 𝐑\mathbf{R} to each VGGT camera rotation (𝐑iV\mathbf{R}_{i}^{V}) to bring it into the COLMAP frame:
+𝐑~iV=𝐑𝐑iV,\tilde{\mathbf{R}}_{i}^{V}=\mathbf{R}\mathbf{R}_{i}^{V},
+(2)
+and measure the residual per-camera rotation error as the geodesic distance
+θi=arccos⁡(tr⁡(𝐑~iV⊤​𝐑iC)−12).\theta_{i}=\arccos\left(\frac{\operatorname{tr}\left(\tilde{\mathbf{R}}_{i}^{V\top}\mathbf{R}_{i}^{C}\right)-1}{2}\right).
+(3)
+Here tr⁡(⋅)\operatorname{tr}(\cdot) denotes the matrix trace, 𝐑~iV\tilde{\mathbf{R}}_{i}^{V} denotes the aligned VGGT rotation and 𝐑iC\mathbf{R}_{i}^{C} is the corresponding COLMAP rotation. Crucially, this alignment is used only for measurement; it is never part of our reconstruction pipeline, which requires no ground-truth poses.
+Across 100 DL3DV and 7 MipNeRF360 scenes, the residual rotation error is small and consistent (median 1.60∘1.60^{\circ} and 1.32∘1.32^{\circ}, respectively; Fig. 2, left). TokenGS is explicitly designed to be robust to pose noise and multiview inconsistencies [17]. Notably, the scale factor ss recovered by the same alignment is large (median 7.07.0 on DL3DV), foreshadowing the translation scale mismatch we examine next.
+Translation Scale Analysis.
+The Procrustes scale ss recovered in Eq. (1) already points to a
+large VGGT–COLMAP translation mismatch. To quantify this discrepancy independently of the alignment, we compare camera baselines, the Euclidean distance between two camera centers, in the VGGT and COLMAP reconstructions. For each scene, we compute the ratio
+r=‖𝐜1C−𝐜0C‖‖𝐜1V−𝐜0V‖,r=\frac{\left\|\mathbf{c}_{1}^{C}-\mathbf{c}_{0}^{C}\right\|}{\left\|\mathbf{c}_{1}^{V}-\mathbf{c}_{0}^{V}\right\|},
+(4)
+the COLMAP baseline divided by the VGGT baseline for the first two context cameras. A ratio of r=1r=1 indicates matched scale, whereas r>1r>1 indicates that VGGT translations are compressed relative to COLMAP.
+Because individual baselines are sensitive to frame selection, we
+compute rr using well-separated context frames (quarter-point
+sampling) and report the per-scene distribution. Across the 100
+DL3DV training-split scenes, the ratio is consistent at the
+dataset level (median 7.07.0), and across 7 MipNeRF360 scenes the
+median is 5.95.9. While the per-scene spread is non-trivial (coefficient of variation 0.430.43 on DL3DV,
+0.220.22 on MipNeRF360), a large offset appears in both datasets despite their different capture characteristics—well above the ideal ratio of 1.01.0—indicating a systematic scale mismatch between the two pose conventions rather than a dataset-specific artifact.
+This offset arises because VGGT and TokenGS use different scale conventions: VGGT’s canonical scale differs from the SfM (COLMAP) scale that TokenGS expects, producing the measured factor of roughly seven. This large and consistent offset, compared with the relatively small rotation error, suggests that translation scale is the main source of failure when integrating the two models.
+Robustness of the ratio estimate.
+A single camera pair can give a noisy baseline, so we examined the sensitivity of the ratio rr to frame selection across five strategies on 100 DL3DV scenes. Using adjacent context frames yields highly unstable estimates (coefficient of variation CV=1.83\mathrm{CV}=1.83), because closely spaced cameras have small baselines that amplify noise.
+Using well-separated frames sharply stabilizes the estimate. Quarter-point
+sampling gives a median ratio of 7.07.0 (CV=0.43\mathrm{CV}=0.43), and taking the
+median over all context camera pairs is the most robust (CV=0.39\mathrm{CV}=0.39).
+Across all stable variants, the median ratio stays within 6.76.7–7.17.1,
+confirming that the scale offset is a stable scene-level property rather than
+an artifact of frame choice.
+Table 1: Main results on 140 DL3DV scenes (960×\times540, DL3DV images_4). Deterministic fixes bring frozen VGGT poses to within 0.51 dB of the COLMAP ceiling with no training. All methods reconstruct Gaussians from the same four context views and the same image resolution; rows differ only in how poses are estimated. COLMAP uses the full capture (∼\sim350 frames). “Joint eval views” runs VGGT once on the 50 TokenGS eval frames (4 context ∪\cup 50 targets). “Sparse, per-target” runs VGGT on five views (4 context + one target) per novel view. End-to-end time is pose estimation + TokenGS.
+Pose method
+#Views
+PSNR↑\uparrow
+LPIPS↓\downarrow
+SSIM↑\uparrow
+Pose Est.
+Time ↓\downarrow
+TokenGS
+Time ↓\downarrow
+End-to-end
+Time ↓\downarrow
+COLMAP (ceiling)
+∼\sim350
+22.98
+0.328
+0.737
+∼\sim9 min†
+0.155 s
+∼\sim9 min
+VGGT (joint eval views)
+50
+22.47
+0.333
+0.715
+6.64 s
+0.155 s
+6.79 s
+VGGT (sparse, per-target)
+5
+22.44
+0.330
+0.714
+0.598 s
+0.155 s
+0.753 s
+†Average COLMAP SfM time over 20 DL3DV scenes (all frames from
+images_4, ∼\sim350 images/scene; ∼\sim6 min/scene).
+Not timed on the full 140-scene eval.
+4.2 Deterministic Integration
+Our pipeline connects a frozen VGGT pose estimator to a frozen TokenGS reconstruction backbone through deterministic operations that require no learned components and no ground-truth poses. Section 4.1 identified two failure modes, which we address in turn. We resolve the coordinate frame inconsistency with two operations, a convention conversion (§4.3) and frame-consistent inference (§4.4), and the scale mismatch with a single scale correction (§4.5). Figure 1 gives an overview.
+4.3 Coordinate Convention Conversion
+VGGT outputs camera extrinsics in a world-to-camera (W2C) convention following the OpenCV camera model (xx-right, yy-down, zz-forward) [22]. TokenGS, instead expects camera-to-world (C2W) poses in the NeRF/OpenGL convention (xx-right, yy-up, zz-backward). We bridge these with two deterministic steps.
+First, we invert each VGGT extrinsic E=[𝐑∣𝐭]E=[\mathbf{R}\mid\mathbf{t}] to obtain a C2W pose P=E−1P=E^{-1}, whose rotation is 𝐑⊤\mathbf{R}^{\top} and camera center is 𝐜=−𝐑⊤​𝐭\mathbf{c}=-\mathbf{R}^{\top}\mathbf{t}. Second, we convert the axis convention by negating the yy and zz axes of the rotation, i.e., right-multiplying the C2W rotation by 𝐌=diag⁡(1,−1,−1)\mathbf{M}=\mathrm{diag}(1,-1,-1), yielding the final pose P′P^{\prime}. This axis flip acts only on the rotation, leaving the camera center unchanged, so the convention conversion is orthogonal to the scale correction of Section 4.5.
+4.4 Frame Consistency
+The dominant failure arises when context and target poses come from different coordinate frames (Section 4). Registering external target poses into the context frame via Sim(3) alignment is ill-conditioned on near-collinear captures. We instead place each target in the context frame by construction: the four context views and that target are passed through VGGT in a single forward pass, so all poses share one frame. Only the four context views are used for reconstruction; the target is included solely to obtain its pose. This follows the standard pose-free
+protocol and keeps reconstruction sparse while guaranteeing frame
+consistency, with no external alignment.
+Validation. To measure the composition against COLMAP under matched information, we additionally run VGGT on all scene views  in one pass. Context and target poses are then mutually consistent, and reconstruction from the four context views reaches within 0.51 dB of the COLMAP reference (Section 5)—confirming that VGGT poses drive TokenGS correctly once frame and scale are fixed.
+Sim(3) offset cancels.
+Let 𝐓∈Sim⁡(3)\mathbf{T}\in\operatorname{Sim}(3) be the unknown similarity transform between VGGT’s world frame and COLMAP’s. When the context poses (which build the Gaussians) and the target pose share a single VGGT frame, both are expressed under the same 𝐓\mathbf{T}. Rendering depends only on the relative pose between the target camera and the Gaussian representation; since 𝐓\mathbf{T} applies identically to both, it cancels exactly in the relative transform. The reconstruction is therefore invariant to the absolute frame, and no alignment to COLMAP is required.
+4.5 Scale Correction
+After the convention and frame fixes, VGGT translations remain
+systematically smaller than TokenGS expects. VGGT normalizes each
+scene to its own canonical scale, based on the mean point-to-origin
+distance of its 3D points, whereas TokenGS was trained on
+SfM (COLMAP)-scale poses; the two differ by a systematic
+factor.11
+1
+TokenGS’s DL3DV checkpoint expects input poses at
+SfM (COLMAP) scale, which it rescales by a fixed 0.150.15 for unit
+mean depth [17, 28]. Our factor brings VGGT’s
+canonical scale up to this expected SfM input scale; TokenGS’s own
+rescaling is left unchanged. We calibrate
+a single correction factor of 7.07.0 on 100 DL3DV training scenes,
+disjoint from the evaluation set, and apply it directly to every
+VGGT translation. On the 140 evaluation scenes, the per-scene ratio
+has median 6.866.86 and mean 7.227.22, confirming the constant is
+well-centered. The factor is dataset-specific (approximately 6.06.0
+on MipNeRF360) but requires no per-scene computation. It could
+equivalently be absorbed into TokenGS’s fixed scale constant; we
+apply it externally to leave the backbone unmodified.
+5 Experiments
+Figure 3: Qualitative comparison on DL3DV. From left to
+right: naïve integration, with convention conversion added, with
+frame-consistent inference added, our full method (with scale
+correction), the COLMAP-pose reference, and ground truth.
+Insets show a magnified region for closer comparison.
+Naïve integration collapses under the coordinate-frame mismatch;
+each deterministic fix progressively restores structure, and our
+full pipeline produces renderings visually indistinguishable from
+the COLMAP reference, using no ground-truth poses.
+5.1 Setup
+Datasets.
+We evaluate on the DL3DV [12]
+benchmark using the standard 4-view protocol, with context frames
+selected by the DepthSplat evaluation indices [28].
+Our main results use 140 benchmark scenes; each scene provides 4
+context views and up to 50 target views for rendering. We evaluate
+end-to-end reconstruction on DL3DV because the TokenGS checkpoint
+is publicly released only for this dataset. For the pose and scale
+analysis (§4.1), we use a separate set of 100 DL3DV
+scenes drawn from the training split, disjoint from the 140
+evaluation scenes, and additionally 7 scenes from
+MipNeRF360 [1]. Our scale constant is calibrated on
+these training scenes and never on the evaluation set. The scale
+offset persists on MipNeRF360, indicating the failure modes are
+not DL3DV-specific.
+Backbone and poses.
+We use the publicly released TokenGS
+4-view checkpoint [17] as a frozen reconstruction backbone
+and VGGT-1B [22] as a frozen pose estimator. Neither model is
+finetuned. Camera poses are obtained either from COLMAP (upper-bound
+reference) or from VGGT with our integration fixes.
+Pose settings.
+We report two settings, both reconstructing
+the Gaussians from only the four context views. In the all scene
+views setting, VGGT estimates poses from all scene views in a single
+forward pass; this validates the composition against COLMAP under
+matched information. In the sparse setting, following the
+standard pose-free protocol, each target’s pose is obtained from a
+forward pass over the four context views together with that target;
+the target is used only for its pose, and reconstruction remains sparse.
+Metrics.
+We report PSNR, SSIM [25], and
+LPIPS [30] on rendered target views, averaged across all scenes,
+and end-to-end inference time on a single RTX 3090 GPU.
+Baseline.
+Our reference is the COLMAP ceiling: since
+DL3DV provides COLMAP poses by default, this represents the quality
+achievable with an accurate but slow SfM pipeline. Our method replaces
+these poses with VGGT predictions plus deterministic fixes, targeting
+COLMAP-level quality without COLMAP and without additional training.
+We note that DL3DV’s COLMAP poses are computed on the full dense image
+sequence, whereas our sparse setting uses only four context views.
+5.2 Main Results
+Table 1 reports our main comparison on 140 DL3DV scenes.
+Supplying frozen VGGT poses to frozen TokenGS through our deterministic
+fixes reaches 22.4722.47 PSNR when poses are estimated from all scene
+views, within 0.510.51 dB of the COLMAP ceiling (22.9822.98). Our reproduced
+COLMAP ceiling matches TokenGS’s own reported DL3DV performance
+(23.0223.02 without token tuning [17]), confirming our evaluation
+faithfully reproduces the backbone. In the sparse setting, reconstructing
+from only four context views, the same fixes reach 22.4422.44 PSNR,
+essentially matching the all-view result. Both settings match the
+backbone’s inference time of ∼\sim155155 ms per scene, since the fixes
+add only cheap deterministic operations on camera poses. Our method
+requires no ground-truth poses, no per-scene optimization, and no
+network fine-tuning.
+Inference cost.
+A single reconstruction runs one VGGT
+forward pass (∼\sim0.60.6 s) followed by TokenGS (∼\sim155155 ms),
+sub-second end-to-end, versus COLMAP’s minutes-to-hours for
+pose estimation on the full sequence. In the sparse setting, scoring
+all target views of a scene requires one VGGT pass per target for
+evaluation; this is an evaluation cost, not a deployment cost, as a
+single deployment reconstruction remains sub-second.
+5.3 Component Ablation
+Table 2: Component ablation on 140 DL3DV scenes. The frame-consistency
+fix accounts for the majority of the recovery.
+Configuration
+PSNR↑\uparrow
+Naïve integration (frame mismatch)
+13.67
++ Convention conversion
+20.38
++ frame-consistent inference
+22.24
++ Scale correction (×7.0\times 7.0)
+22.47
+COLMAP ceiling
+22.98
+Table 2 isolates the contribution of each fix.
+Starting from naïve integration, where context and target poses lie
+in different coordinate frames, quality collapses to 13.6713.67 PSNR.
+Resolving the coordinate-frame inconsistency through convention
+conversion and frame-consistent inference recovers the majority of
+quality, lifting PSNR by 8.578.57 dB. Adding scale correction closes
+most of the remaining gap to COLMAP. This confirms that frame
+consistency—not pose refinement—is the dominant factor, and that
+both fixes are necessary.
+5.4 Intrinsics
+Table 3: VGGT intrinsics on 140 DL3DV scenes. Replacing COLMAP
+intrinsics with VGGT’s, keeping COLMAP extrinsics, leaves quality
+essentially unchanged.
+Configuration
+PSNR↑\uparrow
+COLMAP intrinsics + COLMAP extrinsics
+22.98
+VGGT intrinsics + COLMAP extrinsics
+22.94
+VGGT predicts camera intrinsics alongside extrinsics. To confirm
+that its intrinsics are directly usable, we replace COLMAP’s
+intrinsics with VGGT’s while keeping COLMAP extrinsics: quality is
+essentially unchanged (22.9422.94 vs. 22.9822.98). VGGT’s intrinsics can
+therefore be used as-is. The remaining integration challenge lies
+in the extrinsics—not because VGGT’s rotations or translations are
+inaccurate (our analysis shows they are; Section 4.1),
+but because they must be expressed in a coordinate frame and scale
+consistent with the reconstruction backbone.
+5.5 Qualitative Results
+Figure 3 shows rendered novel views comparing
+naïve integration, our method, and the COLMAP ceiling. Naïve
+integration produces severe misalignment and ghosting caused by the
+frame inconsistency, while our fixes yield renderings visually
+indistinguishable from the COLMAP-initialized results, despite using
+no ground-truth poses.
+6 Conclusion
+We revisited the problem of connecting feed-forward pose estimation to feed-forward 3D reconstruction and showed that the apparent difficulty is not due to pose inaccuracy but to two overlooked, deterministically fixable integration failures: coordinate frame inconsistency and translation scale mismatch. With a convention conversion, all-frame inference, and a simple scale correction—no training, no ground-truth poses, no per-scene optimization—frozen VGGT poses drive a frozen TokenGS backbone to within 0.51 dB of the COLMAP-initialized ceiling at identical inference speed. Our per-camera and cross-dataset analyses establish that rotation error is small and scale offset is systematic, reframing a problem previously attributed to pose quality as one of integration design.
+Why not joint training?
+A natural alternative is to train VGGT and TokenGS jointly, as in
+AnySplat [7] and TokenSplat [11]. We
+deliberately avoid this: joint training is costly and, most
+importantly, would obscure the diagnosis. By keeping both models
+frozen, we isolate the integration failures and show they are
+fixable without any learning—a finding that transfers to future
+pose estimators and reconstruction backbones. Notably, even VGGT-X [13], which applies learned
+adaptive alignment to VGGT outputs in the dense-view regime,
+reports that a gap to COLMAP persists after refinement. This is
+consistent with our diagnosis: if the difficulty were purely
+unrefined pose error, such refinement should close it. Our results
+instead point to coordinate-frame and scale mismatches as the
+source, which admit a deterministic correction.
+Limitations.
+First, establishing a shared coordinate frame requires VGGT to
+process context and target views together. In the standard
+benchmark protocol, target viewpoints come from the same capture
+and are available to VGGT. For deployment with arbitrary
+user-specified viewpoints, the target must instead be placed in
+the context frame; because VGGT estimates poses jointly, the
+cleanest option is to include the target viewpoint in the same
+forward pass, rather than post-hoc registration, which our analysis
+shows is ill-conditioned on near-collinear captures. This affects
+only the specification of the target viewpoint, not the
+reconstruction, which is built entirely from the context views. A
+full interactive implementation is left to future work.
+Second, the fixed multiplier is dataset-specific (×7.0\times 7.0 on
+DL3DV, ×6.0\times 6.0 on MipNeRF360); a per-scene normalization from
+context-view geometry would remove this dependence, which we leave
+to future validation.
+Finally, our end-to-end evaluation uses a single reconstruction
+backbone (TokenGS) on a single dataset (DL3DV), constrained by
+checkpoint availability. Our pose-level analysis on MipNeRF360,
+where the same scale offset appears, suggests the failure modes are
+not backbone- or dataset-specific, but validating the fixes across
+other backbones end-to-end is left to future work.
+We hope this diagnosis guides the practical, training-free combination of the increasingly capable feed-forward models now emerging.
+References
+[1]
+J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, and P. Hedman (2022)
+Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields.
+In Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR),
+Cited by: 2nd item,
+§5.1.
+[2]
+B. Duisterhof, L. Zust, P. Weinzaepfel, V. Leroy, Y. Cabon, and J. Revaud (2024)
+MASt3R-SfM: a Fully-Integrated Solution for Unconstrained Structure-from-Motion.
+External Links: 2409.19152,
+Link
+Cited by: §1.
+[3]
+Z. Fan, K. Wang, K. Wen, Z. Zhu, D. Xu, and Z. Wang (2024)
+LightGaussian: Unbounded 3D Gaussian Compression with 15x Reduction and 200+ FPS.
+In NeurIPS,
+Cited by: §2.1.
+[4]
+G. Fang and B. Wang (2024)
+Mini-Splatting: Representing Scenes with a Constrained Number of Gaussians.
+In ECCV,
+Cited by: §2.1.
+[5]
+S. Hong, J. Jung, H. Shin, J. Han, J. Yang, C. Luo, and S. Kim (2025)
+PF3plat: Pose-Free Feed-Forward 3D Gaussian Splatting.
+In ICML,
+Cited by: §1,
+§1.
+[6]
+Z. Huang, P. Wang, J. Zhang, Y. Liu, X. Li, and W. Wang (2025)
+3R-GS: Best Practice in Optimizing Camera Poses Along with 3DGS.
+External Links: 2504.04294,
+Link
+Cited by: §1,
+§1,
+§1,
+§2.3.
+[7]
+L. Jiang, Y. Mao, L. Xu, T. Lu, K. Ren, Y. Jin, X. Xu, M. Yu, J. Pang, F. Zhao, et al. (2025)
+Anysplat: Feed-forward 3d gaussian splatting from unconstrained views.
+ACM Transactions on Graphics (TOG) 44 (6), pp. 1–16.
+Cited by: §1,
+§2.3,
+§6.
+[8]
+G. Kang, J. Yoo, J. Park, S. Nam, H. Im, S. Shin, S. Kim, and E. Park (2025)
+SelfSplat: Pose-free and 3D prior-free generalizable 3D Gaussian splatting.
+In Proceedings of the Computer Vision and Pattern Recognition Conference,
+pp. 22012–22022.
+Cited by: §1,
+§1,
+§2.3.
+[9]
+B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis (2023)
+3D Gaussian Splatting for Real-Time Radiance Field Rendering.
+ACM Transactions on Graphics (TOG) 42 (4).
+Cited by: §1,
+§1,
+§2.1.
+[10]
+V. Leroy, Y. Cabon, and J. Revaud (2024)
+Grounding Image Matching in 3D with MASt3R.
+External Links: 2406.09756,
+Link
+Cited by: §1,
+§2.2,
+§2.2,
+§2.3.
+[11]
+Y. Li, C. Lv, Z. Tang, H. Yang, and D. Huang (2026)
+TokenSplat: Token-aligned 3D Gaussian Splatting for Feed-forward Pose-free Reconstruction.
+External Links: 2603.00697,
+Link
+Cited by: §1,
+§1,
+§2.3,
+§6.
+[12]
+L. Ling, Y. Sheng, Z. Tu, W. Zhao, C. Xin, K. Wan, L. Yu, Q. Guo, Z. Yu, Y. Lu, et al. (2024)
+DL3DV-10K: A Large-Scale Scene Dataset for Deep Learning-based 3D Vision.
+In Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR),
+Cited by: 2nd item,
+3rd item,
+§5.1.
+[13]
+Y. Liu, C. Luo, Z. Tang, J. Peng, and Z. Zhang (2025)
+VGGT-X: When VGGT Meets Dense Novel View Synthesis.
+External Links: 2509.25191,
+Link
+Cited by: §1,
+§1,
+§1,
+§2.3,
+§6.
+[14]
+T. Lu, M. Yu, L. Xu, Y. Xiangli, L. Wang, D. Lin, and B. Dai (2024)
+Scaffold-GS: Structured 3D Gaussians for View-Adaptive Rendering.
+In CVPR,
+Cited by: §2.1.
+[15]
+B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoorthi, and R. Ng (2020)
+NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis.
+In European Conference on Computer Vision (ECCV),
+Cited by: §2.1.
+[16]
+M. Oquab, T. Darcet, T. Moutakanni, H. Vo, M. Szafraniec, V. Khalidov, P. Fernandez, D. Haziza, F. Massa, A. El-Nouby, M. Assran, N. Ballas, W. Galuba, R. Howes, P. Huang, S. Li, I. Misra, M. Rabbat, V. Sharma, G. Synnaeve, H. Xu, H. Jegou, J. Mairal, P. Labatut, A. Joulin, and P. Bojanowski (2024)
+DINOv2: Learning Robust Visual Features without Supervision.
+External Links: 2304.07193,
+Link
+Cited by: §3.1.
+[17]
+J. Ren, M. J. Tyszkiewicz, J. Huang, and Z. Gojcic (2026)
+TokenGS: Decoupling 3D Gaussian Prediction from Pixels with Learnable Tokens.
+External Links: 2604.15239,
+Link
+Cited by: §1,
+§4.1,
+§5.1,
+§5.2,
+footnote 1.
+[18]
+J. L. Schönberger and J. Frahm (2016)
+Structure-from-Motion Revisited.
+In Proceedings of the IEEE Conference on Computer Vision and
+Pattern Recognition (CVPR),
+Cited by: 3rd item,
+§1,
+§2.1,
+§2.1,
+§2.2,
+§3.1.
+[19]
+N. Snavely, S. M. Seitz, and R. Szeliski (2006)
+Photo Tourism: Exploring Photo Collections in 3D.
+In ACM SIGGRAPH,
+Cited by: §2.2.
+[20]
+X. Sun, H. Jiang, L. Liu, S. Nam, G. Kang, X. Wang, W. Sui, Z. Su, W. Liu, X. Wang, and E. Park (2026)
+Uni3R: Unified 3D Reconstruction and Semantic Understanding via Generalizable Gaussian Splatting from Unposed Multi-View Images.
+External Links: 2508.03643,
+Link
+Cited by: §1,
+§1.
+[21]
+S. Umeyama (1991)
+Least-Squares Estimation of Transformation Parameters Between Two Point Patterns.
+IEEE Transactions on Pattern Analysis and Machine Intelligence 13 (4), pp. 376–380.
+Cited by: §4.1.
+[22]
+J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, and D. Novotny (2025)
+VGGT: Visual Geometry Grounded Transformer.
+In Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR),
+Cited by: §1,
+§1,
+§2.2,
+§2.2,
+§2.2,
+§2.3,
+§3.1,
+§4.3,
+§5.1.
+[23]
+J. Wang, N. Karaev, C. Rupprecht, and D. Novotny (2024)
+VGGSfM: Visual Geometry Grounded Deep Structure from Motion.
+In CVPR,
+Cited by: §2.2.
+[24]
+S. Wang, V. Leroy, Y. Cabon, B. Chidlovskii, and J. Revaud (2024)
+DUSt3R: Geometric 3D Vision Made Easy.
+In Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR),
+Cited by: §1,
+§2.2,
+§2.2,
+§2.3.
+[25]
+Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli (2004)
+Image Quality Assessment: From Error Visibility to Structural Similarity.
+IEEE Transactions on Image Processing 13 (4), pp. 600–612.
+Cited by: §5.1.
+[26]
+X. Wu, S. Landgraf, M. Ulrich, and R. Qin (2025)
+An Evaluation of DUSt3R/MASt3R/VGGT 3D Reconstruction on Photogrammetric Aerial Blocks.
+arXiv preprint arXiv:2507.14798.
+Cited by: §2.2.
+[27]
+P. Xiang, L. Han, H. Zhang, Y. Liu, and Z. Han (2026)
+VGGS: VGGT-guided Gaussian Splatting for Efficient and Faithful Sparse-View Surface Reconstruction.
+Proceedings of the AAAI Conference on Artificial Intelligence 40 (13), pp. 10969–10977.
+External Links: Document
+Cited by: §1,
+§2.3.
+[28]
+H. Xu, S. Peng, F. Wang, H. Blum, D. Barath, A. Geiger, and M. Pollefeys (2025)
+DepthSplat: Connecting Gaussian Splatting and Depth.
+In Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR),
+Cited by: §5.1,
+footnote 1.
+[29]
+B. Ye, S. Liu, H. Xu, X. Li, M. Pollefeys, M. Yang, and S. Peng (2024)
+No Pose, No Problem: Surprisingly Simple 3D Gaussian Splats from Sparse Unposed Images.
+External Links: 2410.24207,
+Link
+Cited by: §1,
+§1.
+[30]
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang (2018)
+The Unreasonable Effectiveness of Deep Features as a Perceptual Metric.
+In Proceedings of the IEEE Conference on Computer Vision and
+Pattern Recognition (CVPR),
+Cited by: §5.1.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from
+our major funders,
+member institutions, ,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status (opens in new tab)
+Major funding support from

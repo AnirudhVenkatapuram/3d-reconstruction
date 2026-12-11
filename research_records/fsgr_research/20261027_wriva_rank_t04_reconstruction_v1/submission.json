@@ -1,0 +1,74 @@
+{
+  "jobs": {
+    "canary": "22082640",
+    "pilot": "22082642",
+    "report": "22082644"
+  },
+  "attempts": [
+    {
+      "key": "canary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000|a40",
+        "--cpus-per-task=4",
+        "--mem=32G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:15:00",
+        "--job-name=fsgr_evidence_canary",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/source/scripts/canary.sh"
+      ],
+      "stdout": "22082640\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "pilot",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000|a40",
+        "--cpus-per-task=4",
+        "--mem=32G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=01:00:00",
+        "--job-name=fsgr_evidence_pilot",
+        "--array=0-2%1",
+        "--dependency=afterok:22082640",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/source/scripts/pilot.sh"
+      ],
+      "stdout": "22082642\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "report",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:05:00",
+        "--job-name=fsgr_evidence_report",
+        "--dependency=afterany:22082642",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/source/scripts/collect_evidence_revision.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1"
+      ],
+      "stdout": "22082644\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}

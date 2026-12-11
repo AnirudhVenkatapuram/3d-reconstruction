@@ -1,0 +1,81 @@
+{
+  "checked_date": "2026-10-27",
+  "rows": [
+    {
+      "budget": 100,
+      "calibration_status": "complete",
+      "registered": 47,
+      "available": 300,
+      "components": {
+        "0": 47,
+        "1": 26,
+        "2": 11
+      },
+      "validation_count": 0,
+      "scored": [
+        "images/image_000007.png",
+        "images/image_000210.png",
+        "images/image_000236.png"
+      ],
+      "heldout_training_count": 44,
+      "reconstruction_training_count": 47,
+      "alignment_support_count": 44,
+      "alignment_rmse_m": 1.8592523381968562,
+      "registered_target_mean_WRIVA_position_disagreement_m": 0.9146902081453444,
+      "registered_target_mean_WRIVA_orientation_disagreement_deg": 2.280068334562281,
+      "old_runnable": false,
+      "source_complete_sha256": "59f7101f84a3727589ca36c403710fe27032ffa6fd1ac0c0a1373914021089e8"
+    },
+    {
+      "budget": 90,
+      "calibration_status": "complete",
+      "registered": 45,
+      "available": 275,
+      "components": {
+        "0": 45,
+        "1": 25,
+        "2": 11
+      },
+      "validation_count": 0,
+      "scored": [
+        "images/image_000007.png",
+        "images/image_000210.png",
+        "images/image_000236.png"
+      ],
+      "heldout_training_count": 42,
+      "reconstruction_training_count": 45,
+      "alignment_support_count": 42,
+      "alignment_rmse_m": 1.8753725816498565,
+      "registered_target_mean_WRIVA_position_disagreement_m": 0.8338404011122799,
+      "registered_target_mean_WRIVA_orientation_disagreement_deg": 2.838836139844452,
+      "old_runnable": false,
+      "source_complete_sha256": "4eb7c3f8ee13e35bf98728b370db91cba4ef987555fc2efa9e2573ab76ae2274"
+    },
+    {
+      "budget": 75,
+      "calibration_status": "complete",
+      "registered": 35,
+      "available": 237,
+      "components": {
+        "0": 18,
+        "1": 35,
+        "2": 11
+      },
+      "validation_count": 0,
+      "scored": [
+        "images/image_000007.png",
+        "images/image_000210.png",
+        "images/image_000236.png"
+      ],
+      "heldout_training_count": 32,
+      "reconstruction_training_count": 35,
+      "alignment_support_count": 32,
+      "alignment_rmse_m": 11.692068617963082,
+      "registered_target_mean_WRIVA_position_disagreement_m": 12.253569949506806,
+      "registered_target_mean_WRIVA_orientation_disagreement_deg": 134.7665173568647,
+      "old_runnable": false,
+      "source_complete_sha256": "ae7c10a9f576b9c0d621a0b4a31b26f83cc65dce0ab77e8164a305e9e3bc88cc"
+    }
+  ],
+  "all_three_scoring_targets_present_for_wriva_and_vggt_all_budgets": true
+}

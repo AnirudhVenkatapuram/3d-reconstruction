@@ -1,0 +1,42 @@
+Could not load tinycudann: Unknown compute capability. Ensure PyTorch with CUDA support is installed.
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:32: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float32)
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:38: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+test_bad_digest_missing_key_dtype_and_class (test_attestation.Attestation.test_bad_digest_missing_key_dtype_and_class) ... ok
+test_blocked_public_entry (test_attestation.Attestation.test_blocked_public_entry) ... ok
+test_exact_tensors_keys_and_rng (test_attestation.Attestation.test_exact_tensors_keys_and_rng) ... ok
+test_mutation_and_modes_refused (test_attestation.Attestation.test_mutation_and_modes_refused) ... ok
+test_exact_teacher_bound_to_authority (test_teacher_bound.Binding.test_exact_teacher_bound_to_authority) ... ok
+test_public_attestation_not_caller_authorized (test_teacher_bound.Binding.test_public_attestation_not_caller_authorized) ... ok
+test_native_eval_with_bound_synthetic_safetensors (test_eval_bound.EvalBound.test_native_eval_with_bound_synthetic_safetensors) ... ✅ Done loading checkpoint from /tmp/tmpqbv0w4q9/step-000000123.ckpt
+ok
+test_mismatched_teacher_refused (test_eval_hook.EvalTests.test_mismatched_teacher_refused) ... ok
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpet9jx1f5/step-000000123.ckpt
+ok
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpat4yyl29/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+test_mismatched_teacher_refused (test_eval_hook.EvalTests.test_mismatched_teacher_refused) ... ok
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpdviei3jr/step-000000123.ckpt
+ok
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpoizen2zu/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+test_arm_maps_to_hook_and_exit (test_scoped_adapter.Scoped.test_arm_maps_to_hook_and_exit) ... ok
+test_unknown_arm_and_direct_renderer_block (test_scoped_adapter.Scoped.test_unknown_arm_and_direct_renderer_block) ... ok
+test_bad_file_hash (test_adapter.Tests.test_bad_file_hash) ... ok
+test_bound_journal (test_adapter.Tests.test_bound_journal) ... ok
+test_default_entry_blocked (test_adapter.Tests.test_default_entry_blocked) ... ok
+test_exclusive_fsynced_events (test_adapter.Tests.test_exclusive_fsynced_events) ... ok
+test_fake_two_process_failure_stops (test_adapter.Tests.test_fake_two_process_failure_stops) ... ok
+test_offline_environment (test_adapter.Tests.test_offline_environment) ... ok
+test_timeout_preserved (test_adapter.Tests.test_timeout_preserved) ... ok
+test_unresolved_metadata (test_adapter.Tests.test_unresolved_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.076s
+
+OK

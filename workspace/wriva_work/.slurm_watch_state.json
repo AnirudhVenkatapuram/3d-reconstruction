@@ -1,0 +1,18 @@
+{
+  "handled_failures": [
+    {
+      "job_id": "17020260_0",
+      "reason": "B200 GPU incompatible with PyTorch 2.3 in vggt env",
+      "action": "Resubmitted as 17020372-17020375 with ml_at_uva + constraint=a6000",
+      "handled_at": "2026-07-15T12:47:00-04:00"
+    }
+  ],
+  "completed_chain": {
+    "inference": "17020372",
+    "nerf": "17020373",
+    "splat": "17020374",
+    "metrics": "17020375",
+    "completed_at": "2026-07-15T14:26:22-04:00"
+  },
+  "loop_started": "2026-07-15T12:47:00-04:00"
+}

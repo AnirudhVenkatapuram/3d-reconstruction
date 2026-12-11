@@ -1,0 +1,45 @@
+{
+  "phase": "U2",
+  "status": "NOT_FROZEN_NOT_RELEASED",
+  "decision": "U1 closed with infrastructure/data gap; this is a preserved design record, not a runnable lock",
+  "scenes": ["t02", "t04"],
+  "seeds": [42, 43],
+  "execution_repeats": [0, 1],
+  "arms": {
+    "N": "actual native photometry and native strategy",
+    "Z": "photometry in guidance-disabled FSGR wrapper",
+    "S": "Z plus live feature path with zero applied feature gradient",
+    "F": "photometry plus feature loss; combined-loss ADC statistics",
+    "R": "same continuous loss/gradients as F; photometry-only ADC statistics",
+    "A": "photometry with aligned attention-times-error growth map",
+    "T": "photometry with half-width/half-height toroidal shift of final training-image attention map before error weighting",
+    "FA": "feature loss plus aligned map with combined-loss gradients"
+  },
+  "planned_final_fits": 64,
+  "final_step": 29999,
+  "intermediate_steps": [5000, 15000],
+  "feature_beta": 0.00001,
+  "map_strength": 0.25,
+  "practical_margins": {"mean_dreamsim_lower_better": 0.005, "tail_dreamsim_lower_better": 0.01},
+  "probe_cap": 8,
+  "gpu_hour_cap_including_probes_and_shared_preparation": 68,
+  "candidate_worker": "source_worker/u2_worker_array_20261106_v5/RECEIPT_ROUTE_V5.md",
+  "required_before_freeze": [
+    "source and complete input/exposure hashes in a master lock",
+    "official comparator and independent implementation source audits",
+    "actual Trainer/CUDA complete-state restoration and first RGB/loss correctness",
+    "S zero applied feature gradient with live path; F/R equal continuous gradients and equal extra backward computation at the same restored state",
+    "A/T shift after final image transforms, with nonconstant displaced maps and changed selections",
+    "N/Z wrapper nuisance accounting, camera/RNG parity, and strategy-statistic isolation",
+    "row-level immutable manifest, source/input hashes, CPU/GPU DAG, concurrency and accounting receipts",
+    "written U1 PASS before any U2 correctness submission"
+  ],
+  "contrasts": ["N-Z", "Z-S", "F-S", "R-F", "A-T", "FA-A-F+Z"],
+  "interpretation_limits": [
+    "A/T tests alignment for one fixed cue, not all learned guidance",
+    "feature loss and feature-derived ADC routes are distinct",
+    "repeats measure execution/init sensitivity, not independent scenes",
+    "held-out means, worst-20-percent tails, PSNR, SSIM, LPIPS, counts and costs all remain reported",
+    "no quality-based stopping, reruns, beta/lambda sweep, or extra seeds"
+  ]
+}

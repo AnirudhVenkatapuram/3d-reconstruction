@@ -1,0 +1,31 @@
+{
+  "definition": "Descriptive held-out validation DreamSim means. Growth: equal weight to t02/t04 and seeds42/43/44. Feature: t02 initial seeds42/43/44, preserving seed42 discovery versus seeds43/44 replication distinction.",
+  "growth_both_captures": {
+    "native": 0.33670646018452116,
+    "native_repeat": 0.3460461325115628,
+    "disabled": 0.3426368349128299,
+    "disabled_repeat": 0.34098389744758606,
+    "quota_uniform": 0.3354061245918274,
+    "quota_shifted": 0.331826067633099
+  },
+  "feature_t02_all3": {
+    "native": {
+      "mean": 0.2857764442761739,
+      "seed42_metric": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_feature_budget_completion_v1/cases/heldout_100/native/validation/metrics_dreamsim.json",
+      "seed42_metric_sha256": "00c0c1b677b888bc2652fc4d3008cb3ca5e3b5393e861ac42cb820932f4f712c"
+    },
+    "disabled": {
+      "mean": 0.2922801494598389,
+      "seed42_metric": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_feature_budget_completion_v1/cases/heldout_100/disabled/validation/metrics_dreamsim.json",
+      "seed42_metric_sha256": "84fb4295402dfb70d4df0371c71a4160e8ee81f4d05ae502560ff6e0bfb4f8b9"
+    },
+    "feature_b1e5": {
+      "mean": 0.2817692240079244,
+      "seed42_metric": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_feature_budget_completion_v1/cases/heldout_100/feature_b1e5/validation/metrics_dreamsim.json",
+      "seed42_metric_sha256": "510e2f36c951a9392864cca01e14f9461858761135173b266f6009b8fe46f952"
+    }
+  },
+  "final_report_sha256": "b40f7326af4086ba94c6d1235e6ebd609aca1c2801e593e31ca719eadd611f30",
+  "significance_claim": false,
+  "consistent_all_settings_claim": false
+}

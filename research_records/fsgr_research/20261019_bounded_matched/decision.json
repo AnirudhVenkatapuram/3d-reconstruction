@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-10-19T03:42:54.875266+00:00",
+  "best_on_validation": {
+    "variant": "dense_guided",
+    "val_dreamsim": 0.07457046508789063,
+    "test_dreamsim": 0.051003950834274295,
+    "test_psnr": 24.74381866455078,
+    "test_lpips": 0.2516863450407982,
+    "parameters": 36520548,
+    "seconds": 163.0453335987404,
+    "peak_cuda_bytes": 12488018432
+  },
+  "go_to_replication": false,
+  "reason": "Replicate only if guided adapter beats base and matched photo control by >=2% on validation; one scene is exploratory."
+}

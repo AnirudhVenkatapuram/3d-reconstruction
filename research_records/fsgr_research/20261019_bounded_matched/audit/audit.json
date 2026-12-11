@@ -1,0 +1,99 @@
+{
+  "views": [
+    {
+      "stem": "image_000001",
+      "renderer_parity_max": 3.5762786865234375e-07,
+      "photo_loss": 0.050532206892967224,
+      "original_weighted_feature_loss": 0.012534074485301971,
+      "gt_feature_floor": 0.0,
+      "raw_image_to_cached_feature_floor": 2.4904346673793043e-07,
+      "training_gt_to_cached_feature_floor": 0.11432959884405136,
+      "photo_norm": 0.0016972805606201291,
+      "feature_norm": 0.15043437480926514,
+      "cosine": 0.0002671422844287008,
+      "feature_scale": 0.0028206328861415386,
+      "routed_norm": 0.0004243201110512018
+    },
+    {
+      "stem": "image_000017",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.09940296411514282,
+      "original_weighted_feature_loss": 0.024270903319120407,
+      "gt_feature_floor": 0.0,
+      "raw_image_to_cached_feature_floor": 2.497641560239572e-07,
+      "training_gt_to_cached_feature_floor": 0.08006267249584198,
+      "photo_norm": 0.002051999792456627,
+      "feature_norm": 0.1501689851284027,
+      "cosine": 0.0045378622598946095,
+      "feature_scale": 0.0034161510411649942,
+      "routed_norm": 0.0005129999481141567
+    },
+    {
+      "stem": "image_000034",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.07060405611991882,
+      "original_weighted_feature_loss": 0.006935708224773407,
+      "gt_feature_floor": 0.0,
+      "raw_image_to_cached_feature_floor": 2.4542870846744336e-07,
+      "training_gt_to_cached_feature_floor": 0.20960673689842224,
+      "photo_norm": 0.002514449879527092,
+      "feature_norm": 0.09490592777729034,
+      "cosine": 0.0003493279800750315,
+      "feature_scale": 0.00662353215739131,
+      "routed_norm": 0.000628612469881773
+    },
+    {
+      "stem": "image_000051",
+      "renderer_parity_max": 1.7881393432617188e-07,
+      "photo_loss": 0.06402896344661713,
+      "original_weighted_feature_loss": 0.018102329224348068,
+      "gt_feature_floor": 0.0,
+      "raw_image_to_cached_feature_floor": 2.4912611706895404e-07,
+      "training_gt_to_cached_feature_floor": 0.1117016151547432,
+      "photo_norm": 0.0020629127975553274,
+      "feature_norm": 0.06515564024448395,
+      "cosine": -0.001337382011115551,
+      "feature_scale": 0.007915333844721317,
+      "routed_norm": 0.0005157281411811709
+    },
+    {
+      "stem": "image_000068",
+      "renderer_parity_max": 1.7881393432617188e-07,
+      "photo_loss": 0.04854840785264969,
+      "original_weighted_feature_loss": 0.010679811239242554,
+      "gt_feature_floor": 0.0,
+      "raw_image_to_cached_feature_floor": 2.51178875032565e-07,
+      "training_gt_to_cached_feature_floor": 0.1556684523820877,
+      "photo_norm": 0.0019403173355385661,
+      "feature_norm": 0.0569550022482872,
+      "cosine": -0.00010807547369040549,
+      "feature_scale": 0.008516887202858925,
+      "routed_norm": 0.00048507930478081107
+    },
+    {
+      "stem": "image_000085",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.0671200305223465,
+      "original_weighted_feature_loss": 0.007031163666397333,
+      "gt_feature_floor": 0.0,
+      "raw_image_to_cached_feature_floor": 2.536063163915969e-07,
+      "training_gt_to_cached_feature_floor": 0.09839823096990585,
+      "photo_norm": 0.001655151485465467,
+      "feature_norm": 0.04702914506196976,
+      "cosine": 0.0015336128417402506,
+      "feature_scale": 0.008798541501164436,
+      "routed_norm": 0.00041378787136636674
+    }
+  ],
+  "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/fsgr_corrected_20261017_corrected_cuda128/A0_splatfacto/reconstruction/splatfacto/corrected/nerfstudio_models/step-000029999.ckpt",
+  "gaussians": 3043379,
+  "geometry_hashes": {
+    "means": "23f4db8245f04fed3cc3325fe48e71eaf8769df18a51509d90205c3ceb6becb9",
+    "quats": "3469ac45dbb9b66a3f7d30b8647535d1efd140c48e507bc9990054712ab7be0d",
+    "scales": "52564bf37642d45bed5e2c46da64a8c84feaf012750fc531e50d6c741a765e88",
+    "opacities": "559162daff6ebdf0787deec5061c48090034286d2ad175bcfc80be3a4e00c281",
+    "background": "cfebbb73e4a5cdb5862bdb03f83557d105531877fdc503f6f9d1d5f1e71ba50b"
+  },
+  "cuda_peak_bytes": 12089916416,
+  "claim": "Diagnostic and allocation scores only; no positive method result yet"
+}

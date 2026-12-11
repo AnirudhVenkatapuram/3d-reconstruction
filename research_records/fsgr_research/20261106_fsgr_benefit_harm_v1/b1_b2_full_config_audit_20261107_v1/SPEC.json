@@ -1,0 +1,55 @@
+{
+  "status": "CPU_AUDIT_PREPARED_NOT_RELEASED",
+  "source_pins": {
+    "serializer": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_config_serializer_20261107_v2/canonical_config.py",
+      "sha256": "b71e72ebaf21af6a0af1f9864ab3a223ec960ecbb1d4e3ce6c9ba13fe795b6f4"
+    },
+    "constructor": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/prepare_b2.py",
+      "sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8"
+    },
+    "inspector": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_config_matrix_20261107_v1/row.py",
+      "sha256": "3295719bbd5305fc1e05ae5c67c345896b8f1088872da74463d556de2b11df18"
+    },
+    "inspection_spec": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_config_matrix_20261107_v1/SPEC.json",
+      "sha256": "96790509e309ee221c91345a27cdf812611198b1036bd0beb38ca50aa9dcfea6"
+    },
+    "prior_result": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_config_matrix_20261107_v1/RESULT_22612052.json",
+      "sha256": "e5938991d1da6636b7bbfdd8ae0b84f8df6070ab74c0181811801e51cb0813c4"
+    },
+    "prior_master_receipt": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_master_20261107_v2/B2_CONFIG_RECEIPT_22612052.json",
+      "sha256": "329c532415c9feed6f2493850f37c63452874f3b9233e6d34ba6856872458cb8"
+    }
+  },
+  "b2_inspection": {
+    "status": "CONFIG_AUDIT_ONLY_NOT_RELEASED",
+    "constructor": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/prepare_b2.py",
+    "constructor_sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8",
+    "native_target": "nerfstudio.models.splatfacto.SplatfactoModel",
+    "wrapper_target": "fsgr.model.FsgrModel",
+    "native_source_dir": "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/models",
+    "teacher_checkpoint": "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9",
+    "captures": {
+      "t02": {
+        "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100",
+        "token_cache": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache",
+        "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/source/python/fsgr",
+        "wrapper_source_sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+      },
+      "t04": {
+        "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t04/heldout/100",
+        "token_cache": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t04_heldout_v1/cache",
+        "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/source/python/fsgr",
+        "wrapper_source_sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+      }
+    },
+    "native_source_sha256": "85aa04d985e970955a2d9fff1a70daf7bf2ef7273885a92a54b9ae2c96faa070"
+  },
+  "trainer_source_sha256": "dea32c3450b8e880a14a4c47f109abb8cd8a14e2e8e9875aca56abb68b0b2a99",
+  "scope": "24 CPU config objects only; no real Trainer init/setup, model setup, checkpoint deserialization, GPU, fitting or release; paused setup(None) hard-block self-test permitted"
+}

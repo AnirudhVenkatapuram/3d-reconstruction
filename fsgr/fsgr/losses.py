@@ -7,7 +7,8 @@ The total loss in the figure is::
 We expose two helpers and one bundled aggregator:
 
 * :func:`saliency_weighted_l1` -- per-pixel L1 with the saliency map as a soft
-  weight.  Reduces to plain L1 when ``saliency`` is ``None`` or all zero, so
+  weight, normalized to unit mean by default. Reduces to plain L1 when
+  ``saliency`` is ``None`` or constant, so
   this is a strict superset of splatfacto's photometric term.
 * :func:`perceptual_vggt` -- compares the rendered image's VGGT aggregator
   tokens to the cached GT-side tokens (cosine + L2).  Only the rendered side
@@ -31,8 +32,11 @@ def saliency_weighted_l1(
     saliency: Optional[torch.Tensor] = None,
     *,
     weight_lambda: float = 1.0,
+    normalize_weights: bool = True,
 ) -> torch.Tensor:
-    """``mean(|pred - gt| * (1 + lambda * saliency))``.
+    """Saliency-weighted L1, with unit-mean weights by default.
+
+    Set ``normalize_weights=False`` to reproduce the legacy loss scaling.
 
     Reduces to plain L1 when ``saliency is None`` or ``weight_lambda == 0``.
 
@@ -56,6 +60,8 @@ def saliency_weighted_l1(
             align_corners=False,
         )[0, 0]
     weight = 1.0 + weight_lambda * saliency.clamp(0.0, 1.0)
+    if normalize_weights:
+        weight = weight / weight.mean().clamp_min(1e-8)
     weighted = diff * weight[..., None]
     return weighted.mean()
 
@@ -120,6 +126,7 @@ def fsgr_total_loss(
     beta: float = 0.1,
     saliency_weighted: bool = True,
     saliency_l1_lambda: float = 1.0,
+    normalize_saliency_weights: bool = True,
 ) -> FsgrLossOutputs:
     """Compute the figure's ``alpha * L1 + beta * L_perceptual_VGGT``.
 
@@ -127,7 +134,10 @@ def fsgr_total_loss(
     term silently degenerates to zero so training keeps progressing.
     """
     if saliency_weighted:
-        l1 = saliency_weighted_l1(pred_img, gt_img, saliency, weight_lambda=saliency_l1_lambda)
+        l1 = saliency_weighted_l1(
+            pred_img, gt_img, saliency, weight_lambda=saliency_l1_lambda,
+            normalize_weights=normalize_saliency_weights,
+        )
     else:
         l1 = (pred_img.float() - gt_img.float()).abs().mean()
 

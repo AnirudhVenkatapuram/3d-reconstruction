@@ -1,0 +1,8 @@
+{
+  "array_index": 1,
+  "error": "RuntimeError('Cannot access accelerator device when none is available.')",
+  "job_id": "22650875",
+  "scene": "mip360_bicycle",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b4_scene_prefix_preparation_20261107_v2/batch_probe.py\", line 14, in <module>\n    with contextlib.redirect_stdout(io.StringIO()):dm=dc.setup(device='cpu',test_mode='val');camera,batch=dm.next_train(0)\n                                                                                                          ^^^^^^^^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/data/datamanagers/full_images_datamanager.py\", line 352, in next_train\n    data = self.cached_train[image_idx]\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/functools.py\", line 1001, in __get__\n    val = self.func(instance)\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/data/datamanagers/full_images_datamanager.py\", line 183, in cached_train\n    return self._load_images(\"train\", cache_images_device=self.config.cache_images)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/data/datamanagers/full_images_datamanager.py\", line 255, in _load_images\n    cache[\"image\"] = cache[\"image\"].pin_memory()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Cannot access accelerator device when none is available.\n"
+}

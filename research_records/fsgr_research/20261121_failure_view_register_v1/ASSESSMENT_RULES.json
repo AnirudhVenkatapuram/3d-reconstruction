@@ -1,0 +1,21 @@
+{
+  "all_regions_reported": true,
+  "visual_outcomes": [
+    "removed",
+    "reduced",
+    "unchanged",
+    "worse",
+    "uncertain",
+    "task_conflict"
+  ],
+  "removal_requires": [
+    "Specific artifact absent in matched crop",
+    "Correct reference-supported content recovered",
+    "No unacceptable collateral change",
+    "Multi-view evidence where region has registered support"
+  ],
+  "numeric_metrics_do_not_automatically_assign_visual_outcome": true,
+  "new_render_annotations_must_record_rater_and_blinding": true,
+  "static_dynamic_conflict_regions_reported_separately": true,
+  "no_human_rating_claim_for_AI_review": true
+}

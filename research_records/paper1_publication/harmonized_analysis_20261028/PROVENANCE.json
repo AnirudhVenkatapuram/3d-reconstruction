@@ -1,0 +1,78 @@
+{
+  "source": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collection_recovery_v1/results",
+  "source_sha256": {
+    "collection_status.json": "4517a347e2b28c35ce985e1732cfd2d9886ba4490689338ccbd619e51bc003bf",
+    "per_image.csv": "b12fa0fd5174e15637c9a8ab21d8c4a611bc1c3711c7203df3b0bd95faafc949",
+    "summary.csv": "034376f6a3cc6fc7c59ef65cb93d7d8ca4aca620da0437cc2e19d9dc6ddf6ee5",
+    "common_support.csv": "1f435e4cf9941c82cb328036319c026ca36cf932b8c6b20d72c433fbcba4da91",
+    "controls_verified.json": "6c105eb5258924edb22a5c4c216c9280ec2d78b1487747186ee50cdc500c1eb6",
+    "paired_contrasts.csv": "58c6084c26b123a861201e0de72a681babb071b278a9bc7576ab0eb1d3d86053"
+  },
+  "builder_sha256": "39a6f316b160c5fbdf1d89f0ff4de75eb4d59d83d730375715ca8533d2245f0d",
+  "hardware": {
+    "NVIDIA RTX A6000": 216
+  },
+  "cells": 216,
+  "controls_passed": true,
+  "matched_splat_wins": 100,
+  "matched_splat_nonwins": [
+    {
+      "scene": "t04",
+      "budget": "100",
+      "track": "heldout",
+      "pose_source": "wriva",
+      "seed": "42"
+    },
+    {
+      "scene": "t04",
+      "budget": "100",
+      "track": "heldout",
+      "pose_source": "wriva",
+      "seed": "43"
+    },
+    {
+      "scene": "t04",
+      "budget": "90",
+      "track": "heldout",
+      "pose_source": "wriva",
+      "seed": "44"
+    },
+    {
+      "scene": "t04",
+      "budget": "75",
+      "track": "heldout",
+      "pose_source": "colmap",
+      "seed": "42"
+    },
+    {
+      "scene": "t04",
+      "budget": "75",
+      "track": "heldout",
+      "pose_source": "wriva",
+      "seed": "43"
+    },
+    {
+      "scene": "t04",
+      "budget": "75",
+      "track": "heldout",
+      "pose_source": "colmap",
+      "seed": "43"
+    },
+    {
+      "scene": "t04",
+      "budget": "75",
+      "track": "heldout",
+      "pose_source": "wriva",
+      "seed": "44"
+    },
+    {
+      "scene": "t04",
+      "budget": "75",
+      "track": "heldout",
+      "pose_source": "colmap",
+      "seed": "44"
+    }
+  ],
+  "mean_scope": "withincondition mean acrossseeds42/43/44",
+  "human_ratings_received": false
+}

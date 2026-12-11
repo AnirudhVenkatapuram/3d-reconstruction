@@ -29,14 +29,30 @@ def test_saliency_weighted_l1_none_is_l1() -> None:
     assert torch.allclose(out, base, atol=1e-6)
 
 
-def test_saliency_weighted_l1_higher_with_more_saliency() -> None:
+def test_uniform_saliency_preserves_l1_scale() -> None:
     pred = torch.rand(8, 8, 3)
     gt = torch.zeros(8, 8, 3)
     sal_low = torch.full((8, 8), 0.0)
     sal_high = torch.full((8, 8), 1.0)
     low = saliency_weighted_l1(pred, gt, sal_low, weight_lambda=1.0)
     high = saliency_weighted_l1(pred, gt, sal_high, weight_lambda=1.0)
-    assert high.item() > low.item()
+    torch.testing.assert_close(high, low)
+
+
+def test_saliency_redistributes_weight_towards_local_error():
+    pred = torch.zeros(2, 2, 3)
+    pred[0, 0] = 1
+    gt = torch.zeros_like(pred)
+    sal = torch.zeros(2, 2)
+    sal[0, 0] = 1
+    assert saliency_weighted_l1(pred, gt, sal) > (pred-gt).abs().mean()
+
+
+def test_legacy_saliency_scaling_is_explicitly_available():
+    pred = torch.ones(2, 2, 3)
+    loss = saliency_weighted_l1(pred, torch.zeros_like(pred), torch.ones(2, 2),
+                               normalize_weights=False)
+    torch.testing.assert_close(loss, torch.tensor(2.))
 
 
 def test_saliency_weighted_l1_resizes_saliency() -> None:

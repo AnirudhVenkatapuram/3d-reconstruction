@@ -1,0 +1,11 @@
+# U1 event collector candidate
+
+`collect_events.py` is a CPU command-line collector; it queries `sacct -X` directly for the pinned complete probe list, checks ml_at_uva and GPU partition, validates hash-bound per-job A6000 device receipts, validates all v19 source snapshot files and delegates event/mask/state comparison and 4h allocated-GPU cap to the v19 collector. It writes an exclusive result only after all checks pass. It never submits jobs or releases a phase.
+
+Run: `/home/qzf7nj/.conda/envs/ns2/bin/python collect_events.py --contract CONTRACT.json --contract-sha256 SHA256 --output NEW_RESULT.json`. Contract schema is defined by `main`: version, phase/mode, spec/manifest/source/input SHA-256 values, jobs, event paths/hashes, device receipt paths/hashes, and v19 source pin SHA. This is a candidate: no frozen master contract exists and no event-producing GPU probe has run. Current device records have to be created in each actual GPU job and master-pinned; there is no such producer yet. A declared complete job list cannot prove that an unregistered project job does not exist. Same-user receipt files/hash inputs do not cryptographically authenticate authorship. Slurm outputs and device records do not prove causal validity; U1/U2 gates and master review remain required.
+
+Checks: `CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/qzf7nj/.conda/envs/ns2/bin/python -m unittest -q test_collect_events`: eight tests passed (including imported v19 fixture tests), using mock sacct, synthetic masks and device records. A first invocation failed due to an incorrect relative test-file path; no input data or jobs were affected. No Slurm submissions or GPU work were performed.
+
+## Version 2 correction — canonical Slurm array IDs
+
+The earlier v1 queried `JobIDRaw`, which this cluster reports as the numeric allocated element ID. For example, read-only `sacct -X -P -n -j 22527416_0,22527416_1 --format=JobID,State,ElapsedRaw,AllocTRES,ExitCode,Account,Partition` reports canonical `22527416_0` and `22527416_1`; the corresponding `JobIDRaw` for element 0 is `22527432`. Version 2 queries `JobID`, matching worker event/device receipts. Ten CPU tests pass, including the exact recorded real-format array rows through the event collector. The query above was read-only; it did not create a job or derive a scientific result. Earlier v1 is retained.

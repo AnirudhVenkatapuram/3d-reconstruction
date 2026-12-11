@@ -1,0 +1,23 @@
+test_bad_view_never_loads_teacher (test_calibration_scope.ScopeTest.test_bad_view_never_loads_teacher) ... ok
+test_guard_order_and_no_route_or_optimizer (test_calibration_scope.ScopeTest.test_guard_order_and_no_route_or_optimizer) ... ok
+test_public_execution_blocked (test_calibration_scope.ScopeTest.test_public_execution_blocked) ... ok
+test_resource_guard_accepts_only_calibration_task (test_calibration_scope.ScopeTest.test_resource_guard_accepts_only_calibration_task) ... ok
+test_actual_pinned_view_metadata_and_train_exclusion (test_calibration.CalibrationTest.test_actual_pinned_view_metadata_and_train_exclusion) ... ok
+test_camera_batch_fitting_hash_identity (test_calibration.CalibrationTest.test_camera_batch_fitting_hash_identity) ... ok
+test_gradient_norms_use_actual_feature_and_unweighted_lpips (test_calibration.CalibrationTest.test_gradient_norms_use_actual_feature_and_unweighted_lpips) ... ok
+test_missing_or_changed_launch_locks_are_refused (test_calibration.CalibrationTest.test_missing_or_changed_launch_locks_are_refused) ... ok
+test_pinned_16_view_ratio_and_hard_block (test_calibration.CalibrationTest.test_pinned_16_view_ratio_and_hard_block) ... ok
+test_zero_nonfinite_training_or_changed_state_rejected (test_calibration.CalibrationTest.test_zero_nonfinite_training_or_changed_state_rejected) ... ok
+test_bad_digest_missing_key_dtype_and_class (test_attestation.Attestation.test_bad_digest_missing_key_dtype_and_class) ... ok
+test_blocked_public_entry (test_attestation.Attestation.test_blocked_public_entry) ... ok
+test_exact_tensors_keys_and_rng (test_attestation.Attestation.test_exact_tensors_keys_and_rng) ... ok
+test_mutation_and_modes_refused (test_attestation.Attestation.test_mutation_and_modes_refused) ... ok
+test_exact_teacher_bound_to_authority (test_teacher_bound.Binding.test_exact_teacher_bound_to_authority) ... ok
+test_public_attestation_not_caller_authorized (test_teacher_bound.Binding.test_public_attestation_not_caller_authorized) ... ok
+test_public_entry_blocked (test_training_bound.TestTrainingBinding.test_public_entry_blocked) ... ok
+test_teacher_attested_once_before_return_and_rejected_on_mismatch (test_training_bound.TestTrainingBinding.test_teacher_attested_once_before_return_and_rejected_on_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.177s
+
+OK

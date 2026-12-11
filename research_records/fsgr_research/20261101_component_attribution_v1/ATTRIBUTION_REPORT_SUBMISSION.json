@@ -1,0 +1,383 @@
+{
+  "job_id": "22260827",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:30:00",
+    "--job-name=fsgr_attribution_final",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/attribution_final_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/attribution_final_%j.err",
+    "--dependency=afterany:22260103:22260480:22260748:22260392",
+    "--kill-on-invalid-dep=yes",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/attribution_final.sh"
+  ],
+  "receipts": {
+    "growth_t02": {
+      "status": "all10canaries_passed_30full_forks_released",
+      "plan_sha256": "73134e36e68a0a82842002f2a5e444b760c88a96a2110fc81976880f0bedef5b",
+      "jobs": {
+        "prefix": {
+          "job_id": "22259861",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=02:00:00",
+            "--job-name=fsgr_growth_prefix",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/prefix_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/prefix_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-2%1",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/prefix.sh"
+          ]
+        },
+        "canary": {
+          "job_id": "22259862",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=02:00:00",
+            "--job-name=fsgr_growth_canary",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/canary_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-9%3",
+            "--dependency=afterok:22259861",
+            "--kill-on-invalid-dep=yes",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22259863",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=12G",
+            "--time=00:20:00",
+            "--job-name=fsgr_growth_verify",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/verify_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/verify_%A_%a.err",
+            "--dependency=afterany:22259862",
+            "--kill-on-invalid-dep=yes",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/verify.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22260102",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=02:00:00",
+            "--job-name=fsgr_growth_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-29%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22260103",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=12G",
+            "--time=00:20:00",
+            "--job-name=fsgr_growth_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/collect_%A_%a.err",
+            "--dependency=afterany:22260102",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/collect.sh"
+          ]
+        }
+      }
+    },
+    "growth_t04": {
+      "status": "all10canaries_passed_30full_forks_released",
+      "plan_sha256": "5243481ae7a46a61895e102da64f4483f8e8a5411092d5fdcae654a60da17b37",
+      "jobs": {
+        "prefix": {
+          "job_id": "22259869",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=02:00:00",
+            "--job-name=fsgr_growth_prefix",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefix_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefix_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-2%1",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefix.sh"
+          ]
+        },
+        "canary": {
+          "job_id": "22259870",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=02:00:00",
+            "--job-name=fsgr_growth_canary",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/canary_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-9%3",
+            "--dependency=afterok:22259869",
+            "--kill-on-invalid-dep=yes",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22259871",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=12G",
+            "--time=00:20:00",
+            "--job-name=fsgr_growth_verify",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/verify_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/verify_%A_%a.err",
+            "--dependency=afterany:22259870",
+            "--kill-on-invalid-dep=yes",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/verify.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22260479",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=02:00:00",
+            "--job-name=fsgr_growth_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-29%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22260480",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=12G",
+            "--time=00:20:00",
+            "--job-name=fsgr_growth_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/collect_%A_%a.err",
+            "--dependency=afterany:22260479",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/collect.sh"
+          ]
+        }
+      }
+    },
+    "feature_interactions": {
+      "status": "correctness_checked_full_released_per_passing_cell",
+      "jobs": {
+        "canary": {
+          "job_id": "22259889",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=01:00:00",
+            "--job-name=fsgr_feature_budget_canary",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/canary_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-31%4",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22259890",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=01:00:00",
+            "--job-name=fsgr_feature_budget_verify",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/verify_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/verify_%A_%a.err",
+            "--dependency=afterany:22259889",
+            "--kill-on-invalid-dep=yes",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/verify.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22260747",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=24:00:00",
+            "--job-name=fsgr_feature_budget_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31%4",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22260748",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=01:00:00",
+            "--job-name=fsgr_feature_budget_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/collect_%A_%a.err",
+            "--dependency=afterany:22260747",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/collect.sh"
+          ]
+        }
+      },
+      "plan_sha256": "5a2f8ffcb6065597b9d859c3ab2b48a32c934dbd1ab094b5ca38c4394001549c"
+    },
+    "feature_graph_zero": {
+      "status": "correctness_checked_full_released_per_passing_cell",
+      "jobs": {
+        "canary": {
+          "job_id": "22260091",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=01:00:00",
+            "--job-name=fsgr_feature_budget_canary",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/canary_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-1%4",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22260092",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=01:00:00",
+            "--job-name=fsgr_feature_budget_verify",
+            "--output=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/verify_%A_%a.out",
+            "--error=/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/verify_%A_%a.err",
+            "--dependency=afterany:22260091",
+            "--kill-on-invalid-dep=yes",
+            "/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/verify.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22260391",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=24:00:00",
+            "--job-name=fsgr_feature_budget_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0,1%4",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22260392",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=01:00:00",
+            "--job-name=fsgr_feature_budget_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/collect_%A_%a.err",
+            "--dependency=afterany:22260391",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/collect.sh"
+          ]
+        }
+      },
+      "plan_sha256": "1bbc25e4d733c27c9990bfc47273586860e7c36cdc594af6e4d7166e20b48302"
+    }
+  },
+  "no_automatic_method_promotion": true
+}

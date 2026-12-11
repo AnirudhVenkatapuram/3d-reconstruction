@@ -1,0 +1,64 @@
+{
+  "created_utc": "2026-10-28T19:03:56.988488+00:00",
+  "reviewer_type": "ai",
+  "human_verified": false,
+  "status": "exploratory_qualitative_crops_not_confirmatory_regions",
+  "selection": "All five validation targets; boxes chosen from reference images before opening the new held-out predictions. Whole-image scores had already been read. No crop metrics or formal local-benefit test are claimed. Human region templates remain empty.",
+  "regions": [
+    {
+      "stem": "image_000020",
+      "box_xyxy_pixels": [
+        580,
+        30,
+        1008,
+        325
+      ],
+      "purpose": "Facade lettering, window frames and bicycle rack",
+      "reference_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a"
+    },
+    {
+      "stem": "image_000050",
+      "box_xyxy_pixels": [
+        15,
+        40,
+        460,
+        407
+      ],
+      "purpose": "Glass facade: columns and window frames",
+      "reference_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2"
+    },
+    {
+      "stem": "image_000055",
+      "box_xyxy_pixels": [
+        365,
+        265,
+        660,
+        400
+      ],
+      "purpose": "Distant entrance and facade lettering",
+      "reference_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76"
+    },
+    {
+      "stem": "image_000061",
+      "box_xyxy_pixels": [
+        325,
+        225,
+        735,
+        400
+      ],
+      "purpose": "Front entrance, lettering and window divisions",
+      "reference_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7"
+    },
+    {
+      "stem": "image_000076",
+      "box_xyxy_pixels": [
+        300,
+        0,
+        835,
+        360
+      ],
+      "purpose": "Entrance, facade lettering and bicycle rack",
+      "reference_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5"
+    }
+  ]
+}

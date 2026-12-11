@@ -1,0 +1,178 @@
+{
+  "status": "passed",
+  "desktop": {
+    "width": 1440,
+    "overflow": false,
+    "images": 18,
+    "broken": [],
+    "charts": 8
+  },
+  "mobile": {
+    "width": 390,
+    "bodyWidth": 390,
+    "overflow": false,
+    "broken": []
+  },
+  "interactive_checks": [
+    {
+      "id": "protocolSwitch",
+      "value": "reconstruction",
+      "pressed": true
+    },
+    {
+      "id": "protocolSwitch",
+      "value": "heldout",
+      "pressed": true
+    },
+    {
+      "id": "baselineProtocol",
+      "value": "reconstruction",
+      "pressed": true
+    },
+    {
+      "id": "baselineProtocol",
+      "value": "heldout",
+      "pressed": true
+    },
+    {
+      "id": "componentProtocol",
+      "value": "reconstruction",
+      "pressed": true
+    },
+    {
+      "id": "componentProtocol",
+      "value": "heldout",
+      "pressed": true
+    },
+    {
+      "id": "budgetProtocol",
+      "value": "reconstruction",
+      "pressed": true
+    },
+    {
+      "id": "budgetProtocol",
+      "value": "heldout",
+      "pressed": true
+    },
+    {
+      "id": "method",
+      "value": "density",
+      "ok": true
+    },
+    {
+      "id": "method",
+      "value": "feature",
+      "ok": true
+    },
+    {
+      "id": "method",
+      "value": "weight",
+      "ok": true
+    },
+    {
+      "id": "baselineImageProtocol",
+      "value": "reconstruction",
+      "ok": true
+    },
+    {
+      "id": "baselineImageProtocol",
+      "value": "heldout",
+      "ok": true
+    },
+    {
+      "id": "baselineImageSeed",
+      "value": "44",
+      "ok": true
+    },
+    {
+      "id": "baselineImageSeed",
+      "value": "43",
+      "ok": true
+    },
+    {
+      "id": "baselineImageSeed",
+      "value": "42",
+      "ok": true
+    },
+    {
+      "id": "baselineImageView",
+      "value": "image_000061",
+      "ok": true
+    },
+    {
+      "id": "baselineImageView",
+      "value": "image_000055",
+      "ok": true
+    },
+    {
+      "id": "componentView",
+      "value": "image_000061",
+      "ok": true
+    },
+    {
+      "id": "componentView",
+      "value": "image_000055",
+      "ok": true
+    },
+    {
+      "id": "budgetMetric",
+      "value": "dreamsim",
+      "ok": true
+    },
+    {
+      "id": "budgetMetric",
+      "value": "psnr",
+      "ok": true
+    },
+    {
+      "id": "budgetMetric",
+      "value": "ssim",
+      "ok": true
+    },
+    {
+      "id": "budgetMetric",
+      "value": "lpips",
+      "ok": true
+    },
+    {
+      "id": "budgetView",
+      "value": "image_000061",
+      "ok": true
+    },
+    {
+      "id": "budgetView",
+      "value": "image_000055",
+      "ok": true
+    },
+    {
+      "id": "pairedProtocol",
+      "value": "reconstruction",
+      "ok": true
+    },
+    {
+      "id": "pairedProtocol",
+      "value": "heldout",
+      "ok": true
+    },
+    {
+      "id": "pairedSeed",
+      "value": "42",
+      "ok": true
+    },
+    {
+      "id": "pairedSeed",
+      "value": "43",
+      "ok": true
+    },
+    {
+      "id": "comparison-slider",
+      "ok": true
+    },
+    {
+      "id": "detail-slider",
+      "ok": true
+    }
+  ],
+  "javascript_exceptions": [],
+  "scope": "Offline file:// page; JS execution, UI controls, charts, loaded images and desktop/mobile overflow."
+}

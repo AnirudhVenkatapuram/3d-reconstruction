@@ -1,0 +1,12 @@
+{
+  "reviewer": "AI assistant",
+  "human_verified": false,
+  "scope": "Unblinded qualitative review of all five seed42 validation panels; fixed AI reference crops unchanged; no readability or 3D geometry measurement",
+  "per_view": {
+    "020": "Facade layout and windows remain recognizable across methods. No clear new lettering or bicycle detail in the combination; foreground texture differs.",
+    "050": "Facade columns remain blurred and partially doubled. The reference person is missing across predictions. Better whole-image score does not demonstrate restored semantic content.",
+    "055": "Dropout-only nearly obscures the view with a large veil. The combination has a visible but stretched, smeared entrance and is worse than both zero controls on whole-image DreamSim.",
+    "061": "Combination removes a bright right-side obstruction seen in guidance-only, while severe sky and ground artifacts persist. Doorway structure is recognizable in multiple controls.",
+    "076": "Combination appears smoother on plants and retains doorway layout; signage is still distorted and bicycles lack crisp detail. No decisive fine-detail restoration."
+  }
+}

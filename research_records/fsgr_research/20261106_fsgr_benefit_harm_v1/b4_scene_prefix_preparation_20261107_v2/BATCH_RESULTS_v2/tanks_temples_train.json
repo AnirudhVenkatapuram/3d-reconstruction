@@ -1,0 +1,46 @@
+{
+  "array_index": 4,
+  "job_id": "22651230",
+  "limitations": [
+    "does not execute GPU trainer or verify source resize provenance",
+    "official SfM camera and points include held-out registration",
+    "teacher context not verified",
+    "CPU-only probe replaces tensor pin_memory with identity; GPU pinned-memory path not checked"
+  ],
+  "scene": "tanks_temples_train",
+  "status": "PASS_ACTUAL_CPU_BATCH_ONLY",
+  "train_batch": {
+    "camera_wh": [
+      980,
+      545
+    ],
+    "image_shape": [
+      545,
+      980,
+      3
+    ],
+    "keys": [
+      "image",
+      "image_idx"
+    ]
+  },
+  "train_stem": "00280.jpg",
+  "training_count": 256,
+  "validation_batch": {
+    "camera_wh": [
+      980,
+      545
+    ],
+    "image_shape": [
+      545,
+      980,
+      3
+    ],
+    "keys": [
+      "image",
+      "image_idx"
+    ]
+  },
+  "validation_count": 15,
+  "validation_stem": "00029.jpg"
+}

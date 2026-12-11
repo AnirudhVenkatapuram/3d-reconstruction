@@ -1,0 +1,31 @@
+JobId=21606516 JobName=paper1_v2_smoke
+   UserId=qzf7nj(7891890) GroupId=users(100) MCS_label=N/A
+   Priority=5400899 Nice=0 Account=torrey-group QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:02:52 TimeLimit=00:15:00 TimeMin=N/A
+   SubmitTime=2026-10-19T17:13:54 EligibleTime=2026-10-19T17:25:03
+   AccrueTime=2026-10-19T17:25:03
+   StartTime=2026-10-19T17:28:22 EndTime=2026-10-19T17:43:23 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-19T17:28:22 Scheduler=Backfill
+   Partition=gpu AllocNode:Sid=udc-aw32-1c0:630503
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=udc-an36-25
+   BatchHost=udc-an36-25
+   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=4,mem=32G,node=1,billing=177,gres/gpu=1
+   AllocTRES=cpu=4,mem=32G,node=1,billing=4,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=*
+   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0
+   Features=a6000|a40|a100|rtx_3090 DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/scratch/qzf7nj/wriva/paper1_v2/smoke_v2_two_renderers.slurm
+   WorkDir=/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf
+   Comment=***TEST_COMMENT*** 
+   StdErr=/scratch/qzf7nj/wriva/paper1_v2/smoke_21606516.err
+   StdIn=/dev/null
+   StdOut=/scratch/qzf7nj/wriva/paper1_v2/smoke_21606516.out
+   TresPerNode=gres/gpu:1
+   TresPerTask=cpu=4
+   
+

@@ -1,0 +1,1515 @@
+Self-Calibrating Gaussian Splatting for Large Field-of-View Reconstruction
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1 Introduction
+2 Related Work
+Camera Modeling and Lens Distortion.
+Self-Calibrating Reconstruction.
+3 Method
+3.1 Background of Gaussian Splatting
+3.2 Lens Distortion Modeling
+Grid-based method.
+Invertible Residual Networks.
+Hybrid Distortion Field.
+3.3 Cubemap for Large FOV
+Single-Planar Projection.
+Multi-Planar Projections.
+Gaussian Sorting.
+3.4 Optimization of Camera Parameters
+4 Experiments
+4.1 Data Acquisition
+4.2 Comparisons to Traditional Lens Models
+4.3 Large FOV Reconstruction with Few Captures
+4.4 Ablation Studies
+Hybrid Field.
+Cubemap Resampling.
+5 Discussion
+Limitations and Future directions.
+Societal Impact.
+6 Acknowledgement
+References
+1 Supplementary Video
+2 Optimization of Camera Parameters
+2.1 Derivation of Gradient
+2.2 Joint Distortion and Pose Optimization
+2.3 Pure Camera Optimization
+3 Distortion Estimation from COLMAP
+4 Computational Efficiency
+Training Time.
+Control Grid Resolution.
+5 Extra Experiments
+5.1 Quantitative Comparisons with Fisheye-GS
+5.2 Qualitative Results of Cubemap Ablation
+5.3 Qualitative Comparisons with Different Numbers of Input Views
+5.4 Comparisons with Regular FOV Cameras
+Synthetic Mitsuba Scene Captures.
+Qualitative Results.
+5.5 More Real-world Scenes
+Scene Captures.
+Qualitative Results.
+5.6 Adaptability to Different Lens Distortions
+5.7 Comparison of Regular and Invertible ResNet
+5.8 Qualitative Results in Undistorted Rendering
+6 Implementation Details
+7 Failure Cases and Limitations
+License: arXiv.org perpetual non-exclusive license
+arXiv:2502.09563v2 [cs.CV] 03 Apr 2025
+Self-Calibrating Gaussian Splatting for Large Field-of-View Reconstruction
+Youming Deng
+Affiliation: Cornell University
+Wenqi Xian
+Affiliation: Netflix Eyeline Studios
+Guandao Yang
+Affiliation: Stanford University
+Leonidas Guibas
+Affiliation: Stanford University
+Gordon Wetzstein
+Affiliation: Stanford University
+Steve Marschner
+Affiliation: Cornell University
+Paul Debevec
+Affiliation: Netflix Eyeline Studios
+Abstract
+Large field-of-view (FOV) cameras can simplify and accelerate scene capture because they provide complete coverage with fewer views. However, existing reconstruction pipelines fail to take full advantage of large-FOV input data because they convert input views to perspective images, resulting in stretching that prevents the use of the full image. Additionally, they calibrate lenses using models that do not accurately fit real fisheye lenses in the periphery.
+We present a new reconstruction pipeline based on Gaussian Splatting that uses a flexible lens model and supports fields of view approaching 180 degrees. We represent lens distortion with a hybrid neural field based on an Invertible ResNet and use a cubemap to render wide-FOV images while retaining the efficiency of the Gaussian Splatting pipeline. Our system jointly optimizes lens distortion, camera intrinsics, camera poses, and scene representations using a loss measured directly against the original input pixels.
+We present extensive experiments on both synthetic and real-world scenes, demonstrating that our model accurately fits real-world fisheye lenses and that our end-to-end self-calibration approach provides higher-quality reconstructions than existing methods.
+More details and videos can be found at the project page: https://denghilbert.github.io/self-cali/.
+(a) Fisheye-GS [47]
+(b) Ours
+(c) Ground Truth
+(d) Rendered Panorama
+Figure 1:
+We introduce Self-Calibrating Gaussian Splatting, a differentiable rasterization pipeline with a hybrid lens distortion field that can produce high-quality novel view synthesis results from uncalibrated wide-angle photographs. (a) Existing methods such as Fisheye-GS [47] fail to accurately handle complex lens distortions due to the traditional parametric distortion model. (b) Our method accurately models large distortions, especially in the peripheral regions, utilizing the entire highly distorted raw images for reconstruction. (d) Our method (bottom) provides extensive coverage, whereas conventional pipelines (top) can only recover the center.
+1 Introduction
+Large field-of-view (FOV) lenses, such as fisheye lenses, are widely used in robotics [20], virtual reality [41], and autonomous driving [19] because they capture scenes with fewer images, enabling efficient data acquisition for reconstruction and novel view synthesis (NVS)[48]. However, most modern 3D reconstruction systems based on Neural Radiance Fields (NeRFs)[50] and Gaussian Splatting (3DGS) [38] cannot be directly applied to this type of input because they rely on perspective projection. As a result, fisheye images are typically re-projected into linear perspective images, and the resulting non-uniform sampling and stretching pose challenges for accurate camera calibration and scene reconstruction from wide-angle imagery.
+Traditionally, imaging systems are pre-calibrated using specialized setups, such as calibration checkerboards. During calibration, polynomial distortion models [10, 59] are estimated and then used to re-project raw fisheye images into perspective ones for scene reconstruction. There are three important problems with this practice. First, resampling wide-field images leads to severe stretching and non-uniform sampling, as shown in Fig. 2(a), where perspective images exhibit far less uniform sampling of directions than fisheyes. Second, traditional parametric distortion models lack sufficient expressiveness to accurately model large FOV (e.g., 180°\mathrm{\SIUnitSymbolDegree}) lenses. Third, pre-calibration prevents lens parameters from being optimized end-to-end along with reconstruction, meaning the final reconstruction does not fully minimize the reconstruction loss.
+To avoid the separate pre-calibration stage, many recent works [51, 36, 47] integrate distortion modeling [66, 55, 15, 16] and optimization into NeRF and 3DGS frameworks. However, even when using photometric loss to refine distortion parameters alongside reconstruction, these approaches still exhibit significant misalignment in peripheral regions due to their reliance on traditional distortion models and single-plane projection. Both issues constrain the ability of current reconstruction frameworks to represent wide-FOV optical systems.
+In this work, we introduce Self-Calibrating Gaussian Splatting, a differentiable rasterization pipeline that jointly optimizes lens distortion, camera intrinsics, camera poses, and scene representations using 3D Gaussians. Our approach effectively addresses the three aforementioned challenges, achieving high-quality reconstruction from large-FOV images without requiring resampling, pre-calibration, or polynomial distortion models.
+To improve lens modeling, we replace the conventional parametric distortion model with a novel hybrid neural field that balances expressiveness and computational efficiency, as illustrated in Fig. 3. Our method uses invertible residual networks [8] to predict displacements on a normalized sparse grid, followed by bilinear interpolation to generate a continuous distortion field.
+To mitigate the stretching caused by resampling to a single-plane perspective, we use cubemap sampling as in [17] (Fig. 2(b)), which significantly reduces stretching and yields a more uniform pixel density, even in peripheral areas. Gaussians project into each limited-FOV face of the cubemap with bounded distortion.
+Finally, our method combines lens calibration with bundle adjustment and scene reconstruction into an integrated end-to-end self-calibration process that minimizes the rendering loss over all unknowns jointly, leading to lower reconstruction errors compared to pre-calibration of distortion and/or camera pose.
+To validate our method, we conduct extensive experiments on both synthetic datasets and real-world scenes, including the FisheyeNeRF datasets [36], our own real-world captured scenes, and a synthetic dataset. Our system effectively calibrates extrinsics, intrinsics, and lens distortion, achieving better reconstruction performance compared to existing methods using uncalibrated fisheye cameras. Importantly, our system is not constrained to a single fisheye camera model; rather, it is designed to be flexible and adaptable, accommodating a wide range of cameras, from perspective to extreme fisheye, without requiring pre-calibration. This flexibility enables our method to fully leverage the unique capabilities of available lenses, ensuring comprehensive scene coverage and high-quality reconstructions.
+(a) Conventional Paradigm
+(b) Ours
+Figure 2: Conventional Paradigm vs. Our Method. (a) Conventional approaches require reprojecting the image into perspective views compatible with 3DGS rasterization. As the field of view increases, pixel stretching becomes progressively severe, significantly compromising the quality of the reconstruction. (b) In contrast, our cubemap resampling strategy maintains a consistent pixel density across the entire field of view. This approach, combined with our hybrid distortion field, utilizes the peripheral regions (the annular area outside the blue box) without severe distortion or pixel stretching. Moreover, our method can handle fields of view up to 180°, as demonstrated by the green box, allowing for comprehensive and accurate reconstructions.
+2 Related Work
+Camera Modeling and Lens Distortion.
+Lens distortion is an inherent property of all cameras. In general, nonlinear distortion can be formulated as:
+xd=K⋅D⁡(π⁡(R⋅X+t)),\textbf{x}_{d}=\textbf{K}\cdot D\left(\pi\left(\textbf{R}\cdot\textbf{X}+\textbf{t}\right)\right),
+(1)
+where K and [R|t][\textbf{R}|\textbf{t}] represent the intrinsic and extrinsic parameters, respectively. X is a 3D point in world coordinates. π⁡(⋅)\pi(\cdot) denotes the pinhole projection, including dehomogenization to obtain 2D points xn\textbf{x}_{n} on the image plane. The distortion model D⁡(r⁡(xn))D(r(\textbf{x}_{n})) is parameterized as a polynomial function of the radial distance:
+D⁡(r⁡(xn))=1+k1​r2+k2​r4+k3​r6+…D(r(\textbf{x}_{n}))=1+k_{1}r^{2}+k_{2}r^{4}+k_{3}r^{6}+\ldots
+(2)
+where k1k_{1}, k2k_{2}, k3k_{3}, …\ldots are the parameters of the Brown–Conrady model [18, 11], derived from calibration, and r=xn2+yn2r=\sqrt{x_{n}^{2}+y_{n}^{2}}.
+Scaramuzza et al.[58] first proposed a unified model for large-FOV fisheye lenses, which has been adopted in several works[12, 43]. The most widely used fisheye model [34] describes distortion as a function of the angular distance from the projection center:
+D⁡(r⁡(xn))=θr​(1+k1​θ2+k2​θ4+k3​θ6+…),D(r(\textbf{x}_{n}))=\frac{\theta}{r}\left(1+k_{1}\theta^{2}+k_{2}\theta^{4}+k_{3}\theta^{6}+\ldots\right),
+(3)
+where θ=arctan⁡(r1)\theta=\arctan\left(\frac{r}{1}\right), and the distances of projected points to the image plane are normalized to 1.
+The 3D Gaussian Splatting method [38] assumes a standard perfect pinhole camera model and typically relies on COLMAP [59] to undistort images before reconstruction. To remove this constraint, recent methods [47, 51] adopt parametric models like Eq. 3 to extend 3D Gaussian Splatting techniques to fisheye images. However, these methods still depend heavily on camera calibration for accurate estimation and fix the projection in rasterization, limiting their generalizability to various camera types.
+Some works [51] introduce ray tracing into the rasterization pipeline and approximate Gaussian bounding using an icosahedron, which can potentially compromise rasterization efficiency. Other approaches [46, 4, 33] explore reconstruction from omnidirectional 360° panoramas, but the key difference is that panoramas require calibration to stitch two fisheye images together, which does not preserve raw geometric consistency at the stitching boundary.
+We address these limitations by introducing a hybrid distortion field that is compatible with the 3D Gaussian Splatting pipeline. Our experiments demonstrate that existing methods, such as Fisheye-GS [47] and ADOP [57], which incorporate traditional camera distortion models from Eqs. 2 and 3 into the rasterization process, are not expressive enough to handle the severe distortions present in large-FOV cameras.
+Figure 3:
+Overview of Our Method. In contrast to the explicit distortion vector field illustrated in the upper row, our hybrid approach maintains computational efficiency by leveraging explicit control points. Additionally, the regularization provided by the invertible neural field effectively balances the trade-off between the expressiveness and smoothness of the distortion field.
+Self-Calibrating Reconstruction.
+The bundle adjustment process can be extended to optimize camera lens parameters alongside poses, a process known as self-calibration [67, 56, 22, 31]. Camera calibration without a known calibration target is particularly challenging, as it relies on strong assumptions about scene structure and geometric priors to establish reliable correspondences [6, 14, 2]. Camera auto-calibration methods [67, 56, 22] extend this idea by deriving camera intrinsics from multi-view observations of unstructured scenes, an approach further advanced in recent studies [24, 23, 29, 21].
+Several non-parametric models have been developed to ensure broad applicability across different camera and lens combinations [26, 13, 30, 45], while additional regularization is often required to maintain smooth underlying distortion [53]. With advances in differentiable rendering and rasterization pipelines [42, 64], recent works [57, 61, 36] have demonstrated that camera lens distortion can be optimized jointly with other parameters through a differentiable projection module.
+Prior works have also adapted NeRF for panoramic and fisheye-distorted inputs [28, 32, 62, 44]. These solutions typically rely on parametric models tailored for specific lenses, limiting their generalizability to a broader range of lens types. SCNeRF [36] models a residual projection matrix and residual raxel parameters [27], which are interpolated on a sub-sampled pixel grid. NeuroLens [61] optimizes lens parameters through an invertible neural network, while SC-OmniGS [33] optimizes camera parameters jointly with reconstruction but relies on calibrated captures.
+Building on insights from prior self-calibration methods, this work introduces a novel and efficient approach to modeling lens distortion, fully integrated with 3DGS [38].
+3 Method
+Given uncalibrated wide-angle captures, we aim to develop an algorithm that produces high-quality reconstructions using 3D Gaussians. Our method is designed to be robust against severe distortion in the peripheral regions of images and various wide-angle lens effects.
+First, we extend Gaussian Splatting to support a broader range of camera models, including fisheye lenses, as discussed in Sec. 3.2. To model lens distortion, we introduce a hybrid distortion field, enabling our approach to generalize across diverse real-world scenarios involving cameras with varying distortions.
+Second, we replace the traditional single-plane projection in 3DGS with a cubemap representation and introduce a distance-sorting strategy accordingly, as detailed in Sec. 3.3.
+Finally, we derive an efficient optimization for camera parameters, supporting self-calibration with distortion, as described in Sec. 3.4.
+3.1 Background of Gaussian Splatting
+A 3D Gaussian G⁡(x)=e−(x−μi)T​Σi−1​(x−μi)G(x)=e^{-(x-\mu_{i})^{T}\Sigma_{i}^{-1}(x-\mu_{i})} is parameterized by center μi∈ℝ3\mu_{i}\in\mathbb{R}^{3}, covariance Σi\Sigma_{i}, opacity σi\sigma_{i}, and color CiC_{i}, represented using spherical harmonics. The 3D Gaussians are projected [68] into μi2​D=𝒫⁡(μi,Θ)\mu_{i}^{2D}=\mathcal{P}(\mu_{i},\Theta) and Σ2​D=J𝒫T​Σ​J𝒫\Sigma^{2D}=J_{\mathcal{P}}^{T}\Sigma J_{\mathcal{P}}, where J𝒫∈ℝ3×2J_{\mathcal{P}}\in\mathbb{R}^{3\times 2} is the affine approximation of the projection 𝒫\mathcal{P} at point μi\mu_{i}, parameterized by Θ\Theta.
+For a pixel location uu, the RGB color is produced with alpha blending [42, 64]:
+I^​(u)=∑i=1|G|Ci​αi​∏j∈𝒩<i​(G)(1−αj),\displaystyle\hat{I}(u)=\sum_{i=1}^{|G|}C_{i}\alpha_{i}\prod_{j\in\mathcal{N}_{<i}(G)}(1-\alpha_{j}),
+(4)
+where 𝒩⁡(G)\mathcal{N}(G) is an ordered index of Gaussians sorted by depth, and αi\alpha_{i} depends on σi\sigma_{i}, Σi2​D\Sigma_{i}^{2D}, and μi2​D\mu_{i}^{2D}. Finally, this set of 3D Gaussians is optimized using the L1 loss and D-SSIM [5] loss, along with adaptive control [38].
+3.2 Lens Distortion Modeling
+In this section, we extend the Gaussian Splatting technique to accommodate a broader class of camera lenses, including fisheye and wide-angle cameras, by modeling lens distortion.
+Lens distortion is typically captured by a distortion function defined in camera coordinates.
+A distortion function 𝒟θ:ℝ2→ℝ2\mathcal{D}_{\theta}:\mathbb{R}^{2}\to\mathbb{R}^{2} parameterized by θ\theta maps pixel locations from a rectified image to locations in a distorted image.
+Ideally, the mapping 𝒟θ\mathcal{D}_{\theta} should be:
+1) expressive enough to model various lens distortions,
+2) well-regularized so that it can be optimized together with the 3D scene, and
+3) efficient, ensuring that it does not add significant computational overhead.
+While existing methods have explored using parametric camera models, grid-based methods, and deep-learning methods, none of these approaches perfectly satisfy all three criteria.
+Grid-based method.
+The simplest way to implement a generic camera model is to explicitly optimize for the distortion in a grid of pixel coordinates and apply bilinear interpolation to extract a continuous distortion field:
+𝒟θ​(x)=x+interp⁡(x,θ),\displaystyle\mathcal{D}_{\theta}(\textbf{x})=\textbf{x}+\operatorname{interp}(\textbf{x},\theta),
+(5)
+where the optimizable parameters θ∈ℝH×W×2\theta\in\mathbb{R}^{H\times W\times 2} define an H×WH\times W grid storing 2D vectors representing the distortion. The bilinear interpolation function is given by interp⁡(x,θ)=W⁡(x,θ)⋅θ\operatorname{interp}(\textbf{x},\theta)=W(\textbf{x},\theta)\cdot\theta, where W⁡(x,θ)∈ℝH×WW(\textbf{x},\theta)\in\mathbb{R}^{H\times W} represents the bilinear interpolation weights at location x.
+Such a grid-based method is both expressive and efficient, as W⁡(x,θ)W(\textbf{x},\theta) is sparse, and increasing the grid resolution allows for modeling more complex functions.
+However, the grid-based method lacks the smoothness required to model lens distortion properly, leading to overfitting and suboptimal solutions (Fig. 3 Top).
+Invertible Residual Networks.
+An alternative way to model distortion is by using a neural network with an appropriate inductive bias.
+NeuroLens [61] proposes using an invertible ResNet [8] to represent non-linear lens distortions as a diffeomorphism.
+Specifically, the deformation mapping is modeled by a residual network:
+𝒟θ(x)=FL∘⋯∘F1(x),Fi(z)=z+fθi(i)(z),\displaystyle\mathcal{D}_{\theta}(\textbf{x})=F_{L}\circ\cdots\circ F_{1}(\textbf{x}),\quad F_{i}(z)=z+f^{(i)}_{\theta_{i}}(z),
+(6)
+where fθi(i)f^{(i)}_{\theta_{i}} is a neural block parameterized by θi\theta_{i} with a Lipschitz constant bounded by 1 (i.e., |fθ(i)​(x)−fθ(i)​(y)|<|x−y||f^{(i)}_{\theta}(x)-f^{(i)}_{\theta}(y)|<|x-y| for all xx, yy, and θ\theta). fθi(i)f^{(i)}_{\theta_{i}} represents a residual block with four linear layers. LL denotes the total number of blocks, which is 5 in our case, and the circle denotes function composition.
+Such constraints make the network invertible, and its inverse can be obtained using a fixed-point algorithm [8]. In the supplementary, we also provide additional comparisons and insights between iResNet and a regular ResNet.
+While an invertible ResNet offers both expressiveness (i.e., the ability to model various lenses) and regularization, it is computationally prohibitive to apply it directly to 3DGS.
+To backpropagate gradients to the alpha-blending weights αi\alpha_{i} when rendering an image in Eq. 4, the computational graph for the backward passes of 𝒟θ\mathcal{D}_{\theta} must be maintained for each Gaussian. This is infeasible due to the large number of 3D Gaussians in a single scene, often reaching millions and leading to out-of-memory errors.
+This limitation motivates us to develop a more efficient solution that leverages the inherent inductive bias of the invertible ResNet while maintaining computational efficiency.
+Hybrid Distortion Field.
+Given that the grid-based method is efficient yet tends to overfit, while the invertible ResNet has an appropriate inductive bias but is not efficient, we propose a hybrid method that combines the advantages of both.
+Specifically, we use the invertible ResNet to predict the flow field on a sparse grid and apply bilinear interpolation to each projected 2D Gaussian:
+𝒟θ​(x)=x+interp⁡(x,ℛθ​(Pc)−Pc),\displaystyle\mathcal{D}_{\theta}(\textbf{x})=\textbf{x}+\operatorname{interp}(\textbf{x},\mathcal{R}_{\theta}(\textbf{P}_{c})-\textbf{P}_{c}),
+(7)
+where Pc∈ℝH×W×2\textbf{P}_{c}\in\mathbb{R}^{H\times W\times 2} is a sparse grid of fixed control points (pixel locations, where H×WH\times W represents the resolution of control points rather than image resolution), and ℛθ\mathcal{R}_{\theta} is an invertible ResNet parameterized by θ\theta.
+Unlike existing hybrid neural fields [52], where networks are applied after grid interpolation, our approach uses iResNet to predict displacement vectors on a sparse grid, with bilinear interpolation applied to produce a continuous displacement field, as shown at the bottom of Fig. 3.
+The advantage of this architecture is that we only need to compute the expensive forward and backward ResNet mappings for locations at Pc\textbf{P}_{c}, which scales with the grid resolution and is independent of the number of Gaussians in the scene.
+The additional operation required for each Gaussian is interp⁡(⋅)\operatorname{interp}(\cdot), which is computationally affordable and parallelizable.
+3.3 Cubemap for Large FOV
+In order to apply our method to cameras with larger FOV, we extend the single-planar perspective projection to a cubemap projection [60, 37]. Mathematically, single-planar projection requires upsampling in the peripheral regions, and the sampling rate increases drastically as the FOV approaches 180°\mathrm{\SIUnitSymbolDegree}. In contrast, rendering with a cubemap maintains a relatively uniform pixel density from the image center to the edges, making it ideal for wide-angle rendering.
+Single-Planar Projection.
+Given the parameters estimated from SfM [59], the parametric model is then applied to reproject the raw image into perspective images, as shown in the blue box in Fig. 2(a). These reprojected images are then used for reconstruction through perspective-based pipelines like NeRF [50] or 3D Gaussian Splatting (3DGS) [38]. However, this process stretches the pixels in the peripheral regions, and the effect becomes more pronounced when the images are reprojected to larger FOV perspectives, as shown in the orange box.
+More specifically, the stretching rate of each pixel is defined by the inverse of Eq. 3, which exhibits a trend similar to tan⁡(r)\tan(r), where rr is the FOV angle from the center of the raw image. When the FOV of the reprojected image is 110°\mathrm{\SIUnitSymbolDegree} (as in the blue example), the upsampling rate from the blue circle to the box is approximately 1.4. However, when the FOV increases to 170°\mathrm{\SIUnitSymbolDegree}, as in the orange example, this rate increases to 11.4, inevitably sacrificing a significant amount of high-frequency information for reconstruction.
+Moreover, to preserve central details, the resolution of undistorted images needs to be higher, as the pixel density at the center of the raw image should ideally match that of perspective ones. For example, when undistorting a fisheye image in Fig. 2(a), the resulting perspective image in the orange region would have an extremely high resolution, making it computationally expensive to render. A common solution is to crop away the periphery, following COLMAP’s solution [59], but this strategy contradicts our intention of using a fisheye camera to capture wide-angle information.
+Multi-Planar Projections.
+Inspired by the representation of environment maps using cubemaps [25] and hemi-cube [17] in computer graphics, we propose representing extreme wide-angle renderings with cubemap projections, each covering 90°\mathrm{\SIUnitSymbolDegree} FOV and oriented orthogonally to one another, as illustrated in Fig. 2(b). By resampling across the cubemap faces, we can render perspective or distorted images with FOVs even larger than 180°\mathrm{\SIUnitSymbolDegree}. Fast rasterization is first applied to obtain each face of the cubemap. For each rendered pixel, we look up its corresponding position in the constructed cubemap. Our hybrid distortion field then resamples from the lookup table to achieve the distorted rendering. In practice, it is not necessary to render all faces of the cubemap at once, as the number of cubemap faces may vary for different FOV camera lenses.
+The resampling step involves only a simple coordinate transformation along with our hybrid field distortion. The distance from the shared camera center to each plane is normalized to 1. To render a pixel outside the 90°\mathrm{\SIUnitSymbolDegree} FOV at (x,y,−1)(x,y,-1) where x>1x>1 and |y|<1|y|<1, for instance, the pixel on the right face can be obtained as (−1x,yx,−1)(\frac{-1}{x},\frac{y}{x},-1) in camera coordinates, looking toward the right side. When considering lens distortion, the sampling mapping is distorted according to Eq. 7, altering the lookup on the right face to (−1x′,y′x′,−1)(\frac{-1}{x^{\prime}},\frac{y^{\prime}}{x^{\prime}},-1), where (x′,y′)=𝒟θ​(x,y)(x^{\prime},y^{\prime})=\mathcal{D}_{\theta}(x,y). By doing so, the entire distortion field can be directly applied to the cubemap for large FOV rendering. The entire resampling process is fully differentiable, making it directly applicable in our hybrid distortion field as a plug-and-play module.
+Gaussian Sorting.
+3DGS [38] constructs an ordered set 𝒩⁡(G)\mathcal{N}(G) of Gaussians before alpha blending [38]. Gaussians are sorted based on their orthogonal projection distance to the image plane. This approach is valid as long as a single Gaussian is not projected onto multiple faces. However, with the cubemap representation, Gaussians can span the boundary between two faces, leading to multiple projections with inconsistent ordering across faces. This discrepancy introduces intensity discontinuities at the boundaries.
+To address this issue, we replace the original sorting strategy with a distance-based approach, ordering Gaussians by their distance from the camera center. This ensures that the rasterization order remains consistent across all cubemap faces, thereby alleviating intensity discontinuities.
+Due to the affine approximation used in [38, 68], the 2D covariance of Gaussians near cubemap face boundaries still has a slight influence on the final rendering, which we further discuss in Sec. 5 and the supplementary material.
+3.4 Optimization of Camera Parameters
+Our pipeline differentiates all camera parameters. We theoretically derive the gradient for all camera parameters, including extrinsics and intrinsics, making the camera module completely differentiable and capable of being optimized alongside distortion modeling. All gradient calculations are implemented with a native CUDA kernel. A comprehensive mathematical derivation and experimental results are provided in the supplementary.
+Method
+Chairs
+Cube
+Flowers
+Globe
+Heart
+Rock
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+3DGS-perspective [38]
+0.431
+14.06
+0.547
+0.507
+15.21
+0.533
+0.281
+12.91
+0.609
+0.502
+15.09
+0.530
+0.505
+15.19
+0.549
+0.297
+12.70
+0.595
+3DGS-COLMAP [38]
+0.583
+18.28
+0.290
+0.637
+21.64
+0.296
+0.443
+18.09
+0.379
+0.580
+19.63
+0.327
+0.660
+20.87
+0.282
+0.511
+20.24
+0.280
+Adop-GS [57]
+0.829
+22.59
+0.200
+0.755
+22.12
+0.289
+0.646
+19.96
+0.314
+0.758
+21.35
+0.294
+0.741
+21.37
+0.306
+0.726
+22.48
+0.254
+Fisheye-GS [47]
+0.785
+21.68
+0.110
+0.754
+23.29
+0.166
+0.615
+20.23
+0.214
+0.728
+22.11
+0.160
+0.722
+21.37
+0.218
+0.697
+22.38
+0.177
+Ours
+0.832
+23.45
+0.106
+0.786
+24.63
+0.162
+0.693
+22.01
+0.172
+0.790
+23.63
+0.126
+0.775
+23.42
+0.195
+0.787
+24.88
+0.145
+Table 1: Quantitative Evaluation on the FisheyeNeRF Dataset [36]. We evaluate our method on a challenging real-world benchmark. Our method consistently outperforms existing baselines. Additional qualitative results are shown in Fig. 4.
+Figure 4: Qualitative Comparisons with Baselines on the FisheyeNeRF Dataset [36]. The images show comparisons across different scenes using two baselines (e.g., ADOP-GS [57] and Fisheye-GS [47]) and our method. PSNRs are computed for each patch.
+4 Experiments
+In this section, we first briefly introduce our data preparation pipeline in Sec. 4.1.
+We compare our method against various baselines for scene reconstruction with large-FOV input (Sec. 4.2 and Sec. 4.3), followed by ablation studies for both the neural distortion model and the cubemap projection in Sec. 4.4.
+4.1 Data Acquisition
+We customized a camera module in the Mitsuba ray tracer [35] to incorporate fisheye camera parameters derived from the open-source Lensfun database [1]. Using a 180°\mathrm{\SIUnitSymbolDegree} fisheye camera, we rendered three scenes from [9]. We generated a training set with both perspective and fisheye views for baselines and our method, respectively. Additionally, we captured several real-world datasets using different uncalibrated cameras to evaluate our method. These datasets consist of casual walk-around video footage captured using a camera with an approximate 150°\mathrm{\SIUnitSymbolDegree} FOV. Furthermore, we tested our method on the existing FisheyeNeRF benchmark dataset [36], which contains fisheye images with an FOV of approximately 120°\mathrm{\SIUnitSymbolDegree}.
+(a) Fisheye-GS
+(b) Ours
+(c) GT
+(d) Fisheye-GS
+(e) Ours
+(f) GT
+Figure 5: Qualitative Comparisons with Fisheye-GS [47]. To validate our hybrid distortion modeling, we further compare our method with Fisheye-GS [47] on larger FOV scenes, including real-world captures using 150°\mathrm{\SIUnitSymbolDegree} cameras (a–c) and simulations using a 180°\mathrm{\SIUnitSymbolDegree} camera (d–f) in Mitsuba [35]. Our method successfully recovers details in peripheral regions, whereas Fisheye-GS [47] struggles.
+(a) Ours
+(b) GT
+(c) Distortion
+(d) Ours
+Figure 6: Qualitative Results of Radial and Tangential Distortion. We apply synthetic distortion to real-world images and (a) show the distorted rendering, comparing it with the reference images in (b). After training, we use the distortion field in (c) to reproject the image to a perspective view. Notably, we apply a combination of radial and tangential distortion to T-Rex.
+4.2 Comparisons to Traditional Lens Models
+We first validate that our hybrid field representation models large-FOV cameras better than traditional polynomial distortion models [10, 59]. Using the FisheyeNeRF dataset [36], we compare our method against four baselines. The first baseline is Vanilla 3DGS [38], which only uses a perspective camera model. Second, we directly apply the polynomial distortion model estimated by COLMAP [59] to 2D Gaussians after the rasterization of 3DGS [38]. Third, we evaluate Fisheye-GS [47], which modifies the projection of Gaussians to a specific fisheye parametric model. Finally, we re-implemented ADOP [57] using an omnidirectional camera model as the fourth baseline.
+We report quantitative results in Tab. 1, and our method consistently outperforms all baselines. We also show novel-viewpoint renderings in Fig. 4. Baseline methods such as ADOP [57] and Fisheye-GS [47] tend to produce more artifacts in the corners of the test views, whereas our method reconstructs finer details.
+To evaluate how our method performs with increasing FOV, we conducted an additional experiment on two datasets with different camera FOVs: real-world scenes captured with 150°\mathrm{\SIUnitSymbolDegree} cameras and a synthetic dataset with a 180°\mathrm{\SIUnitSymbolDegree} FOV. As the FOV approaches 180°\mathrm{\SIUnitSymbolDegree}, as shown in Fig. 5, our method successfully handles peripheral regions, whereas Fisheye-GS [47] fails, producing spiky Gaussians in the surroundings and introducing artifacts at the center that blur the rendering. The quantitative evaluation of Fig. 5 can be found in the supplementary material.
+Our method can also be applied to different types of lens distortion. We introduce radial and tangential distortions to images in the LLFF dataset [49], using camera parameters derived from the Lensfun database [1].
+By applying these parameters, we generate a combination of distortions, as demonstrated in the T-Rex scene.
+We optimize our model using these distorted images and obtain the distortion map learned by our lens model.
+Fig. 6 shows that our method accurately recovers various types of camera distortion without manual calibration or access to the physical camera.
+(a) 3DGS w/ COLMAP
+(b) Ours
+(c) 3DGS w/ Regular Camera
+(d) Ours
+Figure 7: Qualitative Comparison of Reconstruction Coverage. We evaluate our method on real-world scenes where (a) 3DGS [38] relies on an SfM method like COLMAP [59], which crops the highly distorted periphery when the FOV is large. (b) Our method recovers a wider region with fewer artifacts at the center. We also visualize reconstructions using panorama views of both (c) 3DGS [38] and (d) our method. 3DGS [38] only supports perspective inputs captured with regular-FOV cameras, whereas our method can be directly applied to 180°\mathrm{\SIUnitSymbolDegree} inputs, demonstrating better coverage even with fewer training views, as shown in Tab. 2.
+4.3 Large FOV Reconstruction with Few Captures
+By enabling the use of large-FOV views, our method can reconstruct scenes with fewer images than would be needed for narrower perspective views.
+We evaluate our method on 150°\mathrm{\SIUnitSymbolDegree} real-world captures and 180°\mathrm{\SIUnitSymbolDegree} synthetic scenes. For real-world scenes, we follow the conventional paradigm of using COLMAP to first resample the images to perspective—including peripheral cropping performed by COLMAP [59]—before reconstruction. For synthetic scenes, we can flexibly modify the camera model and render images with a regular 90°\mathrm{\SIUnitSymbolDegree} FOV as input for 3DGS [38]. Since our method supports perspective rendering after training, we compare it against the baseline using a set of perspective hold-out cameras for a fair evaluation. Quantitative evaluation is conducted only on synthetic data, as obtaining ground truth perspective images for real-world captures is not feasible.
+Method
+Num
+SSIM
+PSNR
+LPIPS
+3DGS [38]
+200
+0.654
+19.08
+0.332
+Ours
+100
+0.800
+29.01
+0.231
+50
+0.735
+26.26
+0.267
+25
+0.709
+24.59
+0.292
+10
+0.615
+22.77
+0.356
+Table 2: Evaluation on Mitsuba Scenes. We compare our method with Vanilla 3DGS [38] to demonstrate the advantages of using wide-angle cameras over regular-FOV cameras. The testing views are rendered in perspective. Our method achieves better performance and coverage, even with fewer captures.
+We report quantitative results in Tab. 2, where our method outperforms the baseline even with far fewer input views, down to 10-15%.
+The trajectories of Room 1 and Garden are similar, both focusing inward, while Room 2 and Studio involve a walk-around motion covering the entire space. As a result, we observe large incomplete regions in the first row of Fig. 7 for the baseline, whereas our method achieves complete reconstruction. The walk-around scenes shown in the last row of Fig. 7 exhibit noticeable artifacts and floating elements, primarily due to small-FOV captures or cropping in COLMAP.
+These experiments demonstrate the efficiency of our approach compared to regular-FOV cameras, achieving high-quality reconstruction with significantly fewer captures, as shown in Tab. 2.
+Explicit Grid
+iResNet
+PSNR
+SSIM
+LPIPS
+✗
+✓
+Out-of-Memory
+✗
+✗
+14.19
+0.421
+0.561
+✓
+✗
+19.79
+0.569
+0.309
+✓
+✓
+23.67
+0.777
+0.151
+Table 3: Ablations of Hybrid Field. We conduct ablation studies on our full method, including an explicit grid initialized with COLMAP’s traditional polynomial distortion parameters, to demonstrate the necessity of adopting a hybrid neural distortion field representation in FisheyeNeRF [36]. In the results, “-” indicates cases that are computationally infeasible to evaluate.
+Projection
+PSNR
+SSIM
+LPIPS
+Single Plane
+24.10
+0.676
+0.312
+Cubemap
+29.01
+0.792
+0.253
+Table 4: Ablation of Cubemap. We evaluate single-plane and cubemap projections using the same hybrid field on Mitsuba scenes, where the FOV is close to 180°\mathrm{\SIUnitSymbolDegree}, causing significant degradation in the single-plane projection.
+4.4 Ablation Studies
+Hybrid Field.
+To verify the effectiveness of each module in our hybrid field, we isolate individual components (either iResNet or the explicit grid) and evaluate their performance separately. We report quantitative results in Tab. 3 on FisheyeNeRF [36] scenes, showing that neither module alone achieves optimal performance compared to our full method. To test the grid alone, we use an explicit grid of learnable displacement vectors. This strategy provides only a slight improvement, primarily because the optimization of the explicit grid is prone to overfitting and can become trapped in local minima. We visualize the difference between the explicit grid and our hybrid field distortion flow in Fig. 3. We cannot report results for iResNet without the grid, as explained in the last paragraph of Invertible Residual Networks in Sec. 3.2. Our full method (iResNet + control grid) achieves the best performance by combining the expressiveness of iResNet with the computational efficiency of the explicit grid. This ablation verifies the necessity of our hybrid representation for modeling distortion.
+Cubemap Resampling.
+To validate the necessity of cubemap resampling for wide-FOV reconstruction, we compare results obtained using our hybrid distortion field with single-plane projection versus cubemap resampling.
+We evaluate the performance of these two methods in the Mitsuba synthetic scenes.
+As presented in Tab. 4, using cubemap projections produces significantly better results when reconstructing images captured by 180°\mathrm{\SIUnitSymbolDegree} fisheye lenses.
+Additional qualitative comparisons between single-plane and cubemap projections are provided in the supplementary.
+5 Discussion
+This paper presents a method for optimizing 3D Gaussian representations while self-calibrating camera parameters and lens distortion.
+Our approach enables the use of large field-of-view captures to achieve efficient and high-quality reconstruction without cumbersome pre-calibration. Even with fewer input captures, our method maintains comprehensive scene coverage and reconstruction quality.
+Limitations and Future directions.
+This work does not account for entrance pupil shift in fisheye lenses, which affects near-field scenes by causing splat misalignment but is negligible for distant scenes. Vignetting and chromatic aberration were also not modeled, leaving room for future extensions. Additionally, intensity discontinuities arise at cubemap face boundaries due to variations in 2D covariances. A simple fix involves switching from depth sorting to distance sorting, while a more refined solution could involve projecting covariances orthogonally to the viewing ray. More discussions can be found in the supplementary.
+Societal Impact.
+This research can benefit industries that depend on 3D reconstruction, such as film production and virtual reality.
+However, a potential downside is the environmental impact associated with the increased computational resources required for model optimization.
+6 Acknowledgement
+This work was supported in part by the National Science Foundation under grant 2212084 and the Vannevar Bush Faculty Fellowship.
+We want to express gratitude to Xichen Pan, Xiangzhi Tong, Julien Philip, Li Ma, Hansheng Chen, Jan Ackermann, and Eric Chen for their discussion and suggestions on this paper.
+References
+[1]
+Lensfun.
+https://lensfun.github.io/.
+[2]
+Miguel Alemán-Flores, Luis Alvarez, Luis Gomez, and Daniel Santana-Cedrés.
+Automatic lens distortion correction using one-parameter division models.
+Image Processing On Line, 2014.
+[3]
+Lynton Ardizzone, Till Bungert, Felix Draxler, Ullrich Köthe, Jakob Kruse, Robert Schmier, and Peter Sorrenson.
+Framework for Easily Invertible Architectures (FrEIA), 2018-2022.
+[4]
+Jiayang Bai, Letian Huang, Jie Guo, Wen Gong, Yuanqi Li, and Yanwen Guo.
+360-gs: Layout-guided panoramic gaussian splatting for indoor roaming.
+arXiv preprint arXiv:2402.00763, 2024.
+[5]
+Allison H Baker, Alexander Pinard, and Dorit M Hammerling.
+Dssim: a structural similarity index for floating-point data.
+arXiv preprint arXiv:2202.02616, 2022.
+[6]
+João Pedro Barreto and Helder Araujo.
+Geometric properties of central catadioptric line images and their application in calibration.
+IEEE TPAMI, 2005.
+[7]
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter Hedman.
+Zip-nerf: Anti-aliased grid-based neural radiance fields.
+In ICCV, 2023.
+[8]
+Jens Behrmann, Will Grathwohl, Ricky TQ Chen, David Duvenaud, and Jörn-Henrik Jacobsen.
+Invertible residual networks.
+In ICML, 2019.
+[9]
+Benedikt Bitterli.
+Rendering resources, 2016.
+https://benedikt-bitterli.me/resources/.
+[10]
+G. Bradski.
+The OpenCV Library.
+Dr. Dobb’s Journal of Software Tools, 2000.
+[11]
+Duane Brown.
+Decentering distortion of lenses.
+Photogrammetric engineering, 1996.
+[12]
+Martin Bujnak, Zuzana Kukelova, and Tomas Pajdla.
+New efficient solution to the absolute pose problem for camera with unknown focal length and radial distortion.
+In ACCV, 2010.
+[13]
+Federico Camposeco, Torsten Sattler, and Marc Pollefeys.
+Non-parametric structure-based calibration of radially symmetric cameras.
+In ICCV, 2015.
+[14]
+Robert Carroll, Maneesh Agrawala, and Aseem Agarwala.
+Optimizing content-preserving projections for wide-angle images.
+ACM TOG, 2009.
+[15]
+Manmohan Chandraker, Sameer Agarwal, Fredrik Kahl, David Nistér, and David Kriegman.
+Autocalibration via rank-constrained estimation of the absolute quadric.
+In CVPR, 2007.
+[16]
+Manmohan Chandraker, Sameer Agarwal, David Kriegman, and Serge Belongie.
+Globally optimal algorithms for stratified autocalibration.
+IJCV, 2010.
+[17]
+Michael F. Cohen and Donald P. Greenberg.
+The hemi-cube: a radiosity solution for complex environments.
+In SIGGRAPH, 1985.
+[18]
+Alexander Eugen Conrady.
+Decentred lens-systems.
+Monthly notices of the royal astronomical society, 1919.
+[19]
+Zhaopeng Cui, Lionel Heng, Ye Chuan Yeo, Andreas Geiger, Marc Pollefeys, and Torsten Sattler.
+Real-time dense mapping for self-driving vehicles using fisheye cameras.
+In ICRA, 2019.
+[20]
+Varuna De Silva, Jamie Roche, and Ahmet Kondoz.
+Robust fusion of lidar and wide-angle camera data for autonomous mobile robots.
+Sensors, 2018.
+[21]
+Youming Deng, Xueting Li, Sifei Liu, and Ming-Hsuan Yang.
+Physics-based indirect illumination for inverse rendering.
+In 3DV, 2024.
+[22]
+Frederic Devernay and Olivier Faugeras.
+Straight lines have to be straight.
+Machine vision and applications, 2001.
+[23]
+Jakob Engel, Vladyslav Usenko, and Daniel Cremers.
+A photometrically calibrated benchmark for monocular visual odometry.
+arXiv preprint arXiv:1607.02555, 2016.
+[24]
+Jiading Fang, Igor Vasiljevic, Vitor Guizilini, Rares Ambrus, Greg Shakhnarovich, Adrien Gaidon, and Matthew R Walter.
+Self-supervised camera self-calibration from video.
+In ICRA, 2022.
+[25]
+Ned Greene.
+Environment mapping and other applications of world projections.
+IEEE computer graphics and Applications, 1986.
+[26]
+Michael D Grossberg and Shree K Nayar.
+A general imaging model and a method for finding its parameters.
+In ICCV, 2001.
+[27]
+Michael D Grossberg and Shree K Nayar.
+The raxel imaging model and ray-based calibration.
+IJCV, 2005.
+[28]
+Kai Gu, Thomas Maugey, Sebastian Knorr, and Christine Guillemot.
+Omni-nerf: neural radiance field from 360 image captures.
+In ICME, 2022.
+[29]
+Hyowon Ha, Sunghoon Im, Jaesik Park, Hae-Gon Jeon, and In So Kweon.
+High-quality depth from uncalibrated small motion clip.
+In CVPR, 2016.
+[30]
+Richard Hartley and Sing Bing Kang.
+Parameter-free radial distortion correction with center of distortion estimation.
+IEEE TPAMI, 2007.
+[31]
+Richard Hartley and Andrew Zisserman.
+Multiple view geometry in computer vision.
+Cambridge university press, 2003.
+[32]
+Huajian Huang, Yingshu Chen, Tianjian Zhang, and Sai-Kit Yeung.
+360roam: Real-time indoor roaming using geometry-aware 360 radiance fields.
+SIGGRAPH Asia, 2022.
+[33]
+Huajian Huang, Yingshu Chen, Longwei Li, Hui Cheng, Tristan Braud, Yajie Zhao, and Sai-Kit Yeung.
+Sc-omnigs: Self-calibrating omnidirectional gaussian splatting.
+arXiv preprint arXiv:2502.04734, 2025.
+[34]
+Itseez.
+Open source computer vision library.
+https://github.com/itseez/opencv, 2015.
+[35]
+Wenzel Jakob, Sébastien Speierer, Nicolas Roussel, Merlin Nimier-David, Delio Vicini, Tizian Zeltner, Baptiste Nicolet, Miguel Crespo, Vincent Leroy, and Ziyi Zhang.
+Mitsuba renderer, 2010.
+[36]
+Yoonwoo Jeong, Seokjun Ahn, Christopher Choy, Anima Anandkumar, Minsu Cho, and Jaesik Park.
+Self-calibrating neural radiance fields.
+In ICCV, 2021.
+[37]
+Hao Jiang, Gangyi Jiang, Mei Yu, Yun Zhang, You Yang, Zongju Peng, Fen Chen, and Qingbo Zhang.
+Cubemap-based perception-driven blind quality assessment for 360-degree images.
+IEEE TIP, 2021.
+[38]
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis.
+3d gaussian splatting for real-time radiance field rendering.
+ACM TOG, 2023.
+[39]
+Shakiba Kheradmand, Daniel Rebain, Gopal Sharma, Weiwei Sun, Jeff Tseng, Hossam Isack, Abhishek Kar, Andrea Tagliasacchi, and Kwang Moo Yi.
+3d gaussian splatting as markov chain monte carlo.
+In NeurIPS, 2024.
+[40]
+Diederik P Kingma and Jimmy Ba.
+Adam: A method for stochastic optimization.
+ICLR, 2015.
+[41]
+Gregor Klančar, Matej Kristan, and Rihard Karba.
+Wide-angle camera distortions and non-uniform illumination in mobile robot tracking.
+Robotics and Autonomous Systems, 2004.
+[42]
+Georgios Kopanas, Julien Philip, Thomas Leimkühler, and George Drettakis.
+Point-based neural rendering with per-view optimization.
+In Computer Graphics Forum, 2021.
+[43]
+Zuzana Kukelova, Jan Heller, Martin Bujnak, Andrew Fitzgibbon, and Tomas Pajdla.
+Efficient solution to the epipolar geometry for radially distorted cameras.
+In ICCV, 2015.
+[44]
+Shreyas Kulkarni, Peng Yin, and Sebastian Scherer.
+360fusionnerf: Panoramic neural radiance fields with joint guidance.
+In IROS, 2023.
+[45]
+Hongdong Li and Richard Hartley.
+Plane-based calibration and auto-calibration of a fish-eye camera.
+In ACCV, 2006.
+[46]
+Longwei Li, Huajian Huang, Sai-Kit Yeung, and Hui Cheng.
+Omnigs: Omnidirectional gaussian splatting for fast radiance field reconstruction using omnidirectional images.
+arXiv preprint arXiv:2404.03202, 2024.
+[47]
+Zimu Liao, Siyan Chen, Rong Fu, Yi Wang, Zhongling Su, Hao Luo, Linning Xu, Bo Dai, Hengjie Li, Zhilin Pei, et al.
+Fisheye-gs: Lightweight and extensible gaussian splatting module for fisheye cameras.
+In ECCV Workshop, 2024.
+[48]
+Chuiwen Ma, Liang Shi, Hanlu Huang, and Mengyuan Yan.
+3d reconstruction from full-view fisheye camera.
+arXiv preprint arXiv:1506.06273, 2015.
+[49]
+Ben Mildenhall, Pratul P. Srinivasan, Rodrigo Ortiz-Cayon, Nima Khademi Kalantari, Ravi Ramamoorthi, Ren Ng, and Abhishek Kar.
+Local light field fusion: Practical view synthesis with prescriptive sampling guidelines.
+ACM TOG, 2019.
+[50]
+Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng.
+Nerf: Representing scenes as neural radiance fields for view synthesis.
+In ECCV, 2020.
+[51]
+Nicolas Moenne-Loccoz, Ashkan Mirzaei, Or Perel, Riccardo de Lutio, Janick Martinez Esturo, Gavriel State, Sanja Fidler, Nicholas Sharp, and Zan Gojcic.
+3d gaussian ray tracing: Fast tracing of particle scenes.
+SIGGRAPH ASIA, 2024.
+[52]
+Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller.
+Instant neural graphics primitives with a multiresolution hash encoding.
+ACM TOG, 2022.
+[53]
+Linfei Pan, Marc Pollefeys, and Viktor Larsson.
+Camera pose estimation using implicit distortion models.
+In CVPR, 2022.
+[54]
+Keunhong Park, Philipp Henzler, Ben Mildenhall, Jonathan T Barron, and Ricardo Martin-Brualla.
+Camp: Camera preconditioning for neural radiance fields.
+ACM TOG, 2023.
+[55]
+Marc Pollefeys and Luc Van Gool.
+Stratified self-calibration with the modulus constraint.
+TPAMI, 1999.
+[56]
+Marc Pollefeys, Reinhard Koch, and Luc Van Gool.
+Self-calibration and metric reconstruction inspite of varying and unknown intrinsic camera parameters.
+IJCV, 1999.
+[57]
+Darius Rückert, Linus Franke, and Marc Stamminger.
+Adop: Approximate differentiable one-pixel point rendering.
+ACM TOG, 2022.
+[58]
+Davide Scaramuzza, Agostino Martinelli, and Roland Siegwart.
+A toolbox for easily calibrating omnidirectional cameras.
+In IROS, 2006.
+[59]
+Johannes Lutz Schönberger and Jan-Michael Frahm.
+Structure-from-motion revisited.
+In CVPR, 2016.
+[60]
+Liang Wan, Tien-Tsin Wong, and Chi-Sing Leung.
+Isocube: Exploiting the cubemap hardware.
+TVCG, 2007.
+[61]
+Wenqi Xian, Aljaž Božič, Noah Snavely, and Christoph Lassner.
+Neural lens modeling.
+In CVPR, 2023.
+[62]
+Linning Xu, Vasu Agrawal, William Laney, Tony Garcia, Aayush Bansal, Changil Kim, Samuel Rota Bulò, Lorenzo Porzi, Peter Kontschieder, Aljaž Božič, et al.
+Vr-nerf: High-fidelity virtualized walkable spaces.
+In SIGGRAPH Asia, 2023.
+[63]
+Vickie Ye, Ruilong Li, Justin Kerr, Matias Turkulainen, Brent Yi, Zhuoyang Pan, Otto Seiskari, Jianbo Ye, Jeffrey Hu, Matthew Tancik, and Angjoo Kanazawa.
+gsplat: An open-source library for Gaussian splatting.
+arXiv preprint arXiv:2409.06765, 2024.
+[64]
+Wang Yifan, Felice Serena, Shihao Wu, Cengiz Öztireli, and Olga Sorkine-Hornung.
+Differentiable surface splatting for point-based geometry processing.
+ACM TOG, 2019.
+[65]
+Zehao Yu, Anpei Chen, Binbin Huang, Torsten Sattler, and Andreas Geiger.
+Mip-splatting: Alias-free 3d gaussian splatting.
+In CVPR, 2024.
+[66]
+Cyril Zeller and Olivier Faugeras.
+Camera self-calibration from video sequences: the Kruppa equations revisited.
+PhD thesis, INRIA, 1996.
+[67]
+Zhengyou Zhang.
+Flexible camera calibration by viewing a plane from unknown orientations.
+In ICCV, 1999.
+[68]
+Matthias Zwicker, Hanspeter Pfister, Jeroen Van Baar, and Markus Gross.
+Ewa volume splatting.
+In Visualization, 2001.
+Supplementary Material
+Content
+1 Supplementary Video
+We provide a video, “supp_video.mp4,” to better compare our method with baselines. Our video is organized into three parts.
+The first part presents a comparison between our method and baselines on the FisheyeNeRF dataset [36] across three scenes.
+Vanilla 3DGS [38] completely fails to reconstruct the scenes because lens distortion is not accounted for.
+Fisheye-GS [47] adopts a parametric model, but the peripheral regions produce blurry results, as highlighted by the red box in the corners.
+In contrast, our method achieves clean and sharp reconstructions.
+The second part of the video shows reconstruction results using our method on walk-around captures, including both synthetic and real-world scenes.
+Our approach achieves sharp and clean renderings upon completing the reconstruction.
+The third part of the video compares visualizations of our method with a conventional reconstruction pipeline that either uses narrow-FOV perspective images or undistorted images from COLMAP [59] as input.
+Our method successfully reconstructs larger regions, particularly for scenes captured with large 180°\mathrm{\SIUnitSymbolDegree} cameras. Besides, we render videos in fisheye views for each scene.
+Additionally, we provide “opt_pose.mp4,” which illustrates the camera changes during optimization, and “fisheye-gs_failure.mp4,” which demonstrates failure cases of Fisheye-GS [47] in extremely large-FOV settings.
+We strongly encourage all reviewers to watch the provided video for a more comprehensive visual understanding of our results.
+2 Optimization of Camera Parameters
+In this section, we first derive the gradients for all camera parameters during training in Sec. 2.1. We then demonstrate the effectiveness of the joint optimization of distortion alongside extrinsic and intrinsic parameters in Sec. 2.2. Finally, we evaluate our camera optimization on synthetic NeRF [50] scenes with significant noise in Sec. 2.3.
+2.1 Derivation of Gradient
+We first derive how to compute the gradient for a pinhole camera and then extend the derivation to account for distortion.
+As defined above, the gradient of camera parameters can be written as:
+∂ℒ∂Θ=∑j=1|G|∂ℒ∂Cj​∂Cj∂Θ+∂ℒ∂μj2​D​∂μj2​D∂Θ+∂ℒ∂Σj2​D​∂Σj2​D∂Θ.\displaystyle\frac{\partial\mathcal{L}}{\partial\Theta}=\sum_{j=1}^{|G|}\frac{\partial\mathcal{L}}{\partial C_{j}}\frac{\partial C_{j}}{\partial\Theta}+\frac{\partial\mathcal{L}}{\partial\mu^{2D}_{j}}\frac{\partial\mu^{2D}_{j}}{\partial\Theta}+\frac{\partial\mathcal{L}}{\partial\Sigma^{2D}_{j}}\frac{\partial\Sigma^{2D}_{j}}{\partial\Theta}.
+(8)
+For the color term, we first define the input of the spherical harmonics stored by each Gaussian as the view direction. The 3D location of a Gaussian in world coordinates is Xw=[x,y,z]T\textbf{X}_{w}=[x,y,z]^{T}, and the camera center is C=[Cx,Cy,Cz]T\textbf{C}=[C_{x},C_{y},C_{z}]^{T}:
+ωj=[x−Cx,y−Cy,z−Cz]T.\displaystyle\omega_{j}=[x-C_{x},y-C_{y},z-C_{z}]^{T}.
+(9)
+Then, the derivative with respect to the camera center is:
+∑j=1|G|∂ℒ∂Cj​∂Cj∂Θ\displaystyle\sum_{j=1}^{|G|}\frac{\partial\mathcal{L}}{\partial C_{j}}\frac{\partial C_{j}}{\partial\Theta}
+=∑j=1|G|∂ℒ∂Cj​∂Cj∂ωj​∂ωj∂C\displaystyle=\sum_{j=1}^{|G|}\frac{\partial\mathcal{L}}{\partial C_{j}}\frac{\partial C_{j}}{\partial\omega_{j}}\frac{\partial\omega_{j}}{\partial\textbf{C}}
+(10)
+=∑j=1|G|∂ℒ∂Cj​∂Cj∂ωj​(−∂ωj∂X).\displaystyle=\sum_{j=1}^{|G|}\frac{\partial\mathcal{L}}{\partial C_{j}}\frac{\partial C_{j}}{\partial\omega_{j}}(-\frac{\partial\omega_{j}}{\partial\textbf{X}}).
+(11)
+For now, we only compute the derivative with respect to the camera center. However, the gradient can be easily propagated back since the camera center corresponds to the translation vector of the inverse of the world-to-camera matrix.
+Next, we derive the gradient from the projected 2D Gaussian position μj2​D\mu_{j}^{2D}. For simplicity, we integrate the intrinsic and extrinsic parameters into a projection matrix P since we do not yet consider distortion. The projection from a 3D Gaussian in world coordinates is defined by:
+[x~,y~,z~,ω~]T=P​[x,y,z,1]T.\displaystyle[\tilde{x},\tilde{y},\tilde{z},\tilde{\omega}]^{T}=\textbf{P}[x,y,z,1]^{T}.
+(12)
+We apply a projective transformation:
+f⁡(x,y,z)=x′=x~ω~=p0​x+p4​y+p8​z+p12p3​x+p7​y+p11​z+p15,\displaystyle f(x,y,z)=x^{\prime}=\frac{\tilde{x}}{\tilde{\omega}}=\frac{p_{0}x+p_{4}y+p_{8}z+p_{12}}{p_{3}x+p_{7}y+p_{11}z+p_{15}},
+(13)
+g⁡(x,y,z)=y′=y~ω~=p1​x+p5​y+p9​z+p13p3​x+p7​y+p11​z+p15,\displaystyle g(x,y,z)=y^{\prime}=\frac{\tilde{y}}{\tilde{\omega}}=\frac{p_{1}x+p_{5}y+p_{9}z+p_{13}}{p_{3}x+p_{7}y+p_{11}z+p_{15}},
+z′=z~ω~=p2​x+p6​y+p10​z+p14p3​x+p7​y+p11​z+p15,\displaystyle z^{\prime}=\frac{\tilde{z}}{\tilde{\omega}}=\frac{p_{2}x+p_{6}y+p_{10}z+p_{14}}{p_{3}x+p_{7}y+p_{11}z+p_{15}},
+where
+P=[p0p4p8p12p1p5p9p13p2p6p10p14p3p7p11p15].\displaystyle\textbf{P}=\begin{bmatrix}p_{0}&p_{4}&p_{8}&p_{12}\\
+p_{1}&p_{5}&p_{9}&p_{13}\\
+p_{2}&p_{6}&p_{10}&p_{14}\\
+p_{3}&p_{7}&p_{11}&p_{15}\\
+\end{bmatrix}.
+(14)
+Then, we project from NDC to screen space to obtain the 2D location μ2​D=(u,v)\mu^{2D}=(u,v):
+u=(f⁡(x,y,z)+1)​W−12,\displaystyle u=\frac{(f(x,y,z)+1)W-1}{2},
+(15)
+v=(g⁡(x,y,z)+1)​H−12.\displaystyle v=\frac{(g(x,y,z)+1)H-1}{2}.
+(16)
+The second term can be represented as:
+∂ℒ∂μj2​D​∂μj2​D∂Θ=∂ℒ∂μj2​D​∂μj2​D∂[x′,y′]T​∂[x′,y′]T∂P.\displaystyle\frac{\partial\mathcal{L}}{\partial\mu^{2D}_{j}}\frac{\partial\mu^{2D}_{j}}{\partial\Theta}=\frac{\partial\mathcal{L}}{\partial\mu^{2D}_{j}}\frac{\partial\mu^{2D}_{j}}{\partial[x^{\prime},y^{\prime}]^{T}}\frac{\partial[x^{\prime},y^{\prime}]^{T}}{\partial\textbf{P}}.
+(17)
+We compute the gradients for each pip_{i} in the projection matrix P:
+∂L∂p0=\displaystyle\frac{\partial L}{\partial p_{0}}=
+∂L∂u​W2​xω~,\displaystyle\frac{\partial L}{\partial u}\frac{W}{2}\frac{x}{\tilde{\omega}},
+(18)
+∂L∂p4=\displaystyle\frac{\partial L}{\partial p_{4}}=
+∂L∂u​W2​yω~,\displaystyle\frac{\partial L}{\partial u}\frac{W}{2}\frac{y}{\tilde{\omega}},
+∂L∂p8=\displaystyle\frac{\partial L}{\partial p_{8}}=
+∂L∂u​W2​zω~,\displaystyle\frac{\partial L}{\partial u}\frac{W}{2}\frac{z}{\tilde{\omega}},
+∂L∂p12=\displaystyle\frac{\partial L}{\partial p_{12}}=
+∂L∂u​W2​1ω~,\displaystyle\frac{\partial L}{\partial u}\frac{W}{2}\frac{1}{\tilde{\omega}},
+∂L∂p1=\displaystyle\frac{\partial L}{\partial p_{1}}=
+∂L∂v​H2​xω~,\displaystyle\frac{\partial L}{\partial v}\frac{H}{2}\frac{x}{\tilde{\omega}},
+∂L∂p5=\displaystyle\frac{\partial L}{\partial p_{5}}=
+∂L∂v​H2​yω~,\displaystyle\frac{\partial L}{\partial v}\frac{H}{2}\frac{y}{\tilde{\omega}},
+∂L∂p9=\displaystyle\frac{\partial L}{\partial p_{9}}=
+∂L∂v​H2​zω~,\displaystyle\frac{\partial L}{\partial v}\frac{H}{2}\frac{z}{\tilde{\omega}},
+∂L∂p13=\displaystyle\frac{\partial L}{\partial p_{13}}=
+∂L∂v​H2​1ω~,\displaystyle\frac{\partial L}{\partial v}\frac{H}{2}\frac{1}{\tilde{\omega}},
+and
+∂L∂p3=\displaystyle\frac{\partial L}{\partial p_{3}}=
+∂L∂u​(−x′)​(W2​xω~)+∂L∂v​(−y′)​(H2​xω~),\displaystyle\frac{\partial L}{\partial u}(-x^{\prime})\left(\frac{W}{2}\frac{x}{\tilde{\omega}}\right)+\frac{\partial L}{\partial v}(-y^{\prime})\left(\frac{H}{2}\frac{x}{\tilde{\omega}}\right),
+(19)
+∂L∂p7=\displaystyle\frac{\partial L}{\partial p_{7}}=
+∂L∂u​−x~ω~​(W2​yω~)+∂L∂v​−y~ω~​(H2​yω~),\displaystyle\frac{\partial L}{\partial u}\frac{-\tilde{x}}{\tilde{\omega}}\left(\frac{W}{2}\frac{y}{\tilde{\omega}}\right)+\frac{\partial L}{\partial v}\frac{-\tilde{y}}{\tilde{\omega}}\left(\frac{H}{2}\frac{y}{\tilde{\omega}}\right),
+∂L∂p11=\displaystyle\frac{\partial L}{\partial p_{11}}=
+∂L∂u​−x~ω~​(W2​zω~)+∂L∂v​−y~ω~​(H2​zω~),\displaystyle\frac{\partial L}{\partial u}\frac{-\tilde{x}}{\tilde{\omega}}\left(\frac{W}{2}\frac{z}{\tilde{\omega}}\right)+\frac{\partial L}{\partial v}\frac{-\tilde{y}}{\tilde{\omega}}\left(\frac{H}{2}\frac{z}{\tilde{\omega}}\right),
+∂L∂p15=\displaystyle\frac{\partial L}{\partial p_{15}}=
+∂L∂u​W2​−x~ω~2+∂L∂v​H2​−y~ω~2.\displaystyle\frac{\partial L}{\partial u}\frac{W}{2}\frac{-\tilde{x}}{\tilde{\omega}^{2}}+\frac{\partial L}{\partial v}\frac{H}{2}\frac{-\tilde{y}}{\tilde{\omega}^{2}}.
+The gradient flow back to intrinsic and extrinsic parameters can be easily computed since P=K⁡[R|t]\textbf{P}=K[R|t].
+Finally, we compute the last term. The 2D covariance Σ2​D\Sigma^{2D} depends only on the view matrix, so instead of using P, we use only the view matrix (i.e., the world-to-camera matrix) V, and the transformed 3D location in camera coordinates is Xc=[xc,yc,zc]T\textbf{X}_{c}=[x_{c},y_{c},z_{c}]^{T}:
+[xc,yc,zc]T\displaystyle[x_{c},y_{c},z_{c}]^{T}
+=V​[x,y,z,1]T\displaystyle=\textbf{V}[x,y,z,1]^{T}
+(20)
+=[v0v4v8v12v1v5v9v13v2v6v10v14]⋅[xyz1].\displaystyle=\begin{bmatrix}v_{0}&v_{4}&v_{8}&v_{12}\\
+v_{1}&v_{5}&v_{9}&v_{13}\\
+v_{2}&v_{6}&v_{10}&v_{14}\\
+\end{bmatrix}\cdot\begin{bmatrix}x\\
+y\\
+z\\
+1\end{bmatrix}.
+We compute the 2D covariance as follows, given known focal lengths fxf_{x} and fyf_{y}:
+J\displaystyle J
+=[J00J01J02J10J11J12J20J21J22]=[fxzc0−fx⋅xczc20fyzc−fy⋅yczc2000],\displaystyle=\begin{bmatrix}J_{00}&J_{01}&J_{02}\\
+J_{10}&J_{11}&J_{12}\\
+J_{20}&J_{21}&J_{22}\end{bmatrix}=\begin{bmatrix}\frac{f_{x}}{z_{c}}&0&\frac{-f_{x}\cdot x_{c}}{z_{c}^{2}}\\
+0&\frac{f_{y}}{z_{c}}&\frac{-f_{y}\cdot y_{c}}{z_{c}^{2}}\\
+0&0&0\end{bmatrix},
+(21)
+W\displaystyle\textbf{W}
+=[v0v4v8v1v5v9v2v6v10]=[w00w01w02w10w11w12w20w21w22],\displaystyle=\begin{bmatrix}v_{0}&v_{4}&v_{8}\\
+v_{1}&v_{5}&v_{9}\\
+v_{2}&v_{6}&v_{10}\end{bmatrix}=\begin{bmatrix}w_{00}&w_{01}&w_{02}\\
+w_{10}&w_{11}&w_{12}\\
+w_{20}&w_{21}&w_{22}\end{bmatrix},
+T\displaystyle\textbf{T}
+=W⋅J=[T00T10T20T01T11T21T02T12T22],\displaystyle=\textbf{W}\cdot J=\begin{bmatrix}T_{00}&T_{10}&T_{20}\\
+T_{01}&T_{11}&T_{21}\\
+T_{02}&T_{12}&T_{22}\end{bmatrix},
+Σ2​D\displaystyle\Sigma^{2D}
+=TT⋅Σ⋅T=TT⋅[c0c1c2c1c3c4c2c4c5]⋅T,\displaystyle=\textbf{T}^{T}\cdot\Sigma\cdot\textbf{T}=\textbf{T}^{T}\cdot\begin{bmatrix}c_{0}&c_{1}&c_{2}\\
+c_{1}&c_{3}&c_{4}\\
+c_{2}&c_{4}&c_{5}\end{bmatrix}\cdot\textbf{T},
+a\displaystyle a
+=Σ2​D[0][0],b=Σ2​D[0][1],c=Σ2​D[1][1],\displaystyle=\Sigma^{2D}[0][0],\quad b=\Sigma^{2D}[0][1],\quad c=\Sigma^{2D}[1][1],
+Conic\displaystyle\textbf{Conic}
+=[abbc]−1=[ca​c−b2−ba​c−b2−ba​c−b2aa​c−b2].\displaystyle=\begin{bmatrix}a&b\\
+b&c\end{bmatrix}^{-1}=\begin{bmatrix}\frac{c}{ac-b^{2}}&\frac{-b}{ac-b^{2}}\\
+\frac{-b}{ac-b^{2}}&\frac{a}{ac-b^{2}}\end{bmatrix}.
+Since we only extract the upper three elements of Σ2​D\Sigma^{2D}, we do not compute gradients for T20T_{20}, T21T_{21}, and T22T_{22}.
+∂L∂v0=\displaystyle\frac{\partial L}{\partial v_{0}}=
+∂L∂T00​fxzc,∂L∂v1=∂L∂T01​fxzc,\displaystyle\frac{\partial L}{\partial T_{00}}\frac{f_{x}}{z_{c}},\quad\frac{\partial L}{\partial v_{1}}=\frac{\partial L}{\partial T_{01}}\frac{f_{x}}{z_{c}},
+(22)
+∂L∂v4=\displaystyle\frac{\partial L}{\partial v_{4}}=
+∂L∂T10​fyzc,∂L∂v5=∂L∂T11​fyzc,\displaystyle\frac{\partial L}{\partial T_{10}}\frac{f_{y}}{z_{c}},\quad\frac{\partial L}{\partial v_{5}}=\frac{\partial L}{\partial T_{11}}\frac{f_{y}}{z_{c}},
+∂L∂v2=\displaystyle\frac{\partial L}{\partial v_{2}}=
+−(v0∂L∂T00+v1∂L∂T01)⋅x⋅fxzc2\displaystyle\frac{-(v_{0}\frac{\partial L}{\partial T_{00}}+v_{1}\frac{\partial L}{\partial T_{01}})\cdot x\cdot f_{x}}{z_{c}^{2}}
++−(v4∂L∂T10+v5∂L∂T11+v6∂L∂T12)⋅x⋅fyzc2\displaystyle+\frac{-(v_{4}\frac{\partial L}{\partial T_{10}}+v_{5}\frac{\partial L}{\partial T_{11}}+v_{6}\frac{\partial L}{\partial T_{12}})\cdot x\cdot f_{y}}{z_{c}^{2}}
++(zc−v2​x)​fx​∂L∂T02zc2,\displaystyle+\frac{(z_{c}-v_{2}x)f_{x}\frac{\partial L}{\partial T_{02}}}{z_{c}^{2}},
+∂L∂v6=\displaystyle\frac{\partial L}{\partial v_{6}}=
+−(v0∂L∂T00+v1∂L∂T01+v2∂L∂T02)⋅y⋅fxzc2\displaystyle\frac{-(v_{0}\frac{\partial L}{\partial T_{00}}+v_{1}\frac{\partial L}{\partial T_{01}}+v_{2}\frac{\partial L}{\partial T_{02}})\cdot y\cdot f_{x}}{z_{c}^{2}}
++−(v4∂L∂T10+v5∂L∂T11)⋅y⋅fyzc2\displaystyle+\frac{-(v_{4}\frac{\partial L}{\partial T_{10}}+v_{5}\frac{\partial L}{\partial T_{11}})\cdot y\cdot f_{y}}{z_{c}^{2}}
++(zc−v6​y)​fy​∂L∂T12zc2,\displaystyle+\frac{(z_{c}-v_{6}y)f_{y}\frac{\partial L}{\partial T_{12}}}{z_{c}^{2}},
+∂L∂v10=\displaystyle\frac{\partial L}{\partial v_{10}}=
+−((v0​∂L∂T00+v1​∂L∂T01+v2​∂L∂T02)​fxCLOSEzc2\displaystyle\frac{-((v_{0}\frac{\partial L}{\partial T_{00}}+v_{1}\frac{\partial L}{\partial T_{01}}+v_{2}\frac{\partial L}{\partial T_{02}})f_{x}}{z_{c}^{2}}
++OPEN(v4​∂L∂T10+v5​∂L∂T11+v6​∂L∂T12)​fy)​zzc2,\displaystyle+\frac{(v_{4}\frac{\partial L}{\partial T_{10}}+v_{5}\frac{\partial L}{\partial T_{11}}+v_{6}\frac{\partial L}{\partial T_{12}})f_{y})z}{z_{c}^{2}},
+∂L∂v14=\displaystyle\frac{\partial L}{\partial v_{14}}=
+−((v0​∂L∂T00+v1​∂L∂T01+v2​∂L∂T02)​fxCLOSEzc2\displaystyle\frac{-((v_{0}\frac{\partial L}{\partial T_{00}}+v_{1}\frac{\partial L}{\partial T_{01}}+v_{2}\frac{\partial L}{\partial T_{02}})f_{x}}{z_{c}^{2}}
++(v4​∂L∂T10+v5​∂L∂T11+v6​∂L∂T12)​fyzc2.\displaystyle+\frac{(v_{4}\frac{\partial L}{\partial T_{10}}+v_{5}\frac{\partial L}{\partial T_{11}}+v_{6}\frac{\partial L}{\partial T_{12}})f_{y}}{z_{c}^{2}}.
+To account for distortion, we decompose the projection matrix into two separate operations. Following the definitions above, we apply an invertible ResNet in between:
+[x~,y~,z~,ω~]T=K​homo⁡(zc⋅homo⁡(𝒟θ​(proj⁡(xc,yc,zc)))).\displaystyle[\tilde{x},\tilde{y},\tilde{z},\tilde{\omega}]^{T}={K\operatorname{homo}(z_{c}\cdot\operatorname{homo}(\mathcal{D}_{\theta}\left(\operatorname{proj}(x_{c},y_{c},z_{c})\right)))}.
+(23)
+For the projection of the Gaussian covariance Σ\Sigma, we compute a new Jacobian matrix JJ using the distorted Xc\textbf{X}_{c}:
+[xc,yc,zc]T=zc⋅homo⁡(𝒟θ​(proj⁡(xc,yc,zc))).\displaystyle[x_{c},y_{c},z_{c}]^{T}=z_{c}\cdot\operatorname{homo}(\mathcal{D}_{\theta}\left(\operatorname{proj}(x_{c},y_{c},z_{c})\right)).
+(24)
+Both processes are differentiable, allowing us to compute the intermediate Jacobian for 𝒟θ\mathcal{D}_{\theta} to update the invertible ResNet.
+(a) w/o Cameras Optimization
+(b) w/ Cameras Optimization
+Figure 8: Camera Parameters Optimization. We initialize noisy cameras from COLMAP [59]. (a) Modeling fisheye distortion without optimizing camera parameters, while (b) jointly optimizing both in a self-calibration manner. Our full model can recover accurate lens distortion and camera parameters simultaneously.
+Figure 9: Visual comparison of (a) the initial perturbed (s=0.15s=0.15) and GT poses and (b) optimized camera poses in the Lego scene. The chart demonstrates the different level of perturbations and the effectiveness of our optimization. Our method successfully recovers accurate camera frames.
+Chairs
+Rock
+Chairs
+Globe
+Flowers
+Flowers
+(a) w/o Optimize Cameras
+(b) Optimize Cameras
+(c) GT
+Figure 10: Qualitative Comparison on Perturbed FisheyeNeRF dataset [36]. We show the novel view rendering with perturbed camera poses. We disable and enable camera optimization to illustrate the capability of our pipeline on recovering inaccurate poses along with distortion modeling.
+(a) Lego
+(b) Drums
+(c) Material
+(d) Chair
+Figure 11: We carry qualitative comparison with CamP at noise level 0.15. Each scene show CamP, our method, and the ground truth, from left to right. Our method is able to produce sharp renderings at this noise level, where CamP fails.
+2.2 Joint Distortion and Pose Optimization
+Our approach supports efficient optimization of camera parameters, either independently (with perspective images) or in combination, as shown in Fig. 8, with distortion modeling. This ensures that our pipeline remains robust even when both distortion and camera parameters are inaccurate.
+To evaluate our model’s ability to jointly optimize lens distortion and other camera parameters in real-world scenes, we introduce a setting where both camera extrinsics and intrinsics are perturbed in the FisheyeNeRF dataset.
+Specifically, we add Gaussian noise with a standard deviation of s=0.15s=0.15 to each image’s camera extrinsic and intrinsic parameters.
+Despite this additional noise, our method successfully recovers the lens distortions while generating high-quality novel-view synthesis renderings (Fig. 10).
+One key observation is that COLMAP [59] can robustly estimate camera extrinsics but struggles with intrinsic parameters and distortion. When we enable extrinsic optimization during reconstruction, the camera poses are refined only slightly, indicating that the initial poses are already quite reliable. Regarding lens distortion, as demonstrated in Fig. 12 and discussed in Hybrid Field of Sec.4.4 andSec. 3, COLMAP’s distortion estimation lacks accuracy, highlighting the necessity of our hybrid distortion field for improved expressiveness and precision.
+We hypothesize that this limitation stems from the structure-from-motion (SfM) pipeline [59] in COLMAP. COLMAP primarily utilizes the central region of raw images (corresponding to a small FOV), where conventional distortion models perform well. Consequently, lens distortion has minimal influence on extrinsic estimation, as COLMAP can still rely on the image center to solve linear equations. However, when attempting to leverage the full FOV of raw images for reconstruction, the limitations of a fixed distortion model and a single-plane projection become pronounced.
+To validate the self-calibration capability of our pipeline, we manually introduce noise into the extrinsics produced by COLMAP and jointly optimize extrinsics, intrinsics, and distortion. As shown in Fig. 10, our approach effectively refines all camera parameters and distortion simultaneously. Without extrinsic and intrinsic optimization, the hybrid field can only predict coarse distortion, while misaligned poses contribute to the blurry reconstruction seen in Fig. 10 (a). Even with significant perturbations in poses and intrinsics, our method robustly recovers accurate camera parameters and the distortion field after training, as illustrated in Fig. 10 (b).
+Methods
+Image Metrics
+Camera Metrics
+PSNR
+SSIM
+LPIPS
+Position
+Orientation
+3DGS
+16.54
+0.733
+0.273
+0.2911
+5.015
+CamP
+19.07
+0.840
+0.289
+0.1879
+5.619
+Ours
+32.84
+0.964
+0.034
+0.0082
+0.919
+Table 5: Comparison with CamP [54] and 3DGS [38] in the NeRF-Synthetic dataset.
+We report average camera orientation errors in degrees, and position error in world units.
+Scenes
+Metric
+0
+0.1
+0.15
+0.2
+0.25
+Chair
+SSIM
+0.987
+0.988
+0.988
+0.987
+0.980
+PSNR
+35.81
+36.10
+35.99
+35.83
+34.35
+LPIPS
+0.012
+0.012
+0.012
+0.012
+0.019
+Lego
+SSIM
+0.983
+0.974
+0.972
+0.969
+0.965
+PSNR
+35.77
+34.78
+34.29
+33.70
+33.15
+LPIPS
+0.015
+0.021
+0.023
+0.025
+0.029
+Drums
+SSIM
+0.955
+0.954
+0.953
+0.953
+0.946
+PSNR
+26.17
+26.15
+26.04
+26.01
+25.30
+LPIPS
+0.037
+0.038
+0.039
+0.040
+0.045
+Materials
+SSIM
+0.960
+0.960
+0.951
+0.942
+0.843
+PSNR
+29.99
+29.93
+28.91
+27.95
+15.17
+LPIPS
+0.034
+0.036
+0.044
+0.052
+0.158
+Mic
+SSIM
+0.991
+0.989
+0.987
+0.974
+0.923
+PSNR
+35.34
+34.58
+33.65
+30.07
+18.78
+LPIPS
+0.006
+0.008
+0.010
+0.019
+0.087
+Ship
+SSIM
+0.907
+0.873
+0.776
+0.719
+0.700
+PSNR
+30.91
+28.66
+20.96
+16.80
+15.10
+LPIPS
+0.106
+0.126
+0.203
+0.262
+0.294
+Ficus
+SSIM
+0.987
+0.987
+0.984
+0.955
+0.859
+PSNR
+34.85
+34.84
+33.99
+28.08
+18.54
+LPIPS
+0.012
+0.012
+0.014
+0.039
+0.125
+Hotdog
+SSIM
+0.985
+0.985
+0.985
+0.983
+0.982
+PSNR
+37.67
+37.65
+37.63
+37.05
+36.53
+LPIPS
+0.020
+0.020
+0.020
+0.022
+0.025
+Table 6: Quantitative Comparison on the Perturbed Synthetic Dataset
+Method
+Chairs
+Cube
+Flowers
+Globe
+Heart
+Rock
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+3DGS [38]
+0.431
+14.06
+0.547
+0.507
+15.21
+0.533
+0.281
+12.91
+0.609
+0.502
+15.09
+0.530
+0.505
+15.19
+0.549
+0.297
+12.70
+0.595
+Ours (Freeze Init)
+0.583
+18.28
+0.290
+0.637
+21.64
+0.296
+0.443
+18.09
+0.379
+0.580
+19.63
+0.327
+0.660
+20.87
+0.282
+0.511
+20.24
+0.280
+Ours
+0.832
+23.45
+0.106
+0.786
+24.63
+0.162
+0.693
+22.01
+0.172
+0.790
+23.63
+0.126
+0.775
+23.42
+0.195
+0.787
+24.88
+0.145
+Table 7: Ablation on Invertible ResNet Optimization. We compare our final optimized hybrid field with a fixed hybrid field reconstruction on FisheyeNeRF [36]. While the distortion estimated from COLMAP [59] significantly improves quality compared to vanilla 3DGS [38], optimizing the invertible ResNet further enhances performance.
+Chairs
+Cube
+Flowers
+(a) Freeze Intialization
+(b) Ours
+(c) GT
+Figure 12: Comparison on Invertible ResNet Optimization. This version shows the comparison transposed, grouping by scenes instead of optimization stages.
+2.3 Pure Camera Optimization
+We use the NeRF-Synthetic dataset [50], which includes known ground truth camera poses.
+The dataset contains 100 viewpoints for training and 200 additional viewpoints for computing test error metrics.
+We first add noise to perturb the rotation angles of camera extrinsics, the positions of the camera centers, and the focal lengths.
+These noisy cameras are used to train both the baselines and our method.
+We compare our method with CamP [54], implemented on ZipNeRF [7], a state-of-the-art method for joint optimization of 3D scenes and camera extrinsics and intrinsics. In addition to CamP, we also report the performance of vanilla Gaussian Splatting without pose optimization.
+The models are evaluated on two criteria, following the protocol in CamP [54].
+First, we measure the accuracy of the estimated camera poses in the training views after accounting for a global rigid transformation.
+Second, we measure the quality of rendered images at the held-out camera poses after a test-time optimization to adjust for a potential global offset.
+Tab. 5 shows that our method outperforms both vanilla 3DGS and CamP in both image and camera metrics by a large margin.
+We further evaluate our model by perturbing the camera poses with varying levels of noise. Specifically, we add Gaussian noise with a standard deviation ranging from 0 to 0.3 to the camera poses. For reference, we report the increased noise levels for each scene in Tab. 6. Handling larger noise in camera poses presents a significant challenge. As shown in Fig. 9 and Fig. 11, CamP’s performance drops significantly due to its tendency to fall into local minima when the initial camera poses contain substantial errors. In contrast, our method exhibits much slower degradation in novel-view synthesis performance.
+We also include the video “pose_opt.mp4” to visualize the optimization process.
+3 Distortion Estimation from COLMAP
+In practice, the distortion estimated from the SfM [59] pipeline can be used as an initialization for our hybrid field, stabilizing training and accelerating convergence. However, these parameters are inaccurate when derived from highly distorted images. We verify the necessity of optimizing our hybrid field during reconstruction both quantitatively and qualitatively.
+To assess this, we fit the COLMAP [59] distortion parameters within our hybrid field and freeze the network. As shown in Tab. 7, the distortion initialization from COLMAP improves upon Vanilla 3DGS [38] but remains far from accurate in modeling distortion compared to our approach. While the hybrid field produces a roughly correct distortion field, it results in blurry reconstructions, as shown in Fig. 12. This degradation is particularly noticeable in scenes with many straight lines, such as the jalousie windows in the chairs scene. The photometric evaluation in Tab. 7 demonstrates that our fully optimized hybrid field significantly outperforms the estimated distortion parameters. These results highlight the importance of optimizing our hybrid field for achieving more accurate reconstruction and distortion modeling.
+4 Computational Efficiency
+Training Time.
+To verify the hypothesis that our hybrid method achieves a better balance between expressiveness and efficiency, we perform an ablation study on the FisheyeNeRF dataset [36].
+Specifically, we analyze the grid resolution of Pc\textbf{P}_{c}, which determines the number of evaluations required for the most computationally expensive part of the pipeline—the invertible ResNet.
+Tab. 8 reports the PSNR and training time for three different grid resolutions, as well as for Fisheye-GS [47] and vanilla 3DGS [38].
+We observe that increasing the resolution of Pc\textbf{P}_{c} leads to better performance but longer training time. Further reducing the grid resolution does not significantly shorten computation time, as other operations, such as gradient computation for camera parameters, begin to dominate. Fortunately, all hybrid solutions significantly outperform vanilla 3DGS and Fisheye-GS. The lowest-resolution setting we tested introduces only a 77-minute training time overhead compared to 3DGS, in exchange for a >8>8 dB boost in PSNR.
+(a) Low Resolution
+(b) High Resolution
+Figure 13: Resolution of Control Grid. When the resolution of the control grid is decreased, the central region retains decent quality due to minimal distortion. However, as highlighted by the red and blue boxes in the corners of the image, a sparse control grid for the hybrid field results in noticeably distorted renderings.
+Pc\textbf{P}_{c} Resolution
+PSNR (↑\uparrow)
+Time (mins)
+265 ×\times 149
+23.67
+55
+132 ×\times 74
+22.99
+36
+66 ×\times 37
+22.44
+25
+Explicit Grid
+14.93
+22
+Fisheye-GS [47]
+21.84
+46
+3DGS [38]
+14.19
+18
+Table 8: Ablation Study on Control Grid Resolution. Parameter study on different control point resolutions, showing that our method has favorable cost/performance trade-off.
+Control Grid Resolution.
+A higher-resolution control grid results in a smoother distortion field representation but slower training. To better illustrate the effect of control grid resolution, we visualize two types of resolutions (i.e., 265 ×\times 149 and 66 ×\times 37). While there are no significant differences in the central region, the distortion at the edges is better recovered with a higher-resolution grid. Since the distortion field becomes smoother, a high-resolution control grid produces more accurate distorted lines, as shown in the red and blue boxes of Fig. 13.
+5 Extra Experiments
+Method
+Garden
+Studio
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+Fisheye-GS [47]
+0.530
+14.94
+0.542
+0.536
+12.24
+0.549
+Ours
+0.882
+27.85
+0.144
+0.965
+33.86
+0.044
+Table 9: Evaluation on Real-World Wide-Angle Captures. We evaluate Fisheye-GS [47] and our method on two real-world scenes captured with large FOV fisheye cameras. Our method outperforms the baseline by a significant margin.
+Method
+Test View
+Num
+SSIM
+PSNR
+LPIPS
+Fisheye-GS [47]
+Fisheye
+100
+0.630
+15.94
+0.463
+Ours
+100
+0.886
+30.72
+0.146
+Table 10: Evaluation on Mitsuba Scenes. The comparison between our method and Fisheye-GS [47] illustrates the expressiveness of our hybrid field.
+5.1 Quantitative Comparisons with Fisheye-GS
+In addition to Fig. 5 in the main paper, we also provide a quantitative evaluation of our method compared with the baseline Fisheye-GS [47] in Tab. 9 and Tab. 10.
+The performance degradation observed in the baseline method is primarily due to the limitations of the conventional camera distortion model used during reconstruction, which struggles at the edges of large FOVs.
+As a result, there is no geometric consistency in the peripheral regions to produce uniform gradients for optimizing the Gaussians.
+When rendering novel views, these Gaussians appear as large floaters that occlude the camera view. We further visualize this phenomenon in the failure case video reconstructed by Fisheye-GS [47]. The center area is revealed as we gradually decrease the scale of the Gaussians.
+Please refer to our supplementary video “fisheye-gs_failure.mp4” for a comparison with the parametric distortion model.
+(a) Living
+(b) Kitchen
+(c) Room
+Figure 14: Single Planar Projection with Hybrid Field. Our hybrid field can be directly applied to a single plane during rasterization. However, the limitation of single planar projection is that it cannot cover the full FOV of the raw images, leading to partial loss of information in the peripheral regions.
+5.2 Qualitative Results of Cubemap Ablation
+As illustrated in Fig. 2 of the main paper, we apply a cubemap to overcome the limitations of perspective projection. Even with our hybrid distortion field, we can only utilize the central region of raw fisheye images, as shown in the bottom row of Fig. 14. In contrast, rendering a cubemap enables us to achieve a larger FOV, allowing us to compute the photometric loss with reference raw images for optimization, as demonstrated in Fig. 7 of the main paper. We also provide a quantitative evaluation in Tab. 4 of the main paper, showing that the final reconstruction quality is compromised when using a single planar projection.
+Additionally, the boundary of the final distorted rendering is irregular, primarily because the distortion information at the boundary heavily relies on extra regions that are not covered by single planar projections.
+5.3 Qualitative Comparisons with Different Numbers of Input Views
+We report quantitative results in Tab. 2 of the main paper, where our method outperforms the baseline even with significantly fewer input views, down to 10-15%.
+To illustrate the impact of varying input view counts, we visualize the rendering quality as the number of input views decreases. Even with as few as 25 input views, our method still achieves reasonable performance, as shown in Fig. 15. This demonstrates our method’s ability to effectively utilize large FOV cameras and achieve comprehensive scene coverage during reconstruction.
+(a) 100 Views
+(b) 50 Views
+(c) 25 Views
+(d) 10 Views
+Figure 15: Qualitative Evaluation of Reconstruction with Varying Numbers of Large FOV Inputs. Our method achieves high-quality reconstruction even with a relatively small number of input images, thanks to our hybrid distortion representation and cubemap resampling.
+5.4 Comparisons with Regular FOV Cameras
+Synthetic Mitsuba Scene Captures.
+To carefully control the experimental settings, we customized a camera module in the Mitsuba ray tracer [35] using camera parameters derived from DSLR lenses, as profiled in the open-source Lensfun [1].
+We also utilize 3D assets, including geometry, materials, and lighting, from [9] to produce renderings.
+Our synthetic dataset contains three large indoor scenes and four object-centric scenes.
+All indoor scenes follow a Sigma 180°\mathrm{\SIUnitSymbolDegree} circular fisheye camera.
+Two of the object scenes are rendered with a 120°\mathrm{\SIUnitSymbolDegree} fisheye lens, while the others are rendered with classic radial distortion.
+To capture detailed perspectives of the scene, cameras are placed close to the objects at varying distances. For Room2, since objects are uniformly distributed in the space, we placed a set of camera centers along a Hilbert curve, then oriented each fixed camera center to cover the surroundings. The number of images captured at each point is reduced for 180°\mathrm{\SIUnitSymbolDegree} images compared to those with a 90°\mathrm{\SIUnitSymbolDegree} FOV, as shown in the number of captures in Tab. 11.
+Method
+Num
+Mitsuba Kitchen
+Mitsuba Room1
+Mitsuba Room2
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+SSIM
+PSNR
+LPIPS
+3DGS [38]
+200
+0.470
+11.09
+0.435
+0.595
+15.27
+0.406
+0.897
+30.88
+0.155
+Ours
+10
+0.644
+23.03
+0.346
+0.556
+22.26
+0.377
+0.644
+23.03
+0.346
+25
+0.689
+24.75
+0.303
+0.613
+24.21
+0.318
+0.825
+24.81
+0.254
+50
+0.708
+25.44
+0.285
+0.640
+25.07
+0.301
+0.856
+28.26
+0.214
+100
+0.794
+27.56
+0.272
+0.686
+26.27
+0.314
+0.920
+33.21
+0.107
+Fisheye-GS [47]
+100
+0.601
+14.30
+0.485
+0.549
+15.54
+0.548
+0.739
+17.97
+0.355
+Ours
+10
+0.801
+26.04
+0.202
+0.703
+23.69
+0.232
+0.806
+19.06
+0.256
+25
+0.855
+28.62
+0.155
+0.783
+26.71
+0.180
+0.853
+24.28
+0.167
+50
+0.870
+29.55
+0.151
+0.801
+27.57
+0.172
+0.883
+27.29
+0.133
+100
+0.886
+30.72
+0.146
+0.842
+28.46
+0.180
+0.929
+31.16
+0.095
+Table 11: Evaluation on Mitsuba Synthetic Scenes. We compare our method with vanilla 3DGS [38] and Fisheye-GS [47] on a set of held-out captures. Since vanilla 3DGS does not support fisheye rendering, we render several perspective images at the same locations and look-at directions for comparison. We directly compare the fisheye rendering results with both Fisheye-GS and our method.
+Room1
+Kitchen
+Room2
+(a) Small FOV
+(b) Ours
+(b) GT
+Figure 16: Evaluation of Perspective Rendering. After reconstruction, our method can render perspective views with arbitrary FOV. We compare the perspective renderings produced by our method with those rendered from small-FOV reconstructions using 3DGS [38].
+(a) Ours (Perspective)
+(b) Ours (Fisheye)
+(c) GT
+Figure 17: Reconstruction from 180°\mathrm{\SIUnitSymbolDegree} FOV Fisheye Captures. Using a Canon fisheye camera, we capture the scene and reconstruct the office with our method. Both perspective and fisheye views are rendered to demonstrate the quality of our reconstruction.
+(a) Ours (Perspective)
+(b) Ours (Fisheye)
+(c) GT
+Figure 18: Large FOV Reconstruction from a Customized Fisheye Rig. We reconstruct a backyard from images captured using a fisheye rig. Our method achieves accurate geometric corrections, such as straightening the lines on the wall and the edges of the house.
+Qualitative Results.
+To verify the accuracy of self-calibration, we generate a set of hold-out cameras that share the same distribution as the training set. For each validation camera, we render paired perspective and 180°\mathrm{\SIUnitSymbolDegree} fisheye images. Unlike real-world datasets such as Garden and Studio, our synthetic dataset allows direct comparison with ground-truth perspective views. As shown in Fig. 16, we render an additional 20°\mathrm{\SIUnitSymbolDegree} for the hold-out cameras to highlight the difference in coverage between our method and conventional capture approaches.
+It is worth noting that in the comparison between our method and 3DGS [38], we evaluate in perspective views since 3DGS [38] does not support fisheye rendering, whereas our method can generate perspective views after training. In contrast, we directly compare our method with Fisheye-GS [47], as both methods natively support fisheye rendering.
+5.5 More Real-world Scenes
+Scene Captures.
+We use a Canon 5D Mk III DSLR camera with a Canon 8mm-15mm fisheye lens, zoomed out to 8mm with a 180°\mathrm{\SIUnitSymbolDegree} FOV, to capture a complex indoor office scene, where we place models and spheres on a table. Images are taken close to the table to capture the details of the various models and spheres. We also use a Meike 3.5mm f/2.8 ultra-wide-angle circular fisheye lens to capture the same office.
+Additionally, we mount two fisheye cameras on a rig configured such that the cameras are perpendicular to each other. This camera rig is used to capture a backyard scene by walking clockwise and counterclockwise twice to record videos. The benefit of using this rig is that the relative pose between the two fisheye cameras is fixed, simplifying the SfM [59] pipeline for estimating accurate poses.
+Qualitative Results.
+Qualitative results are shown in Fig. 17. Our method effectively recovers details in the central region while accurately modeling lens distortion for background elements, such as painting frames and lines on the white wall.
+As shown in Fig. 18, our method converges to an accurate calibration, ensuring that lines on the house’s surface and the ladder leaning against the tree remain straight when rendered in perspective views.
+5.6 Adaptability to Different Lens Distortions
+Method
+PSNR
+SSIM
+LPIPS
+Vanilla-GS [38]
+25.37
+0.923
+0.121
+Ours
+28.00
+0.932
+0.093
+Table 12: Evaluation on Radial Distortion of Mitsuba Synthetic Scenes. We compare our method with 3DGS [38] in object-centric scenes with slight radial distortion, where our method still produces better reconstructions.
+As mentioned in the last part of Sec. 4.2 of the main paper and also shown in Fig. 6, we introduced synthetic distortions, including both radial and tangential components, to images from the LLFF dataset [49].
+We also apply moderate radial distortion to our synthetic dataset and reconstruct several object scenes. After training, we can render undistorted images. The perspective rendering increases the FOV while maintaining the same camera extrinsics. As shown in Fig. 19, distorted edge lines, such as those on the Lego and Car objects, are correctly recovered into straight lines, demonstrating the capability of our hybrid field to model radial distortion effectively. We also report quantitative evaluations in Tab. 12. Note that the radial distortion is relatively subtle, so the improvement is not as pronounced compared to other types of lenses.
+(a) Lego
+(b) Car
+(c) Rover
+(d) Spaceship
+Figure 19: Radial and Perspective Rendering. We evaluate our method on a synthetic radial distortion dataset. Our approach successfully recovers slight radial distortion during reconstruction and enables perspective rendering upon completion of training.
+Figure 20: Distortion Error Map. We visualize the error map between the predicted distortion and the ground truth distortion from Mitsuba synthetic scenes.
+5.7 Comparison of Regular and Invertible ResNet
+Neural networks can model complex non-linear fields, but the key advantage of iResNet is its effective regularization. Light rays passing through the lens are strictly bijective and invertible. iResNet, using fixed-point iteration, enforces this property at minimal cost. We visualize the error map compared to the distortion of the GT lens in synthetic scenes in Fig. 20. We show that iResNet predicts smooth distortion with low error, whereas ResNet produces a highly asymmetric field with large errors. The large error produced by ResNet is largely due to the lack of regularization. The displacement predicted by ResNet can be arbitrary and does not follow the two properties that real-world light rays hold.
+5.8 Qualitative Results in Undistorted Rendering
+(a) Heart
+(b) Cube
+(c) Flowers
+(d) Chairs
+Figure 21: Fisheye and Perspective Rendering. After optimization, our method allows rendering in either fisheye or perspective views. Perspective rendering can be achieved by simply removing the hybrid field.
+We provide additional rendering results in this section. We render both fisheye and perspective views on the FisheyeNeRF dataset [36]. In Fig. 21, we fix the view direction and camera location for fisheye rendering and extend the FOV for perspective rendering. In scenes such as Cube, Chairs, and Flowers, we observe that straight lines are accurately recovered during reconstruction. The lines on the wall behind the Cube and the window frames serve as strong evidence that our self-calibration system precisely models lens distortion.
+6 Implementation Details
+Our implementation is based on the codebase from Gaussian Splatting [38] and gsplat [63]. We use the same loss function as 3DGS for training [38].
+The invertible ResNet is constructed using FrEIA [3].
+We follow Kerbl et al. [38] to select hyperparameters for optimizing 3D Gaussians.
+We also adopt the implementation of MCMC densification [39].
+Compared with vanilla densification, MCMC helps remove floaters by using opacity thresholding to relocate dead Gaussians.
+While the final quantitative results on the test set remain largely unchanged, applying the MCMC technique reduces visual floaters in novel viewpoints.
+For high-resolution scene captures such as Backyard and Office, we also use bilateral grids and anti-aliasing [65] for improved quality.
+As explained in Fig. 12, optimizing our hybrid field is essential for successful self-calibration.
+We use Adam [40] to train the invertible ResNet.
+The initial learning rate for the invertible ResNet is set to 1e-5 and gradually decreases to 1e-7 for FisheyeNeRF [36].
+The final learning rate for real-world captures is 1e-8, including Studio, Garden, and Backyard in Figure 18, as well as more complex real-world captures such as Office Fig. 17.
+The learning rate for Mitsuba indoor synthetic scenes is set to 1e-8, while for object-centric scenes, it is 1e-7.
+All experiments are conducted on a single NVIDIA GeForce RTX 3090.
+7 Failure Cases and Limitations
+Real-world outdoor captures often include the sky.
+Reconstructing the sky poses challenges due to moving clouds and the large uniform regions of blue and white without textures.
+The 3DGS [38] method tends to assign large Gaussians to the sky, resulting in artifacts when rendering novel views.
+Occasionally, some large Gaussians leak into the scene’s center, appearing as a thin film in front of the camera.
+Similarly, for indoor scenes, regions with uniform textures, such as colored walls, present challenges.
+These textureless walls are often represented by Gaussians with large covariance matrices, causing similar rendering artifacts as observed with the sky.
+The Gaussian sorting we propose alleviates the intensity discontinuities at the boundaries of cubemap faces caused by the multiple projections of a single Gaussian.
+However, since the projection of 3D covariance follows the equation in Sec. 3.1 of the main paper, identical 3D Gaussians can still result in different 2D covariances on different faces.
+This issue can be addressed by implementing smoother transitions between projection faces, such as spherical projection.
+Finally, we do not account for the entrance pupil shift phenomenon commonly observed in fisheye lenses.
+This effect is distinct from the lens distortion we are currently modeling.
+As a result, our method still struggles with such cameras, as shown in Figure 17.
+While entrance pupil shift is negligible for distant scenes, it can cause splat misalignments in near-field scenes (e.g., the blurry sphere surface in the Office scene shown in the video), as the shift can reach up to half a centimeter for full-frame lenses.
+It remains an exciting direction to study how to model such lens effects to further improve reconstruction quality.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

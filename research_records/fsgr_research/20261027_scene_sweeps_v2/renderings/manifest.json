@@ -1,0 +1,60 @@
+{
+  "camera_path_sha256": "b919583a958073a8c6d24f8c02156c974439da32008df36d8e90041c34314f73",
+  "shared_depth_display_range": [
+    0.07502586394548416,
+    0.9530214965343475
+  ],
+  "records": {
+    "frozen_base": {
+      "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+      "step": 29999,
+      "frames": 96,
+      "gpu": "NVIDIA A40",
+      "gaussians": 891975,
+      "median_anisotropy": 14.60717487335205,
+      "p95_anisotropy": 1016.6276245117188,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "stock": {
+      "checkpoint": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/stock/native_output/continued_stock/splatfacto/resume/nerfstudio_models/step-000030299.ckpt",
+      "step": 30299,
+      "frames": 96,
+      "gpu": "NVIDIA A40",
+      "gaussians": 891975,
+      "median_anisotropy": 14.7343111038208,
+      "p95_anisotropy": 1061.900634765625,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "residual": {
+      "checkpoint": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/residual/native_output/continued_stock/splatfacto/resume/nerfstudio_models/step-000030299.ckpt",
+      "step": 30299,
+      "frames": 96,
+      "gpu": "NVIDIA A40",
+      "gaussians": 891975,
+      "median_anisotropy": 14.731475830078125,
+      "p95_anisotropy": 1062.542724609375,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "wd_r": {
+      "checkpoint": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/wd_r/native_output/continued_stock/splatfacto/resume/nerfstudio_models/step-000030299.ckpt",
+      "step": 30299,
+      "frames": 96,
+      "gpu": "NVIDIA A40",
+      "gaussians": 891975,
+      "median_anisotropy": 15.001174926757812,
+      "p95_anisotropy": 1095.341064453125,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "wd_r_residual": {
+      "checkpoint": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_combination_v1/wd_r_residual/native_output/continued_stock/splatfacto/resume/nerfstudio_models/step-000030299.ckpt",
+      "step": 30299,
+      "frames": 96,
+      "gpu": "NVIDIA A40",
+      "gaussians": 891975,
+      "median_anisotropy": 15.006016731262207,
+      "p95_anisotropy": 1095.021728515625,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    }
+  },
+  "geometry_ground_truth_available": false
+}

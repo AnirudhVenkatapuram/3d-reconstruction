@@ -1,0 +1,68 @@
+{
+  "status": "DESCRIPTIVE_COMMON_STATE_POLICY_DIAGNOSTIC",
+  "records": [
+    {
+      "arm": "C11_aligned",
+      "step": 1100,
+      "observed": 107690,
+      "metrics": {
+        "aligned": {
+          "near_threshold_fraction": 0.00400222884491086,
+          "candidate_fraction": 0.04001300036907196,
+          "symmetric_difference": 0,
+          "jaccard": 1.0
+        },
+        "permuted": {
+          "near_threshold_fraction": 0.0037607948761433363,
+          "candidate_fraction": 0.03798867017030716,
+          "symmetric_difference": 312,
+          "jaccard": 0.9283746480941772
+        },
+        "uniform": {
+          "near_threshold_fraction": 0.003723651170730591,
+          "candidate_fraction": 0.037951529026031494,
+          "symmetric_difference": 284,
+          "jaccard": 0.9345622062683105
+        },
+        "error_only": {
+          "near_threshold_fraction": 0.0039743706583976746,
+          "candidate_fraction": 0.03900083526968956,
+          "symmetric_difference": 127,
+          "jaccard": 0.970588207244873
+        }
+      }
+    },
+    {
+      "arm": "C10_aligned",
+      "step": 1100,
+      "observed": 107690,
+      "metrics": {
+        "aligned": {
+          "near_threshold_fraction": 0.003927941434085369,
+          "candidate_fraction": 0.03999442979693413,
+          "symmetric_difference": 0,
+          "jaccard": 1.0
+        },
+        "permuted": {
+          "near_threshold_fraction": 0.003723651170730591,
+          "candidate_fraction": 0.03794224187731743,
+          "symmetric_difference": 313,
+          "jaccard": 0.9280955791473389
+        },
+        "uniform": {
+          "near_threshold_fraction": 0.0036772217135876417,
+          "candidate_fraction": 0.03788652643561363,
+          "symmetric_difference": 285,
+          "jaccard": 0.9342712163925171
+        },
+        "error_only": {
+          "near_threshold_fraction": 0.003992942627519369,
+          "candidate_fraction": 0.038991548120975494,
+          "symmetric_difference": 128,
+          "jaccard": 0.9703497886657715
+        }
+      }
+    }
+  ],
+  "limits": "No heldout causal quality effect or spatial-error/lineage claim."
+}

@@ -1,0 +1,18 @@
+{
+  "job_id": "23292601",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:30:00",
+    "--dependency=afterany:23292600",
+    "--job-name=refinement_audit",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/collector_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/collector_%j.err",
+    "--wrap",
+    "python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/collect.py"
+  ]
+}

@@ -1,0 +1,36 @@
+test_all_16_ordered_views_after_complete_prefix_and_guard (test_two_capture.TwoCapture.test_all_16_ordered_views_after_complete_prefix_and_guard) ... ok
+test_bad_prefix_never_enters_scope_and_disposes (test_two_capture.TwoCapture.test_bad_prefix_never_enters_scope_and_disposes) ... ok
+test_order_seed_and_public_block (test_two_capture.TwoCapture.test_order_seed_and_public_block) ... ok
+test_selected_camera_from_training_inventory_no_queue_change (test_two_capture.TwoCapture.test_selected_camera_from_training_inventory_no_queue_change) ... ok
+test_bad_view_never_loads_teacher (test_calibration_scope.ScopeTest.test_bad_view_never_loads_teacher) ... ok
+test_guard_order_and_no_route_or_optimizer (test_calibration_scope.ScopeTest.test_guard_order_and_no_route_or_optimizer) ... ok
+test_public_execution_blocked (test_calibration_scope.ScopeTest.test_public_execution_blocked) ... ok
+test_resource_guard_accepts_only_calibration_task (test_calibration_scope.ScopeTest.test_resource_guard_accepts_only_calibration_task) ... ok
+test_actual_pinned_view_metadata_and_train_exclusion (test_calibration.CalibrationTest.test_actual_pinned_view_metadata_and_train_exclusion) ... ok
+test_camera_batch_fitting_hash_identity (test_calibration.CalibrationTest.test_camera_batch_fitting_hash_identity) ... ok
+test_gradient_norms_use_actual_feature_and_unweighted_lpips (test_calibration.CalibrationTest.test_gradient_norms_use_actual_feature_and_unweighted_lpips) ... ok
+test_missing_or_changed_launch_locks_are_refused (test_calibration.CalibrationTest.test_missing_or_changed_launch_locks_are_refused) ... ok
+test_pinned_16_view_ratio_and_hard_block (test_calibration.CalibrationTest.test_pinned_16_view_ratio_and_hard_block) ... ok
+test_zero_nonfinite_training_or_changed_state_rejected (test_calibration.CalibrationTest.test_zero_nonfinite_training_or_changed_state_rejected) ... ok
+test_bad_digest_missing_key_dtype_and_class (test_attestation.Attestation.test_bad_digest_missing_key_dtype_and_class) ... ok
+test_blocked_public_entry (test_attestation.Attestation.test_blocked_public_entry) ... ok
+test_exact_tensors_keys_and_rng (test_attestation.Attestation.test_exact_tensors_keys_and_rng) ... ok
+test_mutation_and_modes_refused (test_attestation.Attestation.test_mutation_and_modes_refused) ... ok
+test_arbitrary_symlink_and_bad_hash_refused (test_hf_links.HuggingFaceLinks.test_arbitrary_symlink_and_bad_hash_refused) ... ok
+test_blob_symlink_or_changed_identity_refused (test_hf_links.HuggingFaceLinks.test_blob_symlink_or_changed_identity_refused) ... ok
+test_exact_relative_snapshot_and_rng (test_hf_links.HuggingFaceLinks.test_exact_relative_snapshot_and_rng) ... ok
+test_mismatch_and_public_release_refused (test_hf_links.HuggingFaceLinks.test_mismatch_and_public_release_refused) ... ok
+test_exact_teacher_bound_to_authority (test_teacher_bound.Binding.test_exact_teacher_bound_to_authority) ... ok
+test_public_attestation_not_caller_authorized (test_teacher_bound.Binding.test_public_attestation_not_caller_authorized) ... ok
+test_canonical_snapshot_matches_exact_live_alias (test_alias_binding.AliasBinding.test_canonical_snapshot_matches_exact_live_alias) ... ok
+test_arbitrary_symlink_and_bad_hash_refused (test_hf_links.HuggingFaceLinks.test_arbitrary_symlink_and_bad_hash_refused) ... ok
+test_blob_symlink_or_changed_identity_refused (test_hf_links.HuggingFaceLinks.test_blob_symlink_or_changed_identity_refused) ... ok
+test_exact_relative_snapshot_and_rng (test_hf_links.HuggingFaceLinks.test_exact_relative_snapshot_and_rng) ... ok
+test_mismatch_and_public_release_refused (test_hf_links.HuggingFaceLinks.test_mismatch_and_public_release_refused) ... ok
+test_public_entry_blocked (test_training_bound.TestTrainingBinding.test_public_entry_blocked) ... ok
+test_teacher_attested_once_before_return_and_rejected_on_mismatch (test_training_bound.TestTrainingBinding.test_teacher_attested_once_before_return_and_rejected_on_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.174s
+
+OK

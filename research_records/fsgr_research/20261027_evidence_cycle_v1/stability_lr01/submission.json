@@ -1,0 +1,95 @@
+{
+  "jobs": {
+    "canary": "22077554",
+    "pilot": "22077555",
+    "report": "22077556",
+    "advance": "22077557"
+  },
+  "attempts": [
+    {
+      "key": "canary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000|a40",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.err",
+        "--time=00:30:00",
+        "--job-name=fsgr_cycle_canary",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/source/scripts/canary.sh"
+      ],
+      "stdout": "22077554\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "pilot",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000|a40",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.err",
+        "--time=01:00:00",
+        "--job-name=fsgr_cycle_pilot",
+        "--array=0-1%1",
+        "--dependency=afterok:22077554",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/source/scripts/pilot.sh"
+      ],
+      "stdout": "22077555\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "report",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=2",
+        "--mem=8G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.err",
+        "--time=00:05:00",
+        "--job-name=fsgr_cycle_report",
+        "--dependency=afterany:22077555",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/source/scripts/collect_evidence_revision.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01"
+      ],
+      "stdout": "22077556\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "advance",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=2",
+        "--mem=8G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/logs/%x_%A_%a.err",
+        "--time=00:10:00",
+        "--job-name=fsgr_cycle_advance",
+        "--dependency=afterany:22077556",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/source/scripts/advance_evidence_revision.py --controller-dir /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1 --parent-run /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01 --phase stability"
+      ],
+      "stdout": "22077557\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}

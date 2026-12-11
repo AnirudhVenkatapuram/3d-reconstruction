@@ -1,0 +1,46 @@
+{
+  "array_index": 3,
+  "job_id": "22651125",
+  "limitations": [
+    "does not execute GPU trainer or verify source resize provenance",
+    "official SfM camera and points include held-out registration",
+    "teacher context not verified",
+    "CPU-only probe replaces tensor pin_memory with identity; GPU pinned-memory path not checked"
+  ],
+  "scene": "mip360_room",
+  "status": "PASS_ACTUAL_CPU_BATCH_ONLY",
+  "train_batch": {
+    "camera_wh": [
+      779,
+      519
+    ],
+    "image_shape": [
+      519,
+      779,
+      3
+    ],
+    "keys": [
+      "image",
+      "image_idx"
+    ]
+  },
+  "train_stem": "DSCF4787.JPG",
+  "training_count": 265,
+  "validation_batch": {
+    "camera_wh": [
+      779,
+      519
+    ],
+    "image_shape": [
+      519,
+      779,
+      3
+    ],
+    "keys": [
+      "image",
+      "image_idx"
+    ]
+  },
+  "validation_count": 15,
+  "validation_stem": "DSCF4856.JPG"
+}

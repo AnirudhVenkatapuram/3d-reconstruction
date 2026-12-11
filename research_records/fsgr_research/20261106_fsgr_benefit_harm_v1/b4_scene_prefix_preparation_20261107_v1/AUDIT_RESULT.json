@@ -1,0 +1,266 @@
+{
+  "job_id": "22650495",
+  "limitations": [
+    "training has not run",
+    "teacher context and GPU renderer unverified",
+    "all-view SfM registration and points are target-assisted",
+    "train/truck upstream resize/crop and pixel origin unknown",
+    "image header verification and one decoded sample per split, not a full content hash"
+  ],
+  "scenes": {
+    "deep_blending_playroom": {
+      "camera_sha256": "b843e26f1ca05b613caae77e760678f7d3618a46a43a276822f480a41c0f3712",
+      "counts": {
+        "test": 22,
+        "training": 192,
+        "validation": 11
+      },
+      "data_root": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/3dgs/db/playroom",
+      "decoded_samples": {
+        "test": {
+          "file": "DSC05582.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            832,
+            1264,
+            3
+          ]
+        },
+        "training": {
+          "file": "DSC05572.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            832,
+            1264,
+            3
+          ]
+        },
+        "validation": {
+          "file": "DSC05584.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            832,
+            1264,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 22,
+            "height": 832,
+            "width": 1264
+          }
+        ],
+        "training": [
+          {
+            "count": 192,
+            "height": 832,
+            "width": 1264
+          }
+        ],
+        "validation": [
+          {
+            "count": 11,
+            "height": 832,
+            "width": 1264
+          }
+        ]
+      },
+      "downscale_factor": 1,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 37005,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "mip360_bicycle": {
+      "error": "RuntimeError('camera/image mismatch /scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/bicycle/images_4/_DSC8679.JPG (1236, 821) != (1237, 822)')",
+      "status": "FAIL",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b4_scene_prefix_preparation_20261107_v1/audit.py\", line 42, in <module>\n    if (w,h)!=(cw,ch):raise RuntimeError('camera/image mismatch %s %s != %s'%(path,(cw,ch),(w,h)))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: camera/image mismatch /scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/bicycle/images_4/_DSC8679.JPG (1236, 821) != (1237, 822)\n"
+    },
+    "mip360_garden": {
+      "error": "RuntimeError('camera/image mismatch /scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/garden/images_4/DSC07956.JPG (1296, 840) != (1297, 840)')",
+      "status": "FAIL",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b4_scene_prefix_preparation_20261107_v1/audit.py\", line 42, in <module>\n    if (w,h)!=(cw,ch):raise RuntimeError('camera/image mismatch %s %s != %s'%(path,(cw,ch),(w,h)))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: camera/image mismatch /scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/garden/images_4/DSC07956.JPG (1296, 840) != (1297, 840)\n"
+    },
+    "mip360_room": {
+      "error": "RuntimeError('camera/image mismatch /scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/room/images_4/DSCF4667.JPG (778, 518) != (779, 519)')",
+      "status": "FAIL",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b4_scene_prefix_preparation_20261107_v1/audit.py\", line 42, in <module>\n    if (w,h)!=(cw,ch):raise RuntimeError('camera/image mismatch %s %s != %s'%(path,(cw,ch),(w,h)))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: camera/image mismatch /scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/room/images_4/DSCF4667.JPG (778, 518) != (779, 519)\n"
+    },
+    "tanks_temples_train": {
+      "camera_sha256": "2c5e9c93df99974a064e09dea5f8faaaa6e644ea07721b250af8e6f00f8bb97a",
+      "counts": {
+        "test": 30,
+        "training": 256,
+        "validation": 15
+      },
+      "data_root": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_train",
+      "decoded_samples": {
+        "test": {
+          "file": "00008.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            545,
+            980,
+            3
+          ]
+        },
+        "training": {
+          "file": "00001.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            545,
+            980,
+            3
+          ]
+        },
+        "validation": {
+          "file": "00007.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            545,
+            980,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 30,
+            "height": 545,
+            "width": 980
+          }
+        ],
+        "training": [
+          {
+            "count": 256,
+            "height": 545,
+            "width": 980
+          }
+        ],
+        "validation": [
+          {
+            "count": 15,
+            "height": 545,
+            "width": 980
+          }
+        ]
+      },
+      "downscale_factor": 1,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 182686,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "tanks_temples_truck": {
+      "camera_sha256": "73c5d017506289508f5048db73210c0ba1c916aceb31bdd7a78ea59c683d4b9b",
+      "counts": {
+        "test": 25,
+        "training": 214,
+        "validation": 12
+      },
+      "data_root": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_truck",
+      "decoded_samples": {
+        "test": {
+          "file": "000027.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            546,
+            979,
+            3
+          ]
+        },
+        "training": {
+          "file": "000001.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            546,
+            979,
+            3
+          ]
+        },
+        "validation": {
+          "file": "000026.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            546,
+            979,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 25,
+            "height": 546,
+            "width": 979
+          }
+        ],
+        "training": [
+          {
+            "count": 214,
+            "height": 546,
+            "width": 979
+          }
+        ],
+        "validation": [
+          {
+            "count": 12,
+            "height": 546,
+            "width": 979
+          }
+        ]
+      },
+      "downscale_factor": 1,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 136029,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    }
+  },
+  "split_sha256": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e",
+  "status": "FAIL_OR_GAP"
+}

@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "paper": "AbsGS",
+      "status": "central_component_present_in_existing_native",
+      "action": "Compare abs_native vs signed statistic+threshold policies; do not call entire paper reproduction",
+      "evidence": [
+        "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/models/splatfacto.py:169",
+        "https://docs.gsplat.studio/main/apis/strategy.html"
+      ]
+    },
+    {
+      "paper": "Revising Densification",
+      "status": "clone_opacity_component_port_in_smoke",
+      "action": "Clone compensation only, split/error criterion/schedule unchanged; gsplat revised_opacity flag does not implement clone correction",
+      "evidence": [
+        "https://arxiv.org/html/2404.06109v1",
+        "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/gsplat/strategy/ops.py"
+      ]
+    },
+    {
+      "paper": "Steepest Descent Density Control",
+      "status": "source_and_backend_compatibility_not_established",
+      "action": "Audit higher-order/splitting implementation, optimizer-state operations and renderer requirements before separate spec; not simulated by a threshold toggle",
+      "evidence": [
+        "https://arxiv.org/html/2505.05587"
+      ]
+    },
+    {
+      "paper": "RobustSplat",
+      "status": "full_mask_and_growth_pipeline_not_integrated",
+      "action": "Needs train-only transient masks/features and target-task definition; simple growth delay is not full paper reproduction",
+      "evidence": [
+        "https://arxiv.org/html/2506.02751"
+      ]
+    },
+    {
+      "paper": "FocusGS",
+      "status": "separate_posttraining_repair_task",
+      "action": "Needs registered multi-view local support and frozen ROI requests; do not compare unequal posttraining work as a training-time component effect",
+      "evidence": [
+        "https://arxiv.org/html/2607.28834"
+      ]
+    },
+    {
+      "paper": "Decomposing Densification",
+      "status": "separate_schedule_and_growth_implementation_audit_required",
+      "action": "No split/clone schedule search released; prepare exact source-derived component before new work",
+      "evidence": [
+        "https://arxiv.org/html/2507.20239"
+      ]
+    }
+  ],
+  "warning": "Only first two components entered correctness checks. Remaining papers not run or reproduced."
+}

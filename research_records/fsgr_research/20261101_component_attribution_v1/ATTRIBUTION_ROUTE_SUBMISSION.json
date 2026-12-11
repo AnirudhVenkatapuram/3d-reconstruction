@@ -1,0 +1,18 @@
+{
+  "job_id": "22260204",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=4G",
+    "--time=00:10:00",
+    "--job-name=fsgr_attribution_route",
+    "--dependency=afterany:22259863:22259871:22259890:22260092",
+    "--kill-on-invalid-dep=yes",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/attribution_route_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/attribution_route_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/attribution_route.sh"
+  ]
+}

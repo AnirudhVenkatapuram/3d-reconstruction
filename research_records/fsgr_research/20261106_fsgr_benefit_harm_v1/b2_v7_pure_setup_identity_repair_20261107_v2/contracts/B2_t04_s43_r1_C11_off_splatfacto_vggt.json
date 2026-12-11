@@ -1,0 +1,54 @@
+{
+  "journal_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_full_config_audit_20261107_v1/AUDIT_22617004/t04_s43_C11.jsonl",
+  "receipt_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_master_20261107_v2/FULL_CONFIG_RECEIPT_22617004.json",
+  "receipt_sha256": "2779a2dda687a5a57cbb3e5c5424f27651e4a9381a298b432875d8f896acbb8c",
+  "replacements": {
+    "_target": {
+      "after": {
+        "execution_authority": false,
+        "factory": "provider.build_config",
+        "factory_source_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_setup_identity_repair_20261107_v2/provider_c.py",
+        "factory_source_sha256": "9ed79e4c8f674ba52ab61510790781cc8bc0da0c316aa286631917d0e01a04c3",
+        "kind": "source_pinned_factory_target",
+        "method_code_sha256": {
+          "train": "b6cccbdb1f39bda250d9392d1ed27d44c06def6e1090ba2f42e829b85dc32050",
+          "train_iteration": "27642b7e7923021c6278642123b2cd0a050c37d599deb2ddd3a1c125fde83330"
+        },
+        "python_cache_tag": "cpython-311",
+        "target_local_qualname": "build_config.<locals>.B2DiagnosticTrainer",
+        "trainer_base": "nerfstudio.engine.trainer.Trainer",
+        "trainer_base_source_sha256": "dea32c3450b8e880a14a4c47f109abb8cd8a14e2e8e9875aca56abb68b0b2a99"
+      },
+      "before": {
+        "execution_authority": false,
+        "factory": "prepare_b2.prepare",
+        "factory_source_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/prepare_b2.py",
+        "factory_source_sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8",
+        "kind": "source_pinned_factory_target",
+        "method_code_sha256": {
+          "setup": "47abb1a8fb209b5d98bb0ef05d6de0bb961c38c72e3205af8636997d052b9d79",
+          "train": "ffe7b43210219ab37f29c61f4eda71597ff29d2dc19aa53aa55a9692df4e7650",
+          "train_iteration": "cb8246a2ed0d5f5a12198141917476e848cbeefe18e092a848c66018e3d95ec6"
+        },
+        "python_cache_tag": "cpython-311",
+        "target_local_qualname": "prepare.<locals>.B2PausedTrainer",
+        "trainer_base": "nerfstudio.engine.trainer.Trainer",
+        "trainer_base_source_sha256": "dea32c3450b8e880a14a4c47f109abb8cd8a14e2e8e9875aca56abb68b0b2a99"
+      }
+    },
+    "output_dir": {
+      "after": {
+        "kind": "path",
+        "value": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_reconciled_candidate_outputs/B2_t04_s43_r1_C11_off_splatfacto_vggt/trainer"
+      },
+      "before": {
+        "kind": "path",
+        "value": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/NOT_RELEASED_OUTPUT/t04/43/C11"
+      }
+    }
+  },
+  "scientific_task_id": "B2_t04_s43_r1_C11_off_splatfacto_vggt",
+  "setup_output_dir": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_reconciled_candidate_outputs/B2_t04_s43_r1_C11_off_splatfacto_vggt/trainer",
+  "status": "PROSPECTIVE_CONFIG_CONTRACT_NOT_RELEASE",
+  "task_id": "t04_s43_C11"
+}

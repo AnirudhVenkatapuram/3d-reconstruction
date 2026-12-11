@@ -1,0 +1,39 @@
+# Corrected FSGR results
+
+2026-10-17T18:16:35.129785+00:00
+
+Completed metric sets: **0/6**. Same intended shared train/test views, seed 42, 30,000 steps.
+DreamSim ↓ uses open_clip_vitb32. Missing results are not replaced by historical scores.
+
+| Variant | Status | PSNR ↑ | SSIM ↑ | LPIPS ↓ | DreamSim ↓ | Δ DS vs original same variant |
+|---|---|---:|---:|---:|---:|---:|
+| A0_splatfacto | no completed metrics | — | — | — | — | — |
+| A0_fsgr_control | no completed metrics | — | — | — | — | — |
+| A1_sal_l1 | no completed metrics | — | — | — | — | — |
+| A2_densify | no completed metrics | — | — | — | — | — |
+| A3_perceptual | no completed metrics | — | — | — | — | — |
+| A4_full | no completed metrics | — | — | — | — | — |
+
+Original Splatfacto DreamSim: 0.1021. Original full FSGR: 0.2008.
+Negative deltas indicate improvement. Single-seed comparisons do not establish statistical significance.
+
+Slurm accounting:
+
+```text
+JobID|State|ExitCode
+21505144|RUNNING|0:0
+21505144.batch|RUNNING|0:0
+21505145|PENDING|0:0
+21505146|PENDING|0:0
+21505147|PENDING|0:0
+21505148|PENDING|0:0
+21505149|PENDING|0:0
+21505150|PENDING|0:0
+21505151|PENDING|0:0
+21505152|PENDING|0:0
+21505153|PENDING|0:0
+21505154|PENDING|0:0
+21505155|PENDING|0:0
+21505156|PENDING|0:0
+```
+

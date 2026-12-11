@@ -5,8 +5,8 @@ The figure splits the multi-scale features into:
   * Semantic features    -- late aggregator blocks
   * Structural features  -- early aggregator blocks
   * Saliency map         -- per-token activation magnitude, normalised to [0, 1]
-  * Global attention map -- per-token attention magnitude across the layers,
-                            normalised to [0, 1]
+  * Layer-averaged activation magnitude -- stored as ``attention`` for legacy
+                            compatibility; not transformer attention weights
 
 This module is pure ``torch`` (CPU OK) and depends *only* on tensor shapes from
 :func:`fsgr.vggt_backbone.vggt_aggregate`, so it can be tested with a tiny
@@ -95,9 +95,9 @@ def saliency_from_tokens(
     """Per-image saliency map ``(B, S, H, W)`` in ``[0, 1]``.
 
     Saliency = L2 norm of the deepest patch tokens, then min-max normalised
-    per image and bilinearly upsampled to the input resolution.  This is a
-    well-known proxy for "where the network is paying attention" without
-    needing to crack open attention weights.
+    per image and bilinearly upsampled to the input resolution. This is an
+    experimental importance heuristic, not attention weights or a validated
+    measure of local reconstruction value.
     """
     if patch_tokens_grid.dim() != 5:
         raise ValueError(f"expected (B,S,H_p,W_p,C); got {tuple(patch_tokens_grid.shape)}")
@@ -117,9 +117,9 @@ def attention_from_layers(
     """Global attention proxy = mean over layers of L2 norm of patch tokens.
 
     Returns ``(B, S, H, W)`` in [0, 1].  This corresponds to the
-    "Global Attention Maps" output in the figure -- a coarse layer-averaged
-    activation map that captures *what's structurally important* across the
-    transformer stack.
+    "Global Attention Maps" label in the original figure, but only measures
+    activation magnitude. Its relationship to structural importance needs
+    empirical validation.
     """
     if len(tokens_per_layer) == 0:
         raise ValueError("tokens_per_layer is empty")

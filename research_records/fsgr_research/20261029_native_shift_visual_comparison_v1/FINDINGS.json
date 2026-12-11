@@ -1,0 +1,75 @@
+{
+  "scope": "t02 WRIVA,85train/5validation/10unscored test,3seeds,30000steps,identical initial Gaussian parameter hashes per seed; independent fits, not a shared-prefix experiment",
+  "summary": {
+    "native": {
+      "mean": 0.3069345951080322,
+      "seeds": {
+        "42": 0.3358881831169128,
+        "43": 0.2991660714149475,
+        "44": 0.2857495307922363
+      },
+      "per_view": {
+        "image_000020": 0.1539826194445292,
+        "image_000050": 0.4007680614789327,
+        "image_000055": 0.40140541394551593,
+        "image_000061": 0.3860208789507548,
+        "image_000076": 0.19249600172042847
+      }
+    },
+    "disabled": {
+      "mean": 0.2806322892506917,
+      "seeds": {
+        "42": 0.28830093145370483,
+        "43": 0.25645447969436647,
+        "44": 0.29714145660400393
+      },
+      "per_view": {
+        "image_000020": 0.15890445311864218,
+        "image_000050": 0.38743223746617633,
+        "image_000055": 0.3151230414708455,
+        "image_000061": 0.34188979864120483,
+        "image_000076": 0.19981191555658975
+      }
+    },
+    "attention_error_drop": {
+      "mean": 0.29633756875991824,
+      "seeds": {
+        "42": 0.25954748392105104,
+        "43": 0.33942322731018065,
+        "44": 0.29004199504852296
+      },
+      "per_view": {
+        "image_000020": 0.12050088246663411,
+        "image_000050": 0.34221063057581586,
+        "image_000055": 0.4837222496668498,
+        "image_000061": 0.3551589647928874,
+        "image_000076": 0.18009511629740396
+      }
+    },
+    "shifted_attention_error_drop": {
+      "mean": 0.27630136410395306,
+      "seeds": {
+        "42": 0.25147979259490966,
+        "43": 0.317953360080719,
+        "44": 0.25947093963623047
+      },
+      "per_view": {
+        "image_000020": 0.13335524002710977,
+        "image_000050": 0.37141263484954834,
+        "image_000055": 0.33611226081848145,
+        "image_000061": 0.35169007380803424,
+        "image_000076": 0.1889366110165914
+      }
+    }
+  },
+  "reviewer": "AI,unblinded qualitative comparison; not independent human ratings",
+  "visual_review": {
+    "020": "Similar facade/tree reconstruction. All smear vegetation and pavement. No large consistent visual separation.",
+    "050": "All omit reference person and distort glass/vegetation/pavement; aligned often smoother pavement, shifted/native mixed.",
+    "055": "Native also suffers broad veil/streaks. Shift helps against native in some seeds/regions but seed43 foreground remains heavily obstructed; native44 competitive.",
+    "061": "All fail severely on parking lot with dense shards and distorted sky; no repair of fundamental failure.",
+    "076": "All preserve recognizable entrance/windows/bicycles; native foreground often spikier, guidance variants smoother/smeared, not demonstrated faithful detail."
+  },
+  "reporting_test_scored": false,
+  "new_training": false
+}

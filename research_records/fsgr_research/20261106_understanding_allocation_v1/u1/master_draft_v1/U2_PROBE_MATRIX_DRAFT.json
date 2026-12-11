@@ -1,0 +1,78 @@
+{
+  "phase": "U2",
+  "mode": "correctness",
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "probes": [
+    {
+      "id": "U2-probe-N",
+      "task_id": "U2-t02-42-0-N",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-Z",
+      "task_id": "U2-t02-42-0-Z",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-S",
+      "task_id": "U2-t02-42-0-S",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-F",
+      "task_id": "U2-t02-42-0-F",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-R",
+      "task_id": "U2-t02-42-0-R",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-A",
+      "task_id": "U2-t02-42-0-A",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-T",
+      "task_id": "U2-t02-42-0-T",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    },
+    {
+      "id": "U2-probe-FA",
+      "task_id": "U2-t02-42-0-FA",
+      "start_step": 1001,
+      "end_step": 1100,
+      "event_step": 1100,
+      "max_gpu_seconds": 1500
+    }
+  ],
+  "shared_preparation_max_gpu_seconds": 2400,
+  "limitations": [
+    "All eight arms use one discovery capture and seed to enable same-state controls; t04 and seed43 full-state compatibility remains required per task and is not proven by this matrix.",
+    "1500 seconds per probe is a proposed resource limit, not a demonstrated runtime; timeouts remain failures.",
+    "Event 1100 depends on actual strategy reset-pause and must be witnessed.",
+    "No full fits or held-out quality selection are authorized."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "package": "paper1_human_review_pilot_v1",
+    "evidence_status": "historical_unharmonized_pilot",
+    "generated_by": "build_human_review.py",
+    "audit_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/evidence_audit.json",
+    "audit_sha256": "21a8f883208fdf3f1f9a741bdaa598b24b1ef3ecc94a093a9daf711be608a9b5",
+    "selection": "Prespecified first/middle/last named targets 091,095,100; no metric ranking.",
+    "restriction": "Local-only image package; dataset redistribution terms still apply.",
+    "limitations": [
+      "Pipeline settings differ; these are not corrected controlled-run results.",
+      "Reference pixel grids differ; common reference is WRIVA Nerfacto. Each exact source pair is available.",
+      "Targets participate in calibration; reconstruction targets also participate in renderer fitting.",
+      "Historical protocols may differ beyond renderer target inclusion; do not interpret their difference causally.",
+      "A-F mappings shuffle per panel. Preserve keys before unblinding.",
+      "Do not attach these ratings to future v2 target IDs or checkpoints."
+    ]
+  },
+  "keys": [
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "code": "A",
+      "method": "VGGT + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "code": "B",
+      "method": "WRIVA + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "code": "C",
+      "method": "COLMAP + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "code": "D",
+      "method": "COLMAP + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "code": "E",
+      "method": "WRIVA + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "code": "F",
+      "method": "VGGT + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "code": "A",
+      "method": "VGGT + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "code": "B",
+      "method": "WRIVA + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "code": "C",
+      "method": "WRIVA + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "code": "D",
+      "method": "COLMAP + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "code": "E",
+      "method": "COLMAP + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "code": "F",
+      "method": "VGGT + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "code": "A",
+      "method": "COLMAP + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "code": "B",
+      "method": "WRIVA + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "code": "C",
+      "method": "VGGT + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "code": "D",
+      "method": "VGGT + 3DGS"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "code": "E",
+      "method": "COLMAP + NeRF"
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "code": "F",
+      "method": "WRIVA + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "code": "A",
+      "method": "WRIVA + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "code": "B",
+      "method": "VGGT + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "code": "C",
+      "method": "COLMAP + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "code": "D",
+      "method": "VGGT + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "code": "E",
+      "method": "COLMAP + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "code": "F",
+      "method": "WRIVA + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "code": "A",
+      "method": "WRIVA + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "code": "B",
+      "method": "COLMAP + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "code": "C",
+      "method": "WRIVA + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "code": "D",
+      "method": "VGGT + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "code": "E",
+      "method": "COLMAP + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "code": "F",
+      "method": "VGGT + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "code": "A",
+      "method": "VGGT + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "code": "B",
+      "method": "WRIVA + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "code": "C",
+      "method": "WRIVA + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "code": "D",
+      "method": "VGGT + NeRF"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "code": "E",
+      "method": "COLMAP + 3DGS"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "code": "F",
+      "method": "COLMAP + NeRF"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "job": "21586677",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterok:21586669",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=footprint_v2_launch",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_v2/launch_slurm.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_v2/launch_slurm.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_v2/launch_after_tests.py"
+  ],
+  "stderr": "",
+  "launcher_sha256": "3fe1e5e9850b4861f48bf107746cf968c370924f7cacba04921d9140a81b3bbb",
+  "submitter_sha256": "897ffa76bebe749f6d310a7c01fd20dfbfc8e80122436e264985995a039c8e58"
+}

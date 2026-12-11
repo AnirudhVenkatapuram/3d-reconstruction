@@ -1,0 +1,490 @@
+{
+  "experiment_name": "unnamed",
+  "method_name": "splatfacto",
+  "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/nerfstudio_models/step-000029999.ckpt",
+  "step": 29999,
+  "split": "test",
+  "num_images": 10,
+  "aggregate": {
+    "psnr": 23.561041831970215,
+    "psnr_std": 2.8099231199863066,
+    "ssim": 0.7547071278095245,
+    "ssim_std": 0.0877476410656627,
+    "lpips": 0.29347760379314425,
+    "lpips_std": 0.134273955479212,
+    "dreamsim": 0.1020889163017273,
+    "dreamsim_std": 0.11013534298956479,
+    "dreamsim_type": "open_clip_vitb32",
+    "dreamsim_version": "unknown"
+  },
+  "per_image": [
+    {
+      "frame_index": 0,
+      "image_idx": 0,
+      "image_filename": "images_4/image_000091.jpg",
+      "image_stem": "image_000091",
+      "psnr": 25.636127471923828,
+      "ssim": 0.8133543729782104,
+      "lpips": 0.19086463749408722,
+      "dreamsim": 0.013137578964233398
+    },
+    {
+      "frame_index": 1,
+      "image_idx": 1,
+      "image_filename": "images_4/image_000092.jpg",
+      "image_stem": "image_000092",
+      "psnr": 26.957096099853516,
+      "ssim": 0.8522735834121704,
+      "lpips": 0.14983168244361877,
+      "dreamsim": 0.00953298807144165
+    },
+    {
+      "frame_index": 2,
+      "image_idx": 2,
+      "image_filename": "images_4/image_000093.jpg",
+      "image_stem": "image_000093",
+      "psnr": 18.631532669067383,
+      "ssim": 0.8247448801994324,
+      "lpips": 0.20480689406394958,
+      "dreamsim": 0.32524991035461426
+    },
+    {
+      "frame_index": 3,
+      "image_idx": 3,
+      "image_filename": "images_4/image_000094.jpg",
+      "image_stem": "image_000094",
+      "psnr": 24.806135177612305,
+      "ssim": 0.6634773015975952,
+      "lpips": 0.431596964597702,
+      "dreamsim": 0.044438183307647705
+    },
+    {
+      "frame_index": 4,
+      "image_idx": 4,
+      "image_filename": "images_4/image_000095.jpg",
+      "image_stem": "image_000095",
+      "psnr": 20.08772087097168,
+      "ssim": 0.6007400751113892,
+      "lpips": 0.4954696595668793,
+      "dreamsim": 0.2887815237045288
+    },
+    {
+      "frame_index": 5,
+      "image_idx": 5,
+      "image_filename": "images_4/image_000096.jpg",
+      "image_stem": "image_000096",
+      "psnr": 20.934072494506836,
+      "ssim": 0.6205602884292603,
+      "lpips": 0.5430100560188293,
+      "dreamsim": 0.14801371097564697
+    },
+    {
+      "frame_index": 6,
+      "image_idx": 6,
+      "image_filename": "images_4/image_000097.jpg",
+      "image_stem": "image_000097",
+      "psnr": 25.1812686920166,
+      "ssim": 0.8358464241027832,
+      "lpips": 0.1846531182527542,
+      "dreamsim": 0.045293569564819336
+    },
+    {
+      "frame_index": 7,
+      "image_idx": 7,
+      "image_filename": "images_4/image_000098.jpg",
+      "image_stem": "image_000098",
+      "psnr": 24.219497680664062,
+      "ssim": 0.7805265188217163,
+      "lpips": 0.23615318536758423,
+      "dreamsim": 0.08480823040008545
+    },
+    {
+      "frame_index": 8,
+      "image_idx": 8,
+      "image_filename": "images_4/image_000099.jpg",
+      "image_stem": "image_000099",
+      "psnr": 27.144920349121094,
+      "ssim": 0.7976987361907959,
+      "lpips": 0.2552744746208191,
+      "dreamsim": 0.007930457592010498
+    },
+    {
+      "frame_index": 9,
+      "image_idx": 9,
+      "image_filename": "images_4/image_000100.jpg",
+      "image_stem": "image_000100",
+      "psnr": 22.012046813964844,
+      "ssim": 0.7578490972518921,
+      "lpips": 0.2431153655052185,
+      "dreamsim": 0.05370301008224487
+    }
+  ],
+  "worst_by_metric": {
+    "lowest_psnr": [
+      {
+        "frame_index": 2,
+        "image_idx": 2,
+        "image_filename": "images_4/image_000093.jpg",
+        "image_stem": "image_000093",
+        "psnr": 18.631532669067383,
+        "ssim": 0.8247448801994324,
+        "lpips": 0.20480689406394958
+      },
+      {
+        "frame_index": 4,
+        "image_idx": 4,
+        "image_filename": "images_4/image_000095.jpg",
+        "image_stem": "image_000095",
+        "psnr": 20.08772087097168,
+        "ssim": 0.6007400751113892,
+        "lpips": 0.4954696595668793
+      },
+      {
+        "frame_index": 5,
+        "image_idx": 5,
+        "image_filename": "images_4/image_000096.jpg",
+        "image_stem": "image_000096",
+        "psnr": 20.934072494506836,
+        "ssim": 0.6205602884292603,
+        "lpips": 0.5430100560188293
+      },
+      {
+        "frame_index": 9,
+        "image_idx": 9,
+        "image_filename": "images_4/image_000100.jpg",
+        "image_stem": "image_000100",
+        "psnr": 22.012046813964844,
+        "ssim": 0.7578490972518921,
+        "lpips": 0.2431153655052185
+      },
+      {
+        "frame_index": 7,
+        "image_idx": 7,
+        "image_filename": "images_4/image_000098.jpg",
+        "image_stem": "image_000098",
+        "psnr": 24.219497680664062,
+        "ssim": 0.7805265188217163,
+        "lpips": 0.23615318536758423
+      },
+      {
+        "frame_index": 3,
+        "image_idx": 3,
+        "image_filename": "images_4/image_000094.jpg",
+        "image_stem": "image_000094",
+        "psnr": 24.806135177612305,
+        "ssim": 0.6634773015975952,
+        "lpips": 0.431596964597702
+      },
+      {
+        "frame_index": 6,
+        "image_idx": 6,
+        "image_filename": "images_4/image_000097.jpg",
+        "image_stem": "image_000097",
+        "psnr": 25.1812686920166,
+        "ssim": 0.8358464241027832,
+        "lpips": 0.1846531182527542
+      },
+      {
+        "frame_index": 0,
+        "image_idx": 0,
+        "image_filename": "images_4/image_000091.jpg",
+        "image_stem": "image_000091",
+        "psnr": 25.636127471923828,
+        "ssim": 0.8133543729782104,
+        "lpips": 0.19086463749408722
+      },
+      {
+        "frame_index": 1,
+        "image_idx": 1,
+        "image_filename": "images_4/image_000092.jpg",
+        "image_stem": "image_000092",
+        "psnr": 26.957096099853516,
+        "ssim": 0.8522735834121704,
+        "lpips": 0.14983168244361877
+      },
+      {
+        "frame_index": 8,
+        "image_idx": 8,
+        "image_filename": "images_4/image_000099.jpg",
+        "image_stem": "image_000099",
+        "psnr": 27.144920349121094,
+        "ssim": 0.7976987361907959,
+        "lpips": 0.2552744746208191
+      }
+    ],
+    "lowest_ssim": [
+      {
+        "frame_index": 4,
+        "image_idx": 4,
+        "image_filename": "images_4/image_000095.jpg",
+        "image_stem": "image_000095",
+        "psnr": 20.08772087097168,
+        "ssim": 0.6007400751113892,
+        "lpips": 0.4954696595668793
+      },
+      {
+        "frame_index": 5,
+        "image_idx": 5,
+        "image_filename": "images_4/image_000096.jpg",
+        "image_stem": "image_000096",
+        "psnr": 20.934072494506836,
+        "ssim": 0.6205602884292603,
+        "lpips": 0.5430100560188293
+      },
+      {
+        "frame_index": 3,
+        "image_idx": 3,
+        "image_filename": "images_4/image_000094.jpg",
+        "image_stem": "image_000094",
+        "psnr": 24.806135177612305,
+        "ssim": 0.6634773015975952,
+        "lpips": 0.431596964597702
+      },
+      {
+        "frame_index": 9,
+        "image_idx": 9,
+        "image_filename": "images_4/image_000100.jpg",
+        "image_stem": "image_000100",
+        "psnr": 22.012046813964844,
+        "ssim": 0.7578490972518921,
+        "lpips": 0.2431153655052185
+      },
+      {
+        "frame_index": 7,
+        "image_idx": 7,
+        "image_filename": "images_4/image_000098.jpg",
+        "image_stem": "image_000098",
+        "psnr": 24.219497680664062,
+        "ssim": 0.7805265188217163,
+        "lpips": 0.23615318536758423
+      },
+      {
+        "frame_index": 8,
+        "image_idx": 8,
+        "image_filename": "images_4/image_000099.jpg",
+        "image_stem": "image_000099",
+        "psnr": 27.144920349121094,
+        "ssim": 0.7976987361907959,
+        "lpips": 0.2552744746208191
+      },
+      {
+        "frame_index": 0,
+        "image_idx": 0,
+        "image_filename": "images_4/image_000091.jpg",
+        "image_stem": "image_000091",
+        "psnr": 25.636127471923828,
+        "ssim": 0.8133543729782104,
+        "lpips": 0.19086463749408722
+      },
+      {
+        "frame_index": 2,
+        "image_idx": 2,
+        "image_filename": "images_4/image_000093.jpg",
+        "image_stem": "image_000093",
+        "psnr": 18.631532669067383,
+        "ssim": 0.8247448801994324,
+        "lpips": 0.20480689406394958
+      },
+      {
+        "frame_index": 6,
+        "image_idx": 6,
+        "image_filename": "images_4/image_000097.jpg",
+        "image_stem": "image_000097",
+        "psnr": 25.1812686920166,
+        "ssim": 0.8358464241027832,
+        "lpips": 0.1846531182527542
+      },
+      {
+        "frame_index": 1,
+        "image_idx": 1,
+        "image_filename": "images_4/image_000092.jpg",
+        "image_stem": "image_000092",
+        "psnr": 26.957096099853516,
+        "ssim": 0.8522735834121704,
+        "lpips": 0.14983168244361877
+      }
+    ],
+    "highest_lpips": [
+      {
+        "frame_index": 5,
+        "image_idx": 5,
+        "image_filename": "images_4/image_000096.jpg",
+        "image_stem": "image_000096",
+        "psnr": 20.934072494506836,
+        "ssim": 0.6205602884292603,
+        "lpips": 0.5430100560188293
+      },
+      {
+        "frame_index": 4,
+        "image_idx": 4,
+        "image_filename": "images_4/image_000095.jpg",
+        "image_stem": "image_000095",
+        "psnr": 20.08772087097168,
+        "ssim": 0.6007400751113892,
+        "lpips": 0.4954696595668793
+      },
+      {
+        "frame_index": 3,
+        "image_idx": 3,
+        "image_filename": "images_4/image_000094.jpg",
+        "image_stem": "image_000094",
+        "psnr": 24.806135177612305,
+        "ssim": 0.6634773015975952,
+        "lpips": 0.431596964597702
+      },
+      {
+        "frame_index": 8,
+        "image_idx": 8,
+        "image_filename": "images_4/image_000099.jpg",
+        "image_stem": "image_000099",
+        "psnr": 27.144920349121094,
+        "ssim": 0.7976987361907959,
+        "lpips": 0.2552744746208191
+      },
+      {
+        "frame_index": 9,
+        "image_idx": 9,
+        "image_filename": "images_4/image_000100.jpg",
+        "image_stem": "image_000100",
+        "psnr": 22.012046813964844,
+        "ssim": 0.7578490972518921,
+        "lpips": 0.2431153655052185
+      },
+      {
+        "frame_index": 7,
+        "image_idx": 7,
+        "image_filename": "images_4/image_000098.jpg",
+        "image_stem": "image_000098",
+        "psnr": 24.219497680664062,
+        "ssim": 0.7805265188217163,
+        "lpips": 0.23615318536758423
+      },
+      {
+        "frame_index": 2,
+        "image_idx": 2,
+        "image_filename": "images_4/image_000093.jpg",
+        "image_stem": "image_000093",
+        "psnr": 18.631532669067383,
+        "ssim": 0.8247448801994324,
+        "lpips": 0.20480689406394958
+      },
+      {
+        "frame_index": 0,
+        "image_idx": 0,
+        "image_filename": "images_4/image_000091.jpg",
+        "image_stem": "image_000091",
+        "psnr": 25.636127471923828,
+        "ssim": 0.8133543729782104,
+        "lpips": 0.19086463749408722
+      },
+      {
+        "frame_index": 6,
+        "image_idx": 6,
+        "image_filename": "images_4/image_000097.jpg",
+        "image_stem": "image_000097",
+        "psnr": 25.1812686920166,
+        "ssim": 0.8358464241027832,
+        "lpips": 0.1846531182527542
+      },
+      {
+        "frame_index": 1,
+        "image_idx": 1,
+        "image_filename": "images_4/image_000092.jpg",
+        "image_stem": "image_000092",
+        "psnr": 26.957096099853516,
+        "ssim": 0.8522735834121704,
+        "lpips": 0.14983168244361877
+      }
+    ],
+    "highest_dreamsim": [
+      {
+        "image_stem": "image_000093",
+        "image_filename": "images_4/image_000093.jpg",
+        "psnr": 18.631532669067383,
+        "ssim": 0.8247448801994324,
+        "lpips": 0.20480689406394958,
+        "dreamsim": 0.32524991035461426
+      },
+      {
+        "image_stem": "image_000095",
+        "image_filename": "images_4/image_000095.jpg",
+        "psnr": 20.08772087097168,
+        "ssim": 0.6007400751113892,
+        "lpips": 0.4954696595668793,
+        "dreamsim": 0.2887815237045288
+      },
+      {
+        "image_stem": "image_000096",
+        "image_filename": "images_4/image_000096.jpg",
+        "psnr": 20.934072494506836,
+        "ssim": 0.6205602884292603,
+        "lpips": 0.5430100560188293,
+        "dreamsim": 0.14801371097564697
+      },
+      {
+        "image_stem": "image_000098",
+        "image_filename": "images_4/image_000098.jpg",
+        "psnr": 24.219497680664062,
+        "ssim": 0.7805265188217163,
+        "lpips": 0.23615318536758423,
+        "dreamsim": 0.08480823040008545
+      },
+      {
+        "image_stem": "image_000100",
+        "image_filename": "images_4/image_000100.jpg",
+        "psnr": 22.012046813964844,
+        "ssim": 0.7578490972518921,
+        "lpips": 0.2431153655052185,
+        "dreamsim": 0.05370301008224487
+      },
+      {
+        "image_stem": "image_000097",
+        "image_filename": "images_4/image_000097.jpg",
+        "psnr": 25.1812686920166,
+        "ssim": 0.8358464241027832,
+        "lpips": 0.1846531182527542,
+        "dreamsim": 0.045293569564819336
+      },
+      {
+        "image_stem": "image_000094",
+        "image_filename": "images_4/image_000094.jpg",
+        "psnr": 24.806135177612305,
+        "ssim": 0.6634773015975952,
+        "lpips": 0.431596964597702,
+        "dreamsim": 0.044438183307647705
+      },
+      {
+        "image_stem": "image_000091",
+        "image_filename": "images_4/image_000091.jpg",
+        "psnr": 25.636127471923828,
+        "ssim": 0.8133543729782104,
+        "lpips": 0.19086463749408722,
+        "dreamsim": 0.013137578964233398
+      },
+      {
+        "image_stem": "image_000092",
+        "image_filename": "images_4/image_000092.jpg",
+        "psnr": 26.957096099853516,
+        "ssim": 0.8522735834121704,
+        "lpips": 0.14983168244361877,
+        "dreamsim": 0.00953298807144165
+      },
+      {
+        "image_stem": "image_000099",
+        "image_filename": "images_4/image_000099.jpg",
+        "psnr": 27.144920349121094,
+        "ssim": 0.7976987361907959,
+        "lpips": 0.2552744746208191,
+        "dreamsim": 0.007930457592010498
+      }
+    ]
+  },
+  "dreamsim_source": {
+    "pair_dir": null,
+    "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536",
+    "device": "cuda",
+    "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+    "dreamsim_type": "open_clip_vitb32",
+    "dreamsim_version": "unknown"
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "generated_utc": "2026-10-28T15:27:51.615203+00:00",
+  "scope": "t02 seed42 budget/screen pilots; t02 seed43/44 baseline repeats; all scores five validation-designated views, reporting test not scored",
+  "baseline_rows": [
+    {
+      "seed": 42,
+      "protocol": "reconstruction",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 23.728137969970703,
+        "ssim": 0.7233699083328247,
+        "lpips": 0.34028533697128294,
+        "dreamsim": 0.062391602993011476,
+        "dreamsim_std": 0.030336818846002526,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete"
+    },
+    {
+      "seed": 42,
+      "protocol": "heldout",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 15.12152271270752,
+        "ssim": 0.36478905081748964,
+        "lpips": 0.5389651179313659,
+        "dreamsim": 0.29343812465667723,
+        "dreamsim_std": 0.09712885599491247,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete"
+    },
+    {
+      "seed": 42,
+      "protocol": "reconstruction",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 22.527628326416014,
+        "ssim": 0.6969376564025879,
+        "lpips": 0.3841592758893967,
+        "dreamsim": 0.17472548484802247,
+        "dreamsim_std": 0.2560112485763693,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete"
+    },
+    {
+      "seed": 42,
+      "protocol": "heldout",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 15.24727783203125,
+        "ssim": 0.3637483835220337,
+        "lpips": 0.5346868157386779,
+        "dreamsim": 0.28456673622131345,
+        "dreamsim_std": 0.08323087413619767,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete"
+    },
+    {
+      "seed": 43,
+      "protocol": "reconstruction",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 22.856167602539063,
+        "ssim": 0.6989797472953796,
+        "lpips": 0.37803639471530914,
+        "dreamsim": 0.15782575607299804,
+        "dreamsim_std": 0.2217610667660302,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 878911
+    },
+    {
+      "seed": 43,
+      "protocol": "reconstruction",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 23.26194076538086,
+        "ssim": 0.7098164200782776,
+        "lpips": 0.3598876416683197,
+        "dreamsim": 0.09459148645401001,
+        "dreamsim_std": 0.056199388852566014,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 828710
+    },
+    {
+      "seed": 43,
+      "protocol": "heldout",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 14.890348434448242,
+        "ssim": 0.3662544906139374,
+        "lpips": 0.5607627332210541,
+        "dreamsim": 0.3472391486167908,
+        "dreamsim_std": 0.1761950352089958,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 1174685
+    },
+    {
+      "seed": 43,
+      "protocol": "heldout",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 15.130523109436036,
+        "ssim": 0.3607829749584198,
+        "lpips": 0.5313892602920532,
+        "dreamsim": 0.2781242609024048,
+        "dreamsim_std": 0.09134250952708634,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 1214970
+    },
+    {
+      "seed": 44,
+      "protocol": "reconstruction",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 22.614363861083984,
+        "ssim": 0.6929245352745056,
+        "lpips": 0.38956608474254606,
+        "dreamsim": 0.16619006395339966,
+        "dreamsim_std": 0.2327185249532352,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 901022
+    },
+    {
+      "seed": 44,
+      "protocol": "reconstruction",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 24.218002700805663,
+        "ssim": 0.7529579997062683,
+        "lpips": 0.27511175274848937,
+        "dreamsim": 0.04228053092956543,
+        "dreamsim_std": 0.037880475476814036,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 889084
+    },
+    {
+      "seed": 44,
+      "protocol": "heldout",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 14.496809196472167,
+        "ssim": 0.3654048919677734,
+        "lpips": 0.5546075463294983,
+        "dreamsim": 0.34011584520339966,
+        "dreamsim_std": 0.128513772443229,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 1240379
+    },
+    {
+      "seed": 44,
+      "protocol": "heldout",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 15.495211791992187,
+        "ssim": 0.36641096472740176,
+        "lpips": 0.5248378634452819,
+        "dreamsim": 0.26203728914260865,
+        "dreamsim_std": 0.10349720914281701,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "status": "complete",
+      "final_gaussians": 1271595
+    }
+  ],
+  "completed_pilot_rows": [
+    {
+      "protocol": "heldout",
+      "case": "budget50",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 14.967917823791504,
+        "ssim": 0.3321692407131195,
+        "lpips": 0.5061386287212372,
+        "dreamsim": 0.27952181100845336,
+        "dreamsim_std": 0.08169019172482854,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 30000,
+      "final_gaussians": 1609905,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "budget25",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 14.10426025390625,
+        "ssim": 0.30448926985263824,
+        "lpips": 0.5267829060554504,
+        "dreamsim": 0.3440736413002014,
+        "dreamsim_std": 0.10392939344810384,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 30000,
+      "final_gaussians": 1400346,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "screen100",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 16.264286231994628,
+        "ssim": 0.4063945829868317,
+        "lpips": 0.6708003163337708,
+        "dreamsim": 0.3652857780456543,
+        "dreamsim_std": 0.05397821464553058,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 3000,
+      "final_gaussians": 650172,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "screen100",
+      "arm": "disabled",
+      "aggregate": {
+        "psnr": 16.10758399963379,
+        "ssim": 0.40735777020454406,
+        "lpips": 0.6748847365379333,
+        "dreamsim": 0.3738363742828369,
+        "dreamsim_std": 0.06013336169623872,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 3000,
+      "final_gaussians": 656515,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "screen100",
+      "arm": "l1_l025",
+      "aggregate": {
+        "psnr": 16.055575370788574,
+        "ssim": 0.4011855751276016,
+        "lpips": 0.6727092862129211,
+        "dreamsim": 0.3770153641700745,
+        "dreamsim_std": 0.05423219725613764,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 3000,
+      "final_gaussians": 634028,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "screen100",
+      "arm": "l1_l05",
+      "aggregate": {
+        "psnr": 15.561238098144532,
+        "ssim": 0.40100122690200807,
+        "lpips": 0.6741987347602845,
+        "dreamsim": 0.37267576456069945,
+        "dreamsim_std": 0.04873452782953391,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 3000,
+      "final_gaussians": 661009,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "screen100",
+      "arm": "adc_l025",
+      "aggregate": {
+        "psnr": 16.112804222106934,
+        "ssim": 0.4070843577384949,
+        "lpips": 0.6701481461524963,
+        "dreamsim": 0.38708425760269166,
+        "dreamsim_std": 0.06991985924314245,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 3000,
+      "final_gaussians": 703997,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "heldout",
+      "case": "screen100",
+      "arm": "adc_l1",
+      "aggregate": {
+        "psnr": 16.214180755615235,
+        "ssim": 0.4052406162023544,
+        "lpips": 0.6679295539855957,
+        "dreamsim": 0.3984909653663635,
+        "dreamsim_std": 0.04928203491084918,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 3000,
+      "final_gaussians": 890955,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "reconstruction",
+      "case": "budget50",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 25.821732330322266,
+        "ssim": 0.8113216996192932,
+        "lpips": 0.21994116604328157,
+        "dreamsim": 0.029561114311218262,
+        "dreamsim_std": 0.027518516001344463,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 30000,
+      "final_gaussians": 1063744,
+      "audit_status": "passed"
+    },
+    {
+      "protocol": "reconstruction",
+      "case": "budget25",
+      "arm": "native",
+      "aggregate": {
+        "psnr": 27.623990631103517,
+        "ssim": 0.8701754093170166,
+        "lpips": 0.15465400964021683,
+        "dreamsim": 0.0257159948348999,
+        "dreamsim_std": 0.03192036028136307,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "iterations": 30000,
+      "final_gaussians": 1034739,
+      "audit_status": "passed"
+    }
+  ],
+  "original_feature_failures": [
+    {
+      "protocol": "reconstruction",
+      "status": "resource_failure",
+      "error": "ResourceStop('Requested Gaussian count 5880015 exceeds shared resource stop 5000000')",
+      "resource_stop": 5000000,
+      "seconds": 4465.245241605007,
+      "trigger": {
+        "step": 3200,
+        "operation": "duplicate",
+        "before": 4841592,
+        "selected": 1038423,
+        "requested": 5880015
+      }
+    },
+    {
+      "protocol": "heldout",
+      "status": "resource_failure",
+      "error": "ResourceStop('Requested Gaussian count 5271174 exceeds shared resource stop 5000000')",
+      "resource_stop": 5000000,
+      "seconds": 4393.3922664830025,
+      "trigger": {
+        "step": 3200,
+        "operation": "split",
+        "before": 4814978,
+        "selected": 456196,
+        "requested": 5271174
+      }
+    }
+  ],
+  "trace_summary": [
+    {
+      "seed": 43,
+      "protocol": "reconstruction",
+      "initial_states_equal": true,
+      "first_camera_index_divergence": null,
+      "first_loss_divergence": {
+        "step": 1,
+        "native": 0.302937775850296,
+        "disabled": 0.3029378056526184
+      },
+      "first_count_divergence": {
+        "step": 601,
+        "native": 44485,
+        "disabled": 44463
+      }
+    },
+    {
+      "seed": 43,
+      "protocol": "heldout",
+      "initial_states_equal": true,
+      "first_camera_index_divergence": null,
+      "first_loss_divergence": {
+        "step": 1,
+        "native": 0.33465421199798584,
+        "disabled": 0.3346542418003082
+      },
+      "first_count_divergence": {
+        "step": 601,
+        "native": 41352,
+        "disabled": 41349
+      }
+    },
+    {
+      "seed": 44,
+      "protocol": "reconstruction",
+      "initial_states_equal": true,
+      "first_camera_index_divergence": null,
+      "first_loss_divergence": {
+        "step": 1,
+        "native": 0.3316488265991211,
+        "disabled": 0.33164888620376587
+      },
+      "first_count_divergence": {
+        "step": 601,
+        "native": 44372,
+        "disabled": 44344
+      }
+    },
+    {
+      "seed": 44,
+      "protocol": "heldout",
+      "initial_states_equal": true,
+      "first_camera_index_divergence": null,
+      "first_loss_divergence": {
+        "step": 3,
+        "native": 0.32423412799835205,
+        "disabled": 0.32423409819602966
+      },
+      "first_count_divergence": {
+        "step": 601,
+        "native": 41700,
+        "disabled": 41670
+      }
+    }
+  ],
+  "source_sha256": {
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/BASELINE_REPEAT_RESULTS.json": "9c2a7c0b3bab5a92dbd7a5ca587b0df6b81e6b32856bb9cec99ceb72076709a0",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/TRAINING_TRACE_COMPARISON.json": "cb06ce591f23b255c5f377419e7420fd496df88df81edce979639d9964d0dfb1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/PLAN.json": "a58d9dadd9d52414563268b369ffb441df4374b2e16f6d1d3c139678b7c38f71",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/validation/metrics_dreamsim.json": "022205551c37028a074d2406f32b498e215564513f5b9f47e18fa7dab6eeca66",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/component_audit.json": "c0e68aca6f2105ded982cc3ca959c81c64b34fde00673ed4c82d9d1b9e92a3ad",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/validation/metrics_dreamsim.json": "211aab08f60b19561607173f3c95dc58550073e34459656223787e1aa4369176",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/component_audit.json": "9e2648cfd15f9472f539d665d9bb68805975d588fec8a73a53ba2166cc21ebd4",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/validation/metrics_dreamsim.json": "1e78175992a2d36651bde52d60896ae9cf1c36a7962fd6c93a8da2a9350b44d5",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/component_audit.json": "9aeb67b6d582412234a4fb175716729131d416bf370b25dd6d7fc4bb08af09c1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/validation/metrics_dreamsim.json": "9b9158dc5a8fdb052ea8033e311ddee080ed9f1511f63c3c766cf9571bd9d789",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/component_audit.json": "9c3e8a6f7e952423b5e37847037b5396860d160dec31ace6ca741917976953bd",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/validation/metrics_dreamsim.json": "0d312d34b304bd366c6524919e203cc42452c76cec1822f894acc3e428002049",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/component_audit.json": "feba087047ddf8da2f4c67fc31ea411bf8fd92dc59a878ded72b18df303ee7e4",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/validation/metrics_dreamsim.json": "ea7be2f3bfbb13eeac79f2b2e46203e0ff9ce79c0b7eb336857b584ea2ad0c86",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/component_audit.json": "018cf1b9e8155421338e61968e47b50f0b4ad15ac895ad81184631604e28fb52",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/validation/metrics_dreamsim.json": "593135f048783fd7b8edd8ef30ae33956c5efc808aab92dbc2d74337965d21d1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/component_audit.json": "95458911c9923c8bd78582e4304b0f456b735c8076feb3ad8097fa54c81848a6",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/validation/metrics_dreamsim.json": "22bb5821d390d2ce3ed5c63db3a9d94ec76d74770750e122de3aad2fdfc5d4c2",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/component_audit.json": "55f80acffd6e273d9144561272f3831d4a714b80eaa094567c461ef7a483981e",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/PLAN.json": "26e1cff94d1192d3376104fffa1dfae5fe71576bb5af923a1556f5c63f719f23",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/validation/metrics_dreamsim.json": "270b9cdd8ccdc127b12b4430357180bad82a5edf3618606670aba8302e8d40df",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/component_audit.json": "e3fd66c5ab9bdecf7b5b0fbf7c1e8ab6521a3d147f5d666d101a294bac5c3a8d",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/validation/metrics_dreamsim.json": "0aef5f44e20959ac4750fe60c88d536dc01563d90baf9e9747442b7d31b5b4ca",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/component_audit.json": "274e13b671006480d1935bf7bb5c008325038f4758c4e5a018851dbfc1bafa9b",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/feature/RESOURCE_FAILURE.json": "4322f6798c7e73317738ff5a92146069a7c283fb5a64d9230aac2b6bde70f7c2",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/feature/RESOURCE_FAILURE.json": "2e049a2085e5cfaa4ec07308459e94a86e64941d4e4368e91c244b01cf937db0",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/pairs/gt_image_000061.png": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/pairs/pred_image_000061.png": "9a50d42af949b12b76f3c155920a1cbbd991861af5b16d22f15356acd10f077f",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/validation/pairs/pred_image_000061.png": "12e52c14d38305d84709660c7ccf2e952c399e20fa6b477c3d7e60351e3998bf"
+  },
+  "method_improvement_established": false,
+  "pending": "Full FSGR original beta.1 two running; feature screen beta1e-6 running, beta1e-5/1e-4 pending as of audit"
+}

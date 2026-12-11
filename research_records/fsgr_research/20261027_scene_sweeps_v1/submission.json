@@ -1,0 +1,22 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=gpu",
+    "--constraint=a6000|a40",
+    "--gres=gpu:1",
+    "--cpus-per-task=4",
+    "--mem=64G",
+    "--time=00:30:00",
+    "--dependency=afterok:22076743",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=fsgr_scene_sweeps",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_scene_sweeps_v1/render_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_scene_sweeps_v1/render_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_scene_sweeps_v1/source/scripts/render.sh"
+  ],
+  "stdout": "22077463\n",
+  "stderr": "",
+  "returncode": 0
+}

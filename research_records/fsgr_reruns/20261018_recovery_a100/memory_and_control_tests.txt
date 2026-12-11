@@ -1,0 +1,12 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+../../../../../../home/qzf7nj/.local/lib/python3.11/site-packages/websockets/connection.py:8
+  /home/qzf7nj/.local/lib/python3.11/site-packages/websockets/connection.py:8: DeprecationWarning: websockets.connection was renamed to websockets.protocol and Connection was renamed to Protocol
+    warnings.warn(  # deprecated in 11.0 - 2023-04-02
+
+../../../../../../home/qzf7nj/.local/lib/python3.11/site-packages/websockets/legacy/__init__.py:6
+  /home/qzf7nj/.local/lib/python3.11/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 2 warnings in 9.41s

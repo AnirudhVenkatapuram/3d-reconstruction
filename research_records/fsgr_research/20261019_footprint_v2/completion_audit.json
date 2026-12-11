@@ -1,0 +1,80 @@
+{
+  "created_utc": "2026-10-19T15:35:44.187490+00:00",
+  "variants": {
+    "footprint_2": {
+      "checks": {
+        "matched_camera_sequence": true,
+        "both_splits_scored": true,
+        "expected_parameter_count": true,
+        "frozen_base_unchanged": true,
+        "adam_steps_correct": true,
+        "export_reproduces_render": true,
+        "initial_render_matches_native": true,
+        "initial_loss_matches_native": true,
+        "projected_gradients_match_native": true,
+        "adapter_step_metadata_correct": true
+      },
+      "complete": true,
+      "cuda_device": "NVIDIA RTX A6000"
+    },
+    "footprint_4": {
+      "checks": {
+        "matched_camera_sequence": true,
+        "both_splits_scored": true,
+        "expected_parameter_count": true,
+        "frozen_base_unchanged": true,
+        "adam_steps_correct": true,
+        "export_reproduces_render": true,
+        "initial_render_matches_native": true,
+        "initial_loss_matches_native": true,
+        "projected_gradients_match_native": true,
+        "adapter_step_metadata_correct": true
+      },
+      "complete": true,
+      "cuda_device": "NVIDIA A40"
+    },
+    "footprint_8": {
+      "checks": {
+        "matched_camera_sequence": true,
+        "both_splits_scored": true,
+        "expected_parameter_count": true,
+        "frozen_base_unchanged": true,
+        "adam_steps_correct": true,
+        "export_reproduces_render": true,
+        "initial_render_matches_native": true,
+        "initial_loss_matches_native": true,
+        "projected_gradients_match_native": true,
+        "adapter_step_metadata_correct": true
+      },
+      "complete": true,
+      "cuda_device": "NVIDIA RTX A6000"
+    },
+    "native_restart_8": {
+      "checks": {
+        "matched_camera_sequence": true,
+        "both_splits_scored": true,
+        "explicit_active_restart": true,
+        "active_adam_reset_and_advanced": true,
+        "frozen_adam_counters_unchanged": true,
+        "frozen_parameters_unchanged": true
+      },
+      "complete": true,
+      "cuda_device": "NVIDIA RTX A6000"
+    }
+  },
+  "complete": true,
+  "eight_variable_trajectory_comparison": {
+    "val": {
+      "maximum_per_view_dreamsim_difference": 0.0004169940948486328,
+      "maximum_per_view_psnr_difference": 0.018041610717773438,
+      "signed_mean_dreamsim_difference": -0.0001942753791809082
+    },
+    "test": {
+      "maximum_per_view_dreamsim_difference": 0.0004805326461791992,
+      "maximum_per_view_psnr_difference": 0.04309844970703125,
+      "signed_mean_dreamsim_difference": 3.4630298614501954e-06
+    }
+  },
+  "trajectory_agreement_for_interpretation": true,
+  "note": "Integrity audit, not a novelty or speedup claim. Final test scores never select an architecture. Large eight-variable trajectory discrepancies require investigation."
+}

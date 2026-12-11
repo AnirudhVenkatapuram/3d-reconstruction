@@ -1,0 +1,3246 @@
+{
+  "arm": "stock",
+  "canary": false,
+  "steps": 300,
+  "seconds": 10.86575154773891,
+  "source_checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+  "gaussians": 891975,
+  "rebound_optimizer_groups": [
+    "features_dc",
+    "features_rest",
+    "means",
+    "opacities",
+    "quats",
+    "scales"
+  ],
+  "learning_rate_factor": 0.1,
+  "optimizer_before": {
+    "means": {
+      "learning_rates": [
+        1.5999999999999995e-07
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "scales": {
+      "learning_rates": [
+        0.0005
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "quats": {
+      "learning_rates": [
+        0.0001
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "features_dc": {
+      "learning_rates": [
+        0.00025
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "features_rest": {
+      "learning_rates": [
+        1.25e-05
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "opacities": {
+      "learning_rates": [
+        0.005000000000000001
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    }
+  },
+  "optimizer_after": {
+    "means": {
+      "learning_rates": [
+        1.5999999999999998e-07
+      ],
+      "step_range": [
+        30300.0,
+        30300.0
+      ]
+    },
+    "scales": {
+      "learning_rates": [
+        0.0005
+      ],
+      "step_range": [
+        30300.0,
+        30300.0
+      ]
+    },
+    "quats": {
+      "learning_rates": [
+        0.0001
+      ],
+      "step_range": [
+        30300.0,
+        30300.0
+      ]
+    },
+    "features_dc": {
+      "learning_rates": [
+        0.00025
+      ],
+      "step_range": [
+        30300.0,
+        30300.0
+      ]
+    },
+    "features_rest": {
+      "learning_rates": [
+        1.25e-05
+      ],
+      "step_range": [
+        30300.0,
+        30300.0
+      ]
+    },
+    "opacities": {
+      "learning_rates": [
+        0.005000000000000001
+      ],
+      "step_range": [
+        30300.0,
+        30300.0
+      ]
+    }
+  },
+  "residual_actual_layers": null,
+  "train_images": [
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000001.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000002.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000003.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000004.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000005.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000006.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000007.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000008.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000009.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000010.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000011.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000012.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000013.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000014.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000015.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000016.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000017.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000018.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000019.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000020.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000021.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000022.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000023.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000024.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000025.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000026.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000027.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000028.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000029.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000030.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000031.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000032.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000033.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000034.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000035.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000036.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000037.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000038.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000039.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000040.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000041.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000042.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000043.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000044.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000045.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000046.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000047.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000048.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000049.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000050.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000051.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000052.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000053.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000054.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000055.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000056.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000057.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000058.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000059.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000060.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000061.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000062.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000063.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000064.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000065.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000066.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000067.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000068.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000069.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000070.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000071.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000072.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000073.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000074.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000075.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000076.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000077.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000078.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000079.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000080.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000081.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000082.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000083.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000084.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000085.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000086.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000087.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000088.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000089.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000090.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000091.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000092.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000093.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000094.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000095.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000096.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000097.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000098.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000099.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000100.png"
+  ],
+  "validation_images": [
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000020.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000050.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000055.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000061.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000076.png"
+  ],
+  "reporting_test_evaluator_loaded": false,
+  "reporting_test_scored": false,
+  "train_validation_overlap": 5,
+  "train_reporting_overlap": 10,
+  "peak_cuda_bytes": 1741375488,
+  "log": [
+    {
+      "step": 30000,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000082.png",
+      "loss": 0.0968230664730072,
+      "losses": {
+        "main_loss": 0.0968230664730072,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30001,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000015.png",
+      "loss": 0.06575475633144379,
+      "losses": {
+        "main_loss": 0.06575475633144379,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30002,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000004.png",
+      "loss": 0.07910919189453125,
+      "losses": {
+        "main_loss": 0.07910919189453125,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30003,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000095.png",
+      "loss": 0.11324100941419601,
+      "losses": {
+        "main_loss": 0.11324100941419601,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30004,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000036.png",
+      "loss": 0.06988370418548584,
+      "losses": {
+        "main_loss": 0.06988370418548584,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30005,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000032.png",
+      "loss": 0.07296328991651535,
+      "losses": {
+        "main_loss": 0.07296328991651535,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30006,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000029.png",
+      "loss": 0.09266574680805206,
+      "losses": {
+        "main_loss": 0.09266574680805206,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30007,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000018.png",
+      "loss": 0.08095907419919968,
+      "losses": {
+        "main_loss": 0.08095907419919968,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30008,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000014.png",
+      "loss": 0.09329191595315933,
+      "losses": {
+        "main_loss": 0.09329191595315933,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30009,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000087.png",
+      "loss": 0.14302796125411987,
+      "losses": {
+        "main_loss": 0.14302796125411987,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30010,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000070.png",
+      "loss": 0.10486294329166412,
+      "losses": {
+        "main_loss": 0.10486294329166412,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30011,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000012.png",
+      "loss": 0.11727498471736908,
+      "losses": {
+        "main_loss": 0.11727498471736908,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30012,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000076.png",
+      "loss": 0.11615278571844101,
+      "losses": {
+        "main_loss": 0.11615278571844101,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30013,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000055.png",
+      "loss": 0.062179043889045715,
+      "losses": {
+        "main_loss": 0.062179043889045715,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30014,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000005.png",
+      "loss": 0.053436100482940674,
+      "losses": {
+        "main_loss": 0.053436100482940674,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30015,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000098.png",
+      "loss": 0.10779894888401031,
+      "losses": {
+        "main_loss": 0.10779894888401031,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30016,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000089.png",
+      "loss": 0.10881779342889786,
+      "losses": {
+        "main_loss": 0.10881779342889786,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30017,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000028.png",
+      "loss": 0.08202984929084778,
+      "losses": {
+        "main_loss": 0.08202984929084778,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30018,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000030.png",
+      "loss": 0.08167853951454163,
+      "losses": {
+        "main_loss": 0.08167853951454163,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30019,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000065.png",
+      "loss": 0.10936523973941803,
+      "losses": {
+        "main_loss": 0.10936523973941803,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30020,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000078.png",
+      "loss": 0.09681299328804016,
+      "losses": {
+        "main_loss": 0.09681299328804016,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30021,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000085.png",
+      "loss": 0.12212415039539337,
+      "losses": {
+        "main_loss": 0.12212415039539337,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30022,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000072.png",
+      "loss": 0.07039213925600052,
+      "losses": {
+        "main_loss": 0.07039213925600052,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30023,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000026.png",
+      "loss": 0.10616935789585114,
+      "losses": {
+        "main_loss": 0.10616935789585114,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30024,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000090.png",
+      "loss": 0.14514049887657166,
+      "losses": {
+        "main_loss": 0.14514049887657166,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30025,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000054.png",
+      "loss": 0.10199227929115295,
+      "losses": {
+        "main_loss": 0.10199227929115295,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30026,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000094.png",
+      "loss": 0.12371904402971268,
+      "losses": {
+        "main_loss": 0.12371904402971268,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30027,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000058.png",
+      "loss": 0.0803140252828598,
+      "losses": {
+        "main_loss": 0.0803140252828598,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30028,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000096.png",
+      "loss": 0.10037274658679962,
+      "losses": {
+        "main_loss": 0.10037274658679962,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30029,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000001.png",
+      "loss": 0.0838325098156929,
+      "losses": {
+        "main_loss": 0.0838325098156929,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30030,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000021.png",
+      "loss": 0.07402285188436508,
+      "losses": {
+        "main_loss": 0.07402285188436508,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30031,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000091.png",
+      "loss": 0.09635293483734131,
+      "losses": {
+        "main_loss": 0.09635293483734131,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30032,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000044.png",
+      "loss": 0.11119598150253296,
+      "losses": {
+        "main_loss": 0.11119598150253296,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30033,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000080.png",
+      "loss": 0.08746835589408875,
+      "losses": {
+        "main_loss": 0.08746835589408875,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30034,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000020.png",
+      "loss": 0.11310023069381714,
+      "losses": {
+        "main_loss": 0.11310023069381714,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30035,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000083.png",
+      "loss": 0.06967345625162125,
+      "losses": {
+        "main_loss": 0.06967345625162125,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30036,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000068.png",
+      "loss": 0.08182533085346222,
+      "losses": {
+        "main_loss": 0.08182533085346222,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30037,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000007.png",
+      "loss": 0.07806054502725601,
+      "losses": {
+        "main_loss": 0.07806054502725601,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30038,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000006.png",
+      "loss": 0.09957078099250793,
+      "losses": {
+        "main_loss": 0.09957078099250793,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30039,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000025.png",
+      "loss": 0.08889482915401459,
+      "losses": {
+        "main_loss": 0.08889482915401459,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30040,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000063.png",
+      "loss": 0.08887261897325516,
+      "losses": {
+        "main_loss": 0.08887261897325516,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30041,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000023.png",
+      "loss": 0.1082100123167038,
+      "losses": {
+        "main_loss": 0.1082100123167038,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30042,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000069.png",
+      "loss": 0.10133971273899078,
+      "losses": {
+        "main_loss": 0.10133971273899078,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30043,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000059.png",
+      "loss": 0.11697465181350708,
+      "losses": {
+        "main_loss": 0.11697465181350708,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30044,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000039.png",
+      "loss": 0.08117963373661041,
+      "losses": {
+        "main_loss": 0.08117963373661041,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30045,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000017.png",
+      "loss": 0.11263743042945862,
+      "losses": {
+        "main_loss": 0.11263743042945862,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30046,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000052.png",
+      "loss": 0.08840260654687881,
+      "losses": {
+        "main_loss": 0.08840260654687881,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30047,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000003.png",
+      "loss": 0.13433204591274261,
+      "losses": {
+        "main_loss": 0.13433204591274261,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30048,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000047.png",
+      "loss": 0.03112412616610527,
+      "losses": {
+        "main_loss": 0.03112412616610527,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30049,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000100.png",
+      "loss": 0.12694622576236725,
+      "losses": {
+        "main_loss": 0.12694622576236725,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30050,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000035.png",
+      "loss": 0.06425927579402924,
+      "losses": {
+        "main_loss": 0.06425927579402924,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30051,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000008.png",
+      "loss": 0.08335451036691666,
+      "losses": {
+        "main_loss": 0.08335451036691666,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30052,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000061.png",
+      "loss": 0.06419602036476135,
+      "losses": {
+        "main_loss": 0.06419602036476135,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30053,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000062.png",
+      "loss": 0.09380729496479034,
+      "losses": {
+        "main_loss": 0.09380729496479034,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30054,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000067.png",
+      "loss": 0.11442643404006958,
+      "losses": {
+        "main_loss": 0.11442643404006958,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30055,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000019.png",
+      "loss": 0.10497166216373444,
+      "losses": {
+        "main_loss": 0.10497166216373444,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30056,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000041.png",
+      "loss": 0.11130905151367188,
+      "losses": {
+        "main_loss": 0.11130905151367188,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30057,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000040.png",
+      "loss": 0.1064121201634407,
+      "losses": {
+        "main_loss": 0.1064121201634407,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30058,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000024.png",
+      "loss": 0.1379736363887787,
+      "losses": {
+        "main_loss": 0.1379736363887787,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30059,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000037.png",
+      "loss": 0.14007632434368134,
+      "losses": {
+        "main_loss": 0.14007632434368134,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30060,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000013.png",
+      "loss": 0.10306975990533829,
+      "losses": {
+        "main_loss": 0.10306975990533829,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30061,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000086.png",
+      "loss": 0.11142930388450623,
+      "losses": {
+        "main_loss": 0.11142930388450623,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30062,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000053.png",
+      "loss": 0.0818573385477066,
+      "losses": {
+        "main_loss": 0.0818573385477066,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30063,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000099.png",
+      "loss": 0.08033302426338196,
+      "losses": {
+        "main_loss": 0.08033302426338196,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30064,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000045.png",
+      "loss": 0.08187171816825867,
+      "losses": {
+        "main_loss": 0.08187171816825867,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30065,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000075.png",
+      "loss": 0.0717761367559433,
+      "losses": {
+        "main_loss": 0.0717761367559433,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30066,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000064.png",
+      "loss": 0.07098481059074402,
+      "losses": {
+        "main_loss": 0.07098481059074402,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30067,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000060.png",
+      "loss": 0.09902214258909225,
+      "losses": {
+        "main_loss": 0.09902214258909225,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30068,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000048.png",
+      "loss": 0.14604483544826508,
+      "losses": {
+        "main_loss": 0.14604483544826508,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30069,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000009.png",
+      "loss": 0.11386911571025848,
+      "losses": {
+        "main_loss": 0.11386911571025848,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30070,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000034.png",
+      "loss": 0.09868671000003815,
+      "losses": {
+        "main_loss": 0.09868671000003815,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30071,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000088.png",
+      "loss": 0.10027264803647995,
+      "losses": {
+        "main_loss": 0.10027264803647995,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30072,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000027.png",
+      "loss": 0.08051747828722,
+      "losses": {
+        "main_loss": 0.08051747828722,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30073,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000084.png",
+      "loss": 0.11461102962493896,
+      "losses": {
+        "main_loss": 0.11461102962493896,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30074,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000050.png",
+      "loss": 0.08975405991077423,
+      "losses": {
+        "main_loss": 0.08975405991077423,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30075,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000081.png",
+      "loss": 0.07046124339103699,
+      "losses": {
+        "main_loss": 0.07046124339103699,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30076,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000097.png",
+      "loss": 0.09600629657506943,
+      "losses": {
+        "main_loss": 0.09600629657506943,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30077,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000033.png",
+      "loss": 0.0864538848400116,
+      "losses": {
+        "main_loss": 0.0864538848400116,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30078,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000022.png",
+      "loss": 0.10275939851999283,
+      "losses": {
+        "main_loss": 0.10275939851999283,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30079,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000031.png",
+      "loss": 0.08763033151626587,
+      "losses": {
+        "main_loss": 0.08763033151626587,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30080,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000038.png",
+      "loss": 0.08539731055498123,
+      "losses": {
+        "main_loss": 0.08539731055498123,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30081,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000077.png",
+      "loss": 0.07271961867809296,
+      "losses": {
+        "main_loss": 0.07271961867809296,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30082,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000093.png",
+      "loss": 0.11080794036388397,
+      "losses": {
+        "main_loss": 0.11080794036388397,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30083,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000049.png",
+      "loss": 0.08417375385761261,
+      "losses": {
+        "main_loss": 0.08417375385761261,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30084,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000046.png",
+      "loss": 0.1318201720714569,
+      "losses": {
+        "main_loss": 0.1318201720714569,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30085,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000073.png",
+      "loss": 0.12775912880897522,
+      "losses": {
+        "main_loss": 0.12775912880897522,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30086,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000057.png",
+      "loss": 0.14222542941570282,
+      "losses": {
+        "main_loss": 0.14222542941570282,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30087,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000056.png",
+      "loss": 0.09398660063743591,
+      "losses": {
+        "main_loss": 0.09398660063743591,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30088,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000011.png",
+      "loss": 0.09093165397644043,
+      "losses": {
+        "main_loss": 0.09093165397644043,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30089,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000074.png",
+      "loss": 0.05727013945579529,
+      "losses": {
+        "main_loss": 0.05727013945579529,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30090,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000079.png",
+      "loss": 0.10602238774299622,
+      "losses": {
+        "main_loss": 0.10602238774299622,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30091,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000016.png",
+      "loss": 0.0903528705239296,
+      "losses": {
+        "main_loss": 0.0903528705239296,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30092,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000071.png",
+      "loss": 0.07917404919862747,
+      "losses": {
+        "main_loss": 0.07917404919862747,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30093,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000002.png",
+      "loss": 0.09441414475440979,
+      "losses": {
+        "main_loss": 0.09441414475440979,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30094,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000051.png",
+      "loss": 0.09493884444236755,
+      "losses": {
+        "main_loss": 0.09493884444236755,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30095,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000066.png",
+      "loss": 0.09981629252433777,
+      "losses": {
+        "main_loss": 0.09981629252433777,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30096,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000010.png",
+      "loss": 0.11263333261013031,
+      "losses": {
+        "main_loss": 0.11263333261013031,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30097,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000092.png",
+      "loss": 0.07832188159227371,
+      "losses": {
+        "main_loss": 0.07832188159227371,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30098,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000042.png",
+      "loss": 0.10599061846733093,
+      "losses": {
+        "main_loss": 0.10599061846733093,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30099,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000043.png",
+      "loss": 0.09038983285427094,
+      "losses": {
+        "main_loss": 0.09038983285427094,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30100,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000028.png",
+      "loss": 0.07993992418050766,
+      "losses": {
+        "main_loss": 0.07993992418050766,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30101,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000073.png",
+      "loss": 0.12691831588745117,
+      "losses": {
+        "main_loss": 0.12691831588745117,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30102,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000092.png",
+      "loss": 0.07774742692708969,
+      "losses": {
+        "main_loss": 0.07774742692708969,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30103,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000041.png",
+      "loss": 0.10985229909420013,
+      "losses": {
+        "main_loss": 0.10985229909420013,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30104,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000100.png",
+      "loss": 0.12635934352874756,
+      "losses": {
+        "main_loss": 0.12635934352874756,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30105,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000084.png",
+      "loss": 0.11348339915275574,
+      "losses": {
+        "main_loss": 0.11348339915275574,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30106,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000064.png",
+      "loss": 0.07027746737003326,
+      "losses": {
+        "main_loss": 0.07027746737003326,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30107,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000051.png",
+      "loss": 0.09438754618167877,
+      "losses": {
+        "main_loss": 0.09438754618167877,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30108,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000083.png",
+      "loss": 0.06833308935165405,
+      "losses": {
+        "main_loss": 0.06833308935165405,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30109,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000059.png",
+      "loss": 0.1153852790594101,
+      "losses": {
+        "main_loss": 0.1153852790594101,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30110,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000019.png",
+      "loss": 0.10461361706256866,
+      "losses": {
+        "main_loss": 0.10461361706256866,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30111,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000034.png",
+      "loss": 0.09809704124927521,
+      "losses": {
+        "main_loss": 0.09809704124927521,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30112,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000018.png",
+      "loss": 0.07975123822689056,
+      "losses": {
+        "main_loss": 0.07975123822689056,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30113,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000032.png",
+      "loss": 0.07224411517381668,
+      "losses": {
+        "main_loss": 0.07224411517381668,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30114,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000072.png",
+      "loss": 0.06881249696016312,
+      "losses": {
+        "main_loss": 0.06881249696016312,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30115,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000069.png",
+      "loss": 0.10100804269313812,
+      "losses": {
+        "main_loss": 0.10100804269313812,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30116,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000089.png",
+      "loss": 0.10874799638986588,
+      "losses": {
+        "main_loss": 0.10874799638986588,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30117,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000075.png",
+      "loss": 0.0710926204919815,
+      "losses": {
+        "main_loss": 0.0710926204919815,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30118,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000055.png",
+      "loss": 0.06063767522573471,
+      "losses": {
+        "main_loss": 0.06063767522573471,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30119,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000098.png",
+      "loss": 0.10708744823932648,
+      "losses": {
+        "main_loss": 0.10708744823932648,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30120,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000052.png",
+      "loss": 0.08779406547546387,
+      "losses": {
+        "main_loss": 0.08779406547546387,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30121,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000047.png",
+      "loss": 0.02916375920176506,
+      "losses": {
+        "main_loss": 0.02916375920176506,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30122,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000029.png",
+      "loss": 0.09230460226535797,
+      "losses": {
+        "main_loss": 0.09230460226535797,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30123,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000088.png",
+      "loss": 0.09928849339485168,
+      "losses": {
+        "main_loss": 0.09928849339485168,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30124,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000066.png",
+      "loss": 0.09919531643390656,
+      "losses": {
+        "main_loss": 0.09919531643390656,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30125,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000094.png",
+      "loss": 0.12193013727664948,
+      "losses": {
+        "main_loss": 0.12193013727664948,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30126,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000012.png",
+      "loss": 0.11677920818328857,
+      "losses": {
+        "main_loss": 0.11677920818328857,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30127,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000007.png",
+      "loss": 0.07792975753545761,
+      "losses": {
+        "main_loss": 0.07792975753545761,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30128,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000015.png",
+      "loss": 0.0646643415093422,
+      "losses": {
+        "main_loss": 0.0646643415093422,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30129,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000020.png",
+      "loss": 0.11256818473339081,
+      "losses": {
+        "main_loss": 0.11256818473339081,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30130,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000021.png",
+      "loss": 0.07304726541042328,
+      "losses": {
+        "main_loss": 0.07304726541042328,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30131,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000082.png",
+      "loss": 0.09600360691547394,
+      "losses": {
+        "main_loss": 0.09600360691547394,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30132,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000009.png",
+      "loss": 0.11363957822322845,
+      "losses": {
+        "main_loss": 0.11363957822322845,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30133,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000050.png",
+      "loss": 0.08917433023452759,
+      "losses": {
+        "main_loss": 0.08917433023452759,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30134,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000049.png",
+      "loss": 0.08363550901412964,
+      "losses": {
+        "main_loss": 0.08363550901412964,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30135,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000060.png",
+      "loss": 0.09809502959251404,
+      "losses": {
+        "main_loss": 0.09809502959251404,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30136,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000033.png",
+      "loss": 0.08569958806037903,
+      "losses": {
+        "main_loss": 0.08569958806037903,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30137,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000063.png",
+      "loss": 0.08805207908153534,
+      "losses": {
+        "main_loss": 0.08805207908153534,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30138,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000036.png",
+      "loss": 0.06860058009624481,
+      "losses": {
+        "main_loss": 0.06860058009624481,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30139,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000056.png",
+      "loss": 0.0928846150636673,
+      "losses": {
+        "main_loss": 0.0928846150636673,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30140,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000001.png",
+      "loss": 0.08224917948246002,
+      "losses": {
+        "main_loss": 0.08224917948246002,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30141,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000044.png",
+      "loss": 0.1106991097331047,
+      "losses": {
+        "main_loss": 0.1106991097331047,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30142,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000079.png",
+      "loss": 0.10454124212265015,
+      "losses": {
+        "main_loss": 0.10454124212265015,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30143,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000008.png",
+      "loss": 0.08185072988271713,
+      "losses": {
+        "main_loss": 0.08185072988271713,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30144,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000091.png",
+      "loss": 0.09613294899463654,
+      "losses": {
+        "main_loss": 0.09613294899463654,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30145,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000035.png",
+      "loss": 0.06408432126045227,
+      "losses": {
+        "main_loss": 0.06408432126045227,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30146,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000076.png",
+      "loss": 0.11498211324214935,
+      "losses": {
+        "main_loss": 0.11498211324214935,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30147,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000077.png",
+      "loss": 0.07168260216712952,
+      "losses": {
+        "main_loss": 0.07168260216712952,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30148,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000067.png",
+      "loss": 0.11398860812187195,
+      "losses": {
+        "main_loss": 0.11398860812187195,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30149,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000042.png",
+      "loss": 0.10514745861291885,
+      "losses": {
+        "main_loss": 0.10514745861291885,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30150,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000022.png",
+      "loss": 0.1014930009841919,
+      "losses": {
+        "main_loss": 0.1014930009841919,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30151,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000057.png",
+      "loss": 0.14179235696792603,
+      "losses": {
+        "main_loss": 0.14179235696792603,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30152,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000090.png",
+      "loss": 0.14424298703670502,
+      "losses": {
+        "main_loss": 0.14424298703670502,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30153,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000096.png",
+      "loss": 0.099659264087677,
+      "losses": {
+        "main_loss": 0.099659264087677,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30154,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000011.png",
+      "loss": 0.0900079607963562,
+      "losses": {
+        "main_loss": 0.0900079607963562,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30155,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000030.png",
+      "loss": 0.081714928150177,
+      "losses": {
+        "main_loss": 0.081714928150177,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30156,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000065.png",
+      "loss": 0.1086847335100174,
+      "losses": {
+        "main_loss": 0.1086847335100174,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30157,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000017.png",
+      "loss": 0.1119813323020935,
+      "losses": {
+        "main_loss": 0.1119813323020935,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30158,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000081.png",
+      "loss": 0.06901060789823532,
+      "losses": {
+        "main_loss": 0.06901060789823532,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30159,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000074.png",
+      "loss": 0.05631614476442337,
+      "losses": {
+        "main_loss": 0.05631614476442337,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30160,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000093.png",
+      "loss": 0.1100352481007576,
+      "losses": {
+        "main_loss": 0.1100352481007576,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30161,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000099.png",
+      "loss": 0.07925921678543091,
+      "losses": {
+        "main_loss": 0.07925921678543091,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30162,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000071.png",
+      "loss": 0.07858690619468689,
+      "losses": {
+        "main_loss": 0.07858690619468689,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30163,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000040.png",
+      "loss": 0.10529722273349762,
+      "losses": {
+        "main_loss": 0.10529722273349762,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30164,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000013.png",
+      "loss": 0.10236859321594238,
+      "losses": {
+        "main_loss": 0.10236859321594238,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30165,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000010.png",
+      "loss": 0.11211073398590088,
+      "losses": {
+        "main_loss": 0.11211073398590088,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30166,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000024.png",
+      "loss": 0.13757392764091492,
+      "losses": {
+        "main_loss": 0.13757392764091492,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30167,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000046.png",
+      "loss": 0.13184651732444763,
+      "losses": {
+        "main_loss": 0.13184651732444763,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30168,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000061.png",
+      "loss": 0.06267940998077393,
+      "losses": {
+        "main_loss": 0.06267940998077393,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30169,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000038.png",
+      "loss": 0.08456870913505554,
+      "losses": {
+        "main_loss": 0.08456870913505554,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30170,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000037.png",
+      "loss": 0.13972917199134827,
+      "losses": {
+        "main_loss": 0.13972917199134827,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30171,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000016.png",
+      "loss": 0.08951081335544586,
+      "losses": {
+        "main_loss": 0.08951081335544586,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30172,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000087.png",
+      "loss": 0.14089880883693695,
+      "losses": {
+        "main_loss": 0.14089880883693695,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30173,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000004.png",
+      "loss": 0.07833394408226013,
+      "losses": {
+        "main_loss": 0.07833394408226013,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30174,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000097.png",
+      "loss": 0.09570393711328506,
+      "losses": {
+        "main_loss": 0.09570393711328506,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30175,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000085.png",
+      "loss": 0.1217401996254921,
+      "losses": {
+        "main_loss": 0.1217401996254921,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30176,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000054.png",
+      "loss": 0.10046030580997467,
+      "losses": {
+        "main_loss": 0.10046030580997467,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30177,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000002.png",
+      "loss": 0.0931374579668045,
+      "losses": {
+        "main_loss": 0.0931374579668045,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30178,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000095.png",
+      "loss": 0.11215026676654816,
+      "losses": {
+        "main_loss": 0.11215026676654816,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30179,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000048.png",
+      "loss": 0.14531807601451874,
+      "losses": {
+        "main_loss": 0.14531807601451874,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30180,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000003.png",
+      "loss": 0.13394810259342194,
+      "losses": {
+        "main_loss": 0.13394810259342194,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30181,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000031.png",
+      "loss": 0.08695337176322937,
+      "losses": {
+        "main_loss": 0.08695337176322937,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30182,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000078.png",
+      "loss": 0.09635855257511139,
+      "losses": {
+        "main_loss": 0.09635855257511139,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30183,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000070.png",
+      "loss": 0.10428763926029205,
+      "losses": {
+        "main_loss": 0.10428763926029205,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30184,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000005.png",
+      "loss": 0.05269645154476166,
+      "losses": {
+        "main_loss": 0.05269645154476166,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30185,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000043.png",
+      "loss": 0.0896700769662857,
+      "losses": {
+        "main_loss": 0.0896700769662857,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30186,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000045.png",
+      "loss": 0.08080368489027023,
+      "losses": {
+        "main_loss": 0.08080368489027023,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30187,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000080.png",
+      "loss": 0.08773896843194962,
+      "losses": {
+        "main_loss": 0.08773896843194962,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30188,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000068.png",
+      "loss": 0.08146484196186066,
+      "losses": {
+        "main_loss": 0.08146484196186066,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30189,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000086.png",
+      "loss": 0.1108265072107315,
+      "losses": {
+        "main_loss": 0.1108265072107315,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30190,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000053.png",
+      "loss": 0.08169744908809662,
+      "losses": {
+        "main_loss": 0.08169744908809662,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30191,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000026.png",
+      "loss": 0.10361004620790482,
+      "losses": {
+        "main_loss": 0.10361004620790482,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30192,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000039.png",
+      "loss": 0.07972901314496994,
+      "losses": {
+        "main_loss": 0.07972901314496994,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30193,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000023.png",
+      "loss": 0.1079360842704773,
+      "losses": {
+        "main_loss": 0.1079360842704773,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30194,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000025.png",
+      "loss": 0.08765438199043274,
+      "losses": {
+        "main_loss": 0.08765438199043274,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30195,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000062.png",
+      "loss": 0.09232194721698761,
+      "losses": {
+        "main_loss": 0.09232194721698761,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30196,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000014.png",
+      "loss": 0.09350018203258514,
+      "losses": {
+        "main_loss": 0.09350018203258514,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30197,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000006.png",
+      "loss": 0.09926663339138031,
+      "losses": {
+        "main_loss": 0.09926663339138031,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30198,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000027.png",
+      "loss": 0.07920506596565247,
+      "losses": {
+        "main_loss": 0.07920506596565247,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30199,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000058.png",
+      "loss": 0.08072264492511749,
+      "losses": {
+        "main_loss": 0.08072264492511749,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30200,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000057.png",
+      "loss": 0.1414600908756256,
+      "losses": {
+        "main_loss": 0.1414600908756256,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30201,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000067.png",
+      "loss": 0.11348685622215271,
+      "losses": {
+        "main_loss": 0.11348685622215271,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30202,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000058.png",
+      "loss": 0.08049997687339783,
+      "losses": {
+        "main_loss": 0.08049997687339783,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30203,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000016.png",
+      "loss": 0.08882808685302734,
+      "losses": {
+        "main_loss": 0.08882808685302734,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30204,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000032.png",
+      "loss": 0.07179440557956696,
+      "losses": {
+        "main_loss": 0.07179440557956696,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30205,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000029.png",
+      "loss": 0.09203525632619858,
+      "losses": {
+        "main_loss": 0.09203525632619858,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30206,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000009.png",
+      "loss": 0.11324026435613632,
+      "losses": {
+        "main_loss": 0.11324026435613632,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30207,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000044.png",
+      "loss": 0.11015886068344116,
+      "losses": {
+        "main_loss": 0.11015886068344116,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30208,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000003.png",
+      "loss": 0.13330373167991638,
+      "losses": {
+        "main_loss": 0.13330373167991638,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30209,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000076.png",
+      "loss": 0.11419310420751572,
+      "losses": {
+        "main_loss": 0.11419310420751572,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30210,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000071.png",
+      "loss": 0.07814998179674149,
+      "losses": {
+        "main_loss": 0.07814998179674149,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30211,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000030.png",
+      "loss": 0.08150111138820648,
+      "losses": {
+        "main_loss": 0.08150111138820648,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30212,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000091.png",
+      "loss": 0.09594228118658066,
+      "losses": {
+        "main_loss": 0.09594228118658066,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30213,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000095.png",
+      "loss": 0.1111471951007843,
+      "losses": {
+        "main_loss": 0.1111471951007843,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30214,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000001.png",
+      "loss": 0.08119940757751465,
+      "losses": {
+        "main_loss": 0.08119940757751465,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30215,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000010.png",
+      "loss": 0.1113898903131485,
+      "losses": {
+        "main_loss": 0.1113898903131485,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30216,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000081.png",
+      "loss": 0.06801342219114304,
+      "losses": {
+        "main_loss": 0.06801342219114304,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30217,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000008.png",
+      "loss": 0.08053621649742126,
+      "losses": {
+        "main_loss": 0.08053621649742126,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30218,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000089.png",
+      "loss": 0.10886168479919434,
+      "losses": {
+        "main_loss": 0.10886168479919434,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30219,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000094.png",
+      "loss": 0.12067172676324844,
+      "losses": {
+        "main_loss": 0.12067172676324844,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30220,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000005.png",
+      "loss": 0.05199011415243149,
+      "losses": {
+        "main_loss": 0.05199011415243149,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30221,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000043.png",
+      "loss": 0.08905845880508423,
+      "losses": {
+        "main_loss": 0.08905845880508423,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30222,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000085.png",
+      "loss": 0.12130153179168701,
+      "losses": {
+        "main_loss": 0.12130153179168701,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30223,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000066.png",
+      "loss": 0.09891244769096375,
+      "losses": {
+        "main_loss": 0.09891244769096375,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30224,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000031.png",
+      "loss": 0.08627478778362274,
+      "losses": {
+        "main_loss": 0.08627478778362274,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30225,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000036.png",
+      "loss": 0.06785914301872253,
+      "losses": {
+        "main_loss": 0.06785914301872253,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30226,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000063.png",
+      "loss": 0.08747178316116333,
+      "losses": {
+        "main_loss": 0.08747178316116333,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30227,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000028.png",
+      "loss": 0.07863201946020126,
+      "losses": {
+        "main_loss": 0.07863201946020126,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30228,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000070.png",
+      "loss": 0.10367079079151154,
+      "losses": {
+        "main_loss": 0.10367079079151154,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30229,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000017.png",
+      "loss": 0.1112658679485321,
+      "losses": {
+        "main_loss": 0.1112658679485321,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30230,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000061.png",
+      "loss": 0.06162189692258835,
+      "losses": {
+        "main_loss": 0.06162189692258835,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30231,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000096.png",
+      "loss": 0.09889693558216095,
+      "losses": {
+        "main_loss": 0.09889693558216095,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30232,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000072.png",
+      "loss": 0.06776702404022217,
+      "losses": {
+        "main_loss": 0.06776702404022217,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30233,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000053.png",
+      "loss": 0.08134321868419647,
+      "losses": {
+        "main_loss": 0.08134321868419647,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30234,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000025.png",
+      "loss": 0.08709526062011719,
+      "losses": {
+        "main_loss": 0.08709526062011719,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30235,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000013.png",
+      "loss": 0.10174033790826797,
+      "losses": {
+        "main_loss": 0.10174033790826797,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30236,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000065.png",
+      "loss": 0.10810914635658264,
+      "losses": {
+        "main_loss": 0.10810914635658264,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30237,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000079.png",
+      "loss": 0.10385240614414215,
+      "losses": {
+        "main_loss": 0.10385240614414215,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30238,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000073.png",
+      "loss": 0.12683865427970886,
+      "losses": {
+        "main_loss": 0.12683865427970886,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30239,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000023.png",
+      "loss": 0.10719887912273407,
+      "losses": {
+        "main_loss": 0.10719887912273407,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30240,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000062.png",
+      "loss": 0.09133662283420563,
+      "losses": {
+        "main_loss": 0.09133662283420563,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30241,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000027.png",
+      "loss": 0.07826301455497742,
+      "losses": {
+        "main_loss": 0.07826301455497742,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30242,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000082.png",
+      "loss": 0.09587419033050537,
+      "losses": {
+        "main_loss": 0.09587419033050537,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30243,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000056.png",
+      "loss": 0.0924558937549591,
+      "losses": {
+        "main_loss": 0.0924558937549591,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30244,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000047.png",
+      "loss": 0.02777409926056862,
+      "losses": {
+        "main_loss": 0.02777409926056862,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30245,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000004.png",
+      "loss": 0.07775671035051346,
+      "losses": {
+        "main_loss": 0.07775671035051346,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30246,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000093.png",
+      "loss": 0.10949905216693878,
+      "losses": {
+        "main_loss": 0.10949905216693878,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30247,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000042.png",
+      "loss": 0.10475938022136688,
+      "losses": {
+        "main_loss": 0.10475938022136688,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30248,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000099.png",
+      "loss": 0.07868187874555588,
+      "losses": {
+        "main_loss": 0.07868187874555588,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30249,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000007.png",
+      "loss": 0.07791619002819061,
+      "losses": {
+        "main_loss": 0.07791619002819061,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30250,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000055.png",
+      "loss": 0.059767454862594604,
+      "losses": {
+        "main_loss": 0.059767454862594604,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30251,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000026.png",
+      "loss": 0.10183590650558472,
+      "losses": {
+        "main_loss": 0.10183590650558472,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30252,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000100.png",
+      "loss": 0.12680622935295105,
+      "losses": {
+        "main_loss": 0.12680622935295105,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30253,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000022.png",
+      "loss": 0.1008359044790268,
+      "losses": {
+        "main_loss": 0.1008359044790268,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30254,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000051.png",
+      "loss": 0.09409517049789429,
+      "losses": {
+        "main_loss": 0.09409517049789429,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30255,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000097.png",
+      "loss": 0.09568069875240326,
+      "losses": {
+        "main_loss": 0.09568069875240326,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30256,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000064.png",
+      "loss": 0.07014957070350647,
+      "losses": {
+        "main_loss": 0.07014957070350647,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30257,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000054.png",
+      "loss": 0.09981164336204529,
+      "losses": {
+        "main_loss": 0.09981164336204529,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30258,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000035.png",
+      "loss": 0.06382590532302856,
+      "losses": {
+        "main_loss": 0.06382590532302856,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30259,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000087.png",
+      "loss": 0.1396433711051941,
+      "losses": {
+        "main_loss": 0.1396433711051941,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30260,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000084.png",
+      "loss": 0.11323973536491394,
+      "losses": {
+        "main_loss": 0.11323973536491394,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30261,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000060.png",
+      "loss": 0.09762545675039291,
+      "losses": {
+        "main_loss": 0.09762545675039291,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30262,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000012.png",
+      "loss": 0.1164284199476242,
+      "losses": {
+        "main_loss": 0.1164284199476242,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30263,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000018.png",
+      "loss": 0.07898914813995361,
+      "losses": {
+        "main_loss": 0.07898914813995361,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30264,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000098.png",
+      "loss": 0.10711733251810074,
+      "losses": {
+        "main_loss": 0.10711733251810074,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30265,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000045.png",
+      "loss": 0.08008848130702972,
+      "losses": {
+        "main_loss": 0.08008848130702972,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30266,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000080.png",
+      "loss": 0.08738280832767487,
+      "losses": {
+        "main_loss": 0.08738280832767487,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30267,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000041.png",
+      "loss": 0.10938003659248352,
+      "losses": {
+        "main_loss": 0.10938003659248352,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30268,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000046.png",
+      "loss": 0.13193678855895996,
+      "losses": {
+        "main_loss": 0.13193678855895996,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30269,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000002.png",
+      "loss": 0.09243777394294739,
+      "losses": {
+        "main_loss": 0.09243777394294739,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30270,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000021.png",
+      "loss": 0.07276809215545654,
+      "losses": {
+        "main_loss": 0.07276809215545654,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30271,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000037.png",
+      "loss": 0.13944105803966522,
+      "losses": {
+        "main_loss": 0.13944105803966522,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30272,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000059.png",
+      "loss": 0.11452315002679825,
+      "losses": {
+        "main_loss": 0.11452315002679825,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30273,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000086.png",
+      "loss": 0.11045337468385696,
+      "losses": {
+        "main_loss": 0.11045337468385696,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30274,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000092.png",
+      "loss": 0.07632345706224442,
+      "losses": {
+        "main_loss": 0.07632345706224442,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30275,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000077.png",
+      "loss": 0.07128389924764633,
+      "losses": {
+        "main_loss": 0.07128389924764633,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30276,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000083.png",
+      "loss": 0.06754361093044281,
+      "losses": {
+        "main_loss": 0.06754361093044281,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30277,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000006.png",
+      "loss": 0.098867267370224,
+      "losses": {
+        "main_loss": 0.098867267370224,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30278,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000014.png",
+      "loss": 0.0934658944606781,
+      "losses": {
+        "main_loss": 0.0934658944606781,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30279,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000052.png",
+      "loss": 0.08763352781534195,
+      "losses": {
+        "main_loss": 0.08763352781534195,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30280,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000075.png",
+      "loss": 0.07100412249565125,
+      "losses": {
+        "main_loss": 0.07100412249565125,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30281,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000069.png",
+      "loss": 0.10130428522825241,
+      "losses": {
+        "main_loss": 0.10130428522825241,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30282,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000074.png",
+      "loss": 0.05590709671378136,
+      "losses": {
+        "main_loss": 0.05590709671378136,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30283,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000088.png",
+      "loss": 0.09927739202976227,
+      "losses": {
+        "main_loss": 0.09927739202976227,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30284,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000068.png",
+      "loss": 0.08098533004522324,
+      "losses": {
+        "main_loss": 0.08098533004522324,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30285,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000019.png",
+      "loss": 0.10538683086633682,
+      "losses": {
+        "main_loss": 0.10538683086633682,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30286,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000039.png",
+      "loss": 0.07896937429904938,
+      "losses": {
+        "main_loss": 0.07896937429904938,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30287,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000015.png",
+      "loss": 0.06404365599155426,
+      "losses": {
+        "main_loss": 0.06404365599155426,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30288,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000034.png",
+      "loss": 0.09866175055503845,
+      "losses": {
+        "main_loss": 0.09866175055503845,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30289,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000024.png",
+      "loss": 0.13755358755588531,
+      "losses": {
+        "main_loss": 0.13755358755588531,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30290,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000038.png",
+      "loss": 0.08418574929237366,
+      "losses": {
+        "main_loss": 0.08418574929237366,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30291,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000033.png",
+      "loss": 0.08575944602489471,
+      "losses": {
+        "main_loss": 0.08575944602489471,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30292,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000011.png",
+      "loss": 0.08986905217170715,
+      "losses": {
+        "main_loss": 0.08986905217170715,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30293,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000090.png",
+      "loss": 0.14359264075756073,
+      "losses": {
+        "main_loss": 0.14359264075756073,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30294,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000040.png",
+      "loss": 0.1048404723405838,
+      "losses": {
+        "main_loss": 0.1048404723405838,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30295,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000049.png",
+      "loss": 0.08404415100812912,
+      "losses": {
+        "main_loss": 0.08404415100812912,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30296,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000020.png",
+      "loss": 0.11254727840423584,
+      "losses": {
+        "main_loss": 0.11254727840423584,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30297,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000048.png",
+      "loss": 0.14496679604053497,
+      "losses": {
+        "main_loss": 0.14496679604053497,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30298,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000078.png",
+      "loss": 0.09608643501996994,
+      "losses": {
+        "main_loss": 0.09608643501996994,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30299,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/vggt/reconstruction/images/image_000050.png",
+      "loss": 0.0889749526977539,
+      "losses": {
+        "main_loss": 0.0889749526977539,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    }
+  ]
+}

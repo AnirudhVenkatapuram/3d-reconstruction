@@ -1,0 +1,22 @@
+{
+  "job_id": "22612225",
+  "status": "OBSERVED_NOT_A_RELEASE",
+  "files": {
+    "alexnet_backbone": {
+      "path": "/sfs/weka/scratch/qzf7nj/cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+      "bytes": 244408911,
+      "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+    },
+    "torchmetrics_lpips_alex": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/torchmetrics/functional/image/lpips_models/alex.pth",
+      "bytes": 6009,
+      "sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+    },
+    "dreamsim_openclip_candidate": {
+      "path": "/sfs/weka/scratch/qzf7nj/models/dreamsim/open_clip_vitb32_pretrain.pth.tar",
+      "bytes": 351455649,
+      "sha256": "4af141d22a275bea96753082bad5029bbbbf84fcba0c5bfc2cf49f9a016942a3"
+    }
+  },
+  "limitations": "Candidate file identity only; actual model resolution, dependency loading, model state and preprocessing not verified."
+}

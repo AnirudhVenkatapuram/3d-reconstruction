@@ -1,0 +1,17 @@
+\begin{table}[tb]
+\centering\small
+\caption{Historical renderer-held-out, t02, 100\% support; target-assisted calibration. Single seed; unmatched pilot controls.}
+\label{pilot_heldout}
+\begin{tabular}{lrrrrr}
+\toprule
+Pipeline & $n/N$ & DreamSim $\downarrow$ & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+\midrule
+WRIVA + NeRF & 10/10 & 0.359 & 15.30 & 0.313 & 0.718 \\
+WRIVA + 3DGS & 10/10 & 0.403 & 14.23 & 0.307 & 0.554 \\
+COLMAP + NeRF & 10/10 & 0.334 & 15.03 & 0.340 & 0.706 \\
+COLMAP + 3DGS & 10/10 & 0.276 & 14.88 & 0.319 & 0.567 \\
+VGGT + NeRF & 10/10 & 0.351 & 15.78 & 0.328 & 0.706 \\
+VGGT + 3DGS & 10/10 & 0.291 & 14.78 & 0.298 & 0.568 \\
+\bottomrule
+\end{tabular}
+\end{table}

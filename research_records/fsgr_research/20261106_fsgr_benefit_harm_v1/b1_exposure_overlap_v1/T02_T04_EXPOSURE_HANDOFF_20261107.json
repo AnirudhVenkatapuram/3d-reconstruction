@@ -1,0 +1,432 @@
+{
+  "created_utc": "2026-11-07T14:19:20.154292+00:00",
+  "status": "PARTIAL_EXPOSURE_NOT_SELECTION_AUDIT",
+  "scope": "manifest path linkage, selective hashes, metric filename metadata only; no quality values viewed",
+  "records": [
+    {
+      "scene": "t02",
+      "paths_sha256": {
+        "/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/canonical_manifest.json": "2f7e186ef9f343cecf88443413b8655d0322fc8047f4578cf6c98d3cb7dc77fe",
+        "/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100/transforms_test.json": "53ab641f1317a4ba3f8848df7fae09dbda189912f70023f11f6e6be1e2bd64ef",
+        "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/transforms_train.json": "9b35cdbf178a3679fa1471c0bc80c0e591ceec3f069159c53cd19054680b9014",
+        "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/transforms_test.json": "c16f4efd46db2e442e02bd6a1a18072c6048d081258cb96f9b5f64a87e6dab84"
+      },
+      "current_reporting_count": 10,
+      "old_train_path_matches": 10,
+      "old_test_path_matches": 1,
+      "rows": [
+        {
+          "current_frame": "images/image_000030.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000030.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000030.jpg",
+          "canonical_source_sha256_manifest": "af4d51cf83be935a8f24d1e95bc2595bdc5c20d62df2b980ff38f3086add1088",
+          "current_png_sha256_manifest": "a9d8eda6e1966a6e94426d445c41efea878256c2982de0207c92597ca2aa8866",
+          "old_train_entry": "images/image_000030.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000031.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000031.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000031.jpg",
+          "canonical_source_sha256_manifest": "a5f66b31dcdb8cecd6b9039d1e7259022f3433de0d4503b6d843eba4bf40c07b",
+          "current_png_sha256_manifest": "d9ec3d535b93b17851d709678db1da9884d88cad61b67da6a79f49720b3277ce",
+          "old_train_entry": "images/image_000031.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000035.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000035.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000035.jpg",
+          "canonical_source_sha256_manifest": "98a3e4ef510286cb792975fc239a7ef2a71bbeafc60259cf1912c8aeba0837a9",
+          "current_png_sha256_manifest": "6bd3a5d1d6437859a598e408262ed081ae6ca768ea08d39f20eb41df07e1b1c1",
+          "old_train_entry": "images/image_000035.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000038.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000038.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000038.jpg",
+          "canonical_source_sha256_manifest": "618a58ad339310d04846b4fae107b038d08c0895d5ccf6d1d2104e5aa25416ff",
+          "current_png_sha256_manifest": "aa4ea98fa43a04103bc8e802d93e2c62e8e4ceb2979aa3e60b4dd2ed8be20a60",
+          "old_train_entry": "images/image_000038.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000045.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000045.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000045.jpg",
+          "canonical_source_sha256_manifest": "2c75ba1d88ca17fcb4d399145c96233258c14e026fcb7eeaf4bd7707d83b1111",
+          "current_png_sha256_manifest": "d2ff71be0c031d6c64fc683162f87baa839fade9407941a1ccd8b75f3760d602",
+          "old_train_entry": "images/image_000045.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000047.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000047.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000047.jpg",
+          "canonical_source_sha256_manifest": "c0b8179c0e4ea7b5556f3468ff0c4051201665cff69fb147128c5a99436f731b",
+          "current_png_sha256_manifest": "c28f3f42a26ec08a67728de4e91ecc671269a1740deddd274da275b9fe8e979b",
+          "old_train_entry": "images/image_000047.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000057.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000057.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000057.jpg",
+          "canonical_source_sha256_manifest": "8abe998f93dc668f0ac93e4da1479218aac312c166d88e46143f895dd7346058",
+          "current_png_sha256_manifest": "07c286439ceb8e4eace8b448984a55c9a00130a2527ce3d3ec1611e434a30795",
+          "old_train_entry": "images/image_000057.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000065.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000065.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000065.jpg",
+          "canonical_source_sha256_manifest": "21afbc2554210d977e358f3d13b73823e1b3c36e8733e4dd68cd1e01cba31a76",
+          "current_png_sha256_manifest": "f8ce5797b869010848b1eb428cb8bba630a96770e2e134dd9540160d111739e0",
+          "old_train_entry": "images/image_000065.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000090.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000090.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000090.jpg",
+          "canonical_source_sha256_manifest": "23947cb9034b495c12c673cc0fd0089ba82c63fca4602110f573f8c5d7a6b45b",
+          "current_png_sha256_manifest": "6e0b3ac7b44b3d7c2b4e9a156bc99e24b7bc82ffbb469b8a589b99a65fc200ce",
+          "old_train_entry": "images/image_000090.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000092.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000092.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000092.jpg",
+          "canonical_source_sha256_manifest": "42b6528ac35ec097f70b0b0f7e01bd13ca53883d5b3932a0043e84f4d8fb1c04",
+          "current_png_sha256_manifest": "6bd125c478e65c0360578d9220bf34b5e353d44de798846c8728f4a44c141ce7",
+          "old_train_entry": "images/image_000092.jpg",
+          "old_test_entry": "images/image_000092.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "t04",
+      "paths_sha256": {
+        "/scratch/qzf7nj/wriva/paper1_v2/canonical/t04/canonical_manifest.json": "c797f4d530b5a1bd2d8f4d427b854f5ea3c6735a5a6c949bfa00166a286596ee",
+        "/scratch/qzf7nj/wriva/paper1_v2/splits/t04/heldout/100/transforms_test.json": "0ff2a246539866afc0b5ea9646e5c91980153d537c67bebd1f0f3f7653d78141",
+        "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input_nested_100_train_incl/transforms_train.json": "d8cd82decdf8009f8b77c7590cb6d9be7715d004778580e84d39ed1a3b59f7ac",
+        "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input_nested_100_train_incl/transforms_test.json": "ea71ecdd43c7133f3bf3ca183790df931334e4719b4f7afcc3fd3135b6f89981"
+      },
+      "current_reporting_count": 30,
+      "old_train_path_matches": 30,
+      "old_test_path_matches": 3,
+      "rows": [
+        {
+          "current_frame": "images/image_000007.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000007.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000007.jpg",
+          "canonical_source_sha256_manifest": "c0d306c95c8d770c62e454eb7529c260a90011657c85e4a2a417854dfcca82f7",
+          "current_png_sha256_manifest": "72e0bbe99e5a0b27bf4aed5d58fedabefef86f72e02261f5260aa8cff22ded0d",
+          "old_train_entry": "images/image_000007.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000009.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000009.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000009.jpg",
+          "canonical_source_sha256_manifest": "da2aa91bd2b1061cb9449dcc561817de999c4501bf59058b5d2eef7001d450d3",
+          "current_png_sha256_manifest": "5e5e398421a54183bb332d21012b132248faf840dfdb583a140823ea6e4c25c2",
+          "old_train_entry": "images/image_000009.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000029.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000029.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000029.jpg",
+          "canonical_source_sha256_manifest": "4f5d69d2f851ed0f9a234c08035c3315416df12c824ff364dfc9cf8a4cb755c8",
+          "current_png_sha256_manifest": "d39cc88347bf25c00cd0bf3bac92d7ee1b75c46847f9b9641272c0b50e71eba8",
+          "old_train_entry": "images/image_000029.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000030.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000030.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000030.jpg",
+          "canonical_source_sha256_manifest": "957701dba6012d937d5156a77d15235ec7450f59b97342158abcb867408c18a2",
+          "current_png_sha256_manifest": "4f7435085739af26a8aceba43879be315c9f256300da09affd43fec7cfe0f2b5",
+          "old_train_entry": "images/image_000030.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000038.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000038.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000038.jpg",
+          "canonical_source_sha256_manifest": "f2eff2c362ad6fcebf982456cd5528ee81a884ec18f9f0ea7bede8516938a61c",
+          "current_png_sha256_manifest": "987cbc868b0249723bc7da717954dec2323b365e738c5352a07b23944a0c5077",
+          "old_train_entry": "images/image_000038.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000044.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000044.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000044.jpg",
+          "canonical_source_sha256_manifest": "22fa086fe87c0511ccae368162a60e47f543d52824fe2f74397000a9cf606823",
+          "current_png_sha256_manifest": "bb82207718dfc6b52ecc1df924ba6d3f6d72b1bf88b0ffa58e017fc1094fc962",
+          "old_train_entry": "images/image_000044.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000049.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000049.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000049.jpg",
+          "canonical_source_sha256_manifest": "784bad07d957b2116a1f44f3a6d66c04f36d06012059a4797d832e7ce0c9ac7c",
+          "current_png_sha256_manifest": "a5f13cf31947d33ea4204737f34ff2229c25c6289e1f5d70a77c6bf71d986b49",
+          "old_train_entry": "images/image_000049.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000055.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000055.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000055.jpg",
+          "canonical_source_sha256_manifest": "b5ffea94a572270efb8f7ec8353f14cab9e06be16abc690bb69a9242cb34c9b2",
+          "current_png_sha256_manifest": "aea136b4d616d28769a42b53d7b9cecc03364861030d2bc1fcf1175813e3b070",
+          "old_train_entry": "images/image_000055.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000056.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000056.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000056.jpg",
+          "canonical_source_sha256_manifest": "7bc420602f5dfea586c183affa0eb4c685cc033337c3ecd569a854fdcb9e7796",
+          "current_png_sha256_manifest": "67c4eeecf22a97fc93ed31c26be939024cac9824338adf23b1f9c09280d27a10",
+          "old_train_entry": "images/image_000056.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000067.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000067.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000067.jpg",
+          "canonical_source_sha256_manifest": "0fd4bb9fc05fd84807ac6b8d2e0ba9f8849207c9de57c11004ef918aeedbbdcc",
+          "current_png_sha256_manifest": "45a4b89df57dfaba51707e14b40637165ca705be68db60af274dc9234874d11d",
+          "old_train_entry": "images/image_000067.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000118.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000118.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000118.jpg",
+          "canonical_source_sha256_manifest": "5002d458561bf199564730374e3d3c6c19ce6f4fafd7ad8daf3053352f6f4c98",
+          "current_png_sha256_manifest": "92f4ccfe0437e72de1f570f935d67214f3c4999b6bc730a656411a0720563e19",
+          "old_train_entry": "images/image_000118.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000127.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000127.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000127.jpg",
+          "canonical_source_sha256_manifest": "18072ac48509caf6bdd046adb54605a8cfc9d1faf2a0241e42ede458a89af0d5",
+          "current_png_sha256_manifest": "3b11d2febcfc77b5f29877d90d185cbab12a4b7f4c702d0386b8ea7850eacaca",
+          "old_train_entry": "images/image_000127.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000147.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000147.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000147.jpg",
+          "canonical_source_sha256_manifest": "db30d74a6687aa8a1cea2359883bf37d14d193c09eceb45fb06fffaab91017f8",
+          "current_png_sha256_manifest": "03471a12336702a134198ad31bf349a95335f6a946a9ab4ab6aef662c6e11975",
+          "old_train_entry": "images/image_000147.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000157.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000157.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000157.jpg",
+          "canonical_source_sha256_manifest": "5e854c10541fa70c6f4778922b03e41337777f1cf4689252e1ac9994553a9b93",
+          "current_png_sha256_manifest": "559753aee19c1d0be4d366d1877f9ba77cfbdedf0224e943a5fd415ae823456b",
+          "old_train_entry": "images/image_000157.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000169.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000169.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000169.jpg",
+          "canonical_source_sha256_manifest": "665239c1abfde753b7e1f0bba2b24f298b8c41dfcb869c6ff40c8e4fc1a200c1",
+          "current_png_sha256_manifest": "d24b7d94f6648658ed00c6351d84d0b9dd7693e31b1ecb9da287e5b669dd081a",
+          "old_train_entry": "images/image_000169.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000178.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000178.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000178.jpg",
+          "canonical_source_sha256_manifest": "1f7ee1bf63c250b5e5c06ac799c39ab1aa7384d2157599910699f0736f57752e",
+          "current_png_sha256_manifest": "52454462be7e4a66352a2b79deaab642caea8473c38d7f2ba31638d46d8f07bf",
+          "old_train_entry": "images/image_000178.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000196.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000196.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000196.jpg",
+          "canonical_source_sha256_manifest": "b7ea70258db605da7e1117f99479986ec847f226ed0743e24385349769e80813",
+          "current_png_sha256_manifest": "0cf43852dccfdccc3ab5d7f19f3116561904a5b7afd994ae53737dd4a1a06273",
+          "old_train_entry": "images/image_000196.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000199.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000199.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000199.jpg",
+          "canonical_source_sha256_manifest": "9028b853e36f6143eb6b1c9f5d866b498c43811ea6fb8fcabfb78b82fd2789e7",
+          "current_png_sha256_manifest": "1e8b1b95b679eb4ea3d79d7631b92a0b2cf8f02aca315b3f44e72f2026dcd977",
+          "old_train_entry": "images/image_000199.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000200.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000200.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000200.jpg",
+          "canonical_source_sha256_manifest": "81ae8ba3f57a9cb1c0103a9c6a651ec690a592a6f28167c186fd24ae2aa871b1",
+          "current_png_sha256_manifest": "4582db3c47ec6f3772cdf62558953ec0891705dbd041f462791f613ac9be2239",
+          "old_train_entry": "images/image_000200.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000201.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000201.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000201.jpg",
+          "canonical_source_sha256_manifest": "081dc3a2335e27b47d224e9fff2773e9721db0b62483eb951be2dccfe944640c",
+          "current_png_sha256_manifest": "ac6aa265d5871146767235836beba842a5952423a28269e4c9d97b897111e3c3",
+          "old_train_entry": "images/image_000201.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000210.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000210.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000210.jpg",
+          "canonical_source_sha256_manifest": "998fdd6a32f4226e0df3b6c7768597425f973c5a6c1b6a1f618a4ee94d9969fc",
+          "current_png_sha256_manifest": "8d89ca44c4998b6682561983c82d3e3f5736da7c5e399aaeddc956669ae1665c",
+          "old_train_entry": "images/image_000210.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000213.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000213.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000213.jpg",
+          "canonical_source_sha256_manifest": "7e4a3df344d30cd46131608d22f4214967240deae329b81159e470bf09f22dbe",
+          "current_png_sha256_manifest": "9166e1a89cdee0fdb991b197d4adfaa3ef59d78325bf53e193c505b9f278c40a",
+          "old_train_entry": "images/image_000213.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000224.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000224.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000224.jpg",
+          "canonical_source_sha256_manifest": "631f3690f8d7202129fe5f529443be680b51eab63ddbe7268f2601f8c8fca6dd",
+          "current_png_sha256_manifest": "fb057590a934c50ef338a481113dde45a5ae21e2e70616ec46e494e34c135ac2",
+          "old_train_entry": "images/image_000224.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000236.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000236.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000236.jpg",
+          "canonical_source_sha256_manifest": "0f8b3fd9e6b54a9748bc0566a3b1a7850650d51207efb925bc70b897022c0467",
+          "current_png_sha256_manifest": "054c1772bcc1208e89f635f5d0fa133c2d65665c2b5129e8bb1744d153ee777d",
+          "old_train_entry": "images/image_000236.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000241.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000241.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000241.jpg",
+          "canonical_source_sha256_manifest": "fd2843d5aee8a2b52754f304c308afc3ee86a67c62210bbe6e0724b1285bf9c3",
+          "current_png_sha256_manifest": "976a1e39d56f057667d0565113b02d7466b5d200d941e0f6720f8cd5414b0073",
+          "old_train_entry": "images/image_000241.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000246.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000246.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000246.jpg",
+          "canonical_source_sha256_manifest": "e00c1c0dbf19d0d49ff7dc96a5946570d67022e4ca6183ce483f45fc69af9ec1",
+          "current_png_sha256_manifest": "4b0a47af662ee4fc21957710c986c5812d689e9bb31c0870858b81f51f455c89",
+          "old_train_entry": "images/image_000246.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000257.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000257.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000257.jpg",
+          "canonical_source_sha256_manifest": "195dc02e23e9b55e6defebb997f6b87797b706f9b1ae03798afe123379e58368",
+          "current_png_sha256_manifest": "248c72d8923553001a2f1fd6e6a4514a6f932c81f5aa5e632ba36fa079abe058",
+          "old_train_entry": "images/image_000257.jpg",
+          "old_test_entry": null
+        },
+        {
+          "current_frame": "images/image_000278.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000278.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000278.jpg",
+          "canonical_source_sha256_manifest": "733c62302c94b7f2ffb2ed7d6b5c19334341809053af8a2153fd2037fcc2c4f5",
+          "current_png_sha256_manifest": "65487e8e5b9eb8e32dce6aca7caa7f8e063c3f834137d6669f232e911296a0a6",
+          "old_train_entry": "images/image_000278.jpg",
+          "old_test_entry": "images/image_000278.jpg",
+          "source_sha256_actual": "733c62302c94b7f2ffb2ed7d6b5c19334341809053af8a2153fd2037fcc2c4f5",
+          "png_sha256_actual": "65487e8e5b9eb8e32dce6aca7caa7f8e063c3f834137d6669f232e911296a0a6",
+          "source_and_png_match_manifest": true
+        },
+        {
+          "current_frame": "images/image_000282.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000282.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000282.jpg",
+          "canonical_source_sha256_manifest": "107537d0ade67f5694deca391254fac56de6217a735938fd122dcd4934df4559",
+          "current_png_sha256_manifest": "0bc10a50ecc8ad8cfa9097ba8b5b4eaf9b2d57f80735813973dcb94ca968c8f1",
+          "old_train_entry": "images/image_000282.jpg",
+          "old_test_entry": "images/image_000282.jpg",
+          "source_sha256_actual": "107537d0ade67f5694deca391254fac56de6217a735938fd122dcd4934df4559",
+          "png_sha256_actual": "0bc10a50ecc8ad8cfa9097ba8b5b4eaf9b2d57f80735813973dcb94ca968c8f1",
+          "source_and_png_match_manifest": true
+        },
+        {
+          "current_frame": "images/image_000291.png",
+          "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000291.jpg",
+          "canonical_source_resolved": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input/images/image_000291.jpg",
+          "canonical_source_sha256_manifest": "6b713e7808023f11a5c4f1ffa951d1b70bfe281b9ee78d6e57f5498d7a1bc8f5",
+          "current_png_sha256_manifest": "e813986823a802895ebc514b0429cb24a1c03a4d511823488c6e3d243f46836f",
+          "old_train_entry": "images/image_000291.jpg",
+          "old_test_entry": "images/image_000291.jpg",
+          "source_sha256_actual": "6b713e7808023f11a5c4f1ffa951d1b70bfe281b9ee78d6e57f5498d7a1bc8f5",
+          "png_sha256_actual": "e813986823a802895ebc514b0429cb24a1c03a4d511823488c6e3d243f46836f",
+          "source_and_png_match_manifest": true
+        }
+      ]
+    }
+  ],
+  "t04_old_metric": {
+    "path": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/fsgr_train_incl_A1_sal_l1_19829033_with_dreamsim_open_clip_vitb32.json",
+    "sha256": "169be0017a75d136dbf17119a899b141805d61009a2d9fb374b5f81e0f96de10",
+    "split": "test",
+    "num_images": 30,
+    "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t04_v01_s00_input_nested_100_train_incl/fsgr_p2_t04_tit_A1_sal_l1/unnamed/fsgr/2026-09-13_152702/nerfstudio_models/step-000029999.ckpt",
+    "matching_metadata": [
+      {
+        "image_stem": "image_000278",
+        "image_filename": "images_4/image_000278.jpg"
+      },
+      {
+        "image_stem": "image_000282",
+        "image_filename": "images_4/image_000282.jpg"
+      },
+      {
+        "image_stem": "image_000291",
+        "image_filename": "images_4/image_000291.jpg"
+      }
+    ]
+  },
+  "limits": [
+    "Old images_4 derivation from raw not independently verified",
+    "Path matching shows train-manifest inclusion, not proof all frames consumed by model",
+    "Old models distinct from current candidate",
+    "No record establishes viewing or selection influence",
+    "Other historical studies not exhausted"
+  ]
+}

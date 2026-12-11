@@ -1,0 +1,57 @@
+{
+  "explanation": "The precise causal mechanism is unresolved; a deliberately misaligned spatial map still multiplies correctly aligned current reconstruction error.",
+  "training_maps": 85,
+  "raw_attention_entropy": {
+    "min": 0.9931168942336391,
+    "median": 0.995570454996214,
+    "max": 0.9972277000591346,
+    "uniform": 1.0
+  },
+  "median_rank_map_variance_explained_by_row_profile": 0.8485583129346446,
+  "per_validation_view_three_seed_means": [
+    {
+      "stem": "image_000020",
+      "aligned": 0.12050088246663411,
+      "shifted": 0.13335524002710977,
+      "delta_shift_minus_aligned": 0.012854357560475663
+    },
+    {
+      "stem": "image_000050",
+      "aligned": 0.34221063057581586,
+      "shifted": 0.37141263484954834,
+      "delta_shift_minus_aligned": 0.029202004273732485
+    },
+    {
+      "stem": "image_000055",
+      "aligned": 0.4837222496668498,
+      "shifted": 0.33611226081848145,
+      "delta_shift_minus_aligned": -0.14760998884836835
+    },
+    {
+      "stem": "image_000061",
+      "aligned": 0.3551589647928874,
+      "shifted": 0.35169007380803424,
+      "delta_shift_minus_aligned": -0.0034688909848531457
+    },
+    {
+      "stem": "image_000076",
+      "aligned": 0.18009511629740396,
+      "shifted": 0.1889366110165914,
+      "delta_shift_minus_aligned": 0.008841494719187437
+    }
+  ],
+  "mean_delta_excluding055": 0.01185724139213561,
+  "offset_grid": [
+    518,
+    518
+  ],
+  "deterministic_per_image_offsets": "129 through388 in both axes, chosen from filename hash before training; cyclic wrap; preserves source-value histogram",
+  "possible_mechanisms": [
+    "broad positional attention bias is a poor proxy for reconstruction need",
+    "rank normalization strengthens diffuse attention contrasts",
+    "error-directed guidance remains active after the attention shift",
+    "shift changes growth/pruning trajectories and may avoid a particular occluding primitive configuration"
+  ],
+  "causal_identification_claim": false,
+  "reporting_test_scored": false
+}

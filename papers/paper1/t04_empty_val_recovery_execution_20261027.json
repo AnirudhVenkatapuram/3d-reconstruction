@@ -1,0 +1,68 @@
+{
+  "manifest": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/manifest.json",
+  "manifest_sha256": "f9e61ff83e327cfe7003a71fc578ef5bf16ab6f0c9ebe8776e83e085b118d382",
+  "stage": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1",
+  "launcher_source": {
+    "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/pipeline_source",
+    "sha256": {
+      "paper1_v2_batch_env.py": "1c87e59912296ce927e114780357ffe269f4ae56b68046468786aed4ae5be0b9",
+      "paper1_v2_empty_val_recovery.py": "cedeec5fa55d30a374c4f6115f5f54434006bb5f0d5455df18a8a4ce47242e16",
+      "paper1_v2_empty_val_pipeline.py": "3fb35fcce55c6b83e9a0d8af8581c5f5337fa4e50a9358257ac269cc7a001de4"
+    }
+  },
+  "smoke_output": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/smoke_nerfacto700",
+  "smoke_cell_index": 30,
+  "global_splat_verified": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/smoke_verified.json",
+  "groups": {
+    "canaries": [
+      3,
+      30
+    ],
+    "remaining": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "jobs": {
+    "smoke": "22068820",
+    "global_splat_verify": "22068652",
+    "verify_smoke": "22069061",
+    "canaries": "22069062",
+    "verify_canaries": "22069063",
+    "remaining": "22069064",
+    "guard_smoke": "22069065",
+    "guard_canaries": "22069066"
+  }
+}

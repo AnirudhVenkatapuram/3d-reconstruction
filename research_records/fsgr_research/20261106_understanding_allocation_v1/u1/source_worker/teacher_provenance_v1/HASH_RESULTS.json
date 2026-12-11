@@ -1,0 +1,30 @@
+{
+  "t02": {
+    "counts": {
+      "cache": 86,
+      "train_rgb": 85,
+      "derived_guide": 0
+    },
+    "mismatches": []
+  },
+  "t04": {
+    "counts": {
+      "cache": 256,
+      "train_rgb": 255,
+      "derived_guide": 0
+    },
+    "mismatches": []
+  },
+  "teacher": {
+    "/sfs/weka/scratch/qzf7nj/cache/huggingface/hub/models--facebook--VGGT-1B/blobs/303bf21400e2723e8ff9c0c7ceb6d86859b1ddeb": {
+      "expected": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855",
+      "actual": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+    },
+    "/sfs/weka/scratch/qzf7nj/cache/huggingface/hub/models--facebook--VGGT-1B/blobs/f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e": {
+      "expected": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+      "actual": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e"
+    }
+  },
+  "job_id": "22555615",
+  "status": "PASS"
+}

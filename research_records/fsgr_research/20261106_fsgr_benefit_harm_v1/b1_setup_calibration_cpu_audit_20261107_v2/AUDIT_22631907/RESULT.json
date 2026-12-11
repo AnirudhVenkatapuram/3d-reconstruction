@@ -1,0 +1,33 @@
+{
+  "job_id": "22631907",
+  "status": "PASS_SYNTHETIC_CPU_ONLY",
+  "gpu": false,
+  "results": [
+    {
+      "suite": "setup_identity",
+      "cwd": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_setup_identity_repair_20261107_v2",
+      "tests": [
+        "test_setup_hook",
+        "test_reconciled",
+        "test_contracts",
+        "test_wiring"
+      ],
+      "status": "PASS_SYNTHETIC_CPU",
+      "exit_code": 0,
+      "elapsed_seconds": 57.54940058849752
+    },
+    {
+      "suite": "calibration_provider",
+      "cwd": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_lpips_two_capture_provider_20261107_v2",
+      "tests": [
+        "test_pure_integration",
+        "test_two_capture",
+        "test_calibration"
+      ],
+      "status": "PASS_SYNTHETIC_CPU",
+      "exit_code": 0,
+      "elapsed_seconds": 12.978903035633266
+    }
+  ],
+  "scope": "Synthetic CPU fixtures only; fake Trainer.setup method invocation in setup suite, no actual research model/dataset, GPU, scientific fit or release."
+}

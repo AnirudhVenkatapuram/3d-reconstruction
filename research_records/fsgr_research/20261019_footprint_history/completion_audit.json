@@ -1,0 +1,93 @@
+{
+  "created_utc": "2026-10-19T15:56:51.546157+00:00",
+  "variants": {
+    "footprint_4_warm": {
+      "complete": true,
+      "checks": {
+        "camera_sequence_matches": true,
+        "both_splits_scored": true,
+        "exactly_four_variables_per_gaussian": true,
+        "base_unchanged": true,
+        "correct_loaded_groups": true,
+        "history_source_matches_base": true,
+        "loaded_counters_correct": true,
+        "final_counters_correct": true,
+        "export_render_parity": true,
+        "initial_render_loss_parity": true,
+        "jacobian_and_objective_gradient_parity": true
+      },
+      "cuda_device": "NVIDIA RTX A6000"
+    },
+    "native_4_warm": {
+      "complete": true,
+      "checks": {
+        "camera_sequence_matches": true,
+        "both_splits_scored": true,
+        "correct_active_groups": true,
+        "requested_history_mode": true,
+        "loaded_counters_correct": true,
+        "final_counters_correct": true,
+        "frozen_counters_unchanged": true,
+        "frozen_parameters_unchanged": true
+      },
+      "cuda_device": "NVIDIA A40"
+    },
+    "native_4_cold": {
+      "complete": true,
+      "checks": {
+        "camera_sequence_matches": true,
+        "both_splits_scored": true,
+        "correct_active_groups": true,
+        "requested_history_mode": true,
+        "loaded_counters_correct": true,
+        "final_counters_correct": true,
+        "frozen_counters_unchanged": true,
+        "frozen_parameters_unchanged": true
+      },
+      "cuda_device": "NVIDIA RTX A6000"
+    }
+  },
+  "complete": true,
+  "native_adapter_comparisons": {
+    "warm": {
+      "val": {
+        "maximum_per_view_dreamsim_difference": 0.00019681453704833984,
+        "signed_mean_dreamsim_difference": 5.233287811279297e-06
+      },
+      "test": {
+        "maximum_per_view_dreamsim_difference": 0.0002837181091308594,
+        "signed_mean_dreamsim_difference": -5.548596382141113e-05
+      }
+    },
+    "cold": {
+      "val": {
+        "maximum_per_view_dreamsim_difference": 0.00020897388458251953,
+        "signed_mean_dreamsim_difference": 4.7254562377929685e-05
+      },
+      "test": {
+        "maximum_per_view_dreamsim_difference": 0.00019371509552001953,
+        "signed_mean_dreamsim_difference": -1.1938810348510743e-05
+      }
+    }
+  },
+  "trajectory_agreement": true,
+  "validation_gate": {
+    "checks": {
+      "within_strongest_control_1pct": false,
+      "retains_95pct_of_reference_improvement": true,
+      "at_least_4_of_5_views_improve": true,
+      "no_large_per_view_regression": true
+    },
+    "quality_references": {
+      "full_native_reference": 0.06236387491226196,
+      "anchored_reference": 0.061692678928375246,
+      "native_8_warm": 0.06272623538970948,
+      "native_8_cold": 0.06523803472518921,
+      "native_4_warm": 0.0623741865158081,
+      "native_4_cold": 0.06404436826705932
+    },
+    "qualified": false
+  },
+  "go_to_replication": false,
+  "note": "Diagnostic optimizer-history study. Same original validation gate, no automatic replication. Native/adapter agreement must pass first. A successful four-variable control alone establishes neither architectural novelty, scene compression nor rendering speedup."
+}

@@ -1,0 +1,86 @@
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{5cm}rrrr}
+\caption{Available canonical v2 cells. Metrics average supplied scored seed means; DreamSim $\pm$ is the sample standard deviation across those seeds. The support label retains each seed target count and its designated denominator. Partial groups are not complete three-seed estimates.}\label{tab:canonical}\\
+\toprule
+Capture / track / budget / source / renderer & DreamSim $\downarrow$ & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+\midrule
+\endfirsthead
+\toprule
+Capture / track / budget / source / renderer & DreamSim $\downarrow$ & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+\midrule
+\endhead
+t02 / heldout / 75 / colmap / nerfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.402 $\pm$ 0.004 & 14.84 & 0.411 & 0.630 \\
+t02 / heldout / 75 / colmap / splatfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.312 $\pm$ 0.048 & 14.80 & 0.396 & 0.504 \\
+t02 / heldout / 75 / vggt / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.456 $\pm$ 0.006 & 14.44 & 0.373 & 0.685 \\
+t02 / heldout / 75 / vggt / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.367 $\pm$ 0.004 & 14.73 & 0.348 & 0.546 \\
+t02 / heldout / 75 / wriva / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.430 $\pm$ 0.006 & 14.60 & 0.379 & 0.673 \\
+t02 / heldout / 75 / wriva / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.365 $\pm$ 0.012 & 14.30 & 0.345 & 0.557 \\
+t02 / heldout / 90 / colmap / nerfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.354 $\pm$ 0.024 & 14.91 & 0.420 & 0.608 \\
+t02 / heldout / 90 / colmap / splatfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.313 $\pm$ 0.016 & 15.05 & 0.410 & 0.499 \\
+t02 / heldout / 90 / vggt / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.423 $\pm$ 0.002 & 14.74 & 0.375 & 0.678 \\
+t02 / heldout / 90 / vggt / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.352 $\pm$ 0.011 & 14.67 & 0.359 & 0.556 \\
+t02 / heldout / 90 / wriva / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.424 $\pm$ 0.019 & 14.46 & 0.378 & 0.677 \\
+t02 / heldout / 90 / wriva / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.371 $\pm$ 0.032 & 14.51 & 0.355 & 0.556 \\
+t02 / heldout / 100 / colmap / nerfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.340 $\pm$ 0.008 & 14.95 & 0.420 & 0.611 \\
+t02 / heldout / 100 / colmap / splatfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.308 $\pm$ 0.012 & 15.02 & 0.411 & 0.501 \\
+t02 / heldout / 100 / vggt / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.433 $\pm$ 0.014 & 14.76 & 0.375 & 0.683 \\
+t02 / heldout / 100 / vggt / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.358 $\pm$ 0.013 & 14.86 & 0.361 & 0.559 \\
+t02 / heldout / 100 / wriva / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.419 $\pm$ 0.010 & 14.78 & 0.384 & 0.677 \\
+t02 / heldout / 100 / wriva / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.368 $\pm$ 0.010 & 14.31 & 0.362 & 0.566 \\
+t02 / reconstruction / 75 / colmap / nerfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.247 $\pm$ 0.008 & 18.61 & 0.522 & 0.536 \\
+t02 / reconstruction / 75 / colmap / splatfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.029 $\pm$ 0.004 & 25.57 & 0.808 & 0.215 \\
+t02 / reconstruction / 75 / vggt / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.272 $\pm$ 0.017 & 17.80 & 0.478 & 0.605 \\
+t02 / reconstruction / 75 / vggt / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.058 $\pm$ 0.032 & 25.48 & 0.776 & 0.260 \\
+t02 / reconstruction / 75 / wriva / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.245 $\pm$ 0.008 & 17.94 & 0.485 & 0.593 \\
+t02 / reconstruction / 75 / wriva / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.058 $\pm$ 0.017 & 24.66 & 0.767 & 0.270 \\
+t02 / reconstruction / 90 / colmap / nerfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.219 $\pm$ 0.031 & 19.24 & 0.532 & 0.520 \\
+t02 / reconstruction / 90 / colmap / splatfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.038 $\pm$ 0.024 & 24.95 & 0.796 & 0.222 \\
+t02 / reconstruction / 90 / vggt / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.256 $\pm$ 0.012 & 18.64 & 0.485 & 0.599 \\
+t02 / reconstruction / 90 / vggt / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.052 $\pm$ 0.010 & 25.03 & 0.754 & 0.287 \\
+t02 / reconstruction / 90 / wriva / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.251 $\pm$ 0.033 & 18.29 & 0.480 & 0.591 \\
+t02 / reconstruction / 90 / wriva / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.081 $\pm$ 0.047 & 24.19 & 0.741 & 0.310 \\
+t02 / reconstruction / 100 / colmap / nerfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.189 $\pm$ 0.017 & 19.40 & 0.540 & 0.515 \\
+t02 / reconstruction / 100 / colmap / splatfacto\newline 3/3 scored seeds; views 8,8,8/10 & 0.046 $\pm$ 0.014 & 25.05 & 0.771 & 0.259 \\
+t02 / reconstruction / 100 / vggt / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.276 $\pm$ 0.016 & 18.06 & 0.478 & 0.607 \\
+t02 / reconstruction / 100 / vggt / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.085 $\pm$ 0.039 & 23.98 & 0.724 & 0.327 \\
+t02 / reconstruction / 100 / wriva / nerfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.257 $\pm$ 0.017 & 18.15 & 0.479 & 0.598 \\
+t02 / reconstruction / 100 / wriva / splatfacto\newline 3/3 scored seeds; views 10,10,10/10 & 0.095 $\pm$ 0.033 & 23.44 & 0.722 & 0.329 \\
+t04 / heldout / 75 / colmap / nerfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.649 $\pm$ 0.062 & 10.69 & 0.288 & 0.830 \\
+t04 / heldout / 75 / colmap / splatfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.707 $\pm$ 0.021 & 10.93 & 0.314 & 0.819 \\
+t04 / heldout / 75 / vggt / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.720 $\pm$ 0.008 & 10.45 & 0.381 & 0.829 \\
+t04 / heldout / 75 / vggt / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.664 $\pm$ 0.010 & 11.22 & 0.355 & 0.811 \\
+t04 / heldout / 75 / wriva / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.555 $\pm$ 0.012 & 12.67 & 0.419 & 0.780 \\
+t04 / heldout / 75 / wriva / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.440 $\pm$ 0.004 & 14.07 & 0.412 & 0.671 \\
+t04 / heldout / 90 / colmap / nerfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.436 $\pm$ 0.019 & 14.45 & 0.439 & 0.703 \\
+t04 / heldout / 90 / colmap / splatfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.347 $\pm$ 0.039 & 14.75 & 0.404 & 0.600 \\
+t04 / heldout / 90 / vggt / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.723 $\pm$ 0.003 & 10.27 & 0.384 & 0.845 \\
+t04 / heldout / 90 / vggt / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.660 $\pm$ 0.005 & 11.51 & 0.367 & 0.820 \\
+t04 / heldout / 90 / wriva / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.550 $\pm$ 0.013 & 12.60 & 0.418 & 0.767 \\
+t04 / heldout / 90 / wriva / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.435 $\pm$ 0.011 & 14.13 & 0.415 & 0.678 \\
+t04 / heldout / 100 / colmap / nerfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.482 $\pm$ 0.042 & 14.04 & 0.426 & 0.731 \\
+t04 / heldout / 100 / colmap / splatfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.397 $\pm$ 0.052 & 14.35 & 0.396 & 0.631 \\
+t04 / heldout / 100 / vggt / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.714 $\pm$ 0.009 & 10.47 & 0.373 & 0.846 \\
+t04 / heldout / 100 / vggt / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.670 $\pm$ 0.006 & 11.44 & 0.362 & 0.830 \\
+t04 / heldout / 100 / wriva / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.556 $\pm$ 0.013 & 12.65 & 0.426 & 0.772 \\
+t04 / heldout / 100 / wriva / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.424 $\pm$ 0.018 & 14.37 & 0.426 & 0.673 \\
+t04 / reconstruction / 75 / colmap / nerfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.634 $\pm$ 0.008 & 11.84 & 0.367 & 0.763 \\
+t04 / reconstruction / 75 / colmap / splatfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.161 $\pm$ 0.012 & 26.73 & 0.667 & 0.437 \\
+t04 / reconstruction / 75 / vggt / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.713 $\pm$ 0.006 & 10.57 & 0.413 & 0.825 \\
+t04 / reconstruction / 75 / vggt / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.135 $\pm$ 0.018 & 24.12 & 0.683 & 0.467 \\
+t04 / reconstruction / 75 / wriva / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.473 $\pm$ 0.023 & 13.79 & 0.485 & 0.722 \\
+t04 / reconstruction / 75 / wriva / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.095 $\pm$ 0.006 & 24.40 & 0.703 & 0.407 \\
+t04 / reconstruction / 90 / colmap / nerfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.384 $\pm$ 0.013 & 15.62 & 0.471 & 0.660 \\
+t04 / reconstruction / 90 / colmap / splatfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.047 $\pm$ 0.044 & 26.85 & 0.757 & 0.321 \\
+t04 / reconstruction / 90 / vggt / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.715 $\pm$ 0.006 & 10.36 & 0.399 & 0.840 \\
+t04 / reconstruction / 90 / vggt / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.179 $\pm$ 0.003 & 23.18 & 0.657 & 0.511 \\
+t04 / reconstruction / 90 / wriva / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.479 $\pm$ 0.022 & 13.93 & 0.484 & 0.731 \\
+t04 / reconstruction / 90 / wriva / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.111 $\pm$ 0.004 & 23.92 & 0.687 & 0.428 \\
+t04 / reconstruction / 100 / colmap / nerfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.383 $\pm$ 0.026 & 15.38 & 0.475 & 0.688 \\
+t04 / reconstruction / 100 / colmap / splatfacto\newline 3/3 scored seeds; views 3,3,3/30 & 0.081 $\pm$ 0.061 & 25.69 & 0.722 & 0.373 \\
+t04 / reconstruction / 100 / vggt / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.692 $\pm$ 0.004 & 10.79 & 0.410 & 0.822 \\
+t04 / reconstruction / 100 / vggt / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.209 $\pm$ 0.010 & 23.11 & 0.647 & 0.521 \\
+t04 / reconstruction / 100 / wriva / nerfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.487 $\pm$ 0.016 & 13.80 & 0.481 & 0.741 \\
+t04 / reconstruction / 100 / wriva / splatfacto\newline 3/3 scored seeds; views 30,30,30/30 & 0.126 $\pm$ 0.011 & 23.44 & 0.680 & 0.441 \\
+\bottomrule
+\end{longtable}
+}

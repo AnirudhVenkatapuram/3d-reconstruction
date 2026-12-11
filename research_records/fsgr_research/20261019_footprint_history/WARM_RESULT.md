@@ -1,0 +1,1 @@
+This interim result has been superseded by the completed [optimizer-history conclusion](CONCLUSION.md). All controls and integrity checks completed; the original quality gate narrowly failed. See completion_audit.json for full evidence.

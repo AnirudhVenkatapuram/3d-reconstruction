@@ -1,0 +1,19 @@
+{
+  "job_id": "22125660",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:20:00",
+    "--dependency=afterok:22125599",
+    "--job-name=fsgr_t04_transport_prepare",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t04_attention_transport_release_v1/release_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t04_attention_transport_release_v1/release_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t04_attention_transport_release_v1/release.sh"
+  ],
+  "release_plan_sha256": "b456229c3de37f514ec532251315ce34d4199f2b38e330ebcb7a38b1d256ac54",
+  "status": "waiting_for_cache_then_six_canaries_then18fits"
+}

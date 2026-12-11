@@ -1,0 +1,15 @@
+# U1 novelty matrix — provisional, 6 November 2026
+
+This synthesizes the source and primary-paper audits in `../novelty_worker/`. Source pins and selected file hashes are in `SOURCE_PINS.json`; implementation environments and complete comparator feasibility remain open. No priority or publication readiness is established.
+
+| Prior work | What is already studied | Remaining candidate distinction and its limitations |
+|---|---|---|
+| CoR-GS | Stochastic densification and reconstruction disagreement; relation of disagreement and error; coupled-field intervention. | Cross fixed histories with continuous feature fitting, held-out consequence; replay controls a bundle and cannot identify a unique mediator. |
+| Revising Densification / AbsGS | Loss-sensitive growth statistics, error-guided primitive refinement, gradient cancellation and growth controls. | Isolate feature-to-ADC versus feature-to-parameter with matched computation; effects could still reflect statistic scale, not semantic information. |
+| Perceptual-GS | Learned sensitivity and perceptually guided growth with other interventions. | Fixed cue with spatial shift and pipeline nuisance controls; official full pipeline remains contextual rather than isolated evidence. |
+| CAFe-GS | Frequency-guided versus error-only densification, matched-final-count rate–distortion, held-out quality and overlapping datasets. | Prescribed per-event typed operations and histogram-preserving shifted cue target a narrower causal question; count policy itself changes, so no pure mediation claim. |
+| CDC-GS | Reversed complexity/density allocation and held-out consequences, count-limited comparisons and repeated seeds. | Generic inverted guidance is not novel. A shift tests a different spatial mapping but must demonstrably change selections. |
+| SplatQ | Same pretrained field, equal block quotas, alternative pruning decisions with and without fine-tuning. | Generic same-state equal-quota selection is not novel. Training-time clone/split/prune interventions and held-out response have distinct scope; broad priority is not verified. |
+| Initialization analysis and standalone transfer | Initialization × densification and capacity already analyzed. | Replicate a specific signed effect under strong initialization and a source-audited distinct density path; shared rasterizer limits independence. |
+
+Candidate falsifier, if the selected claim is a practically meaningful prescribed-count alignment effect: a working aligned cue and displacement produce different selections, but QA−QT is precisely inside the prospective mean margin. This bounds that estimand under that policy; it does not refute a natural-policy A−T effect or arbitrarily small effects. A wide interval or ineffective shift is inconclusive. Different quota-policy and natural-policy contrasts do not identify pure count mediation. Select one primary confirmation contrast and direction/equivalence estimand after discovery, before confirmation. Follow original plan and preserve all negatives.

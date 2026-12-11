@@ -1,0 +1,26 @@
+{
+  "phase": "B1",
+  "job_id": "22612225",
+  "status": "OBSERVED_NOT_A_RELEASE",
+  "files": {
+    "alexnet_backbone": {
+      "path": "/sfs/weka/scratch/qzf7nj/cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+      "bytes": 244408911,
+      "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+    },
+    "torchmetrics_lpips_alex": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/torchmetrics/functional/image/lpips_models/alex.pth",
+      "bytes": 6009,
+      "sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+    },
+    "dreamsim_openclip_candidate": {
+      "path": "/sfs/weka/scratch/qzf7nj/models/dreamsim/open_clip_vitb32_pretrain.pth.tar",
+      "bytes": 351455649,
+      "sha256": "4af141d22a275bea96753082bad5029bbbbf84fcba0c5bfc2cf49f9a016942a3"
+    }
+  },
+  "result_sha256": "c91c80f14eebde7a1bc928c2e08201e019a2301e535d6de8db37087e6ca4add6",
+  "scope": "Candidate file identity only; actual model resolution, dependency loading, model state and preprocessing not verified.",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22612225|b1_metric_hash|COMPLETED|0:0|00:00:05|billing=2,cpu=1,mem=2G,node=1\n",
+  "gpu_hours": 0
+}

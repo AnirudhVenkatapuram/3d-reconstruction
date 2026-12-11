@@ -1,0 +1,3 @@
+# U3 event timing — source-derived draft
+
+With the discovery runner configuration refine_every=100, reset_every=3000, warmup=500 and pause_refine_after_reset=number of fitting cameras+100, the next eligible events at or after 3000 are t02: 3200 (85 fitting cameras; pause 185) and t04: 3400 (255; pause 355). At or after 10000 the next eligible event is 10000 for both. The callback occurs after train_iteration. This calculation is provisional: pin actual runtime strategy, camera count, callbacks and witness the event in correctness before use. Missing event is invalid, never silently substitute. No outcome was used.

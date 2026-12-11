@@ -1,0 +1,382 @@
+{
+  "all_rows": {
+    "t02_s42_C00": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s42_C00"
+      },
+      "journal_sha256": "733027586927fa0c629fc31a07b7774da02a01e92fac9fc1eafad5c2e93a8fde",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s42_C01": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s42_C01"
+      },
+      "journal_sha256": "72c4a429859c5b5b223cece2a36e9cf4e4971680f63013d3aacc1a5e9a3a80e5",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s42_C10": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s42_C10"
+      },
+      "journal_sha256": "ba8db89b07b0950d2065c1e0a7de7d6e298263d62a1312dab0c77245b691ad50",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s42_C11": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s42_C11"
+      },
+      "journal_sha256": "e0c41d9bf28b4d4a965f42512d8093fe501a503b18d9e7d67acf0638680c17dd",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s42_N": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t02_s42_N"
+      },
+      "journal_sha256": "7dc2b44b5ae993f5262db867896b4b51f232699d708e67059e596d3badcdc930",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t02_s42_Z": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t02_s42_Z"
+      },
+      "journal_sha256": "1acfaf8e78bf3d285e268441b312154b101ee017ade5f4e311bb64e699a1fae0",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t02_s43_C00": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s43_C00"
+      },
+      "journal_sha256": "35be4669f11170dd4e4eb4731e84cf669b35bfcd952bee0a6737c7bcb3bb3b56",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s43_C01": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s43_C01"
+      },
+      "journal_sha256": "2fe1b9026fe290b670c37e9730e4209c8e609fcc014490a0aa38870445afe52d",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s43_C10": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s43_C10"
+      },
+      "journal_sha256": "8ca7c7d47a80a3d6977c8e9798913e59ca264985573b17df40386261d59e30a4",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s43_C11": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t02_s43_C11"
+      },
+      "journal_sha256": "908024c3a3628d2c80f731c711ee483c15151bacc17efa25ee3651b2e6d06d25",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t02_s43_N": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t02_s43_N"
+      },
+      "journal_sha256": "499ca2c43a9ce3702921af664ba0655fa3f5781ccd3eeb1ba363002a66b5bdb3",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t02_s43_Z": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t02_s43_Z"
+      },
+      "journal_sha256": "31b30813aba0d71d6c5cb25c5394ec2a7e86283f3de8b45c8954269ee10920ef",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t04_s42_C00": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s42_C00"
+      },
+      "journal_sha256": "e2e21acb63d89dbf4b98a4274f051485ca40ffeee33fdb86d4b9a95ac3899124",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s42_C01": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s42_C01"
+      },
+      "journal_sha256": "a257aca548a529550999ee910e4d378623db71dfb1ddf0938c6121c8d232d86a",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s42_C10": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s42_C10"
+      },
+      "journal_sha256": "ade21345d0925f9bc062e98d13799bb0a3c99eeeaef3f1cd4ffaf42a03c21ea1",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s42_C11": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s42_C11"
+      },
+      "journal_sha256": "76a02655c75b778727a7073539a41698af4d70493b2b4a4f18fd355ad88ff46c",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s42_N": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t04_s42_N"
+      },
+      "journal_sha256": "13c22a4c4a3424e655d665e0717821f1d1f1cb34195a0ae821bd004628fa5516",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t04_s42_Z": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t04_s42_Z"
+      },
+      "journal_sha256": "76b62e6cc72f3719fe1559690aad2af50bd8b31d8fc212edc306d41674e992b1",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t04_s43_C00": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s43_C00"
+      },
+      "journal_sha256": "a476644ca4307279c93683ae6ae08a65460befe80ecd795eccfe8f16f5c223b1",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s43_C01": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s43_C01"
+      },
+      "journal_sha256": "688f98db4a472b9af882eb45a2da879ea653203ec2d37237fc7c02003db73a41",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s43_C10": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s43_C10"
+      },
+      "journal_sha256": "439d66aef700c7df69c9f6656e20ca8dc9e56e855f0151adf7eb801c7b2ed309",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s43_C11": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": true,
+        "returncode": 0,
+        "task": "t04_s43_C11"
+      },
+      "journal_sha256": "7cc312693735881fc0026b5daa31640fda3335f1ad0c1204a60a1206f3122b25",
+      "journal_terminal": {
+        "event": "END",
+        "status": "PASS_AUDIT_NOT_RELEASE"
+      },
+      "passed": true
+    },
+    "t04_s43_N": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t04_s43_N"
+      },
+      "journal_sha256": "60f42d1b78ae868a382b0fd55efce6c43b1bc1be4c228667df819e60c537ac59",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    },
+    "t04_s43_Z": {
+      "end_row": {
+        "event": "END_ROW",
+        "journal_complete": false,
+        "returncode": 1,
+        "task": "t04_s43_Z"
+      },
+      "journal_sha256": "f61942a4a29c284ccc4fcc681cf4dbc28b5e19f0ff9bfd311909bb2ddf7e8f8d",
+      "journal_terminal": {
+        "error": "No module named 'release_gate'",
+        "event": "END",
+        "status": "ERROR",
+        "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 58, in main\n    go(spec,task,out,lambda x:emit(f,x));emit(f,{'event':'END','status':'PASS_AUDIT_NOT_RELEASE'})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 39, in go\n    provider=import_pinned(provider_path,source_pin,'_pure_provider_'+kind)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/row.py\", line 17, in import_pinned\n    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_pure_config_factory_20261107_v2/provider_nz.py\", line 5, in <module>\n    import release_gate\nModuleNotFoundError: No module named 'release_gate'\n",
+        "type": "ModuleNotFoundError"
+      },
+      "passed": false
+    }
+  },
+  "failures": [
+    "t02_s42_N",
+    "t02_s42_Z",
+    "t02_s43_N",
+    "t02_s43_Z",
+    "t04_s42_N",
+    "t04_s42_Z",
+    "t04_s43_N",
+    "t04_s43_Z"
+  ],
+  "original_events_sha256": "95ed536773336c3fd6812f20da51ac21c45511db532db3c3b00fcb6c5c23a76b",
+  "original_exit_code": "1:0",
+  "original_job": "22621258",
+  "original_job_state": "FAILED",
+  "recovery_manifest_sha256": "bba3df9dd6d091fa3add7369831cb5107d31edac5514ed018822f5525e795485",
+  "slurm_accounting": "22621258|FAILED|1:0\n",
+  "source_repair_lock_sha256": "af01b0b650ca344cd965d295b8a5c8d333e3f8e242132edae4c7fb229b153c78",
+  "status": "RECOVERY_SELECTION_ONLY_NOT_RELEASE"
+}

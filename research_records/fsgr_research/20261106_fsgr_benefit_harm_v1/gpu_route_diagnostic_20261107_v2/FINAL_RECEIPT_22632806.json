@@ -1,0 +1,42 @@
+{
+  "status": "PASS_SYNTHETIC_REAL_RASTER_ONLY",
+  "gpu": "NVIDIA RTX A6000",
+  "jobs": [
+    {
+      "id": "22632696",
+      "state": "FAILED",
+      "reason": "ninja unavailable on PATH",
+      "allocated_gpu_seconds": 14
+    },
+    {
+      "id": "22632806",
+      "state": "COMPLETED",
+      "allocated_gpu_seconds": 985
+    }
+  ],
+  "total_allocated_gpu_seconds": 999,
+  "total_allocated_gpu_hours": 0.2775,
+  "charge": "B2 correctness/preparation and overall 324h",
+  "arms": [
+    "C00",
+    "C10",
+    "C01",
+    "C11",
+    "CS"
+  ],
+  "scope": "synthetic real gsplat rasterizer; proxy feature loss; no FSGR trainer, teacher or quality outcomes",
+  "offline_adc_check": "PASS all five selected statistics match planned source and CS scalar within 1e-6 absolute/1e-5 relative",
+  "source_files": {
+    "probe.py": "027301cc8063baf8e6d969a457ac6976a18f834affb1b7ac679c5e2fb85781d4",
+    "route_contract.py": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c",
+    "route_adapter.py": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335"
+  },
+  "result_sha256": "c748e4d31381dbc8d5c97eb07eadb0b03df5db6d9ac93840cc1c280108822a8d",
+  "limitations": [
+    "Proxy feature loss, not VGGT",
+    "No actual FSGR trainer, optimizer, checkpoint restoration, growth callback, camera/data exposure or real scenes",
+    "First diagnostic iteration wall time includes CUDA extension compilation and is not a fit-time benchmark",
+    "No held-out metric or causal effect was measured"
+  ],
+  "accounting": "JobID|JobName|State|ExitCode|ElapsedRaw|AllocTRES\n22632696|b2_route_gpu_probe|FAILED|1:0|14|billing=160,cpu=2,gres/gpu=1,mem=16G,node=1\n22632806|b2_route_gpu_recovery|COMPLETED|0:0|985|billing=160,cpu=2,gres/gpu=1,mem=16G,node=1\n"
+}

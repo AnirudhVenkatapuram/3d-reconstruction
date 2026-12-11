@@ -1,0 +1,12 @@
+{
+  "job_id": "22632696",
+  "status": "INFRASTRUCTURE_FAILURE",
+  "error": "RuntimeError: Ninja is required to load C++ extensions",
+  "gpu": "NVIDIA RTX A6000",
+  "allocated_gpu_seconds": 14,
+  "allocated_gpu_hours": 0.0038888888888888888,
+  "result_sha256": "b02b5f58345dec39108207ec8d13714854df35735dcc45d6486ec97d8214b71c",
+  "accounting": "JobID|State|ExitCode|ElapsedRaw|AllocTRES\n22632696|FAILED|1:0|14|billing=160,cpu=2,gres/gpu=1,mem=16G,node=1\n",
+  "scientific_result": false,
+  "next": "One B2 diagnostic infrastructure recovery with ninja on PATH, preserving this failure."
+}

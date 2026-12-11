@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-10",
+  "authorization": "User: Proceed; re-run the failed experiment",
+  "original_job": "22644544_42",
+  "reason": "FileExistsError before training, not a quality-based rerun",
+  "original_worker": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/user_override_20261107_v1/discovery_core44_v1/merged_candidate_v2/worker.py",
+  "changes": [
+    "output_dir redirected to new recovery directory"
+  ],
+  "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_core44_recovery_v1/t04_s43_r0_C11_aligned",
+  "preserve_original_failure": true,
+  "end_step": 29999,
+  "arm": "C11",
+  "capture": "t04",
+  "seed": 43,
+  "context": "aligned"
+}

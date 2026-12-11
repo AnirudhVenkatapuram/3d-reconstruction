@@ -1,0 +1,5 @@
+# Failed-row-only CPU recovery preparation
+
+The selector requires the original job 22621258 to have terminal Slurm accounting and a complete 24-row matrix journal with paired row starts/ends and final counts. It inspects execution statuses and per-row terminal journals only, never quality values. It retains all original row statuses and journal hashes and selects every failure, including any non-N/Z failure; passed rows are excluded.
+
+`prepare_recovery.py` may be invoked only after the original audit finishes. It checks v4 import-repair source locks, verifies selected input specs, makes a new exclusive recovery directory, fixes paths and source-pins its copied worker, creates only the failed-row manifest and matrix, records original event/journal hashes and Slurm accounting, and writes an independent lock. It submits no job. This code is unexecuted against the still-running original job; five CPU synthetic tests pass. Review the resulting selected rows, full old outcomes, source hashes, accounting and budgets before any recovery submission. A recovery may uncover additional errors; no scientific phase is released.

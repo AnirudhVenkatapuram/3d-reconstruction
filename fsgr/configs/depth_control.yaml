@@ -1,0 +1,15 @@
+# Experimental geometric-prior control. The launcher materializes the cache
+# and copies the native Paper1 recipe; this advisory file is not auto-loaded.
+guidance_mode: depth
+alpha: 1.0
+beta: 0.0
+enable_perceptual_loss: false
+saliency_weighted_l1: false
+densify_saliency_lambda: 0.0
+max_gaussians: 0
+output_depth_during_training: true
+geometry_cache_dir: null  # explicit training-only cache is required
+depth_loss_weight: 0.01  # validation screen also runs 0.001
+depth_warmup_steps: 1000
+depth_ramp_steps: 1000
+depth_patch_size: 32

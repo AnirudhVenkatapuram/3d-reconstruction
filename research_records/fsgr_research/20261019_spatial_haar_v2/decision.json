@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-10-19T04:03:47.376276+00:00",
+  "best_on_validation": {
+    "variant": "dense_photo",
+    "val_dreamsim": 0.07461978197097778,
+    "test_dreamsim": 0.05101446509361267,
+    "test_psnr": 24.743966484069823,
+    "test_lpips": 0.25166823863983157,
+    "parameters": 36520548,
+    "seconds": 28.692034320905805,
+    "peak_cuda_bytes": 3222753792
+  },
+  "go_to_replication": false,
+  "reason": "Spatial allocation must improve base, preserve dense/uniform quality, beat global/coarse/random controls, and reduce learned capacity. Validation only.",
+  "selected_candidate": {
+    "variant": "adaptive_photo",
+    "val_dreamsim": 0.0779878854751587,
+    "test_dreamsim": 0.05430457592010498,
+    "test_psnr": 24.568382835388185,
+    "test_lpips": 0.2537757396697998,
+    "parameters": 8832,
+    "seconds": 188.39448782987893,
+    "peak_cuda_bytes": 3092278272
+  },
+  "checks": {
+    "improves_base_2pct": false,
+    "within_dense_1pct": false,
+    "within_uniform_1pct": true,
+    "beats_global_1pct": false,
+    "beats_coarse_1pct": false,
+    "beats_random_1pct": false,
+    "reduces_trainable_parameters_100x": true
+  }
+}

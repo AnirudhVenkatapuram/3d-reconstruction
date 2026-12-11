@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-10-27T21:51:59.785386+00:00",
+  "jobs": [
+    22076741,
+    22076742
+  ],
+  "account": "ml_at_uva",
+  "original_constraint": "a6000",
+  "updated_constraint": "a6000|a40",
+  "reason": "A6000-only estimate delayed until19:08; both supported GPUs have48GB and sm86. Keep source and checkpoints pinned; baseline parity guard remains active. No cross-hardware speed claim."
+}

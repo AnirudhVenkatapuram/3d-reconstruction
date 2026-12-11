@@ -1,0 +1,23 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "phase": "B2_CORRECTNESS",
+  "probe_kind": "GROWTH_TIMING",
+  "task_id": "B2C_TIMING_t02_s42_r0_C10_off_splatfacto_vggt",
+  "capture": "t02",
+  "seed": 42,
+  "repeat": 0,
+  "arm": "C10",
+  "context": "off",
+  "start_step": 1001,
+  "end_step": 1100,
+  "growth_step": 1100,
+  "steps": 100,
+  "quality_metrics_allowed": false,
+  "max_gpu_seconds": null,
+  "source_and_input_sha256": null,
+  "scope": "One prespecified map-off feature path from a fully restored shared prefix, through the scheduled native growth callback. A zero-selected callback is reported and not retried.",
+  "budget": "Counts as one of at most eight B2 correctness probes and shares the existing 4 GPU-hour correctness allowance with all preparation, failures and calibration; releases no hours.",
+  "timing": "Instrumented continuation with teacher/route/resource guards, synchronization, first-step diagnostic capture and durable logging; not a full-fit speed estimate.",
+  "prerequisites": ["master B1 PASS", "frozen source/input/catalog/spec and acyclic authority", "registered capped Slurm correctness allocation and full allocation accounting", "real restored state and first RGB/loss verification", "prior or separately completed route parity audit before any scientific release"],
+  "release": "NONE"
+}

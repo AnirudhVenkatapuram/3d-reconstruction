@@ -1,0 +1,5 @@
+# U1 public data acquisition provenance
+
+Mip-NeRF 360 archive is linked by the authors' [project page](https://jonbarron.info/mipnerf360/): https://storage.googleapis.com/gresearch/refraw360/360_v2.zip. The [official 3D Gaussian Splatting repository](https://github.com/graphdeco-inria/gaussian-splatting) links its SfM data for Tanks & Temples and Deep Blending: https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip. HEAD responses on 6 November 2026 gave sizes 12,535,427,936 and 682,628,995 bytes respectively. Hashes after download are in the scratch archive directory's SHA256SUMS. Scene directories are the six specified in PLAN; no outcomes inspected.
+
+Official COLMAP data are supplied precomputed SfM reconstructions; registration of a candidate held-out image in the supplied model entails that its camera calibration/reconstruction has target-image exposure, independently of whether RGB is used by renderer fitting or teacher context. The precise initial construction process is subject to source audit. Any eventual split is a master-controlled decision and must be frozen before quality outcomes.

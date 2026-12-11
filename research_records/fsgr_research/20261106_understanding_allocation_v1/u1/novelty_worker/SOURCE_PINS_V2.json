@@ -1,0 +1,115 @@
+{
+  "corgs": {
+    "remote": "https://github.com/jiaw-z/CoR-GS.git",
+    "commit": "1db13a4da6ef6dd61da674d87d76cc342572badf",
+    "tree": "45f2986d34360a0c975474fe9d7f604089b48785",
+    "commit_time": "2025-04-02T19:32:16+11:00",
+    "submodules": [],
+    "key_sha256": {
+      "train.py": "0b4dda59b2319ce78c6bd6dbac0003c23ee1261ae8acfc31adaf8ad881a62207",
+      "scene/gaussian_model.py": "dab4fb4b2e9f9939de50211559bb6ff4c7191b948b15926ecd3ecc9063608570",
+      "environment.yml": "a1db81d99dba7e0cd95e02f89800554590a2d09c081353d9441bf8921006c8a3",
+      "scripts/run_360.sh": "9fe5a23b31adffc42a6a9ad1bced7e21c1e3f7972c351f106a195ba86199f100"
+    },
+    "status_porcelain": ""
+  },
+  "perceptual": {
+    "remote": "https://github.com/eezkni/Perceptual-GS.git",
+    "commit": "67ad193d3caca9ea2e981e101187be73db0ff59c",
+    "tree": "f8bedf60a5dea91cb28af0e5305afb0387309c10",
+    "commit_time": "2026-08-23T20:14:33+08:00",
+    "submodules": [],
+    "key_sha256": {
+      "train.py": "4c19b2ea9f6f9478f676e8a06dfb8d77b975ef9dc2a735cdae49173fa0126ed2",
+      "scene/gaussian_model.py": "bd78a354420dab2b7d7cdf8bcebd6c150b2c3c6b95611e241d7d04ec9b269385",
+      "requirements.txt": "da5e118ed07fd308a5e38872f0466ec8ebe2157ad29fa1777e9e04078714a1f6"
+    },
+    "status_porcelain": ""
+  },
+  "absgs": {
+    "remote": "https://github.com/TY424/AbsGS.git",
+    "commit": "87d7a5aac21c0b237a6af9e715e3a0c7df4902d3",
+    "tree": "c62c5e091dde19bb2b856c130213e37a971801c8",
+    "commit_time": "2024-07-16T17:02:37+08:00",
+    "submodules": [],
+    "key_sha256": {
+      "train.py": "6875ad55db3909571386a7ff3ebdc3d75bf9f735009baae36f508fa5adf51f05",
+      "scene/gaussian_model.py": "9df905b639493c9d0e43d51b1a2903fc6d41f263a87f7dcb3dea26e347ab6560",
+      "environment.yml": "1ef846e3cb123a2733df659a8457633e66ce966c14a228433a937186956f5a23"
+    },
+    "status_porcelain": ""
+  },
+  "gsplat": {
+    "remote": "https://github.com/nerfstudio-project/gsplat.git",
+    "commit": "512d366b67073d77ca099ede742683c165dfc23b",
+    "tree": "bf468997330601fdb732b06222cbee9cecdf4a89",
+    "commit_time": "2026-09-19T00:14:27-07:00",
+    "submodules": [
+      "2d4c4b4dd31fde06cfffad7915c2b3006402322f gsplat/cuda/csrc/third_party/glm (2d4c4b4)",
+      " d72f9c8aea6817cdf1ca0ac10887f328de7f3da2 third_party/googletest (d72f9c8)"
+    ],
+    "key_sha256": {
+      "examples/simple_trainer.py": "56496f684cfc1ea737064ff228ef2acdb99c913041f99aa6fa23155487245764",
+      "gsplat/strategy/default.py": "871c9434e24fc5d8693282953372648fa8bb58bfe5c29c2d989555ffbf8b6077",
+      "gsplat/strategy/mcmc.py": "c841efcafffb428d897dafe087ee38b743a9aa284de38e76a26ceee28cf53b2c"
+    },
+    "status_porcelain": ""
+  },
+  "standalone": {
+    "remote": "https://github.com/songyuheng2021-dotcom/gaussian-splatting.git",
+    "commit": "228d1ce3b31a4d1db783a7067767e73200462e8f",
+    "tree": "ab6d423e951613cb7df567ead93df4dc01376912",
+    "commit_time": "2026-09-08T00:33:37-04:00",
+    "submodules": [],
+    "key_sha256": {
+      "gs/model.py": "f2678a4ca0cf3a6a611644144cfb65dc4c52f6b44d5d25a5dd4e270b691454d6",
+      "gs/trainer.py": "73cdb092dba9fd65f6ed61d133c926681983164f76b4b52e90d6ca676a06bee8",
+      "gs/data.py": "b53dd839104edeeb7030a52fea00172b5ec516ac19c1d0fbb2e0367beb6ece81",
+      "gs/render.py": "4bfeaa5e522f0b70035f3df248679d1fbf093045c75f577403e5387654232fd6",
+      "tools/colmap_to_transforms.py": "b6820b99e34cf6a1edfeb7d16e42604ba4bee39375fdac1ccc313ee07a16f6fd",
+      "requirements.txt": "5c5d7cc726fc9aee78bb5ae31ff6e2628575ceb1046f6cbaca601607a950a407"
+    },
+    "status_porcelain": ""
+  },
+  "cafe": {
+    "remote": "https://github.com/InterDigitalInc/CAFe-GS.git",
+    "commit": "89b63b9297b007415222d17343c1c8c627bed396",
+    "tree": "2c2e75632b8a27d21a6b8b972794598dcb3826f4",
+    "commit_time": "2026-04-17T10:09:56+02:00",
+    "submodules": [],
+    "key_sha256": {
+      "cafe_densification_strategy.py": "e619112ab550f94331d8fdc961ba2f31ba683ba039581ad40bec16870b1aa407",
+      "README.md": "4c262c87d26d4ff1508196bd517f2210ac859995f338177c4f47a8287a50d4a3"
+    },
+    "status_porcelain": ""
+  },
+  "cdc": {
+    "remote": "https://github.com/ZhemengDong/CDC-GS.git",
+    "commit": "84ba6188fc808bdc4118a0ca398e4ddc26da317a",
+    "tree": "3f04f2e1ad403de666cd864dd4da5a50e9140000",
+    "commit_time": "2026-03-23T10:41:52+08:00",
+    "submodules": [],
+    "status_porcelain": "",
+    "key_sha256": {
+      "train.py": "e0381f3d06a5e7783447605a6bab760dab3514832001bfacf378b9282ed784a0",
+      "scene/gaussian_model.py": "06af65293a7c9fd37c2c02f2101cb7a507ca1fef5eadb87e7cdfcf2b5f4e013f",
+      "environment.yml": "2dcfc4bd5f040cc46c51fc6c63d39883de6588cd1c8d7e912486b8cf6034990f",
+      "README.md": "15b045e1cfc7b68b6599e27e9b8da88485fb36f223549c55f4d74e3d08ba60a7"
+    },
+    "inspection_note": "Official repository clone as retrieved 2026-11-06; source review only; no build or run."
+  },
+  "additional_papers": {
+    "smart_target_point_control": {
+      "paper": "arXiv:2605.16158v1",
+      "submitted": "2026-05-15",
+      "official_code": "not linked in arXiv paper page or found in targeted search",
+      "paper_sha256": null
+    },
+    "efficient_confidence_aware_densification": {
+      "paper": "arXiv:2610.13541v1",
+      "submitted": "2026-10-09",
+      "official_code": "not linked in arXiv paper page or found in targeted search",
+      "paper_sha256": null
+    }
+  }
+}

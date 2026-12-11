@@ -1,0 +1,28 @@
+JobId=21606885 JobName=paper1_verify_smoke
+   UserId=qzf7nj(7891890) GroupId=users(100) MCS_label=N/A
+   Priority=5200899 Nice=0 Account=torrey-group QOS=normal
+   JobState=PENDING Reason=Dependency Dependency=afterany:21606516(unfulfilled)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A
+   SubmitTime=2026-10-19T17:22:17 EligibleTime=Unknown
+   AccrueTime=Unknown
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-19T17:22:17 Scheduler=Main
+   Partition=standard-rivanna,standard-afton,standard-rivanna-largemem,standard-afton-largemem AllocNode:Sid=udc-aw32-1c0:656679
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=2,mem=16G,node=1,billing=5
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=*
+   MinCPUsNode=2 MinMemoryNode=16G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/scratch/qzf7nj/wriva/paper1_v2/verify_smoke.slurm
+   WorkDir=/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf
+   StdErr=/scratch/qzf7nj/wriva/paper1_v2/verify_smoke_21606885.err
+   StdIn=/dev/null
+   StdOut=/scratch/qzf7nj/wriva/paper1_v2/verify_smoke_21606885.out
+   TresPerTask=cpu=2
+   
+

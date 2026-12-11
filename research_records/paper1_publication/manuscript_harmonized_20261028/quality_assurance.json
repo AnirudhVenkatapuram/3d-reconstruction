@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "pdf_pages": 20,
+  "visual_inspection": "All 20 page thumbnails; detailed page 7 tables and results; two t02 contacts and two t04 contacts inspected. No clipped PDF tables or missing figures observed.",
+  "compilation_job": "22102874",
+  "compilation_exit": "0:0",
+  "review_job": "22102768",
+  "review_exit": "0:0",
+  "review_panels": 80,
+  "available_predictions": 364,
+  "unavailable_slots": 116,
+  "waiting_groups": 0,
+  "completed_human_ratings": 0,
+  "source_input_hashes_match": true,
+  "prior_preservation": {
+    "passed": true,
+    "checked_files": 494,
+    "changed_or_missing": []
+  },
+  "summary_sha256": "034376f6a3cc6fc7c59ef65cb93d7d8ca4aca620da0437cc2e19d9dc6ddf6ee5",
+  "pdf_sha256": "ecd4e24665d6b37a7705a920ebe22f1cd760427adf97789fd48f3b31bb02eb71",
+  "source_archive_sha256": "e8a6241d822b51c6d216bef1c388f5611eeebde605ab87eda084896df8cd1ef3",
+  "readiness_blockers": [
+    "Human author names and affiliations are incomplete",
+    "Canonical human-verification ratings are absent"
+  ],
+  "scientific_limitations": [
+    "Two captures of one campus; no independent-site replication",
+    "Renderer-held-out targets remain visible to calibration",
+    "COLMAP conditional coverage is 8/10 and 3/30; missing targets prevent full-coverage ranking",
+    "Fixed 30000-update native recipes do not establish convergence or general representation-family effects",
+    "Training GPU balance does not equal calibration hardware balance or eliminate native CUDA nondeterminism"
+  ],
+  "presentation_note": "The existing review builder uses fixed-size placeholder text; the explanatory line can clip on narrow frames. Unavailable target labels remain visible and those rating controls are disabled. No source prediction or metric is altered."
+}

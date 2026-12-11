@@ -1,0 +1,3357 @@
+
+
+Counting Contributions, Not Views:Occlusion-Aware Densificationfor 3D Gaussian Splatting
+
+Skip to main content
+
+ 
+ 
+ Report GitHub Issue
+ ×
+ 
+
+ 
+
+ Title:
+ 
+
+ 
+Content selection saved. Describe the issue below:
+
+ Description:
+ 
+ 
+
+ 
+ Submit without GitHub
+ Submit in GitHub
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ Why HTML?
+ 
+ Report Issue
+ 
+ Back to Abstract
+ 
+ 
+ Download PDF
+ 
+ Contents
+ 
+ 
+ Reading mode
+ 
+ 
+ Colour theme
+ 
+
+Abstract
+
+1 Introduction
+
+2 Background and Related Work
+
+2.1 Adaptive Density Control
+
+Criterion.
+
+Densification.
+
+Pruning.
+
+2.2 Adaptive Density Control Improvements
+
+Densification Criterion.
+
+Densification Step (Split & Clone).
+
+Pruning.
+
+2.3 Large-Scale Scenes
+
+3 Method
+
+Differentiable rasterization.
+
+3.1 Occlusion-Awareness
+
+3.2 Average Contribution Criterion
+
+4 Experiments
+
+4.1 Datasets and Metrics
+
+4.2 Implementation
+
+Absolute gradient.
+
+Gaussian densification.
+
+Pruning.
+
+Densification statistics.
+
+Competitor comparison.
+
+4.3 Impact of Occlusion-Awareness
+
+4.4 Impact of the Average Contribution Criterion
+
+4.5 Scalability under a Matched Training Budget
+
+4.6 Comparison to State-of-the-Art
+
+4.7 Ablation Study
+
+5 Conclusion & Limitations
+
+References
+
+Overview.
+
+0.A Method Details
+
+0.A.1 Criterion Derivation
+
+0.A.2 Generalizability (2DGS & 3DGS)
+
+Mip-NeRF360.
+
+Zip-NeRF.
+
+The clone operation.
+
+0.B The Integrated Baseline
+
+0.C Clone Analysis
+
+0.C.1 Manual Scene-Extent Override
+
+0.C.2 Clone Ablation
+
+0.D Occlusion Rate of the Datasets
+
+0.D.1 Definition and Measurement of Occlusions
+
+0.D.2 Impact of Contributions Correlates with Occlusion Rate
+
+0.E Occluded-Gaussian Pruning
+
+0.E.1 Contribution-Prune Implementation
+
+0.E.2 Occluded-Gaussian Prevalence
+
+0.F Average Contribution Criterion
+
+0.F.1 Threshold Calibration
+
+0.F.2 The Denominator Floor
+
+Without the floor, training diverges.
+
+Above zero, the floor rescales the threshold.
+
+At a matched count, the floor value stops mattering.
+
+0.F.3 Results on Mip-NeRF360
+
+0.F.4 Spatial Gaussian Allocation
+
+0.F.5 Robustness
+
+Densification threshold sweep.
+
+Native resolution.
+
+0.F.6 The PixelGS-ours Hybrid
+
+0.F.7 Alternative Normalizers
+
+0.G Scalability under a Matched Training Budget
+
+0.G.1 Camera Distribution
+
+0.G.2 Extended Schedules and 300k Results
+
+0.G.3 Count vs. Iteration
+
+0.G.4 The Distance-Scaling Guard Rail
+
+0.G.5 Per-View Analysis
+
+Per-view behavior.
+
+0.H Additional Qualitative Results
+
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+
+arXiv:2610.27108v1 [cs.CV] 19 Oct 2026
+
+Counting Contributions, Not Views:
+Occlusion-Aware Densification
+for 3D Gaussian Splatting
+
+Marcel Rogge
+
+Affiliation: University Kaiserslautern-Landau – RPTU
+
+Affiliation: German Research Center for Artificial Intelligence – DFKI
+
+  
+René Schuster
+
+Affiliation: University Kaiserslautern-Landau – RPTU
+
+Affiliation: German Research Center for Artificial Intelligence – DFKI
+
+  
+Didier Stricker
+
+Affiliation: University Kaiserslautern-Landau – RPTU
+
+Affiliation: German Research Center for Artificial Intelligence – DFKI
+
+Affiliation: University Kaiserslautern-Landau – RPTU
+
+Affiliation: German Research Center for Artificial Intelligence – DFKI
+
+Abstract
+ 
+
+3D Gaussian Splatting grows a dense scene from a sparse initialization through adaptive density control (ADC), driven by per-Gaussian statistics gathered during rendering.
+These statistics pass a frustum-based visibility filter blind to occlusion: fully occluded Gaussians still count as observed, diluting the averaged gradient signal and suppressing densification precisely where geometry is occluded.
+We correct this with an occlusion-aware filter that restricts densification statistics to views in which a Gaussian actually contributes, and replace the criterion’s raw view-count normalizer with an average-contribution one.
+Integrated into a StopThePop-based framework, the two together improve every image-quality metric over the occlusion-blind baseline on occlusion-heavy scenes (up to 6%6\% lower LPIPS), at less than half the Gaussians a view-count normalizer requires.
+Under the longer schedules these large scenes require, the count stays bounded where most criteria diverge, and on smaller benchmarks our method stays competitive at a fraction of the competitors’ count.
+ 
+
+Keywords: Gaussian Splatting Adaptive Density Control Densification 3D Reconstruction Large-Scale Scenes Novel View Synthesis
+
+ 
+
+Ground truth
+StopThePop
+Ours
+
+ 
+
+Figure 1: Occlusion-aware densification. Left: top-down overview of the large alameda scene (modified reconstruction; for orientation only). Most geometry is occluded from any given position. Right: crops of the marked locations. Occlusion-blind densification (such as StopThePop) systematically starves occluded regions of Gaussians; our occlusion-aware approach resolves the missing detail.
+
+1 Introduction
+
+3D Gaussian Splatting (3DGS) [13] represents a milestone in 3D scene reconstruction and novel-view synthesis.
+It introduced a large multi-component system, with a tile-based rasterizer and adaptive density control (ADC) purpose-built for the new representation.
+Follow-up works improve these components largely in isolation, many focusing on ADC, which is essential for growing a dense reconstruction from the sparse initialization.
+However, we find that the accumulation of the densification statistics at the root of all ADC decisions has a fundamental flaw:
+the frustum-based visibility filter that gathers them tests only whether a Gaussian could appear in a view, not whether it actually contributes to the rendered image.
+A fully occluded Gaussian yields zero gradients, yet the filter still counts its view in the criterion’s denominator, dragging the average down and stalling densification wherever geometry is occluded.
+The resulting under-densification grows with the degree of occlusion and degrades quality most where high detail and occlusion co-occur.
+Large, occlusion-heavy scenes such as multi-room apartments are affected most severely (Counting Contributions, Not Views:
+Occlusion-Aware Densification
+for 3D Gaussian Splatting).
+We correct this with an occlusion-aware visibility filter that updates a Gaussian’s statistics only from views in which it is actually rendered; densification then reaches occluded regions whenever their level of detail requires it.
+
+We further find that normalizing the accumulated gradient by a raw view count does not match the contribution-weighted nature of the tracked gradients.
+We derive a more natural normalizer that accumulates a Gaussian’s average contribution to each rendered view.
+To validate our occlusion-aware densification, we build a framework around StopThePop [20] that consolidates established densification improvements from separate prior methods into a strong baseline.
+We evaluate both changes on this baseline and directly on StopThePop.
+On the occlusion-heavy Zip-NeRF [2] scenes, the resulting method outperforms StopThePop on all image-quality metrics, reducing LPIPS by up to 12%12\%.
+Its Gaussian count also stays bounded under the longer schedules these large scenes require, where most competing criteria diverge.
+On smaller benchmarks, it performs comparably to the state of the art with up to 63%63\% fewer Gaussians.
+Our contributions are as follows:
+
+• 
+
+To the best of our knowledge, we are the first to replace the visibility filter itself: the frustum-based test that underlies all densification statistics. Our occlusion-aware filter updates a Gaussian’s statistics only from views in which it is actually rendered, independent of the criterion built on top.
+
+• 
+
+We introduce a contribution-based densification criterion that is more closely related to the gradient signal used by ADC, leading to better densification decisions, demonstrated on small- and large-scale scenes.
+
+• 
+
+We combine both contributions with established densification improvements and other refinements into a strong framework that does not require per-scene tuning and has fewer hyperparameters (e.g. eliminating the unstable scene extent). We will make the code available to the research community.
+
+2 Background and Related Work
+
+2.1 Adaptive Density Control
+
+3D Gaussian Splatting [13] represents a scene as a set of 3D Gaussians, each defined by a 3D mean position, a 3D covariance matrix (parameterized by a rotation and per-axis scale), an opacity oo, and a view-dependent color cc derived from spherical harmonics [7].
+For rendering, each Gaussian is projected onto the image as a 2D footprint with a screen-space mean and radius.
+Starting from a sparse point cloud, 3DGS grows and prunes its set of Gaussians via adaptive density control (ADC), executed every 100 iterations after a 500-iteration warm-up and disabled after the first half of training.
+A scene extent EE, computed from the training cameras, provides the reference scale for several ADC decisions.
+
+Criterion.
+
+During rendering, a frustum-based visibility filter accumulates per-Gaussian statistics: the 2D screen-space positional gradient gi,vg_{i,v} of Gaussian ii in view vv, the screen-space radius, and a view count MM.
+At each ADC event, a Gaussian is marked for densification if its accumulated gradient magnitude, averaged over the view count, exceeds a predefined threshold (0.00020.0002 by default).
+
+Densification.
+
+To resolve the problem of an insufficient number of Gaussians capturing a region’s textural or structural detail (from here on described as under-densification), a marked Gaussian is densified in one of two modes:
+if it is large relative to the scene extent, it is split into two downscaled children sampled from the parent’s distribution, otherwise it is cloned, i.e. duplicated, in place.
+
+Pruning.
+
+Redundant or noisy Gaussians are removed using pruning mechanisms.
+An opacity prune removes every Gaussian whose opacity oio_{i} falls below a predefined threshold (0.0050.005).
+A size-based prune removes Gaussians whose screen-space radius or world-space scale exceeds a fixed threshold.
+To clear floater artifacts, 3DGS additionally resets all opacities to near zero (0.010.01) every 30003000 iterations; important Gaussians recover quickly, floaters stay dim and fall to the opacity prune.
+StopThePop [20] offers a gradual opacity decay as an alternative to the drastic reset.
+We evaluate both as the (Reset) and (Decay) variants.
+
+2.2 Adaptive Density Control Improvements
+
+All of the following ADC improvements inherit the frustum-based visibility filter described above, which counts every in-frustum Gaussian, occluded or not.
+We make this filter occlusion-aware (Sec. 3.1).
+
+Densification Criterion.
+
+AbsGS [28] and GOF [29] counter gradient cancellation in the accumulation, which otherwise causes under-densification of high-detail regions.
+PixelGS [31] instead questions the normalization by the observation count and proposes a pixel-count-weighted mean.
+Grubert et al. [9] adopt the PixelGS strategy with an ascending threshold that shifts densification earlier.
+Taming3DGS [18] replaces the threshold with a per-Gaussian multi-term score under a fixed densification budget.
+However, budget-controlled methods require a target count as input, a value that is not known and that a good densification criterion should find.
+We propose to normalize a Gaussian’s accumulated gradient by the accumulated average contributions of its rendered views (Sec. 3.2), rather than the observation count of 3DGS or the visible-pixel count of PixelGS.
+We also adopt GOF’s absolute-gradient signal against cancellation.
+
+Densification Step (Split & Clone).
+
+GOF observes that clones remain clustered and instead samples the child’s position from the parent’s distribution, while Bulò et al. [22] show that the clone operation introduces an opacity bias.
+EFA-GS [23] and Deng et al. [4] drop the clone entirely, and Deng et al. additionally propose a geometrically more meaningful split procedure.
+Grubert et al. address inconsistencies in the scene-extent computation that governs some ADC decisions by also accounting for the input point cloud.
+Other works replace the densification step more radically [15, 3, 6, 24].
+Our experiments also support dropping the clone:
+we notice large floater clusters due to excessive cloning on scenes where the scene extent is not well matched to the size of detail (Tab. 4).
+We therefore follow the split-only approach of EFA-GS and Deng et al., including the latter’s split procedure.
+This removes one dependence on the scene extent.
+
+Pruning.
+
+Grubert et al. restrict the opacity prune to Gaussians that also contribute little; EAGLES [8] and OC2DGS [21] prune low- or non-contributing Gaussians at intervals long enough to observe every training view; ReLaGS [26] and RadSplat [19] prune by maximum contribution over a full pass, at isolated points of the optimization.
+We prune by maximum contribution, as in ReLaGS and RadSplat, but throughout the optimization, as in EAGLES and OC2DGS.
+
+2.3 Large-Scale Scenes
+
+Large-scale scenes harbor a range of problems for Gaussian Splatting:
+Kerbl et al. [14] partition them into chunks optimized individually after a coarse full-scene pass.
+They note problems with the regular densification regime and adopt the maximum 2D screen-space gradient as the criterion.
+OccluGaussian [17] makes the partitioning occlusion-aware, clustering by what each camera sees so that no chunk contains heavy occlusions, and optimizes chunks individually before merging them.
+RadSplat observes that lighting variations in the Zip-NeRF dataset [2] cause 3DGS to struggle and produce overly smooth results even with an exposure-handling module.
+SMERF [5] performs extensive densification-related hyperparameter tuning on Zip-NeRF yet reports low Gaussian counts, indicating under-densification.
+Lowering the gradient threshold raises the count only at the cost of more floaters.
+Neither work identifies the root cause.
+We argue it is occlusion-blind densification (a cause that exposure correction and hyperparameter tuning leave unaddressed) and provide supporting evidence in Sec. 4.3.
+Unlike OccluGaussian, we do not avoid this problem by optimizing occluded regions as individual small scenes, but instead make the densification occlusion-aware, enabling a single full-scene optimization.
+
+3 Method
+
+We build on StopThePop [20], a state-of-the-art Gaussian Splatting renderer whose exact per-pixel depth ordering removes popping artifacts and keeps occlusion boundaries intact.
+Hybrid transparency [10], in contrast, sorts only the front-most Gaussians and composites all remaining ones without enforcing occlusion ordering.
+Leaving even fully occluded Gaussians with a nonzero contribution stands in opposition to our motivation of occlusion-aware densification.
+However, our method is not dependent on the per-pixel sorting of StopThePop: it relies only on the per-pixel blending weights that virtually every Gaussian Splatting rasterizer already computes.
+Our contributions can therefore transfer to other bases (evaluated on 2DGS [12] and 3DGS [13] in Sec. A.2 of the supplementary material).
+
+Differentiable rasterization.
+
+Projected onto the image plane, a Gaussian ii forms a 2D footprint Gi,p∈(0,1]G_{i,p}\in(0,1] over pixels pp [32], yielding the per-pixel opacity αi,p=oi​Gi,p\alpha_{i,p}=o_{i}G_{i,p}.
+3DGS renders with a tile-based differentiable rasterizer: a preprocessing step culls Gaussians against the camera view frustum, maps the remaining ones to the image tiles they overlap, and sorts them by view-space depth.
+Each pixel pp is rendered by front-to-back alpha compositing of the depth-sorted Gaussians that overlap it, yielding its color CpC_{p}:
+
+Cp=∑ici​αi,p​Ti,p+cb​g​Tf​i​n​a​l,p,Ti,p=∏j<i(1−αj,p),C_{p}=\sum_{i}c_{i}\,\alpha_{i,p}\,T_{i,p}+c_{bg}\,T_{final,p},\qquad T_{i,p}=\prod_{j<i}(1-\alpha_{j,p}),
+
+(1)
+
+where the transmittance Ti,pT_{i,p} is the fraction of light that reaches Gaussian ii at pixel pp past the Gaussians in front of it.
+Rendering terminates early once Ti,pT_{i,p} saturates (falls below 10−410^{-4}), so Gaussians behind that point are never rendered.
+The remaining transmittance Tf​i​n​a​l,pT_{final,p} is filled with a constant background color cb​gc_{bg}.
+The product wi,p=αi,p​Ti,pw_{i,p}=\alpha_{i,p}\,T_{i,p} is the blending weight with which Gaussian ii contributes to pixel pp: its per-pixel opacity αi,p\alpha_{i,p} weighted by its visibility Ti,pT_{i,p}.
+
+The complete integrated framework, which assembles established densification improvements around them, is described in Sec. 4.2.
+
+3.1 Occlusion-Awareness
+
+As discussed in Sec. 2.1, densification-related statistics are gathered via a visibility filter based on a view-frustum test.
+This reflects potential, not actual, observations of a Gaussian.
+From here on, we refer to Gaussians that are not rendered at all as occluded:
+transmittance saturates before reaching them at every pixel they cover.
+With a frustum-based filter, occluded Gaussians thus enter the accumulated densification statistics despite not participating in the rendered image.
+Although their gradients are zero, every occluded view still increases the criterion’s observation count and updates the maximum-radius tracking.
+Increasing the observation count results in a downward pressure on the densification criterion of any Gaussian that lies within the frustum while being obstructed.
+The consequence is under-densification in occlusion-heavy scenes such as the multi-room apartments of Zip-NeRF [2], as also observed by prior work [5, 19].
+
+We propose an occlusion-aware visibility filter that restricts the influence of rendering statistics to those Gaussians that actually participate in rendering the image.
+For the filter itself, a binary signal suffices:
+a Gaussian counts as observed in a view only if it contributes to at least one pixel.
+We obtain this signal from the total contribution the Gaussian accumulates during rendering:
+the sum of its blending weights wi,pw_{i,p} over all pixels of the view.
+This quantity is reused by our criterion in Sec. 3.2.
+If the total contribution is zero, the Gaussian did not participate in the rendering and is therefore occluded (Fig. 2).
+Replacing the original frustum-based visibility filter with our occlusion-aware filter thus ensures occlusion-aware densification statistics.
+
+(a) Frustum-visible
+
+(b) Contributing
+
+(c) Occluded (red)
+
+Figure 2: Occlusion-aware versus frustum-based visibility filter. Showing all Gaussians in front of a camera from the Mip-NeRF360 garden scene, which (a) pass the frustum test or (b) actually contribute to the rendered image. (c) shows their difference in red.
+
+The occlusion signal could equally come from a Boolean rendered flag as computed in OC2DGS [21] or a rendered-pixel count as in PixelGS [31].
+However, it is essential that the filter gating the densification statistics is derived from such a rendering signal rather than remaining based on the view frustum.
+
+3.2 Average Contribution Criterion
+
+3DGS decides densification from a Gaussian’s positional gradients in screen space, averaged in magnitude across its observed views.
+For a Gaussian ii observed in MM views, let gi,v=∂L/∂μig_{i,v}=\partial L/\partial\mu_{i} denote the gradient of the training loss LL with respect to the Gaussian’s projected screen-space mean μi\mu_{i} in view vv.
+A Gaussian is densified (i.e. split or cloned) when
+
+γi3DGS=1M​∑v‖gi,v‖\gamma_{i}^{\text{3DGS}}=\frac{1}{M}\sum_{v}\|g_{i,v}\|
+
+(2)
+
+exceeds a threshold.
+The denominator MM weights every view equally: a view in which the Gaussian is barely visible counts the same as a fully visible one.
+As discussed in Sec. 3.1, fully occluded views inflate MM while contributing nothing to the gradient sum, biasing the average downward.
+
+To identify a more faithful measure of observation, we examine how the gradient is formed.
+The per-view gradient gi,v=(gi,v,x,gi,v,y)g_{i,v}=(g_{i,v,x},g_{i,v,y}) is accumulated over pixels to which Gaussian ii contributes (wi,p>0w_{i,p}>0), and the contribution of each pixel pp is gated by the Gaussian’s blending weight wi,pw_{i,p}.
+Per pixel, the gradient factorizes into the scalar wi,pw_{i,p} and a weight-independent vector si,ps_{i,p}:
+
+gi,v=∑pwi,p​si,p,wi,p=αi,p​Ti,p,g_{i,v}=\sum_{p}w_{i,p}s_{i,p},\hskip 20.075ptw_{i,p}=\alpha_{i,p}\,T_{i,p},
+
+(3)
+
+where the per-pixel vector si,ps_{i,p} combines the photometric residual, the geometric steering direction, and the local contrast of the Gaussian’s color against what lies behind it, all independent of the Gaussian’s visibility (detailed derivation in Sec. A.1). The blending weight wi,pw_{i,p} is thus simultaneously the quantity with which the rasterizer composites the Gaussian’s color and the factor that scales every term of its positional gradient.
+A pixel where the Gaussian is mostly occluded (Ti,p→0T_{i,p}\rightarrow 0) or barely present (αi,p→0\alpha_{i,p}\rightarrow 0) contributes almost nothing to gi,vg_{i,v}, irrespective of that pixel’s error.
+The gradient is thus already visibility-weighted at the pixel level, which motivates measuring a Gaussian’s observation by its blending weights wi,pw_{i,p} rather than by a binary view count.
+
+We summarize a Gaussian’s participation in view vv by its mean blending weight w¯i,v\bar{w}_{i,v} over the Ni,vN_{i,v} pixels in which it contributes as
+
+w¯i,v=1Ni,v​∑pwi,p∈[0,1)\bar{w}_{i,v}=\frac{1}{N_{i,v}}\sum_{p}w_{i,p}\in[0,1)
+
+(4)
+
+and replace the view count in Eq. 2 with the accumulated w¯i,v\bar{w}_{i,v}:
+
+γiOurs=11+∑vw¯i,v​∑v‖gi,v‖.\gamma_{i}^{\text{Ours}}=\frac{1}{1+\sum_{v}\bar{w}_{i,v}}\sum_{v}\|g_{i,v}\|.
+
+(5)
+
+We normalize by the mean per-view contribution w¯i,v\bar{w}_{i,v} rather than the total Wi,v=∑pwi,p=Ni,v​w¯i,vW_{i,v}=\sum_{p}w_{i,p}=N_{i,v}\bar{w}_{i,v}.
+Any denominator that scales with the pixel count Ni,vN_{i,v} ties densification to screen-space footprint area and suppresses exactly the large Gaussians that are most likely to require it.
+In contrast, the mean measures how visible the Gaussian is where it is rendered, independently of coverage.
+Moreover, because w¯i,v\bar{w}_{i,v} contains the transmittance Ti,pT_{i,p}, the criterion is occlusion-aware without an explicit visibility test:
+a view in which the Gaussian is only faintly visible cannot dilute the average, unlike a view-count normalizer.
+Whether such a view pushes toward densification is then decided by its gradient alone:
+a faint view with a large residual contributes its full signal with minimal normalization cost, whereas a faint view with little error simply fades out.
+
+This incidental occlusion-awareness is shared by the pixel-count normalizer of PixelGS [31]:
+a fully occluded view renders no pixels and drops out of its denominator as well.
+Beyond that, however, a visible-pixel count entangles view visibility with screen-space footprint, over-densifying near-camera Gaussians.
+PixelGS counteracts this with a separate distance scaling term based on the scene extent EE.
+Our per-view mean w¯i,v\bar{w}_{i,v} avoids this entanglement entirely.
+Additionally, through the transmittance Ti,pT_{i,p}, it attenuates partial occlusion, grazing observations, and low-opacity views that leave a pixel count unchanged.
+
+The constant in the denominator of Eq. 5 is a fixed floor: without it, rarely observed Gaussians (∑vw¯i,v→0\sum_{v}\bar{w}_{i,v}\rightarrow 0) would receive unbounded scores where evidence is weakest.
+The floor ensures that scores increase smoothly and monotonically with accumulated evidence, placing rarely and frequently observed Gaussians on a common scale.
+A sweep in Sec. F.2 of the supplementary material confirms this: without the floor training diverges, while other floor values mainly re-scale the threshold.
+The updated criterion operates on a new scale and therefore requires a one-time recalibration of the densification threshold.
+A threshold sweep on a subset of the Mip-NeRF360 dataset shows 0.0020.002 to be the operating point.
+We keep this value fixed across all experiments.
+
+Finally, the normalization in Eq. 5 depends only on the per-pixel blending weights wi,pw_{i,p}, not on how the 2D gradients are reduced to a scalar value.
+Therefore, it applies unchanged to the absolute-gradient formulations of AbsGS [28] and GOF [29].
+We apply the same criterion computation to all gradient terms.
+
+4 Experiments
+
+4.1 Datasets and Metrics
+
+We evaluate on the common Gaussian Splatting scenes: Mip-NeRF360 [1] (9 scenes), Tanks & Temples [16] (2 scenes), and Deep Blending [11] (2 scenes).
+Additionally, we evaluate on Zip-NeRF [2], whose 4 large apartment scenes (alameda, berlin, london, nyc) exhibit heavy occlusions between rooms, with an occlusion rate of 0.630.63 against 0.150.15–0.480.48 on the other datasets (definition and per-scene values in Sec. D). Zip-NeRF is the established stress test for this regime: prior work reports 3DGS under-densification and over-smoothing on these scenes despite extensive tuning [5, 19].
+For Zip-NeRF, we use images at half their original resolution, mirroring common 3DGS target resolutions, and hold out every 8th image as the validation set, following the standard protocol [13].
+We report peak signal-to-noise ratio (PSNR), structural similarity (SSIM) [25], learned perceptual image patch similarity (LPIPS; VGG backbone) [30], the final number of Gaussians, and the training time.
+Large-scale scenes are prone to over-smoothing due to under-densification [19, 5].
+We therefore also report the gradient magnitude similarity deviation (GMSD) [27], a metric specifically sensitive to blur.
+We read these metrics jointly:
+perceptual ones such as LPIPS credit reconstructed detail that e.g. PSNR penalizes when not pixel-aligned.
+Likewise, a lower Gaussian count is only better at comparable quality:
+a starved model is not more efficient.
+
+4.2 Implementation
+
+We embed our contributions in the integrated framework:
+the publicly available StopThePop [20], extended with the following improvements proposed by related work, which we do not claim as contributions.
+Unless stated otherwise, all runs use the opacity decay variant from StopThePop, and reported numbers are averaged over three training runs.
+All experiments run on an Nvidia A40 GPU.
+
+Absolute gradient.
+
+We include the absolute-gradient condition of GOF [29], which improves high-frequency detail at an increased Gaussian count (Tab. 4).
+
+Gaussian densification.
+
+We follow a split-only strategy, as also adopted by EFA-GS [23] and Deng et al. [4].
+In our setting this removes a dependence on the scene extent EE and avoids the excessive cloning that leads to pronounced floaters or total failure (Tab. 4).
+We also adopt Deng et al.’s geometrically meaningful long-axis split, which slightly reduces the count at competitive quality.
+
+Pruning.
+
+Following the recommendation of Grubert et al. [9], we disable size-based pruning, which we find has no significant impact on quality or Gaussian count (Tab. 4).
+Disabling it also removes another dependence on the scene extent EE.
+We additionally prune Gaussians whose maximum blending contribution wm​a​xw_{max} stays below a fixed threshold (0.0050.005), as discussed by ReLaGS [26] and RadSplat [19].
+We track wm​a​xw_{max} on the fly and prune throughout training [21, 8] on an automatic, hyperparameter-free schedule synchronized with the training queue.
+A single cheap pass over all training views at the end guarantees that the final model contains no fully occluded Gaussians (scheduling details in Sec. E.1, occluded-Gaussian counts per method in Sec. E.2).
+
+Densification statistics.
+
+Original 3DGS accumulates densification statistics already during warm-up, where the largely transparent scene does not yet reflect its geometry.
+We exclude the warm-up period, which affects only the first densification event and is confirmed safe (Tab. 4).
+
+Competitor comparison.
+
+We replicate PixelGS [31] and Grubert et al. [9] on the same StopThePop renderer in two settings: their full methods on vanilla StopThePop for the state-of-the-art comparison (Tab. 3), and their criterion alone inside the integrated framework, for the criterion comparison (Tab. 1).
+
+4.3 Impact of Occlusion-Awareness
+
+Integrating the adopted densification components into StopThePop already yields a strong but still occlusion-blind baseline.
+It surpasses StopThePop on all image-quality metrics on both datasets (Zip-NeRF: LPIPS by 6%6\%, PSNR by 0.570.57 dB; StopThePop comparison in Sec. B). On top of this baseline, we isolate the occlusion-aware visibility filter (Sec. 3.1), leaving every other component unchanged.
+The top two rows of Tab. 1 compare the occlusion-blind baseline against its occlusion-aware counterpart.
+Making the filter occlusion-aware improves all image-quality metrics while enabling the densification that occlusion-blindness suppresses (LPIPS improves by a further 9%9\%; the count rises from 0.560.56M to 2.572.57M).
+Merely lowering the occlusion-blind threshold is no equivalent control:
+it densifies indiscriminately rather than where occlusion suppressed it, and SMERF [5] reports that this produces floaters on these scenes.
+Occlusion-blind densification is thus a primary cause of under-densification on large, occlusion-heavy scenes.
+On Mip-NeRF360, where occlusions are far lighter, the same pairing confirms the corrected filter does no harm:
+LPIPS improves by 4%4\% at a moderately higher count (Sec. F.3).
+
+Table 1: Occlusion-aware filter and densification criteria on the occlusion-heavy Zip-NeRF scenes (Mip-NeRF360 counterpart in Tab. S12). The occlusion-blind baseline, then varying only the criterion: the occlusion-aware observation count, the PixelGS pixel-count-weighted mean without and with distance scaling (+ DS), and our average contribution. Counts are in millions of Gaussians; time in minutes.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+Occlusion-blind count
+25.52
+0.818
+0.352
+0.117
+0.557
+22.3
+
+Occlusion-aware count
+25.75
+0.834
+0.319
+0.103
+2.567
+36.6
+
+PixelGS
+25.11
+0.829
+0.312
+0.105
+6.607
+67.0
+
+PixelGS + DS
+25.59
+0.824
+0.341
+0.112
+1.443
+28.8
+
+Ours
+25.81
+0.830
+0.330
+0.106
+1.133
+29.9
+
+4.4 Impact of the Average Contribution Criterion
+
+We now compare densification criteria directly, holding the occlusion-aware filter and all other components fixed and varying only the criterion.
+We examine four criteria:
+the occlusion-aware observation count, the PixelGS [31] pixel-count-weighted mean without and with distance scaling (PixelGS, PixelGS + DS), and the average contribution (Ours).
+All criteria run at a single fixed threshold across every scene and dataset:
+the competitors at their published defaults, ours calibrated once on the Mip-NeRF360 sweep subset (Sec. F.1) and left unchanged elsewhere. Table 1 reports the four criteria on the occlusion-heavy Zip-NeRF scenes (Mip-NeRF360 counterpart in Tab. S12). On the smaller Mip-NeRF360 scenes the criterion barely affects quality (across the four criteria, PSNR spans 0.130.13 dB and LPIPS 3%3\%), so compactness is decisive:
+our average-contribution criterion produces the fewest Gaussians (roughly 5555–75%75\% of the other criteria’s counts) at matched quality.
+The criteria differ sharply on the large Zip-NeRF scenes.
+The raw pixel-count criterion is poorly behaved on its own:
+it over-densifies to 6.66.6M Gaussians, by far the largest count, yet reaches the worst PSNR.
+Under a long training schedule it diverges catastrophically (Sec. 4.5).
+PixelGS therefore couples the criterion with distance scaling as a guard rail against runaway densification.
+This bounds the count, but on these large multi-room scenes the guard suppresses densification that is actually needed:
+quality degrades to the worst SSIM, LPIPS, and GMSD of the four.
+We attribute this to the reliance of distance scaling on the scene extent.
+We find the scene extent to be unreliable in general but especially on large scenes (Sec. 4.2).
+Our method is instead fully independent of it.
+Our average-contribution criterion needs no guard rail:
+it is intrinsically self-limiting, giving the fewest Gaussians of the four at competitive quality.
+The occlusion-aware count is 0.5%0.5\%, 3%3\%, and 3%3\% better on SSIM, LPIPS, and GMSD and 0.060.06 dB worse on PSNR, at 2.3×2.3\times our count.
+This demand is structural:
+given more densification opportunity, it keeps growing until training diverges, whereas ours stays bounded (Sec. 4.5).
+
+Table 2: Densification criteria on the Zip-NeRF scenes under longer schedules (100100k and 210210k iterations; single runs). Runs that crash from over-densification are marked as divergent. Counts are in millions of Gaussians; time in minutes.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+100100k
+
+Occlusion-aware count
+25.90
+0.842
+0.292
+0.095
+4.792
+178.5
+
+PixelGS
+diverges (>16.8>16.8M Gaussians, training crashes)
+
+PixelGS + DS
+26.35
+0.843
+0.302
+0.094
+2.843
+129.5
+
+Ours
+26.48
+0.847
+0.295
+0.091
+1.890
+105.6
+
+210210k
+
+Occlusion-aware count
+diverges on 2 of 4 scenes (alameda, nyc)
+
+PixelGS + DS
+26.46
+0.848
+0.288
+0.090
+4.020
+328.4
+
+Ours
+26.60
+0.852
+0.282
+0.087
+2.495
+262.9
+
+Test view (GT)
+GT crop
+StopThePop
+PixelGS
+Grubert et al.
+Ours
+
+Figure 3: Qualitative comparison on Zip-NeRF scenes (berlin, london, nyc; 3030k schedule): StopThePop [20], our re-implementations of PixelGS [31] and Grubert et al. [9] on the StopThePop base, and our full model. The crops show the areas marked with red boxes in the test view. The state-of-the-art methods remain blurry in these occlusion-heavy scenes, while ours reconstructs fine geometry.
+
+4.5 Scalability under a Matched Training Budget
+
+The large Zip-NeRF scenes are unevenly observed:
+training cameras cluster in interior hotspots and cover peripheral regions far more sparsely (camera map for the alameda example in Fig. S3). They also hold about seven times as many training images as Mip-NeRF360, so the default 3030k schedule grants each image only 2222 optimization steps against Mip-NeRF360’s 159159, and lets it contribute to only 1111 densification events against 7777.
+Sparsely covered regions therefore receive few densification opportunities, and blur there can signal missing opportunity rather than poor densification decisions.
+Longer schedules restore this opportunity and reveal whether a criterion resolves the remaining detail or leaves these regions under-densified, and whether its growth stays bounded while doing so.
+We therefore additionally train the large Zip-NeRF scenes under a matched schedule of 210210k iterations, which restores both quantities (157157 steps and 7676 densification events per image), and sample around it at 100100k and 300300k.
+Every other result keeps the standard 3030k protocol for comparability.
+Table 2 shows the results up to the matched schedule; the 300300k table and schedule details are in Sec. G.2.
+
+Table 3: Comparison on Deep Blending, Mip-NeRF360, Tanks & Temples and Zip-NeRF. We list results as reported by Grubert et al. [9] (†\dagger) and RadSplat [19] (‡\ddagger). All other results are from our own experiments on the shared StopThePop (STP) base. GG is Gaussians in millions; rows are grouped by base, with RadSplat and Zip-NeRF as upper-bound references (excluded from the color scale).
+
+Dataset
+Deep Blending
+Mip-NeRF360
+Tanks & Temples
+Zip-NeRF
+
+Metric
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+G(M)↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+G(M)↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+G(M)↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+G(M)↓\downarrow
+
+3DGS
+
+PixelGS†
+28.95
+0.892
+0.250
+∼\sim4.6
+27.53
+0.822
+0.191
+∼\sim5.5
+23.83
+0.854
+0.151
+∼\sim4.5
+N/A
+N/A
+N/A
+N/A
+
+Grubert et al. †
+29.63
+0.902
+0.240
+∼\sim2.3
+27.71
+0.824
+0.193
+∼\sim3.3
+24.18
+0.860
+0.149
+∼\sim2.4
+N/A
+N/A
+N/A
+N/A
+
+StopThePop
+
+STP (Reset)
+29.91
+0.904
+0.234
+2.819
+27.30
+0.814
+0.214
+3.289
+23.15
+0.843
+0.173
+1.800
+25.11
+0.808
+0.366
+0.951
+
+PixelGS
+29.54
+0.901
+0.234
+4.392
+27.37
+0.822
+0.190
+5.328
+23.27
+0.852
+0.147
+4.175
+25.15
+0.811
+0.360
+1.980
+
+Grubert et al.
+30.05
+0.905
+0.232
+2.209
+27.59
+0.824
+0.192
+3.263
+23.78
+0.858
+0.146
+2.231
+25.27
+0.812
+0.360
+1.131
+
+Ours (Reset)
+29.90
+0.902
+0.231
+1.656
+27.42
+0.817
+0.184
+3.913
+23.16
+0.848
+0.140
+3.871
+25.86
+0.834
+0.320
+1.991
+
+STP (Decay)
+29.80
+0.904
+0.242
+1.219
+27.01
+0.809
+0.227
+1.711
+23.09
+0.839
+0.185
+0.848
+24.95
+0.802
+0.376
+0.486
+
+Ours (Decay)
+30.03
+0.905
+0.234
+0.894
+27.30
+0.820
+0.186
+1.954
+23.22
+0.853
+0.137
+1.965
+25.81
+0.830
+0.330
+1.133
+
+NeRF
+
+RadSplat‡
+N/A
+N/A
+N/A
+N/A
+28.14
+0.843
+0.171
+1.924
+N/A
+N/A
+N/A
+N/A
+26.17
+0.839
+0.364
+N/A
+
+Zip-NeRF‡
+N/A
+N/A
+N/A
+-
+28.54
+0.836
+0.177
+-
+N/A
+N/A
+N/A
+-
+27.37
+0.836
+0.305
+-
+
+Under these schedules the naive pixel-count criterion (PixelGS without distance scaling) is not merely inefficient but unstable:
+on every Zip-NeRF scene it over-densifies past the ∼\sim16.816.8M trainable-count limit until training crashes (count-versus-iteration plot in Fig. S4). That limit lies nearly an order of magnitude beyond ours.
+The full PixelGS baseline, which includes the distance-scaling guard rail, does not diverge at its default threshold; the instability is a property of the pixel-count criterion in isolation.
+Our average-contribution criterion stays bounded throughout (2.752.75M even at 300300k) and continues to improve in LPIPS and GMSD, whereas the guarded PixelGS remains behind on every image-quality metric while using 62%62\% more Gaussians.
+Section G.4 traces this remaining gap to the guard itself: the distance term systematically suppresses near-object detail.
+At 210210k, even the occlusion-aware count over-densifies past the same limit on the two occlusion-heaviest scenes.
+These divergences are mechanistic, not single-run artifacts:
+the Gaussian count grows steadily into the trainable limit.
+We therefore also report the 100100k schedule, the longest that the remaining count-based criteria complete, to quantify their high-count behavior.
+There, the extra Gaussians buy no quality advantage, repeating the Mip-NeRF360 pattern:
+ours leads PSNR, SSIM, and GMSD outright and stays within about 1%1\% LPIPS of the occlusion-aware count, at 3939–67%67\% of the competing counts.
+Two supplementary analyses corroborate this.
+A threshold sweep (Sec. F.5) confirms that the self-limiting behavior is not specific to the chosen threshold: at half the default, the count-based criteria reach roughly three times our count.
+A per-view analysis (Sec. G.5) shows that our per-view quality stays as tight as the guarded PixelGS’s, while the unguarded occlusion-aware count develops a growing low-quality tail.
+
+4.6 Comparison to State-of-the-Art
+
+Table 3 compares our method against StopThePop [20], our shared-base re-implementations of PixelGS and Grubert et al., and published reference results.
+Across all four datasets our method reaches competitive or better image quality while using far fewer Gaussians than the strongest competitors, improving reconstruction efficiency rather than trading count for quality.
+On the occlusion-heavy Zip-NeRF scenes, both our variants lead every image-quality metric among the methods trained on the shared base, with up to 12%12\% lower LPIPS than StopThePop and 8%8\% (decay) to 11%11\% (reset) better LPIPS than the best competitor.
+The decay variant achieves this at the same Gaussian count as Grubert et al., the strongest competitor.
+Figure 3 shows this qualitatively:
+in heavily occluded interior regions, the occlusion-blind methods remain visibly blurry, while our method resolves the fine geometry.
+Even the RadSplat upper-bound reference trails both our variants in LPIPS, by 99–12%12\%.
+On Deep Blending it matches the best quality (within 0.020.02 dB PSNR, tied SSIM with Grubert et al.) at less than half the Gaussians.
+On Mip-NeRF360 it achieves better LPIPS than every StopThePop, PixelGS, and Grubert variant with its other metrics within about 2%2\% of the best.
+The decay variant uses 3535–60%60\% of the PixelGS and Grubert counts.
+On Tanks & Temples the competitors’ paper-reported PSNR advantage shrinks substantially on the shared base (Grubert et al. remain 0.560.56 dB ahead).
+Ours still holds the best LPIPS and stays within roughly 1%1\% on SSIM, the pattern expected when detail is reconstructed but not perfectly pixel-aligned.
+Across scenes, the occlusion rate predicts where our contributions help: it correlates with our LPIPS gain over the occlusion-blind variant (Spearman +0.83+0.83).
+Ours also allocates its Gaussians more efficiently:
+even without the contribution prune, our models contain the smallest share of fully occluded Gaussians (7.2%7.2\% on Zip-NeRF, against 10.510.5–22.7%22.7\% for the occlusion-blind methods; occluded-Gaussian counts per method in Tab. S8). This is no artifact of lower counts:
+at a nearly matched count, our unpruned variant contains 43%43\% fewer occluded Gaussians than Grubert et al.’s.
+
+4.7 Ablation Study
+
+We ablate our full model on the Zip-NeRF scenes by removing or reverting one component at a time (Tab. 4).
+The isolation of our two contributions on vanilla StopThePop, and the clone failure it exposes, are analyzed in Sec. C.2 (Tab. S5) of the supplementary material. By far the most consequential component is split-only densification:
+restoring the original clone operation (+ clone) collapses reconstruction quality (nearly 55 dB PSNR and 31%31\% LPIPS worse).
+Cloning depends on the unreliable scene extent that these large scenes expose.
+The GOF absolute-gradient signal (- GOF Grad) is the largest quality contributor among the remaining components (6%6\% better LPIPS at a moderately higher count).
+Long-axis split reduces the count by 31%31\% at a marginal 3%3\% LPIPS trade, contribution pruning by 9%9\% at unchanged quality, while the statistics warm-up and size prune are negligible.
+Reverting opacity decay to reset gives marginally better quality at 76%76\% more Gaussians (both variants in Tab. 3), confirming decay as the more efficient default.
+
+Table 4: Ablation on the Zip-NeRF scenes: removing (−-) or adding (++) one component relative to our full model. The catastrophic failure row (gray) is excluded from the color scale. Counts are in millions of Gaussians; time in minutes.
+
+Components
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+Full model
+25.81
+0.830
+0.330
+0.106
+1.133
+29.9
+
++ clone
+20.86
+0.735
+0.432
+0.175
+0.760
+28.6
+
+- GOF Grad
+25.56
+0.818
+0.351
+0.119
+0.781
+23.8
+
+- long-axis split
+25.80
+0.833
+0.321
+0.103
+1.635
+29.6
+
+- contrib prune
+25.79
+0.830
+0.330
+0.106
+1.245
+27.9
+
++ warm-up stats
+25.81
+0.830
+0.330
+0.106
+1.134
+26.7
+
++ size prune
+25.80
+0.830
+0.330
+0.106
+1.133
+26.6
+
+5 Conclusion & Limitations
+
+We expose the occlusion-blindness of the adaptive density control in standard 3DGS and propose a modular solution, transferable to existing Gaussian Splatting methods, that ensures occlusion-aware densification statistics.
+We further present a novel densification criterion that normalizes a Gaussian’s accumulated screen-space gradients by the accumulated average contributions of its rendered views.
+This avoids the view- and pixel-count biases of previous criteria under occlusion, large footprints, and varying distance.
+This leads to perceptually better reconstructions at fewer Gaussians on large, occlusion-heavy scenes.
+We additionally integrate established densification improvements into a framework that reduces the dependence on unreliable heuristics such as the scene extent.
+
+Large-scale reconstruction nevertheless does not yet reach small-scene quality.
+Beyond occlusion, the imbalanced camera coverage of the Zip-NeRF [2] scenes limits what densification can recover (Sec. 4.5).
+Longer schedules restore the missing densification opportunity, but a fairer distribution of observations would address the imbalance at its source.
+Several works group cameras by scene sections to pursue divide-and-conquer strategies [14, 17].
+Combining occlusion-aware densification with a balanced training strategy should enable higher-quality large-scale reconstructions via single joint optimizations.
+Our code will be made available at https://github.com/MarcelRogge/occlusion-aware-3dgs.
+
+Acknowledgements
+
+This work was partially funded by the European Union under the grant number 101298864, project Victor-XR.
+
+References
+
+[1]
+J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, and P. Hedman (2022)
+
+Mip-NeRF 360: unbounded anti-aliased neural radiance fields.
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+
+pp. 5460–5469.
+
+Cited by: §0.A.2,
+Table S6,
+§0.F.5,
+§4.1.
+
+[2]
+J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, and P. Hedman (2023)
+
+Zip-NeRF: anti-aliased grid-based neural radiance fields.
+
+In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV),
+
+pp. 19640–19648.
+
+Cited by: §0.A.2,
+§0.C.1,
+Table S6,
+§0.G.5,
+§1,
+§2.3,
+§3.1,
+§4.1,
+§5.
+
+[3]
+K. Cheng, X. Long, K. Yang, Y. Yao, W. Yin, Y. Ma, W. Wang, and X. Chen (2024)
+
+GaussianPro: 3D Gaussian splatting with progressive propagation.
+
+In Proceedings of the International Conference on Machine Learning (ICML),
+
+Cited by: §2.2.
+
+[4]
+X. Deng, C. Diao, M. Li, R. Yu, and D. Xu (2025)
+
+Improving densification in 3D Gaussian splatting for high-fidelity rendering.
+
+External Links: 2508.12313,
+Link
+
+Cited by: §2.2,
+§4.2.
+
+[5]
+D. Duckworth, P. Hedman, C. Reiser, P. Zhizhin, J. Thibert, M. Lučić, R. Szeliski, and J. T. Barron (2024)
+
+SMERF: streamable memory efficient radiance fields for real-time large-scene exploration.
+
+ACM Transactions on Graphics 43 (4), pp. 1–13.
+
+Cited by: §2.3,
+§3.1,
+§4.1,
+§4.3.
+
+[6]
+G. Fang and B. Wang (2024)
+
+Mini-Splatting: representing scenes with a constrained number of Gaussians.
+
+In Proceedings of the European Conference on Computer Vision (ECCV),
+
+pp. 165–181.
+
+External Links: ISBN 978-3-031-72979-9,
+Document
+
+Cited by: §2.2.
+
+[7]
+S. Fridovich-Keil, A. Yu, M. Tancik, Q. Chen, B. Recht, and A. Kanazawa (2022)
+
+Plenoxels: radiance fields without neural networks.
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+
+Cited by: §2.1.
+
+[8]
+S. Girish, K. Gupta, and A. Shrivastava (2024)
+
+EAGLES: efficient accelerated 3D Gaussians with lightweight encodings.
+
+In Proceedings of the European Conference on Computer Vision (ECCV),
+
+pp. 54–71.
+
+External Links: ISBN 978-3-031-73035-1,
+Document
+
+Cited by: §0.E.1,
+§2.2,
+§4.2.
+
+[9]
+G. Grubert, F. Barthel, A. Hilsmann, and P. Eisert (2025)
+
+Improving adaptive density control for 3D Gaussian splatting.
+
+In Proceedings of the 20th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications,
+
+pp. 610–621.
+
+External Links: Document
+
+Cited by: §0.C.1,
+Table S8,
+§2.2,
+Figure 3,
+Figure 3,
+§4.2,
+§4.2,
+Table 3,
+Table 3.
+
+[10]
+F. Hahlbohm, F. Friederichs, T. Weyrich, L. Franke, M. Kappel, S. Castillo, M. Stamminger, M. Eisemann, and M. Magnor (2025)
+
+Efficient perspective-correct 3D Gaussian splatting using hybrid transparency.
+
+Computer Graphics Forum 44 (2).
+
+External Links: Document,
+Link
+
+Cited by: §3.
+
+[11]
+P. Hedman, J. Philip, T. Price, J. Frahm, G. Drettakis, and G. Brostow (2018)
+
+Deep Blending for free-viewpoint image-based rendering.
+
+ACM Transactions on Graphics 37 (6).
+
+External Links: ISSN 0730-0301,
+Document
+
+Cited by: Table S6,
+§4.1.
+
+[12]
+B. Huang, Z. Yu, A. Chen, A. Geiger, and S. Gao (2024)
+
+2D Gaussian splatting for geometrically accurate radiance fields.
+
+In SIGGRAPH 2024 Conference Papers,
+
+External Links: Document
+
+Cited by: Overview.,
+§0.A.2,
+Appendix 0.A,
+§0.F.3,
+§3.
+
+[13]
+B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis (2023)
+
+3D Gaussian splatting for real-time radiance field rendering.
+
+ACM Transactions on Graphics 42 (4).
+
+External Links: Link
+
+Cited by: Overview.,
+§0.A.1,
+§0.A.2,
+Appendix 0.A,
+§1,
+§2.1,
+§3,
+§4.1.
+
+[14]
+B. Kerbl, A. Meuleman, G. Kopanas, M. Wimmer, A. Lanvin, and G. Drettakis (2024)
+
+A hierarchical 3D Gaussian representation for real-time rendering of very large datasets.
+
+ACM Transactions on Graphics 43 (4).
+
+External Links: Link
+
+Cited by: §2.3,
+§5.
+
+[15]
+S. Kheradmand, D. Rebain, G. Sharma, W. Sun, Y. Tseng, H. Isack, A. Kar, A. Tagliasacchi, and K. M. Yi (2024)
+
+3D Gaussian splatting as Markov chain Monte Carlo.
+
+In Advances in Neural Information Processing Systems (NeurIPS),
+
+Vol. 37, pp. 80965–80986.
+
+Cited by: §2.2.
+
+[16]
+A. Knapitsch, J. Park, Q. Zhou, and V. Koltun (2017)
+
+Tanks and Temples: benchmarking large-scale scene reconstruction.
+
+ACM Transactions on Graphics 36 (4).
+
+Cited by: Table S6,
+§4.1.
+
+[17]
+S. Liu, X. Tang, Z. Li, Y. He, C. Ye, J. Liu, B. Huang, S. Zhou, and X. Wu (2025)
+
+OccluGaussian: occlusion-aware Gaussian splatting for large scene reconstruction and rendering.
+
+In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV),
+
+pp. 26643–26652.
+
+Cited by: §2.3,
+§5.
+
+[18]
+S. S. Mallick, R. Goel, B. Kerbl, M. Steinberger, F. V. Carrasco, and F. De La Torre (2024)
+
+Taming 3DGS: high-quality radiance fields with limited resources.
+
+In SIGGRAPH Asia 2024 Conference Papers,
+
+External Links: ISBN 9798400711312,
+Document
+
+Cited by: §2.2.
+
+[19]
+M. Niemeyer, F. Manhardt, M. Rakotosaona, M. Oechsle, D. Duckworth, R. Gosula, K. Tateno, J. Bates, D. Kaeser, and F. Tombari (2025)
+
+RadSplat: radiance field-informed Gaussian splatting for robust real-time rendering with 900+ FPS.
+
+In International Conference on 3D Vision (3DV),
+
+Cited by: §0.E.1,
+§0.F.4,
+§2.2,
+§3.1,
+§4.1,
+§4.2,
+Table 3,
+Table 3.
+
+[20]
+L. Radl, M. Steiner, M. Parger, A. Weinrauch, B. Kerbl, and M. Steinberger (2024)
+
+StopThePop: sorted Gaussian splatting for view-consistent real-time rendering.
+
+ACM Transactions on Graphics 43 (4).
+
+Cited by: §0.A.2,
+Appendix 0.A,
+Table S4,
+Table S4,
+§0.F.3,
+§0.F.5,
+§1,
+§2.1,
+§3,
+Figure 3,
+Figure 3,
+§4.2,
+§4.6.
+
+[21]
+M. Rogge and D. Stricker (2025)
+
+Object-centric 2D Gaussian splatting: background removal and occlusion-aware pruning for compact object models.
+
+In Proceedings of the 14th International Conference on Pattern Recognition Applications and Methods - ICPRAM,
+
+pp. 519–530.
+
+External Links: Document,
+ISBN 978-989-758-730-6,
+ISSN 2184-4313
+
+Cited by: §0.E.1,
+§2.2,
+§3.1,
+§4.2.
+
+[22]
+S. Rota Bulò, L. Porzi, and P. Kontschieder (2024)
+
+Revising densification in Gaussian splatting.
+
+In Proceedings of the European Conference on Computer Vision (ECCV),
+
+pp. 347–362.
+
+External Links: ISBN 978-3-031-73035-1,
+Document
+
+Cited by: §2.2.
+
+[23]
+J. Wang, P. Zhou, C. Li, R. Quan, and J. Qin (2025)
+
+Low-frequency first: eliminating floating artifacts in 3D Gaussian splatting.
+
+In International Conference on Cyberworlds (CW),
+
+pp. 1–8.
+
+Cited by: §2.2,
+§4.2.
+
+[24]
+P. Wang, Y. Wang, D. Wang, S. Mohan, Z. Fan, L. Wu, R. Cai, Y. Yeh, Z. Wang, Q. Liu, and R. Ranjan (2025)
+
+Steepest descent density control for compact 3D Gaussian splatting.
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+
+Cited by: §2.2.
+
+[25]
+Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli (2004)
+
+Image quality assessment: from error visibility to structural similarity.
+
+IEEE Transactions on Image Processing 13 (4), pp. 600–612.
+
+Cited by: §4.1.
+
+[26]
+Y. Xie, A. Arafa, A. Javanmardi, C. Millerdurai, J. C. Hu, S. Wang, A. Pagani, and D. Stricker (2026)
+
+ReLaGS: relational language Gaussian splatting.
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+
+Cited by: §0.E.1,
+§2.2,
+§4.2.
+
+[27]
+W. Xue, L. Zhang, X. Mou, and A. C. Bovik (2014)
+
+Gradient magnitude similarity deviation: a highly efficient perceptual image quality index.
+
+IEEE Transactions on Image Processing 23 (2), pp. 684–695.
+
+External Links: Document
+
+Cited by: §4.1.
+
+[28]
+Z. Ye, W. Li, S. Liu, P. Qiao, and Y. Dou (2024)
+
+AbsGS: recovering fine details in 3D Gaussian splatting.
+
+In Proceedings of the ACM International Conference on Multimedia (ACM MM),
+
+pp. 1053–1061.
+
+External Links: Document
+
+Cited by: §2.2,
+§3.2.
+
+[29]
+Z. Yu, T. Sattler, and A. Geiger (2024)
+
+Gaussian opacity fields: efficient adaptive surface reconstruction in unbounded scenes.
+
+ACM Transactions on Graphics 43 (6), pp. 1–13.
+
+Cited by: §2.2,
+§3.2,
+§4.2.
+
+[30]
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang (2018)
+
+The unreasonable effectiveness of deep features as a perceptual metric.
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+
+Cited by: §4.1.
+
+[31]
+Z. Zhang, W. Hu, Y. Lao, T. He, and H. Zhao (2024)
+
+Pixel-GS: density control with pixel-aware gradient for 3D Gaussian splatting.
+
+In Proceedings of the European Conference on Computer Vision (ECCV),
+
+Cited by: Table S8,
+§0.F.6,
+§0.G.2,
+§0.G.3,
+§0.G.4,
+§0.G.5,
+Figure S9,
+Figure S9,
+Appendix 0.H,
+§2.2,
+§3.1,
+§3.2,
+Figure 3,
+Figure 3,
+§4.2,
+§4.4.
+
+[32]
+M. Zwicker, H. Pfister, J. van Baar, and M. Gross (2001)
+
+EWA volume splatting.
+
+In Proceedings of the Conference on Visualization ’01,
+
+pp. 29–36.
+
+Cited by: §3.
+
+Supplementary Material
+
+Counting Contributions, Not Views:
+Occlusion-Aware Densification
+for 3D Gaussian Splatting
+— Supplementary Material —
+
+Marcel Rogge René Schuster Didier Stricker
+
+This document supplements the main paper.
+References to the main paper’s figures, tables, and equations are written out explicitly, while all other references resolve within this document.
+As in the main paper, all runs use the (Decay) opacity schedule unless stated otherwise, and evaluation follows the protocol of the main paper’s experiments section.
+
+Overview.
+
+Appendix 0.A derives the densification gradient behind our average-contribution criterion and transfers both contributions to 2DGS [12] and 3DGS [13].
+Appendix 0.B quantifies the integrated baseline against vanilla StopThePop.
+Appendix 0.C analyzes the clone failure mode behind our split-only decision, including the scene-extent override and an ablation study.
+Appendix 0.D quantifies how occluded each benchmark is and shows that the per-scene occlusion rate predicts where our contributions help.
+Appendix 0.E details the contribution-prune schedule and takes a census of fully occluded Gaussians across methods.
+Appendix 0.F compares densification criteria on Mip-NeRF360, maps where each allocates Gaussians, and examines the denominator floor, robustness to the threshold and the evaluation resolution, a hybrid of PixelGS and our criterion, and two alternative normalizers.
+Appendix 0.G covers extended training schedules, count growth over iterations, the distance-scaling guard rail, and per-view statistics.
+Appendix 0.H closes with full-frame qualitative results and error maps.
+
+Appendix 0.A Method Details
+
+In this section, we derive our average-contribution criterion from the per-pixel blending weights (Sec. 0.A.1) and test how far our two contributions generalize beyond StopThePop [20] by porting them to 2DGS [12] and 3DGS [13] (Sec. 0.A.2).
+
+0.A.1 Criterion Derivation
+
+We recall the projected footprint of Gaussian ii at pixel pp,
+
+Gi,p=exp⁡(−12​(p−μi)T​Σi′−1​(p−μi)),G_{i,p}=\exp\!\big(-\tfrac{1}{2}\,(p-\mu_{i})^{T}\,{\Sigma_{i}^{\prime}}^{-1}\,(p-\mu_{i})\big),
+
+(S1)
+
+with the projected screen-space mean μi\mu_{i} and the projected 2D covariance Σi′\Sigma_{i}^{\prime}.
+As in the main text, the densification gradient differentiates with respect to this projected mean, so all position derivatives below are two-dimensional.
+
+The 2D screen-space gradient gi,v=(gi,v,x,gi,v,y)g_{i,v}=(g_{i,v,x},g_{i,v,y}) is used to determine how much a Gaussian ii wants to move based on the loss computed in view vv.
+The same holds independently for every Gaussian.
+Kerbl et al. [13] argue that a Gaussian that tries to fill many places at once requires densification.
+Therefore, the magnitude ‖gi,v‖\|g_{i,v}\| is used for the criterion to determine densification.
+For a single fixed view vv, we drop the view index and write gi≡gi,vg_{i}\equiv g_{i,v}.
+Additionally, we consider only the derivation of gi,xg_{i,x}, since gi,yg_{i,y} follows analogously.
+
+gi,x=∂L∂μi,x=∑p∂Lp∂μi,x=∑p∂Lp∂αi,p⋅∂αi,p∂μi,x=∑p∂Lp∂Cp⋅∂Cp∂αi,p⋅∂αi,p∂μi,x,g_{i,x}=\frac{\partial L}{\partial\mu_{i,x}}=\sum_{p}\frac{\partial L_{p}}{\partial\mu_{i,x}}=\sum_{p}\frac{\partial L_{p}}{\partial\alpha_{i,p}}\cdot\frac{\partial\alpha_{i,p}}{\partial\mu_{i,x}}=\sum_{p}\frac{\partial L_{p}}{\partial C_{p}}\cdot\frac{\partial C_{p}}{\partial\alpha_{i,p}}\cdot\frac{\partial\alpha_{i,p}}{\partial\mu_{i,x}},
+
+(S2)
+
+where ∑p\sum_{p} runs over the NiN_{i} pixels to which Gaussian ii contributes in view vv.
+Using the chain rule, we express the gradient’s per-pixel term as a product of three derivatives:
+∂Lp/∂Cp\partial L_{p}/\partial C_{p} represents the photometric error, ∂Cp/∂αi,p\partial C_{p}/\partial\alpha_{i,p} represents the blending sensitivity, and ∂αi,p/∂μi,x\partial\alpha_{i,p}/\partial\mu_{i,x} represents the positional sensitivity.
+
+∂Cp∂αi,p=(ci⋅Ti,p−Ai,pgs⋅Ti,p−cb​g⋅Ti,ptail⋅Ti,p)=(ci−Ai,p)⋅Ti,p,\frac{\partial C_{p}}{\partial\alpha_{i,p}}=(c_{i}\cdot T_{i,p}-A_{i,p}^{\text{gs}}\cdot T_{i,p}-c_{bg}\cdot T_{i,p}^{\text{tail}}\cdot T_{i,p})=(c_{i}-A_{i,p})\cdot T_{i,p},
+
+(S3)
+
+where Ai,pgsA_{i,p}^{\text{gs}} represents the color composited from all Gaussians behind Gaussian ii, cb​gc_{bg} is the background fill color, Ai,pA_{i,p} expresses the entire color composite behind Gaussian ii, Ti,pT_{i,p} is the transmittance reaching Gaussian ii, and Ti,ptailT_{i,p}^{\text{tail}} represents the transmittance behind Gaussian ii.
+Note that Ti,p⋅(1−αi,p)⋅Ti,ptail=Tf​i​n​a​l,pT_{i,p}\cdot(1-\alpha_{i,p})\cdot T_{i,p}^{\text{tail}}=T_{final,p}, where Tf​i​n​a​l,pT_{final,p} represents the leftover transmittance after blending all Gaussians overlapping pixel pp.
+We can see that the blending sensitivity consists of the transmittance Ti,pT_{i,p} at Gaussian ii and a contrast term between the color cic_{i} of Gaussian ii and the composite color Ai,pA_{i,p} behind it.
+
+∂αi,p∂μi,x=oi⋅∂Gi,p∂μi,x=oi⋅Gi,p⋅∂ln⁡(Gi,p)∂μi,x=αi,p⋅∂ln⁡(Gi,p)∂μi,x,\frac{\partial\alpha_{i,p}}{\partial\mu_{i,x}}=o_{i}\cdot\frac{\partial G_{i,p}}{\partial\mu_{i,x}}=o_{i}\cdot G_{i,p}\cdot\frac{\partial\ln(G_{i,p})}{\partial\mu_{i,x}}=\alpha_{i,p}\cdot\frac{\partial\ln(G_{i,p})}{\partial\mu_{i,x}},
+
+(S4)
+
+where oio_{i} is the peak opacity of Gaussian ii (at its center) and αi,p=oi​Gi,p\alpha_{i,p}=o_{i}G_{i,p} is its opacity at pixel pp, attenuated by the Gaussian’s footprint Gi,p∈(0,1]G_{i,p}\in(0,1] on pixel pp.
+The positional sensitivity term consists of a geometric steering term ∂ln⁡(Gi,p)/∂μi,x\partial\ln(G_{i,p})/\partial\mu_{i,x} modulated by the Gaussian’s opacity at pixel pp.
+
+Inserting Eq. S3 and Eq. S4 into Eq. S2 yields:
+
+gi,x=∑p∂Lp∂Cp⋅(ci−Ai,p)⋅Ti,p⋅αi,p⋅∂ln⁡(Gi,p)∂μi,x=∑p∂Lp∂Cp⋅(ci−Ai,p)⋅wi,p⋅∂ln⁡(Gi,p)∂μi,x,\begin{split}g_{i,x}&=\sum_{p}\frac{\partial L_{p}}{\partial C_{p}}\cdot(c_{i}-A_{i,p})\cdot T_{i,p}\cdot\alpha_{i,p}\cdot\frac{\partial\ln(G_{i,p})}{\partial\mu_{i,x}}\\
+&=\sum_{p}\frac{\partial L_{p}}{\partial C_{p}}\cdot(c_{i}-A_{i,p})\cdot w_{i,p}\cdot\frac{\partial\ln(G_{i,p})}{\partial\mu_{i,x}},\end{split}
+
+(S5)
+
+where wi,p=αi,p​Ti,pw_{i,p}=\alpha_{i,p}T_{i,p} is the Gaussian’s weight with which its color is blended into pixel pp, i.e. its contribution.
+Equation S5 shows that gi,xg_{i,x} consists of a photometric error, a geometric steering, and a contrast term, which are all scaled according to its contribution wi,pw_{i,p}.
+These three weight-independent factors form the per-pixel vector si,ps_{i,p} of Eq. (3) in the main paper. This shows that the gradient is intrinsically contribution-weighted, which motivates our normalization using the mean contribution w¯i=(1/Ni)​∑pwi,p\bar{w}_{i}=(1/N_{i})\sum_{p}w_{i,p} rather than a raw view count.
+The full criterion accumulates these per-view means over all views and adds the +1+1 floor (Eq. (5) of the main paper), which bounds the score of a Gaussian that has accumulated little contribution (more details on the floor in Sec. 0.F.2). A contribution-based denominator is therefore the matched choice, though not every contribution-based denominator will do:
+the per-view total ∑pwi,p\sum_{p}w_{i,p} grows with the on-screen footprint and would reintroduce the very pixel-count dependence we argue against (Sec. 3.2 of the main paper), whereas the per-view mean w¯i\bar{w}_{i} is footprint-free.
+
+0.A.2 Generalizability (2DGS & 3DGS)
+
+Our contributions rely only on the per-pixel blending weights, so they should transfer to most other Gaussian Splatting renderers.
+To test this, we port both contributions to 2DGS [12], whose surfel-based rasterizer and regularization differ substantially from StopThePop [20].
+We additionally port them to 3DGS [13], which shares StopThePop’s splatting formulation but none of its per-pixel sorting.
+We do not include any of the other adopted components to isolate the generality of our proposed contributions.
+We report results on each vanilla base, the occlusion-aware filter alone (+ filter), and the filter with criterion (+ filter + criterion).
+
+Mip-NeRF360.
+
+We calibrate each port with a small threshold sweep on the subset of the Mip-NeRF360 [1] dataset used for our own calibration (Sec. 0.F.1), reported in Tab. S1.
+Both ports behave the same way.
+At our original threshold of 0.0020.002, the criterion improves every quality metric over both the baseline and the filter-only variant, and on both ports it does so at a markedly increased Gaussian count (1.8×1.8\times on 2DGS, 2.4×2.4\times on 3DGS).
+Raising the threshold to 0.0030.003 returns the count closer to the baseline’s level on both ports while retaining much of the gain.
+Raising it further under-densifies, with every metric falling below the baseline on both 2DGS and 3DGS.
+The port’s missing contribution prune does not explain the inflated count at our default threshold of 0.0020.002:
+disabling it in our StopThePop framework raises the Mip-NeRF360 count by only 4%4\% (Tab. S8).
+Later in this section, we will discuss a possible explanation in the clone operation.
+
+Table S1: Both ports on the Mip-NeRF360 subset of the threshold sweep (single runs, averaged over the four scenes): the vanilla base, the occlusion-aware filter alone, and the full port across the densification-threshold sweep. Shading compares within each base. Counts are in millions of Gaussians.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+Count↓\downarrow
+
+2DGS
+
+2DGS
+27.69
+0.850
+0.218
+2.059
+
++ filter
+27.87
+0.857
+0.204
+2.512
+
++ filter + criterion (0.0010.001)
+over-densifies; out of memory
+
++ filter + criterion (0.0020.002)
+28.04
+0.865
+0.182
+3.682
+
++ filter + criterion (0.0030.003)
+27.89
+0.855
+0.204
+2.184
+
++ filter + criterion (0.0040.004)
+27.67
+0.845
+0.225
+0.910
+
+3DGS
+
+3DGS
+28.46
+0.868
+0.181
+2.770
+
++ filter
+28.48
+0.871
+0.176
+3.126
+
++ filter + criterion (0.0020.002)
+28.71
+0.877
+0.158
+6.519
+
++ filter + criterion (0.0030.003)
+28.65
+0.873
+0.171
+3.347
+
++ filter + criterion (0.0040.004)
+28.46
+0.865
+0.187
+1.990
+
++ filter + criterion (0.0050.005)
+28.25
+0.854
+0.207
+1.302
+
+Zip-NeRF.
+
+Table S2 reports both ports on the occlusion-heavy Zip-NeRF [2] scenes.
+For 2DGS we find that 0.0030.003 does not allow much more densification than the base, so we report the results for a threshold of 0.0020.002.
+For 3DGS we report with the recalibrated threshold of 0.0030.003.
+In both cases, we avoid the clone’s catastrophic failure through a manual override of the scene extent (Sec. 0.C.1) so that the original densification strategy can be retained.
+Both baselines are starved here, at 0.570.57M and 1.101.10M Gaussians against the 1.81.8–2.82.8M they use on the smaller Mip-NeRF360 scenes, which is the same under-densification our contributions correct on StopThePop.
+The filter alone lifts the count sharply on both, to 3.033.03M and 2.902.90M, and the criterion then spends that budget more selectively, settling at 1.481.48M and 1.681.68M.
+On 2DGS the full port improves every metric over the baseline on three of the four scenes (+0.38+0.38 to +0.58+0.58 dB, 55–8%8\% better LPIPS).
+On 3DGS it attains the best PSNR on all four scenes, while conceding a little SSIM and LPIPS to the filter-only variant.
+For 2DGS there is an exception on alameda, where it degrades:
+the vanilla 2DGS already exhibits large floater artifacts that we attribute to this scene’s strong exposure and lighting changes, which the surfel geometry consolidates into large floater blobs.
+Due to densification no longer getting suppressed, these floater clusters are amplified.
+Our criterion reduces the number of floaters and recovers most of the lost quality, while the 3DGS port does not show this degradation as it does not form the floaters into solid clusters.
+
+Table S2: Both ports on the Zip-NeRF scenes (3030k, single runs), at each port’s own densification threshold (0.0020.002 for 2DGS, 0.0030.003 for 3DGS). Shading compares within each scene and base. Counts are in millions of Gaussians.
+
+2DGS
+3DGS
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+Count↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+Count↓\downarrow
+
+alameda
+
+Vanilla
+20.90
+0.689
+0.456
+0.630
+22.28
+0.728
+0.400
+1.216
+
++ filter
+18.95
+0.661
+0.480
+3.222
+22.40
+0.740
+0.380
+2.654
+
++ filter + crit.
+20.13
+0.684
+0.457
+1.443
+22.46
+0.736
+0.388
+1.806
+
+berlin
+
+Vanilla
+25.79
+0.865
+0.359
+0.556
+27.10
+0.886
+0.326
+1.024
+
++ filter
+25.48
+0.870
+0.343
+3.039
+27.39
+0.895
+0.308
+3.142
+
++ filter + crit.
+26.17
+0.875
+0.341
+1.587
+27.44
+0.891
+0.316
+1.710
+
+london
+
+Vanilla
+24.33
+0.768
+0.428
+0.414
+25.52
+0.804
+0.380
+0.835
+
++ filter
+24.20
+0.783
+0.396
+2.253
+25.83
+0.816
+0.358
+1.870
+
++ filter + crit.
+24.73
+0.787
+0.397
+1.136
+25.83
+0.813
+0.365
+1.253
+
+nyc
+
+Vanilla
+25.70
+0.815
+0.368
+0.674
+26.76
+0.840
+0.328
+1.335
+
++ filter
+24.11
+0.809
+0.356
+3.612
+26.97
+0.851
+0.304
+3.948
+
++ filter + crit.
+26.28
+0.833
+0.339
+1.734
+27.08
+0.847
+0.315
+1.937
+
+The clone operation.
+
+To investigate the inflated counts for our criterion on the Mip-NeRF360 scenes, we isolate the effect of the clone operation, which we already identify as being responsible for a catastrophic failure on large-scale scenes in Appendix 0.C.
+We disable cloning by overriding the scene extent (Sec. 0.C.1) such that every densification becomes a split, and compare against an otherwise identical run with cloning enabled.
+Notably, the size prune is disabled in both cases since the scene-extent override would otherwise result in a different behavior between the clone and split-only runs.
+Table S3 shows the results for both 2DGS and 3DGS.
+The result agrees across both ports:
+removing the clone discards between 18%18\% and 43%43\% of the final Gaussians while changing PSNR by at most 0.250.25 dB and LPIPS by at most 0.0060.006.
+On 2DGS at our default threshold of 0.0020.002, it cuts the count by 43%43\%.
+This reduces the final count below the level of the baseline while producing better quality metrics, which mirrors the behavior of the criterion that we find on the StopThePop base.
+However, for 3DGS this alone does not restore the expected behavior on the default threshold of 0.0020.002.
+We see that cloning accounts for a significant amount of the final Gaussians without notable quality improvements.
+This is not the catastrophic failure it produces on the large scenes, but it shows the same mechanism:
+cloning causes over-densification if not suppressed.
+
+Table S3: Isolating the clone operation on both ports, on the Mip-NeRF360 subset (single runs, averaged over the four scenes). Shading compares within each base. Counts are in millions of Gaussians.
+
+Threshold
+Densification
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+Count↓\downarrow
+
+2DGS
+
+0.0020.002
+with clone
+28.14
+0.867
+0.181
+2.947
+
+split-only
+28.19
+0.865
+0.185
+1.696
+
+0.0030.003
+with clone
+28.02
+0.859
+0.202
+1.441
+
+split-only
+27.97
+0.855
+0.206
+0.980
+
+3DGS
+
+0.0020.002
+with clone
+28.85
+0.878
+0.157
+6.455
+
+split-only
+28.60
+0.870
+0.164
+5.267
+
+0.0030.003
+with clone
+28.73
+0.874
+0.170
+3.304
+
+split-only
+28.64
+0.869
+0.174
+2.263
+
+Appendix 0.B The Integrated Baseline
+
+We present results of our integrated baseline in Tab. S4.
+Adopting only the components from related work described in Sec. 4.2 of the main paper, without our proposed contributions, already results in an improvement across all quality metrics. The Gaussian count increases in all cases, which could be interpreted as worse.
+However, we believe the baseline still under-densifies on Zip-NeRF:
+the count is lower than on the Mip-NeRF360 scenes even though the apartments are larger and more detailed.
+For Mip-NeRF360, it is more difficult to evaluate which count is appropriate.
+Even so, we consider the 14%14\% LPIPS improvement a meaningful gain that justifies the 24%24\% increase in count.
+
+Table S4: StopThePop [20] versus our integrated baseline (StopThePop with the adopted densification components, still occlusion-blind) on the Zip-NeRF (top) and Mip-NeRF360 (bottom) scenes (3-run averages). Counts are in millions of Gaussians; time in minutes.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+Zip
+
+StopThePop
+24.95
+0.802
+0.376
+0.133
+0.486
+24.3
+
+Baseline
+25.52
+0.818
+0.352
+0.117
+0.557
+22.3
+
+Mip
+
+StopThePop
+27.01
+0.809
+0.227
+0.102
+1.711
+25.6
+
+Baseline
+27.29
+0.821
+0.196
+0.087
+2.117
+31.4
+
+Appendix 0.C Clone Analysis
+
+In this section, we give a small analysis of the default clone operation from 3DGS (Sec. 2.1 of the main paper). Specifically, we notice the creation of large floater clusters when the scene extent EE is too large relative to the detail in the scene.
+The significant impact of this is also visible in the main paper’s ablation, where adding clone to our proposed method causes catastrophic failure (Sec. 4.7 of the main paper).
+
+0.C.1 Manual Scene-Extent Override
+
+The scene extent EE is automatically computed based on the camera positions and does not actually identify what size is appropriate for fine detail.
+We see this in the Zip-NeRF [2] apartments:
+cameras span multiple rooms (e.g. alameda in Fig. S3) while detail represents small areas within individual rooms.
+To isolate the effect of the clone operation based on the scene extent, we determine appropriate scene extent values for the Zip-NeRF scenes and set them manually for an ablation experiment.
+Specifically, we subdivide each scene from Zip-NeRF into smaller occlusion-light subsets such that we would expect an optimization on each subset to produce a high-quality reconstruction, as on the Mip-NeRF360 dataset.
+Per scene, we then compute the scene extent for each of these subsets and pick the smallest as the scene extent for the full scene. The original scene extents according to 3DGS’ automatic estimation are as follows:
+7.807.80 for alameda, 6.646.64 for berlin, 7.277.27 for london, and 7.527.52 for nyc.
+We override these with the following:
+2.472.47 for alameda, 2.812.81 for berlin, 2.162.16 for london, and 1.251.25 for nyc.
+Accordingly, the extent-dependent ADC mechanisms (the split-versus-clone decision and the world-space size prune) operate on this manually corrected scale.
+Table S5 shows this manual override of the scene extent as + extent, which will be discussed in more detail in Sec. 0.C.2.
+
+Grubert et al. [9] propose an alternative scene extent, computed as the mean distance from the average camera position to the SfM points.
+This can result in a smaller scene extent than the camera-based one if the cameras are well distributed throughout the scene, and a larger one if the cameras are restricted to a small area of the scene.
+On the Zip-NeRF apartments, it evaluates to 3.83.8–4.94.9, below the camera-based 6.66.6–7.87.8 but still well above the detail-appropriate values we derived above.
+Ultimately, the goal of such an estimate is to match the perceived size of the scene better than the camera-based extent.
+However, any such extent only reasons about the size of the full scene and not what size of a Gaussian is appropriate for detail within that scene.
+That is, a fixed detail size (e.g. a pen) is a larger fraction of a small scene’s extent than of a large one; tying the Gaussian scale to scene extent therefore assumes a proportionality between detail and scene size that does not hold.
+
+0.C.2 Clone Ablation
+
+Table S5: Complete clone-fix ablation on the Zip-NeRF scenes (3-run averages): StopThePop plus our two contributions and/or one clone fix—split-only densification or the manual scene-extent override of Sec. 0.C.1. The catastrophic failure row (gray) is excluded from the color scale. Counts are in millions of Gaussians; time in minutes.
+
+Components
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+StopThePop
+24.95
+0.802
+0.376
+0.133
+0.486
+24.3
+
++ contributions
+23.03
+0.776
+0.393
+0.148
+1.099
+26.6
+
++ extent
+25.06
+0.809
+0.365
+0.127
+0.564
+20.1
+
++ contributions + extent
+25.55
+0.824
+0.341
+0.114
+1.303
+27.0
+
++ split-only
+25.19
+0.808
+0.366
+0.129
+0.570
+19.7
+
++ contributions + split-only
+25.63
+0.822
+0.343
+0.115
+1.212
+25.2
+
+Full model
+25.81
+0.830
+0.330
+0.106
+1.133
+29.9
+
+Table S5 shows a more detailed ablation of the clone operation.
+We evaluate two approaches to prevent the catastrophic failure that the clone operation causes on large scenes:
+a manual override of the scene extent as discussed in Sec. 0.C.1 and split-only densification (as in the main ablation and our framework).
+Our scene extent override ablation does not change any components of the densification.
+Changing the extent only shifts the scale at which a Gaussian is split rather than cloned.
+Meanwhile, the split-only alternative modifies the densification by disabling cloning.
+However, it does not require determining an alternative scene extent value.
+Both split-only and the reduced scene extent on their own improve the StopThePop baseline by a small amount.
+The overall impact is minor, however, confirming that neither adjustment interferes with the default StopThePop.
+Adding our contributions on top of StopThePop enables densification in the occlusion-heavy Zip-NeRF scenes, where it was previously suppressed.
+The effect is that without any handling of the clone operation, large floater clusters appear and cause quality metrics to deteriorate significantly.
+This is also shown qualitatively in the first row of Fig. S1.
+Adding our contributions on top of StopThePop with either of the two clone corrections (scene extent override or split-only) prevents the catastrophic failure caused by the clone operation.
+In both cases, the no-longer-suppressed densification allocates more Gaussians to starved regions, which improves all quality metrics over the StopThePop baseline (0.60.6 to 0.70.7 dB PSNR and roughly 9%9\% LPIPS).
+Figure S1 gives a qualitative comparison for the split-only variant in the second row, with zoomed crops in the third row.
+Our contributions clearly sharpen fine detail that split-only densification alone leaves blurred.
+
+StopThePop + contributions
+
+ 
+
++ split-only + split-only + contributions
+
+Keyboard
+Left monitor
+
++ split-only
+
++ split-only
++ contributions
+
++ split-only
+
++ split-only
++ contributions
+
+Figure S1: The clone failure mode on a nyc test view (3030k schedule; one of the three ablation runs). Top row: StopThePop (25.525.5 dB) reconstructs the view, then + contributions collapses it into scene-covering floater clusters (12.312.3 dB). Bottom row: + split-only behaves like StopThePop (25.725.7 dB), then + contributions + split-only resolves the view best (28.528.5 dB). Insets (bottom): our contributions recover the individual keyboard keys and near-legible on-screen text that split-only densification alone leaves blurred.
+
+Appendix 0.D Occlusion Rate of the Datasets
+
+Our contributions build on occlusion-aware visibility, so their impact should depend on the rate of occlusions in a scene.
+We determine the rate of occlusions in the evaluated datasets in Sec. 0.D.1 and correlate the impact of our proposed contributions with this occlusion rate in Sec. 0.D.2.
+
+0.D.1 Definition and Measurement of Occlusions
+
+A Gaussian is occluded if it passes the frustum-based visibility filter while failing our occlusion-aware visibility filter.
+Let fi,v=1f_{i,v}=1 if Gaussian ii passes the frustum filter in view vv and 00 otherwise, and let ri,v=1r_{i,v}=1 if ii also passes the occlusion-aware filter in vv, that is, if it is rendered to at least one pixel of the output (otherwise 00).
+We define the per-scene occlusion rate as
+
+o=1−∑v∑iri,v∑v∑ifi,v.o=1-\frac{\sum_{v}\sum_{i}r_{i,v}}{\sum_{v}\sum_{i}f_{i,v}}.
+
+(S6)
+
+It is the share of frustum-visible Gaussian observations that do not actually contribute, computed across all training views of a scene.
+This is precisely the set of observations that our occlusion-aware filter excludes from the densification statistics.
+
+This approach of measuring occlusions requires a Gaussian model to render from.
+We considered two different types of models:
+initializations, which are method-independent, and fully optimized models (3030k iterations), which have the most complete geometry but depend on the method used to produce them.
+We tried initializations with both the original initial opacity of 0.10.1 and a raised opacity of 0.750.75.
+Both initializations are unreliable and fail in opposite directions:
+0.10.1 returns an occlusion rate below 0.020.02 for 1313 of the 1717 scenes.
+At 0.750.75, four scenes (including Mip-NeRF360 scenes) exceed an occlusion rate of 0.900.90.
+While a low opacity obviously reduces occlusions, we believe that e.g. floaters in the sparse point cloud can exaggerate occlusions in the case of high opacity initialization.
+When evaluating occlusions on fully optimized models, there might be a bias depending on the method that was used to optimize the model.
+To avoid this bias, we compared occlusion rates between models produced by five different methods:
+StopThePop (Reset), StopThePop (Decay), PixelGS, Grubert et al., and ours.
+We found that the occlusion rankings correlate strongly (Spearman 0.920.92–0.990.99), which indicates that the occlusion rate is a property of the scenes rather than the methods used to optimize the model.
+Therefore, we choose to report occlusion rates measured on the fully optimized models, averaged over the five methods.
+
+Table S6 reports the occlusion rates per dataset.
+The four Zip-NeRF apartments are the most occluded at 0.630.63, followed by Tanks & Temples at 0.480.48, while Mip-NeRF360 and Deep Blending are far lower at 0.190.19 and 0.150.15.
+This ordering follows the geometry:
+the Zip-NeRF scenes are multi-room interiors in which most surfaces are hidden behind walls from any given camera, whereas the Mip-NeRF360 and Deep Blending scenes are largely centered on a single object or a single open space.
+Tanks & Temples seems like an outlier:
+despite containing small scenes with a camera orbiting an object, it has a large occlusion rate.
+The reason is that the objects in this dataset (a truck and a train) are very large such that they occlude significant amounts of the scene from any given camera.
+
+Table S6: Occlusion rate (Eq. S6) per dataset, averaged over five trained models and all training views. The range gives the minimum and maximum over the dataset’s scenes. Training views are averages.
+
+Dataset
+Occlusion
+Scene range
+Train views
+
+Zip-NeRF [2]
+0.6300.630
+0.5680.568–0.7000.700
+13361336
+
+Tanks & Temples [16]
+0.4820.482
+0.3880.388–0.5770.577
+241241
+
+Mip-NeRF360 [1]
+0.1940.194
+0.0900.090–0.3420.342
+189189
+
+Deep Blending [11]
+0.1450.145
+0.0830.083–0.2080.208
+214214
+
+0.D.2 Impact of Contributions Correlates with Occlusion Rate
+
+Table S7 pairs each scene’s occlusion rate with the LPIPS improvement our two contributions deliver over the occlusion-blind baseline.
+Both are measured inside the integrated framework with every other component held fixed, so the comparison isolates the contributions themselves.
+Across all 1717 scenes, the two quantities correlate at Spearman +0.83+0.83 (Pearson +0.80+0.80).
+
+Table S7: Per-scene occlusion rate against the LPIPS improvement of our two contributions over the occlusion-blind baseline. Δ\DeltaLPIPS is the improvement of ours. Sorted by occlusion rate.
+
+Dataset
+Scene
+Occlusion
+LPIPS base
+Δ\DeltaLPIPS
+
+Deep Blending
+playroom
+0.0830.083
+0.22910.2291
+−0.0037-0.0037 (−1.6%-1.6\%)
+
+Mip-NeRF360
+room
+0.0890.089
+0.20620.2062
++0.0047+0.0047 (+2.3%+2.3\%)
+
+Mip-NeRF360
+kitchen
+0.1440.144
+0.12530.1253
++0.0074+0.0074 (+5.9%+5.9\%)
+
+Mip-NeRF360
+bicycle
+0.1460.146
+0.17970.1797
++0.0015+0.0015 (+0.8%+0.8\%)
+
+Mip-NeRF360
+stump
+0.1780.178
+0.19100.1910
++0.0062+0.0062 (+3.3%+3.3\%)
+
+Mip-NeRF360
+garden
+0.1790.179
+0.10290.1029
++0.0063+0.0063 (+6.1%+6.1\%)
+
+Mip-NeRF360
+bonsai
+0.2010.201
+0.19740.1974
++0.0134+0.0134 (+6.8%+6.8\%)
+
+Deep Blending
+drjohnson
+0.2080.208
+0.23550.2355
++0.0002+0.0002 (+0.1%+0.1\%)
+
+Mip-NeRF360
+counter
+0.2250.225
+0.19720.1972
++0.0163+0.0163 (+8.2%+8.2\%)
+
+Mip-NeRF360
+treehill
+0.2430.243
+0.28440.2844
++0.0109+0.0109 (+3.8%+3.8\%)
+
+Mip-NeRF360
+flowers
+0.3420.342
+0.28010.2801
++0.0239+0.0239 (+8.5%+8.5\%)
+
+Tanks & Temples
+truck
+0.3880.388
+0.12520.1252
++0.0186+0.0186 (+14.9%+14.9\%)
+
+Zip-NeRF
+alameda
+0.5680.568
+0.40140.4014
++0.0253+0.0253 (+6.3%+6.3\%)
+
+Tanks & Temples
+train
+0.5770.577
+0.19270.1927
++0.0250+0.0250 (+13.0%+13.0\%)
+
+Zip-NeRF
+london
+0.5810.581
+0.36500.3650
++0.0271+0.0271 (+7.4%+7.4\%)
+
+Zip-NeRF
+nyc
+0.6730.673
+0.31880.3188
++0.0186+0.0186 (+5.8%+5.8\%)
+
+Zip-NeRF
+berlin
+0.7000.700
+0.32370.3237
++0.0177+0.0177 (+5.5%+5.5\%)
+
+However, we note that the Zip-NeRF scenes were only optimized for 3030k iterations, which we find to be insufficient (more details on the training schedule in Appendix 0.G).
+The quality metrics might, therefore, also be affected by insufficient reconstruction on those four scenes.
+Considering only the other 1313 scenes still results in a Spearman correlation of +0.81+0.81 (Pearson +0.84+0.84).
+The largest relative gains are on the two scenes from Tanks & Temples, which are the most occluded besides the Zip-NeRF dataset.
+
+Appendix 0.E Occluded-Gaussian Pruning
+
+In this section, we detail our contribution prune in Sec. 0.E.1.
+We then evaluate how many fully occluded Gaussians remain in the final reconstructions of different methods in Sec. 0.E.2.
+
+0.E.1 Contribution-Prune Implementation
+
+We employ contribution pruning, as used by RadSplat [19] and ReLaGS [26].
+However, our pruning runs alongside training, similarly to OC2DGS [21] and EAGLES [8].
+We improve the scheduling to be automatically synchronized with the training-view queue:
+a pruning decision is made only after every view has been seen once since the last decision.
+This prevents Gaussians in rarely observed regions from getting pruned due to a lack of opportunity.
+We further integrate the pruning with the existing opacity prune, which avoids additional pruning calls due to a misalignment of the training queue and densification intervals.
+This is done by recording a pruning mask when the pruning decision can be made, and postponing the actual pruning to the next densification event.
+After densification finishes, contribution pruning continues to remove redundant Gaussians on its own.
+Lastly, a post-training step iterates once through all training views for a final contribution prune, ensuring no low-contribution Gaussians remain from the final training iterations.
+Overall, our contribution prune contains only a single hyperparameter:
+the contribution threshold.
+We conservatively set it equal to the opacity prune’s 0.0050.005 threshold.
+I.e. for fully visible foreground Gaussians, it does not prune anything that the opacity prune would not already prune.
+However, it extends this to partially and fully occluded Gaussians, while restricting pruning to those that had a chance to be seen.
+
+0.E.2 Occluded-Gaussian Prevalence
+
+Table S8 shows the share of occluded Gaussians relative to the total Gaussian count in the final reconstructions of state-of-the-art methods and ours.
+Occluded Gaussians are those that are fully occluded, i.e. those with a maximum contribution of zero across all training views.
+Ours shows no occluded Gaussians in the final reconstructions, as expected given the design of our contribution prune.
+Meanwhile, other methods carry 10.510.5–15.7%15.7\% occluded Gaussians on the occlusion-heavy Zip-NeRF scenes and 6.96.9–9.2%9.2\% on the occlusion-light Mip-NeRF360 scenes.
+This represents a substantial amount of waste and highlights the importance of contribution-based pruning.
+The ablation study of the main paper (Sec. 4.7) also shows that this does not negatively affect the quality of the final model at our conservative threshold of 0.0050.005. We additionally evaluate ours without the contribution prune to isolate its impact on our approach.
+We note that even without the contribution prune, ours contains the smallest share of fully occluded Gaussians in the final reconstructions (7.2%7.2\% on Zip-NeRF and 1.6%1.6\% on Mip-NeRF360).
+This indicates that our proposed average-contribution criterion makes better and more efficient densification decisions with less waste.
+We emphasize that this is not merely an artifact of our method being more compact than the others:
+on Zip-NeRF, the method by Grubert et al. produces final reconstructions with 9%9\% fewer total Gaussians but 75%75\% more occluded Gaussians.
+An example of the same can be seen on the Mip-NeRF360 results:
+StopThePop (Decay) contains 15%15\% fewer total Gaussians while carrying more than four times as many occluded Gaussians as ours without the contribution prune.
+
+Table S8: Fully occluded Gaussians (those that never contribute to any training view) in each method’s reported model, on the Zip-NeRF (top) and Mip-NeRF360 (bottom) scenes (3-run averages). The occlusion-blind methods carry substantial dead weight, up to 23%23\% on the occlusion-heavy scenes. Our contribution prune removes them during training, so the final models contain none.
+
+Method
+G(M)
+Occluded
+Share
+
+Zip
+
+StopThePop (Reset)
+0.951
+149k
+15.7%
+
+StopThePop (Decay)
+0.486
+50.9k
+10.5%
+
+PixelGS [31]
+1.980
+449k
+22.7%
+
+Grubert et al. [9]
+1.131
+156k
+13.8%
+
+Ours (no contribution prune)
+1.245
+89.1k
+7.2%
+
+Ours (Reset)
+1.991
+0
+0%
+
+Ours (Decay)
+1.133
+0
+0%
+
+Mip
+
+StopThePop (Reset)
+3.289
+296k
+9.0%
+
+StopThePop (Decay)
+1.711
+146k
+8.5%
+
+PixelGS
+5.328
+492k
+9.2%
+
+Grubert et al.
+3.263
+225k
+6.9%
+
+Ours (no contribution prune)
+2.023
+33.3k
+1.6%
+
+Ours (Reset)
+3.913
+0
+0%
+
+Ours (Decay)
+1.954
+0
+0%
+
+Appendix 0.F Average Contribution Criterion
+
+In this section, we present a deeper analysis of our proposed average-contribution criterion:
+we calibrate its densification threshold (Sec. 0.F.1), examine the denominator floor (Sec. 0.F.2), report the full Mip-NeRF360 results (Sec. 0.F.3), analyze where the contributions redistribute Gaussians (Sec. 0.F.4), examine robustness to the threshold (Sec. 0.F.5), isolate a hybrid of PixelGS and our criterion (Sec. 0.F.6), and test alternative normalizers (Sec. 0.F.7).
+
+0.F.1 Threshold Calibration
+
+We calibrate our densification threshold once, with a single-run sweep of our full configuration on the calibration subset (Tab. S9).
+The subset consists of four representative Mip-NeRF360 scenes:
+bicycle, bonsai, counter, and garden.
+The two outdoor scenes feature a prominent central object, one of them with thin structures, and the two indoor scenes contain a single object and multiple objects, respectively.
+The threshold 0.0020.002 sits at an interior optimum, attaining the best PSNR, SSIM, and GMSD of the sweep at 1.791.79M Gaussians.
+Quality degrades on both sides, as over-densification (0.0010.001, 4.904.90M) lowers PSNR and under-densification (0.0040.004, 0.660.66M) raises LPIPS.
+We adopt this threshold and leave it unchanged on every other scene and dataset.
+
+Table S9: Threshold calibration of our criterion on the Mip-NeRF360 calibration subset (bicycle, bonsai, counter, garden), single runs, using our full integrated configuration: the occlusion-aware filter, the average-contribution criterion, and the adopted densification components. Our operating point 0.0020.002 (bold) attains the best PSNR, SSIM, and GMSD of the sweep; over- and under-densification degrade quality on either side. Counts are in millions of Gaussians.
+
+Threshold
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count
+
+0.0010.001
+27.98
+0.864
+0.162
+0.077
+4.90
+
+0.00150.0015
+28.25
+0.874
+0.157
+0.073
+2.75
+
+0.002\mathbf{0.002}
+28.31
+0.875
+0.160
+0.073
+1.79
+
+0.00250.0025
+28.24
+0.874
+0.166
+0.074
+1.30
+
+0.0040.004
+28.16
+0.865
+0.191
+0.076
+0.66
+
+0.F.2 The Denominator Floor
+
+Our criterion normalizes the accumulated gradient by 1+∑vw¯i,v1+\sum_{v}\bar{w}_{i,v}, where the constant is a fixed floor (Sec. 0.A.1).
+A vanishing accumulated contribution is not the failure case: a Gaussian that was never observed accumulates no gradient either, and is never densified.
+The failure case lies strictly in cases where a Gaussian has only few observations with low contributions, causing the accumulated contribution to fall between 00 and 11.
+There the accumulated contribution divides the gradient sum by less than one, inflating the score instead of normalizing it, and this inflation grows without bound as the sum approaches zero.
+So, densification stops responding to the signal the criterion is meant to measure.
+We sweep the floor over 00, 0.50.5, 22 and 44 on the Zip-NeRF scenes to establish two things:
+whether the floor is necessary, and what effect its specific value has.
+
+Without the floor, training diverges.
+
+We evaluate the behavior of the criterion without a floor in Tab. S10.
+At floor 00 and our default threshold, all four scenes cross the 224≈16.82^{24}\!\approx\!16.8M trainable limit and crash within roughly 1,8001{,}800 of the 30,00030{,}000 iterations.
+Raising the threshold delays the divergence but does not remove it:
+the criterion still diverges on all four scenes at five times the default threshold, and on three of four at ten times the default.
+Only at fifteen times the default (0.030.03) does training complete on every scene.
+However, the resulting model is far off the quality our criterion reaches at a comparable count:
+at 1.631.63M Gaussians it loses 0.720.72 dB and 0.0500.050 LPIPS against floor 11 at 1.771.77M.
+The unbounded criterion’s unstable performance is therefore not a matter of calibrating the right threshold.
+This indicates the necessity of the denominator floor.
+
+Table S10: Floor 00 across a threshold ladder on the Zip-NeRF scenes (3030k, single runs). Diverging rows report how many scenes crossed the trainable limit, together with the peak count reached and the iteration by which training stopped. The last two rows give floor 11 for reference: our operating point, and the setting whose count is closest to the only floor-00 threshold that completes. Counts are in millions of Gaussians.
+
+Floor
+Threshold
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count
+
+00
+0.0020.002
+diverges on 4/44/4 scenes; peak 17.717.7–21.021.0M by iteration ∼1,800{\sim}1{,}800
+
+00
+0.0040.004
+diverges on 4/44/4 scenes; peak 17.417.4–20.120.1M by iteration ∼2,300{\sim}2{,}300
+
+00
+0.010.01
+diverges on 4/44/4 scenes; peak 17.217.2–17.917.9M by iteration ∼5,000{\sim}5{,}000
+
+00
+0.020.02
+diverges on 3/43/4 scenes; berlin completes at 2.002.00M
+
+00
+0.030.03
+25.1525.15
+0.8030.803
+0.3690.369
+0.1230.123
+1.631.63
+
+00
+0.050.05
+24.3624.36
+0.7750.775
+0.4170.417
+0.1500.150
+0.210.21
+
+00
+0.250.25
+22.9422.94
+0.7460.746
+0.4550.455
+0.1750.175
+0.040.04
+
+11
+0.0020.002
+25.8025.80
+0.8300.830
+0.3300.330
+0.1060.106
+1.131.13
+
+11
+0.00150.0015
+25.8725.87
+0.8350.835
+0.3190.319
+0.1020.102
+1.771.77
+
+Above zero, the floor rescales the threshold.
+
+For the remaining floors, training is stable and the floor acts as a reparameterization of the threshold.
+At the default threshold (upper block of Tab. S11), the final Gaussian count increases for lower floors and decreases with higher floors.
+The quality moves with the count exactly as it does when the threshold itself is varied.
+
+At a matched count, the floor value stops mattering.
+
+To separate this count effect from a genuine quality effect, we re-run each floor with a predicted threshold that should move the final count closer to the floor 11 baseline. For simplicity, we then compare these to the closest matching count from a floor 11 threshold sweep (lower block of Tab. S11).
+For all three tested floors, we find a floor 11 baseline within 3.8%3.8\%–21.5%21.5\% of the Gaussian count.
+Quality between these differs by only 0.010.01–0.080.08 dB PSNR and 0.0010.001–0.0070.007 LPIPS.
+All three trace the same count–quality curve as floor 11. Any floor large enough to keep the denominator from inflating the score is thus a reparameterization of the densification threshold rather than a quality parameter.
+We keep the floor at 11 for all experiments, since it is the minimal value that guarantees that the denominator will not fall below 11.
+We treat the densification threshold as the single tunable parameter of the criterion.
+
+Table S11: The denominator floor on the Zip-NeRF scenes (3030k, single runs). Upper block: at the default threshold, the floor acts as a count–quality trade off. Lower block: with each floor’s threshold scaled by a predicted value, interleaved with a threshold sweep of floor 11 and ordered by count. Counts are in millions of Gaussians.
+
+Floor
+Threshold
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count
+
+0.50.5
+0.0020.002
+25.8325.83
+0.8360.836
+0.3140.314
+0.1000.100
+2.392.39
+
+11
+0.0020.002
+25.8025.80
+0.8300.830
+0.3300.330
+0.1060.106
+1.131.13
+
+22
+0.0020.002
+25.5825.58
+0.8180.818
+0.3530.353
+0.1170.117
+0.520.52
+
+44
+0.0020.002
+25.1125.11
+0.8010.801
+0.3810.381
+0.1320.132
+0.240.24
+
+11
+0.0040.004
+25.4425.44
+0.8120.812
+0.3630.363
+0.1210.121
+0.400.40
+
+0.50.5
+0.0040.004
+25.7125.71
+0.8240.824
+0.3420.342
+0.1110.111
+0.780.78
+
+11
+0.00250.0025
+25.7425.74
+0.8250.825
+0.3400.340
+0.1100.110
+0.810.81
+
+11
+0.0020.002
+25.8025.80
+0.8300.830
+0.3300.330
+0.1060.106
+1.131.13
+
+22
+0.0010.001
+25.8825.88
+0.8330.833
+0.3230.323
+0.1030.103
+1.441.44
+
+44
+0.00050.0005
+25.8625.86
+0.8340.834
+0.3200.320
+0.1030.103
+1.651.65
+
+11
+0.00150.0015
+25.8725.87
+0.8350.835
+0.3190.319
+0.1020.102
+1.771.77
+
+11
+0.0010.001
+25.8225.82
+0.8370.837
+0.3090.309
+0.0990.099
+3.293.29
+
+0.F.3 Results on Mip-NeRF360
+
+In this section, we present the result tables for the Mip-NeRF360 scenes whose numbers are discussed in the main paper.
+Table S12 shows the Mip-NeRF360 results corresponding to the Zip-NeRF results reported in Tab. 1 of the main paper.
+
+Table S12: Densification criteria on Mip-NeRF360 (same criteria as Tab. 1 of the main paper; 3-run averages) and the occlusion-blind count of the integrated framework for reference. Counts are in millions of Gaussians; time in minutes.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+Occlusion-blind count
+27.29
+0.821
+0.196
+0.087
+2.117
+31.4
+
+Occlusion-aware count
+27.33
+0.822
+0.188
+0.086
+2.595
+35.4
+
+PixelGS
+27.22
+0.819
+0.184
+0.087
+3.433
+43.8
+
+PixelGS + DS
+27.20
+0.820
+0.183
+0.087
+3.157
+42.2
+
+Ours
+27.30
+0.820
+0.186
+0.087
+1.954
+35.4
+
+Ours is the only criterion that ends below the occlusion-blind count it is built on, at 1.9541.954M Gaussians against 2.1172.117M, while every count-based criterion grows the model instead:
+2.5952.595M for the occlusion-aware count, and 3.1573.157–3.4333.433M for the two PixelGS variants.
+Despite being more compact, quality does not suffer for ours:
+against the occlusion-blind count, ours improves LPIPS by 5%5\% at a PSNR difference of 0.010.01 dB.
+Against the best LPIPS in the table it gives up 0.0030.003 while using 38%38\% fewer Gaussians.
+SSIM and GMSD barely move at all, spanning 0.8190.819–0.8220.822 and 0.0860.086–0.0870.087 across the table, which indicates that there are no noteworthy occlusion-induced errors in these lightly occluded scenes (Appendix 0.D).
+
+We additionally present an evaluation of the difference between indoor and outdoor scenes of Mip-NeRF360 in Tab. S13, as is done by related work [20, 12].
+We note that ours performs generally better on the indoor scenes where most of the scene consists of well-defined geometry.
+On outdoor scenes where a lot of distant objects exist which are not observed well and contain a lot of foliage, ours drops a little in PSNR, SSIM, and GMSD but stays roughly on par with the occlusion-aware count in LPIPS.
+In terms of Gaussian count, ours is more compact than the occlusion-aware count on every split and trails only the vanilla StopThePop baseline overall, which is also the weakest in quality.
+We provide an additional evaluation of the decreased outdoor quality metrics in Sec. 0.F.4, where we show that these pixel-aligned metrics are less reliable than the perceptual LPIPS on such foliage-heavy scenes.
+
+Table S13: Mip-NeRF360 performance split by scene type (3-run averages): the full 9-scene average, the 4 indoor scenes (bonsai, counter, kitchen, room), and the 5 outdoor scenes (bicycle, flowers, garden, stump, treehill). Counts are in millions of Gaussians.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+
+Full
+
+StopThePop
+27.01
+0.809
+0.227
+0.102
+1.711
+
+Occlusion-blind count
+27.29
+0.821
+0.196
+0.087
+2.117
+
+Occlusion-aware count
+27.33
+0.822
+0.188
+0.086
+2.595
+
+Ours
+27.30
+0.820
+0.186
+0.087
+1.954
+
+Indoor
+
+StopThePop
+30.16
+0.917
+0.194
+0.064
+0.756
+
+Occlusion-blind count
+30.60
+0.922
+0.182
+0.060
+0.741
+
+Occlusion-aware count
+30.72
+0.924
+0.177
+0.058
+0.852
+
+Ours
+30.87
+0.927
+0.171
+0.056
+0.812
+
+Outdoor
+
+StopThePop
+24.49
+0.722
+0.254
+0.133
+2.475
+
+Occlusion-blind count
+24.65
+0.741
+0.208
+0.109
+3.218
+
+Occlusion-aware count
+24.61
+0.740
+0.197
+0.109
+3.989
+
+Ours
+24.44
+0.734
+0.198
+0.112
+2.868
+
+0.F.4 Spatial Gaussian Allocation
+
+We analyze where the occlusion-aware filter and average-contribution criterion redistribute Gaussians.
+Figure S10 maps the top-down Gaussian density of two representative Mip-NeRF360 scenes, comparing the occlusion-blind count, the occlusion-aware count, and our average-contribution criterion on the same integrated baseline.
+We choose the Mip-NeRF360 dataset as it is one that all methods are able to reconstruct well enough to isolate the effect of our contributions absent other problems such as camera coverage (Fig. S3) or exposure and lighting changes [19].
+On the well-observed indoor object (kitchen) the criterion concentrates Gaussians on the central region that the dense observations can reconstruct most reliably.
+Its higher count (0.970.97M against 0.730.73M for the blind count) therefore places Gaussians where the observations are most informative.
+This is also reflected in its overall better quality metrics on the indoor scenes.
+On the foliage-heavy outdoor scene (flowers) the occlusion-aware count over-densifies the flat lawn around the bed, which our criterion keeps lean while allocating more Gaussians to the central flower bed.
+This spatial view is the counterpart of Tab. S13:
+on the indoor scene, ours allocates more Gaussians to the central object than the occlusion-blind count, which increases overall quality.
+Meanwhile, on the outdoor scene, ours needs roughly a quarter fewer Gaussians than the occlusion-aware count, which heavily over-densifies the grass around the flower bed.
+
+Table S14 makes the disproportionate allocation explicit.
+In the flower bed our criterion places the most Gaussians of the three (2.3×2.3\times the occlusion-aware count and 3.7×3.7\times the occlusion-blind count) and reconstructs it best, with the highest SSIM and lowest GMSD.
+On the grass ring around the flower bed, the occlusion-aware count instead allocates ten times as many Gaussians as the occlusion-blind baseline.
+While it improves its GMSD slightly, both PSNR and SSIM deteriorate.
+The occlusion-blind count achieves the best PSNR for the grass ring although it is noticeably more blurry than the occlusion-aware count and ours (see the sample grass crop in Fig. S10).
+This shows that PSNR and SSIM reward the smoothing that blur produces, so the blurry occlusion-blind lawn scores highest out of the three.
+Meanwhile, GMSD penalizes blur and ranks it worst.
+However, due to GMSD still being pixel-aligned, it marginally favors the occlusion-aware count’s denser grass over ours.
+
+Table S14: Region-based allocation and image quality on the flowers scene (3-run averages). The two regions are the flower bed and the surrounding grass ring (radius <1.9<1.9 and 1.91.9–2.92.9 from the centre of the flower bed in the top-down projection, respectively). For each region, Count is the number of Gaussians (in millions) positioned within it, and PSNR/SSIM/GMSD are measured on rough image crops of those regions across all test views.
+
+Flower bed
+Grass ring
+
+Criterion
+Count
+PSNR↑\uparrow
+SSIM↑\uparrow
+GMSD↓\downarrow
+Count
+PSNR↑\uparrow
+SSIM↑\uparrow
+GMSD↓\downarrow
+
+Blind
+0.26
+20.52
+0.694
+0.169
+0.18
+19.49
+0.279
+0.216
+
+OA-count
+0.42
+20.77
+0.712
+0.163
+1.80
+19.42
+0.265
+0.202
+
+Ours
+0.97
+20.71
+0.719
+0.159
+0.62
+18.95
+0.243
+0.205
+
+0.F.5 Robustness
+
+We assess how sensitive our results are to two protocol choices:
+the densification threshold each criterion is given, and the resolution at which we evaluate.
+
+Densification threshold sweep.
+
+We sweep the densification threshold from values that starve the model to values that force heavy over-densification, for every criterion on a subset of the Mip-NeRF360 [1] dataset (garden, bicycle, bonsai and counter).
+We plot image quality against final count in Fig. S2, sweeping each criterion over 12\tfrac{1}{2}, 11, 22 and 44 times its own default threshold, so the threshold decreases from left to right as the count grows.
+Across the sweep every criterion follows the same arc:
+image quality rises with the Gaussian count up to a knee and then deteriorates as over-densification begins.
+On this subset, our average-contribution criterion reaches this knee at the lowest count of any criterion:
+its default operating point already attains the best quality of the whole sweep at only 1.781.78M Gaussians, so it offers the best quality per Gaussian.
+Ours even sits at an interior optimum:
+halving the threshold grows the count 2.7×2.7\times while degrading both PSNR and LPIPS, whereas the count-based criteria keep improving LPIPS only by adding Gaussians while their PSNR declines.
+At half the default threshold they already reach roughly three times our operating count (5.15.1–6.36.3M), the raw pixel-count criterion inflating the most while distance scaling barely changes it on this dataset.
+At a quarter of the default threshold every criterion over-densifies past the 224≈16.82^{24}\!\approx\!16.8M trainable limit and diverges on both outdoor scenes of the subset, which is why that setting is absent from the plot.
+So the meaningful comparison is at each criterion’s operating point, where ours is simultaneously the most compact and the highest quality.
+
+Figure S2: Robustness to the densification threshold on the Mip-NeRF360 subset: image quality versus final Gaussian count. Each data point represents a different threshold decreasing from left to right, as the count increases. All points are three-run averages.
+
+Native resolution.
+
+Following the common protocol, we evaluate the Zip-NeRF scenes at half resolution (Sec. 4.1 of the main paper). Since downsampling removes exactly the fine detail our contributions are meant to recover, we repeat the 3030k comparison against vanilla StopThePop [20] at the native, full resolution of the dataset (Tab. S15).
+The resolution does not change the outcome:
+ours improves every metric on all four scenes.
+The PSNR margin is in fact slightly larger than at half resolution (+0.91+0.91 against +0.86+0.86 dB).
+The perceptual margins shrink but remain substantial, with LPIPS improving by 7.5%7.5\% instead of 12.2%12.2\% and GMSD by 16%16\% instead of 20%20\%.
+Ours achieves this with 2.1×2.1\times the vanilla count, against 2.3×2.3\times at half resolution.
+The reported gains are therefore a property of the densification, not of the evaluation resolution.
+
+Table S15: Zip-NeRF trained with full-resolution images against the half-resolution protocol used throughout the paper (3030k, single runs). Shading compares within each resolution block. Counts are in millions of Gaussians.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+
+Full
+
+StopThePop
+24.67
+0.813
+0.372
+0.152
+0.396
+
+Ours
+25.58
+0.833
+0.344
+0.128
+0.832
+
+Half
+
+StopThePop
+24.95
+0.802
+0.376
+0.133
+0.486
+
+Ours
+25.81
+0.830
+0.330
+0.106
+1.133
+
+0.F.6 The PixelGS-ours Hybrid
+
+Our criterion and the PixelGS [31] criterion differ in two aspects.
+The first is the per-view weight: our average contribution versus PixelGS’s visible-pixel count.
+The second is how that weight enters the update: PixelGS forms a weighted mean of the per-view gradients, whereas we sum the gradients and normalize by the accumulated average contributions.
+To isolate the aggregation rule, we evaluate the PixelGS-ours hybrid:
+PixelGS’s weighted-mean structure fed our contribution signal, using each view’s total contribution Wi,v=∑pwi,pW_{i,v}=\sum_{p}w_{i,p} as the weight instead of the visible-pixel count, i.e. γiW=(∑vWi,v​‖gi,v‖)/∑vWi,v\gamma_{i}^{W}=(\sum_{v}W_{i,v}\,\|g_{i,v}\|)\,/\sum_{v}W_{i,v}.
+As this hybrid has no published default, we calibrate its threshold on the Mip-NeRF360 subset of the threshold sweep (Sec. 0.F.5), selecting 0.00030.0003.
+Table S16 repeats the Zip-NeRF criterion comparison with this arm added (three runs).
+The transmittance weighting does not repair the weighted-mean aggregation:
+at its operating point the PixelGS-ours hybrid lands almost exactly on the raw PixelGS point (6.46.4M versus 6.66.6M Gaussians at near-identical quality and training time), over-densifying heavily.
+The same contribution signal, entering instead through our normalizer, stays far more compact at 1.11.1M.
+Under the extended 100100k schedule of the main paper, the PixelGS-ours hybrid diverges on three of the four scenes and reaches 7.47.4M Gaussians on the fourth (single runs).
+This is the same long-schedule instability as the raw pixel-count criterion.
+
+Table S16: The PixelGS-ours hybrid on the occlusion-heavy Zip-NeRF scenes, added to the criterion comparison of the main paper (calibrated threshold 0.00030.0003, three runs), preceded by the occlusion-blind count of the integrated baseline; the extended-schedule row reports single runs. Counts are in millions of Gaussians; time in minutes.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+Occlusion-blind count
+25.52
+0.818
+0.352
+0.117
+0.557
+22.3
+
+Occlusion-aware count
+25.75
+0.834
+0.319
+0.103
+2.567
+36.6
+
+PixelGS
+25.11
+0.829
+0.312
+0.105
+6.607
+67.0
+
+PixelGS + DS
+25.59
+0.824
+0.341
+0.112
+1.443
+28.8
+
+PixelGS-ours hybrid
+25.18
+0.828
+0.313
+0.104
+6.366
+65.2
+
+Ours
+25.81
+0.830
+0.330
+0.106
+1.133
+29.9
+
+PixelGS-ours hybrid (100100k)
+diverges on 3 of 4 scenes
+
+0.F.7 Alternative Normalizers
+
+Our criterion is one of a family of possible contribution-based normalizers, so we test some plausible alternatives explicitly.
+The per-view variant divides both sums by the number of rendered views NiN_{i}:
+
+γiper-view=∑v‖gi,v‖/Ni1+∑vw¯i,v/Ni.\gamma_{i}^{\text{per-view}}=\frac{\sum_{v}\|g_{i,v}\|/N_{i}}{1+\sum_{v}\bar{w}_{i,v}/N_{i}}.
+
+(S7)
+
+The sum-allocation variant replaces the per-view mean by the per-view total Wi,v=∑pwi,pW_{i,v}=\sum_{p}w_{i,p}:
+
+γisum-alloc=∑v‖gi,v‖1+∑vWi,v.\gamma_{i}^{\text{sum-alloc}}=\frac{\sum_{v}\|g_{i,v}\|}{1+\sum_{v}W_{i,v}}.
+
+(S8)
+
+Both place the denominator on a different scale than ours, so we run a threshold sweep for each such that it brings the final count into our range (Tab. S17).
+
+Neither improves on our normalizer.
+The per-view variant is similar in quality to ours but requires 1.4×1.4\times as many Gaussians.
+Sum-allocation fails outright.
+A slight change in the threshold to push its count closer to ours causes it to diverge on three of the four scenes:
+each crossing the 224≈16.82^{24}\!\approx\!16.8M trainable limit, as the unfloored criterion shows at this schedule (Sec. 0.F.2).
+The pixel-count criterion from PixelGS reaches the same limit under the longer schedules of Sec. 0.G.3.
+The single scene that completes overshoots our count by 69%69\% while remaining 2.772.77 dB behind.
+This is precisely the failure anticipated in Sec. 0.A.1:
+the per-view total grows with the on-screen footprint, reintroducing the pixel-count dependence that the per-view mean removes.
+
+Table S17: Alternative normalizers on the Zip-NeRF scenes (3030k, single runs), swept to bring each into our count range; our operating point is the 33-run average of the main paper. Counts are in millions of Gaussians.
+
+Normalizer
+Threshold
+PSNR↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count
+
+per-view
+0.0020.002
+23.8023.80
+0.4310.431
+0.1620.162
+0.060.06
+
+0.00050.0005
+25.3325.33
+0.3660.366
+0.1250.125
+0.450.45
+
+0.000250.00025
+25.7425.74
+0.3290.329
+0.1070.107
+1.601.60
+
+sum-allocation
+0.00030.0003
+22.8622.86
+0.4550.455
+0.1760.176
+0.120.12
+
+0.00020.0002
+22.9322.93
+0.4490.449
+0.1730.173
+0.890.89
+
+0.00010.0001
+diverges on 3/43/4 scenes; berlin completes at 1.791.79M
+
+Ours
+0.0020.002
+25.8125.81
+0.3300.330
+0.1060.106
+1.131.13
+
+Appendix 0.G Scalability under a Matched Training Budget
+
+In this section, we analyze the effect of extended training schedules on the reconstruction performance.
+Specifically, the larger Zip-NeRF scenes contain an order of magnitude more images than the smaller Mip-NeRF360 scenes.
+This could reasonably result in an imbalance in the results between the small scenes and large scenes due to missing opportunity.
+Extending the training schedule isolates the opportunity and shows each method’s performance ceiling.
+We first map the uneven camera coverage of the large scenes (Sec. 0.G.1), then detail the schedule scaling and report the 300300k results (Sec. 0.G.2), trace the Gaussian count over iterations (Sec. 0.G.3), examine the distance-scaling guard rail (Sec. 0.G.4), and close with per-view statistics (Sec. 0.G.5).
+
+0.G.1 Camera Distribution
+
+Figure S3 maps the training-camera distribution of the alameda scene, extracted from its COLMAP reconstruction.
+Coverage is starkly imbalanced:
+some interior hotspots are covered by an order of magnitude more cameras than the garden or peripheral rooms.
+This is consistent with the per-view analysis (Sec. 0.G.5), whose weakest views lie in exactly such under-observed regions, and supports camera distribution as a remaining quality factor beyond occlusion.
+
+Figure S3: Training-camera distribution on the alameda scene (top-down). Dots mark the COLMAP camera positions, colored by the local density of training cameras; the sparse reconstruction is shown underneath for orientation. Interior hotspots are observed by an order of magnitude more cameras than the garden loop or the peripheral rooms.
+
+0.G.2 Extended Schedules and 300k Results
+
+For the matched 210210k schedule of the main paper and the 100100k and 300300k schedules sampled around it, we lengthen the training schedule and adjust its hyperparameters accordingly, and we report single runs owing to their cost.
+Relative to the 3030k base, we scale the schedule by a common factor s=10/3s=10/3, 77, and 1010 for the 100100k, 210210k, and 300300k schedules.
+The iteration count becomes s×30,000s\times 30{,}000.
+The positional learning-rate schedule, the densification window (iterations 500500 to 15,00015{,}000 at the 3030k base), the opacity-reset interval, and the opacity-decay interval all scale by the same factor of ss.
+The densification interval is instead held fixed at 100100 iterations.
+This ensures that the densification opportunity per image also scales with ss.
+Table S18 extends the main paper’s extended-training comparison to a 300300k schedule:
+ours stays bounded (only 10%10\% more Gaussians than at 210210k) with LPIPS still improving marginally, while the guarded PixelGS [31] also remains bounded but at 62%62\% more Gaussians and 40%40\% more training time than ours.
+
+Table S18: Extended 300300k schedule on the Zip-NeRF scenes (single runs), continuing the main paper’s extended-training comparison. Counts are in millions of Gaussians; time in minutes.
+
+Method
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+GMSD↓\downarrow
+Count↓\downarrow
+Time↓\downarrow
+
+PixelGS + DS
+26.46
+0.848
+0.285
+0.090
+4.472
+553.5
+
+Ours
+26.59
+0.852
+0.278
+0.086
+2.754
+395.7
+
+0.G.3 Count vs. Iteration
+
+We evaluate the trajectory of the Gaussian counts over the training duration.
+Figure S4 traces the count per iteration for all four criteria on the four Zip-NeRF scenes, at the 210210k schedule and, for the two criteria that complete it, also at 300300k.
+The occlusion-aware filter and all other components of the integrated framework are held fixed, isolating the criteria’s influence alone.
+
+Figure S4: Gaussian count versus iteration on the four Zip-NeRF scenes (single run per scene, 210210k solid, 300300k dashed, dotted verticals mark each schedule’s densification end, crosses mark crashes at the trainable limit). Ours (green) and PixelGS+DS (orange) stay bounded. The PixelGS criterion (purple) itself diverges on every scene, while the occlusion-aware count (red) diverges on two scenes.
+
+Ours is the only criterion that stays bounded without a guard rail.
+It grows from 1.31.3–1.61.6M Gaussians at iteration 3030k to a peak of 2.62.6–3.33.3M at the end of the densification window.
+The count then declines monotonically to 2.22.2–2.82.8M, with it flattening well before the training ends.
+This decline is the contribution prune, which keeps removing occluded primitives once densification no longer replaces them (Sec. 0.E.1).
+
+The two count-based criteria diverge instead.
+The PixelGS criterion without the distance scaling crosses the 224≈16.82^{24}\!\approx\!16.8M trainable limit (Sec. 0.F.2) on all four scenes and completes none of them.
+The occlusion-aware count peaks later than the PixelGS criterion but does not avoid the divergence:
+it crashes on two of the four scenes.
+Notably, on the scenes where it does not crash it peaks at counts that are 1.81.8–2.5×2.5\times the final count.
+Since all criteria are using the same framework in these experiments, the occlusion-aware count also benefits from the contribution prune.
+The large amount of pruning indicates that a significant amount of Gaussians that are created are redundant and not beneficial to the overall geometry or appearance of the reconstruction.
+Conversely, this also indicates that ours is more efficient in choosing Gaussians to densify as the amount of pruning post densification is comparatively small.
+Despite heavy pruning, the occlusion-aware count still ends at 2.32.3–2.5×2.5\times our count.
+
+The PixelGS [31] criterion with distance scaling (PixelGS+DS) is bounded like ours, though by an additional guard rail than by the criterion itself.
+It still ends at 1.6×1.6\times our count on average and pays for it by suppressing the near-field densification whose absence shows up as blur (Sec. 0.G.4).
+
+0.G.4 The Distance-Scaling Guard Rail
+
+The distance-scaling guard rail of PixelGS [31] suppresses the densification gradient of near Gaussians quadratically with depth, scaling it by min⁡((z/(β​E))2,1)\min\!\big((z/(\beta E))^{2},1\big) with camera-space depth zz, constant β\beta, and scene extent EE; the wide Zip-NeRF camera orbits inflate EE, so close-up detail is systematically under-densified and left blurry (Fig. S5)—the same weak scene-extent estimate we argue against for cloning and pruning.
+Our criterion requires no such term: unlike a pixel count, its per-view mean contribution is independent of the on-screen footprint, so near views are never up-weighted in the first place, and near and far balance without a distance term.
+The pixel-count criterion thus over-densifies without the guard (Fig. S4) and suppresses fine detail with it, whereas ours is stable and detail-preserving with no guard at all (per-view breakdown in Sec. 0.G.5).
+
+Test view (GT)
+GT crop
+PixelGS + DS
+Ours
+
+Figure S5: Distance scaling (DS) suppresses near-object densification (alameda, 300300k schedule). On this close-up test view, PixelGS with DS (6.16.1M Gaussians) leaves the near object a featureless blur, whereas our average-contribution criterion (3.13.1M Gaussians) reconstructs the detail well.
+
+0.G.5 Per-View Analysis
+
+Averaged over full test sets the distance-scaling asymmetry appears modest (Tab. 2 of the main paper) because it is spatially concentrated: on alameda at 210210k, ours improves LPIPS over PixelGS + DS on 133133 of 217217 test views by more than 0.0050.005, with the largest margins on the near-object close-ups (up to 0.100.10 LPIPS and 2.42.4 dB better on the Lego toy).
+The few views favoring PixelGS + DS by that margin (2727 of 217217, not surpassing 0.050.05 LPIPS) are severely under-observed corners, where its near suppression yields an inoffensive smooth blur, while the densification ours enables appears as floater speckle (Fig. S6).
+We note that the ground truth images show pixel-level color artifacts, which explain the colorful speckles.
+Ours attempts to reconstruct this although it might be impossible to reconstruct this high-frequency noise that also changes between different viewpoints.
+Here, PixelGS is rewarded for its blurred reconstruction.
+Our criterion’s lowest-quality views are intrinsically difficult views on which every method degrades together:
+on Mip-NeRF360 only a single test view falls below 1818 dB and none exceed 0.450.45 LPIPS.
+At the default schedules all three criteria place nearly the same number of views below 1818 dB (one on Mip-NeRF360; 1717–1818 on Zip-NeRF [2] at 3030k).
+At 210210k the occlusion-aware count instead collapses to a cluster reaching 12.512.5 dB on berlin and london, where ours leaves only a single view below 1818 dB (minimum 16.016.0 dB).
+The 3030k per-view statistics are averaged per view over the three repetitions, while the extended-schedule statistics come from single training runs.
+
+Ground truth
+PixelGS + DS
+Ours
+
+Figure S6: An under-observed corner view (alameda test view 00070, 300300k schedule). The region is not intrinsically difficult but instead under-observed. The distance-scaled PixelGS renders an inoffensive smooth blur. Ours densifies to reconstruct the pixel-level color artifacts present in the ground truth, which it renders as colorful speckle.
+
+Per-view behavior.
+
+Our criterion also avoids method-specific worst-case failures, whereas the count-based criteria’s over-densification produces isolated severe failures (e.g. 1212–1515 dB view clusters on london at 210210k where ours holds 2727–3333 dB).
+
+At the default schedules the three criteria’s per-view PSNR distributions are statistically indistinguishable (Fig. S7).
+The divergence is driven by schedule length:
+as training lengthens the unguarded occlusion-aware count develops a growing low-quality tail (2929 sub-1818 dB views at 100100k against 1616 views for ours), whereas ours stays as bounded as the distance-scaled PixelGS [31] without needing that guard and with fewer Gaussians.
+
+Figure S7: Per-view PSNR distribution per criterion across four training schedules. Numbers below each box count the views under 1818 dB. The 3030k results are three-run averages; the extended schedules are single runs. The 210210k panel restricts all criteria to berlin and london, the two scenes on which all criteria complete.
+
+Appendix 0.H Additional Qualitative Results
+
+Figure S8 shows the three teaser locations of the main paper as full test frames.
+
+Ground truth
+StopThePop
+Ours
+
+Figure S8: The three teaser locations of the main paper (Fig. 1) as full test frames (ground truth, StopThePop, ours). Frame colors match the location boxes of the teaser.
+
+We show full-frame renders and error maps against vanilla PixelGS [31] (StopThePop base) on three Zip-NeRF scenes in Fig. S9.
+We visualize gradient-magnitude similarity (1−GMS1-\text{GMS}) rather than absolute error, because absolute error barely separates the two methods:
+the main failure is blur caused by insufficient reconstruction, which is favored by per-pixel metrics.
+Gradient-magnitude similarity instead responds to lost structure, which is where the two methods differ.
+For each scene we show the test views on which our LPIPS advantage over PixelGS is largest and smallest, respectively.
+Where the advantage is largest, PixelGS visibly loses fine structure such as tiles, foliage, and clutter.
+Its error map is correspondingly brighter:
+its GMSD is 0.1270.127, 0.1780.178, and 0.1590.159 against our 0.0880.088, 0.1290.129, and 0.1030.103.
+Where the advantage is smallest, the two error maps are nearly indistinguishable.
+On nyc our LPIPS is in fact better on every test view.
+Our weakest views relative to PixelGS are therefore not views where it recovers more detail, but views where the two reconstructions are structurally equivalent.
+
+Ground truthPixelGSOursPixelGS (1−1-GMS)Ours (1−1-GMS)
+
+berlin 0018500185 — largest LPIPS gain; GMSD 0.127→0.0880.127\rightarrow 0.088
+
+berlin 0010700107 — smallest LPIPS gain; GMSD 0.056→0.0590.056\rightarrow 0.059
+
+london 0018400184 — largest LPIPS gain; GMSD 0.178→0.1290.178\rightarrow 0.129
+
+london 0019500195 — smallest LPIPS gain; GMSD 0.134→0.1340.134\rightarrow 0.134
+
+nyc 0001100011 — largest LPIPS gain; GMSD 0.159→0.1030.159\rightarrow 0.103
+
+nyc 0002200022 — smallest LPIPS gain; GMSD 0.047→0.0440.047\rightarrow 0.044
+
+Figure S9: Full-frame renders and error maps against vanilla PixelGS [31] on three Zip-NeRF scenes (3030k, single runs). Columns: ground truth, PixelGS, ours, and the gradient-magnitude-similarity error map (1−1-GMS, brighter is worse) of each. For every scene, the first row is the test view on which our LPIPS advantage over PixelGS is largest and the second the view on which it is smallest. Row labels give the per-view GMSD as PixelGS →\rightarrow ours.
+
+Figure S10: Top-down Gaussian density of two Mip-NeRF360 scenes (log Gaussians per ground cell; the color scale is shared across the three criteria within each scene), comparing the occlusion-blind count (Blind), the occlusion-aware count (OA-count), and our average-contribution criterion (Ours) on the same integrated baseline. Camera positions are blue dots, and each map is annotated with its total Gaussian count. Kitchen (top): Ours concentrates Gaussians on the well-observed central object. Flowers (middle): OA-count over-densifies the flat lawn around the flower bed (its bright disk balloons outward), whereas Ours keeps the bed dense and the lawn lean. Bottom: render crops of a flowers test view, the flower bed (top) and the surrounding grass (bottom), each as Blind || OA-count || Ours, followed by two difference maps relative to Blind (OA-count −- Blind and Ours −- Blind), red denser. The former isolates the occlusion-aware filter, which adds Gaussians across the bed and the lawn; the latter shows the full effect of Ours, which concentrates them on the observed bed. Blind renders visibly blurrier grass, while OA-count and Ours are similarly sharp (Tab. S14).
+
+ 
+
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+ 
+ 
+ L
+ A
+ T
+ E
+ 
+ xml
+ 
+ .
+ 
+ 
+
+ 
+Instructions for reporting errors
+ 
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+ 
+ 
+Click the "Report Issue" (
+ 
+ ) button, located in the page header.
+ 
+ 
+Tip: You can select the relevant text first, to include it in your report.
+ 
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+ 
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+ 
+
+ 
+
+ 
+
+ 
+
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+ 
+ 
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)
+ 
+ 
+ 
+
+ 
+Major funding support from
+ 
+
+ 
+ (opens in new tab)
+ 
+ 
+ (opens in new tab)
+ 
+ 
+ (opens in new tab)
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+

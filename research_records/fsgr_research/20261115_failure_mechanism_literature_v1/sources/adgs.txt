@@ -1,0 +1,561 @@
+AD-GS: Alternating Densification for Sparse-Input 3D Gaussian Splatting
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1 Introduction
+2 Related Work
+2.1 Sparse-Input NeRF
+2.2 Sparse-Input 3D Gaussian Splatting
+2.3 Controlling Densification in 3DGS
+3 Method
+3.1 Preliminaries: 3D Gaussian Splatting
+3.2 Analysis of Densification under Sparse Input
+3.3 Alternate Low and High Densification
+3.3.1 Warm-Up Phase (Initial Training)
+3.3.2 Alternating Densification Phases
+(a) Pseudo-View Consistency:
+(b) Edge-Aware Depth Smoothness:
+4 Experiments
+4.1 Experimental Settings
+4.2 Comparisons
+4.3 Results
+4.4 Ablation Study
+4.5 Limitations
+5 Conclusion
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2509.11003v1 [cs.GR] 13 Sep 2025
+AD-GS: Alternating Densification for Sparse-Input 3D Gaussian Splatting
+2317Conference: SIGGRAPH Asia 2025 Conference Papers; December 15–18, 2025; Hong Kong, Hong KongSIGGRAPH Asia 2025 Conference Papers (SA Conference Papers ’25), December 15–18, 2025, Hong Kong, Hong KongDOI: 10.1145/3757377.3763993ISBN: 979-8-4007-2137-3/2025/12Journal: TOGCCS: Computing methodologies RenderingCCS: Computing methodologies Computer visionCCS: Computing methodologies Volumetric models
+Gurutva Patle
+Affiliation: Indian Institute of Science, Bengaluru, India
+email: gurutvac@iisc.ac.in
+,
+Nilay Girgaonkar
+Affiliation: Birla Institute of Technology and Science, Pilani - Hyderabad Campus, Pune, India
+email: f20210566@hyderabad.bits-pilani.ac.in
+,
+Nagabhushan Somraj
+Affiliation: Indian Institute of Science, Bengaluru, India
+email: nagabhushans@iisc.ac.in
+and
+Rajiv Soundararajan
+Affiliation: Indian Institute of Science, Bengaluru, India
+email: rajivs@iisc.ac.in
+© acmlicensed
+(a) 3DGS develops floaters (as seen in the red boxes) as we train for more iterations due to its uncontrolled densification. However, our AD-GS model is able to suppress floaters.
+(b) CoR-GS (Zhang et al., 2024b) tends to employ aggressive smoothing to resolve floaters at the cost of loss of details, whereas AD-GS is able to reconstruct textures better.
+Figure 1. AD-GS can simultaneously mitigate floater artifacts and retain high-frequency details in sparse input novel view synthesis.
+Abstract.
+3D Gaussian Splatting (3DGS) has shown impressive results in real-time novel view synthesis. However, it often struggles under sparse-view settings, producing undesirable artifacts such as floaters, inaccurate geometry, and overfitting due to limited observations. We find that a key contributing factor is uncontrolled densification, where adding Gaussian primitives rapidly without guidance can harm geometry and cause artifacts.
+We propose AD-GS, a novel alternating densification framework that interleaves high and low densification phases. During high densification, the model densifies aggressively, followed by photometric loss based training to capture fine-grained scene details. Low densification then primarily involves aggressive opacity pruning of Gaussians followed by regularizing their geometry through pseudo-view consistency and edge-aware depth smoothness. This alternating approach helps reduce overfitting by carefully controlling model capacity growth while progressively refining the scene representation.
+Extensive experiments on challenging datasets demonstrate that AD-GS significantly improves rendering quality and geometric consistency compared to existing methods.
+Keywords: Rendering, novel view synthesis, sparse input 3D Gaussian splatting
+1. Introduction
+Novel view synthesis is a fundamental problem in computer vision and graphics, with broad applications in 3D reconstruction and rendering. Neural Radiance Fields (NeRFs) (Mildenhall et al., 2020) led to significant advances, but they suffer from slow rendering speeds. Recently, 3D Gaussian Splatting (3DGS) (Kerbl et al., 2023) has emerged as an attractive alternative, enabling real-time rendering with high visual fidelity. 3DGS models a scene using a set of Gaussian primitives, where each Gaussian is parametrized by its 3D position, scale, color features, and opacity. These 3D Gaussians are then splatted on 2D and rendered to generate novel views. However, the performance of 3DGS rendering substantially degrades when trained with sparse input views. Our work addresses the challenge of learning a 3DGS model given a few input views of a scene, where the limited number of input images makes geometry recovery and high-quality rendering particularly difficult.
+One of the major distortions that occur while training 3DGS models under sparse input conditions is the appearance of floating objects (or floaters) with incorrect depths. Several recent methods seek to improve 3DGS under sparse conditions by mitigating such distortions. FSGS (Zhu et al., 2024) incorporates priors from deep depth prediction networks. However, such depth priors may not generalize well for diverse scenes. CoR-GS (Zhang et al., 2024b) enforces consistency between paired 3DGS models, but this tends to smooth out the reconstructions leading to loss of details. DropGaussian (Park et al., 2025) randomly drops Gaussians during training with increasing rates as training progresses, but this can hurt the reconstruction of fine-grained details. Thus, there is a need to address the shortcomings of existing sparse-input 3DGS methods in balancing the recovery of details and removing floaters.
+In sparse-view 3DGS, the limited number of input images severely limits the number of points in the initial point cloud leading to a poor initialization of the 3D Gaussians. A crucial step in 3DGS that allows the recovery of fine-details is the densification step, where new Gaussians are introduced through cloning or splitting.
+However, in sparse-view settings, uncontrolled densification may result in floaters due to the imprecise placement of newly introduced Gaussians. For example, when densification occurs due to splitting of existing Gaussians, the new Gaussians are sampled from the underlying distribution without constraints and can lead to poorly placed samples.
+These new wrongly placed Gaussians can lead to further cloning and densification around them. Moreover, since there are no explicit constraints on their positioning, the optimization does not remove these artifacts and the Gaussians may continue to remain in incorrect locations. Although the 3DGS densification step has attracted a lot of attention (Rota Bulò et al., 2024; Grubert et al., 2025), and different losses have been explored to control densification, the primary goal has been to limit the model size. Its role in the sparse input case has hardly been explored.
+We propose to regulate the densification process by alternating between high and low densification. Specifically, during high densification, we use lower thresholds on the gradient magnitude of the loss at pixel locations, thereby enabling the introduction of a larger number of Gaussians in regions with high residual error. This phase aims to rapidly recover fine-grained scene details. This is followed by a period of recovery of scene details by training 3DGS with the photometric loss. There are no other constraints during this period of training and the focus is solely to enable the model retrieve fine-grained details.
+However, aggressive densification can introduce geometrically inconsistent Gaussians, potentially leading to artifacts such as floaters. To mitigate this, we perform opacity based pruning with elevated thresholds, eliminating low-opacity Gaussians that may cause artifacts. In addition, we introduce an explicit geometric regularization phase, wherein the model is trained not only with the photometric loss but also with additional geometric constraints. These include an edge-aware depth smoothness loss, which promotes local consistency in the underlying depth, and a pseudo-view consistency loss, applied between two jointly trained 3DGS models, to suppress geometric artifacts.
+Our alternating densification framework is designed to enable controlled growth of the Gaussian set, allowing the model to progressively recover fine-grained scene details. At the same time, it ensures that newly introduced Gaussians are subject to geometric constraints, thereby reducing the likelihood of artifacts. Although one might consider applying geometric regularization throughout the entire training process, we find that doing so can inhibit the model’s ability to reconstruct intricate details, as the constraints may overly restrict the flexibility of the representation. In contrast, our intermittent application of geometry-guided regularization, strikes a more effective balance, enabling both the accurate recovery of visual detail and the mitigation of geometric artifacts as shown in Fig. 1.
+In summary, our main contributions are as follows:
+•
+An alternate densification framework involving high densification to enable recovery of fine-grained details and low densification involving aggressive pruning of Gaussians to mitigate artifacts.
+•
+A geometry constrained training phase encouraging edge-aware depth smoothness and pseudo-view consistency to correct artifacts introduced during aggressive densification .
+•
+Significant improvements in novel view rendering under sparse input, with fewer floaters and richer reconstruction of scene details.
+2. Related Work
+Novel view synthesis has been extensively studied in computer vision and graphics. Classical approaches include image based rendering assuming depth knowledge (Chen and Williams, 1993) and light field rendering (Levoy and Hanrahan, 1996) (Gortler et al., 1996). With the advent of deep learning, learning-based approaches such as DeepStereo (Flynn et al., 2016) and multiplane image (MPI) based representations (Zhou et al., 2018) (Shih et al., 2020) significantly improved the quality of novel renders. The emergence of Neural Radiance Fields (NeRF) (Mildenhall et al., 2020) marked a turning point by modeling the entire 3D scene as a continuous function learned from multi-view images. 3DGS (Kerbl et al., 2023) addresses the shortcomings of NeRFs with respect to their slow rendering and training times. Nevertheless, both NeRFs and 3DGS models degrade with sparse input when training on a given scene. In the following, we discuss prior work on sparse input NeRFs and 3DGS methods and then discuss how densification has been addressed in the 3DGS literature.
+2.1. Sparse-Input NeRF
+To address sparse input constraints in NeRFs, an important line of work involves constraining the training with relevant priors. Depth-based priors are shown to be effective in supervising NeRFs under limited views. RegNeRF (Niemeyer et al., 2022) and DSNeRF (Deng et al., 2022) introduce supervision through depth smoothness or sparse COLMAP-based depth estimates. DDP-NeRF uses deep network based depth estimators as priors. While ViP-NeRF (Somraj and Soundararajan, 2023) employs priors on relative depth, SimpleNeRF (Somraj et al., 2023) introduces auxiliary models with lower modeling capacity to guide the main NeRF by providing reliable depth supervision in selected locations. In contrast to depth based regularization, FreeNeRF (Yang et al., 2023) explores frequency regularization by gradually increasing the ability of the model to capture high-frequency details as training progresses.
+On the other hand, (Chen et al., 2022) hallucinates and imposes semantic consistency with the main model for regularization. Despite rich literature in sparse-input NeRFs, all these methods suffer from the inherent limitations of NeRFs with respect slow training and rendering speeds. Thus, there is a need to study sparse-input 3DGS to allow for fast training and rendering models. Further, many priors used for sparse input NeRF are not directly applicable for 3DGS. There is a need to design priors specifically for 3DGS models.
+2.2. Sparse-Input 3D Gaussian Splatting
+Recent extensions of 3DGS to sparse-input regimes regularize the reconstruction through various priors. FSGS (Zhu et al., 2024) uses depth maps predicted by pretrained networks (Ranftl et al., 2021) (Ranftl et al., 2022), while CoR-GS (Zhang et al., 2024b) leverages pseudo-view consistency to minimize disagreement between two independently trained Gaussian fields. Coherent-GS (Paliwal et al., 2024) encourages Gaussians to optimize and position themselves as coherent entities by providing segmentation masks as input.
+On the other hand, InstantSplat (Fan et al., 2024) employs stereo-depth estimates from pre-trained networks (Leroy et al., 2024) for rich initalization. (Jiang et al., 2024) instead uses monocular depth estimates for initialization. Both these models allow for pose-free sparse input 3DGS.
+In contrast to explicit priors, DropGaussian (Park et al., 2025) reduces overfitting to the input views by randomly dropping Gaussians and employing edge-guided splitting.
+Different from the above methods, we study how densification has a significant impact on the performance of 3DGS in the sparse input case.
+Feed-forward 3DGS methods represent an alternative direction, where neural networks are trained on a corpus of scenes. PixelSplat (Charatan et al., 2024) and MVSplat (Chen et al., 2024) learn deep networks to predict Gaussian parameters from few input views. Recent approaches such as FLARE (Zhang et al., 2025) and NoPoseSplat (Ye et al., 2024) also allow pose-free training. However, these methods are typically limited by low-resolution outputs and such methods may not generalize to diverse scene types.
+2.3. Controlling Densification in 3DGS
+Densification plays a crucial role in 3DGS, in converting a sparse point cloud to detailed pixel reconstructions. Several prior works focus on controlling densification in the dense input case primarily to reduce memory and computational overhead. In particular,  Rota Bulò et al. (2024),  Zhang et al. (2024a), and  Grubert et al. (2025) explore criteria such as local image cues, occupancy maps, and projection overlap to densify the scene. HDA-GS (Wang et al., 2025) introduces hierarchical density adaptation by splitting Gaussians in sparsely populated point cloud regions to Gaussians with low volume and high opacity.
+However, these improvements are not targeted at sparse-input settings and do not explicitly address artifacts such as floaters or overfitting. In contrast, our work demonstrates that controlling densification can simultaneously improve details and suppress artifacts in the sparse-input regime.
+3. Method
+3.1. Preliminaries: 3D Gaussian Splatting
+3D Gaussian Splatting represents a scene using a set of 3D Gaussians. Each Gaussian is parameterized by a center position 𝝁∈ℝ3\boldsymbol{\mu}\in\mathbb{R}^{3}, a scale vector 𝐬∈ℝ3\mathbf{s}\in\mathbb{R}^{3}, a rotation quaternion 𝐪∈ℝ4\mathbf{q}\in\mathbb{R}^{4}, an opacity scalar o∈[0,1]o\in[0,1], and a color feature vector 𝐟∈ℝK\mathbf{f}\in\mathbb{R}^{K}. The color feature 𝐟\mathbf{f} is typically represented using spherical harmonics (SH). The scale and rotation define a 3D covariance matrix 𝚺\boldsymbol{\Sigma} as:
+(1)
+𝚺=R​S​S⊤​R⊤,\boldsymbol{\Sigma}=RSS^{\top}R^{\top},
+where RR is the rotation matrix derived from the quaternion 𝐪\mathbf{q}, and S=diag⁡(sx,sy,sz)S=\mathrm{diag}(s_{x},s_{y},s_{z}) is the scaling matrix. Each Gaussian defines a spatial density at position x∈ℝ3x\in\mathbb{R}^{3} around its center μ\mu as:
+(2)
+G⁡(x)=exp⁡(−12​(x−μ)⊤​Σ−1​(x−μ)),G(x)=\exp\left(-\frac{1}{2}(x-\mu)^{\top}\Sigma^{-1}(x-\mu)\right),
+To render Gaussians into an image, we project each 3D Gaussian onto the image plane as a 2D Gaussian under a camera transformation. This transformation is characterized by a camera matrix WW, and the 2D projected covariance Σ2​D\Sigma^{2D} is given by:
+(3)
+Σ2​D=J​W​Σ​W⊤​J⊤,\Sigma^{2D}=JW\Sigma W^{\top}J^{\top},
+where JJ is the Jacobian of the local affine approximation of the projection.
+To render an image from a camera view, each 3D Gaussian is projected to the image plane. For pixel rendering, 3DGS sorts the 3D Gaussian primitives intersecting a pixel’s camera ray. The final color of a pixel pp is obtained via alpha compositing of the contributions from the projected 2D Gaussians overlapping that pixel as
+(4)
+C⁡(p)=∑i=1N⁡(p)ci⋅αi⋅∏j=1i−1(1−αj).C(p)=\sum_{i=1}^{N(p)}c_{i}\cdot\alpha_{i}\cdot\prod_{j=1}^{i-1}(1-\alpha_{j}).
+where N⁡(p)N(p) is the number of Gaussians visible at pixel pp. Here, cic_{i} and αi\alpha_{i} represent the effective color and opacity of the ii-th Gaussian. The color cic_{i} is computed from the SH coefficients based on the view direction, while αi\alpha_{i} is derived from the learnable opacity, shape and position of the projected Gaussian.
+3DGS also employs densification (through splitting and cloning) in addition to pruning to adaptively regulate the number and density of
+Gaussian primitives.
+Figure 2. As training progresses, densification under sparse views leads to floating artifacts and inconsistent geometry.
+Figure 3. AD-GS Method: The training begins with a Warm-Up Phase of NWN_{W} iterations, where two 3DGS models are trained independently using photometric loss. This is followed by the Alternating Densification Phase, which alternates between low and high densification steps every NLN_{L} and NHN_{H} iterations. Low Densification applies strict gradient and opacity thresholds and includes additional supervision via pseudo-view consistency and edge-aware depth smoothness losses (we define the total loss in Equation (9) during this phase as "Combined Loss"). High Densification enables aggressive Gaussian growth and uses only photometric loss to recover high-frequency details. Over iterations, this alternation progressively refines scene geometry while avoiding overfitting and floaters. The figure shows how Gaussian counts increase in high densification and decrease due to pruning in slow densification.
+3.2. Analysis of Densification under Sparse Input
+In 3D Gaussian Splatting, Gaussians are densified based on the 3D gradients of the photometric loss. Typically, densification is triggered every fixed number of iterations, where Gaussians with error gradients greater than a threshold τpos\tau_{\text{pos}}, are either split or cloned depending on their respective scales.
+Gaussians are cloned in under-reconstructed regions to add more detail by creating another copy of the same Gaussian. On the other hand, large Gaussians are split by creating two Gaussians sampled from the parent Gaussian distribution with reduced scale parameters.
+While this process is effective in capturing scene details, it is inherently stochastic and uncontrolled. This randomness especially during splitting, can introduce Gaussians in geometrically inconsistent or low-likelihood regions, particularly in sparse-view settings.
+As training progresses, such Gaussians may start overfitting to the limited input views, attempting to match observed pixels even when geometrically incorrect. This results in the emergence of floating artifacts, or floaters, which visually detach from the scene structure and degrade rendering quality.
+Vanilla 3DGS, without explicit supervision or regularization, fails to eliminate these erroneous Gaussians. The pruning operation, which removes Gaussians based on low opacity or excessive size (for example αi<ϵα\alpha_{i}<\epsilon_{\alpha} for the ithi^{\text{th}} Gaussian), is often too ineffective in sparse settings.
+The floaters once formed are not removed by the photometric loss. Instead, the color of the floaters is changed to match the sparse input views, leading to distortions in novel views. Fig. 2 illustrates this phenomenon by showing how floaters gradually emerge over training in vanilla 3DGS, highlighting the need for a more controlled and geometry-aware densification strategy.
+3.3. Alternate Low and High Densification
+To address the above challenges, we introduce AD-GS, a training framework for Gaussian Splatting that progressively enhances scene quality by alternating between low and high densification phases.
+This alternating strategy keeps model growth under control while incrementally enhancing geometry and appearance, guided by both photometric and geometric constraints, under sparse supervision. The training process consists of three primary phases: an initial warm-up phase, followed by alternating low and high densification phases.
+To enable pseudo-view consistency as a form of regularization during the low densification phase, we train two separate 3DGS models concurrently (Zhang et al., 2024b). These two models are initialized independently and optimized simultaneously throughout training.
+For evaluation, we use one of the two trained 3DGS models (chosen arbitrarily) as our final test-time model.
+3.3.1. Warm-Up Phase (Initial Training)
+The warm-up phase spans the first NWN_{W} iterations and is designed to build a stable initialization. Both the 3DGS models are trained independently using the same loss similar to 3DGS method. In particular, let the train views from a given viewpoint rendered by 3DGS models G1G_{1} and G2G_{2} be v1v_{1} and v2v_{2} respectively. The photometric loss for Gk,k∈{1,2}G_{k},k\in\{1,2\} is defined as
+(5)
+Lph​(vk,vg​t)=(1−λssim)​∥vk−vg​t∥1+λssim​(1−SSIM​(vk,vg​t)),L_{\text{ph}}(v_{k},v_{gt})=(1-\lambda_{\text{ssim}})\lVert v_{k}-v_{gt}\rVert_{1}+\lambda_{\text{ssim}}(1-\text{SSIM}(v_{k},v_{gt})),
+where vg​tv_{gt} is the ground-truth view and λssim∈[0,1]\lambda_{\text{ssim}}\in\left[0,1\right] defines the weight for the two losses.
+3.3.2. Alternating Densification Phases
+After warm-up, we alternate between high and low densification phases designed to achieve different objectives.
+Low Densification Phase
+The low densification phase consists of a period of NLN_{L} iterations where there is densification in one iteration followed by geometry-constrained training in all iterations of this phase.
+In particular, the low densification step consists of two key steps. Firstly, we use an elevated opacity threshold ϵL>ϵα\epsilon_{L}>\epsilon_{\alpha} to aggressively remove low opacity Gaussians and limit overfitting. This helps remove translucent floaters. Secondly, we use a strict gradient norm threshold τL>τpos\tau_{L}>\tau_{\text{pos}} to densify at a slower rate. These two strategies help limit the number of Gaussians that clone or split in this step.
+To enforce geometric consistency and regularization, we enable pseudo-view consistency and edge-aware depth smoothness constraints. These constraints encourage Gaussians to align with plausible surfaces and discourage isolated or floating Gaussians.
+(a) Pseudo-View Consistency:
+We render a pseudo-view that is not part of the training views from the two 3DGS models to get u1u_{1} and u2u_{2}. The pseudo-view is chosen by adding a small perturbation to one of the training views. Pseudo-view consistency involves photometric consistency between the rendered views of the two models. In particular, the loss is defined as
+(6)
+Lpseudo​(u1,u2)=Lph​(u1,u2),L_{\text{pseudo}}(u_{1},u_{2})=L_{\text{ph}}(u_{1},u_{2}),
+where LphL_{\text{ph}} is defined in Equation (5).
+This loss ensures that both models converge towards consistent representations. Although this loss has been used in CoR-GS (Zhang et al., 2024b) to constrain the models, we believe that such consistency regularization encourages smooth output similar to how consistency of perturbed observations leads to smoothed output in semi-supervised learning (Miyato et al., 2018).
+Thus, we employ such a loss to enable geometry consistency and mitigate floater artifacts. Note that employing such a loss throughout the training can inhibit the learning of fine-grained details as shown in Fig. 1(b) and Table 4. However, AD-GS applies Lpseudo{L_{\text{pseudo}}} only during the low-densification phase, jointly with edge-aware depth smoothness.
+(b) Edge-Aware Depth Smoothness:
+Since floaters can often be detected as instances where depth smoothness is violated, we encourage the model to achieve smooth depth maps while preserving discontinuities at intensity edges. To obtain depth smoothness, we first estimate the depth obtained at each pixel in a given view by the 3DGS model through rendering. If ziz_{i} is depth of a ithi^{\text{th}} Gaussian contributing to a pixel, then the depth of a pixel pp is obtained via the same alpha compositing as in Equation  (4) by replacing color cic_{i} with ziz_{i}.
+For each 3DGS model, along with the rendered view vv for a given train viewpoint and pseudo-view uu, we also get the corresponding rendered depths dd and dud_{u}.
+We define the edge-aware depth-smoothness loss in view vv as
+(7)
+Lds​(d,v)=∑x,y∥∇d​(x,y)∥1​exp⁡(−∥∇v​(x,y)∥1)−λr​(dmax−dmin),L_{\text{ds}}(d,v)=\sum_{x,y}\lVert\nabla d(x,y)\rVert_{1}\exp\left(-\lVert\nabla v(x,y)\rVert_{1}\right)-\lambda_{\text{r}}\left(d_{\text{max}}-d_{\text{min}}\right),
+where d⁡(x,y)d(x,y) is the rendered depth,
+v⁡(x,y)v(x,y) is the image intensity,
+∇d​(x,y)\nabla d(x,y) is the spatial depth gradient, and
+∇v​(x,y)\nabla v(x,y) is the spatial image gradient summed over all the color channels at pixel (x,y)(x,y).
+Further, λr>0\lambda_{\text{r}}>0 is the regularization weight, while
+dmaxd_{\text{max}} and dmind_{\text{min}} are the maximum and minimum depth values in the rendered view. While the first term in the above loss encourages smoothness, the second term ensures that the depth values have a good dynamic range.
+The above loss penalizes depth changes more in smooth regions and less around edges, preventing over-smoothing. We impose this loss in both the train views as well as the pseudo-views. Thus, the total edge-aware depth-smoothness loss for training GkG_{k}, k=1,2k=1,2 is:
+(8)
+Ltds​(vk,dk,uk,duk)=ω1​Lds​(vk,dk)+ω2​Lds​(uk,du​k),L_{\text{tds}}(v_{k},d_{k},u_{k},d_{\text{uk}})=\omega_{1}L_{\text{ds}}(v_{k},d_{k})+\omega_{2}L_{\text{ds}}(u_{k},d_{uk}),
+where ω1\omega_{1} and ω2\omega_{2} are weights balancing both the smoothness terms. Note that one train view and pseudo-view are sampled in the above loss. Instead of relying on external depth priors like in (Zhu et al., 2024; Paliwal et al., 2024; Fan et al., 2024; Jiang et al., 2024), we regularize the rendered depth map by promoting smoothness in textureless regions while allowing for discontinuities at image intensity edges.
+The overall loss for training GkG_{k}, k=1,2k=1,2, during the low densification phase is:
+(9)
+Lk=λ1​Lph​(vk,vg​t)+λ2​Ltds​(vk,dk,uk,du​k)+λ3​Lpseudo​(u1,u2),L_{k}=\lambda_{1}L_{\text{ph}}(v_{k},v_{gt})+\lambda_{2}L_{\text{tds}}(v_{k},d_{k},u_{k},d_{uk})\ +\lambda_{3}L_{\text{pseudo}}(u_{1},u_{2}),
+where λ1\lambda_{1}, λ2\lambda_{2} and λ3\lambda_{3} are used to weight the different losses.
+High Densification Phase
+To enable the model to learn high-frequency textures and fine-grained details, we switch to a high densification phase consisting of NHN_{H} iterations, which again consists of one densification step along with vanilla 3DGS model parameter updates in all iterations of this phase.
+In particular, we use an aggressive densification strategy, where the norm threshold for Gaussians to split or clone is set at τp​o​s\tau_{pos}. We apply such a densification for both models. We employ only the photometric loss and remove the regularization terms in this phase. Thus, the model learns to better fit the photometric cues from the training views and recover fine details.
+Table 1. Quantitative results on the Tanks & Temples dataset under different view settings. ↑\uparrow indicates higher is better, ↓\downarrow indicates lower is better. Best, Second Best, and Third Best results are highlighted.
+Tanks & Temples
+Model
+PSNR ↑\uparrow
+SSIM ↑\uparrow
+LPIPS ↓\downarrow
+3-view
+6-view
+9-view
+3-view
+6-view
+9-view
+3-view
+6-view
+9-view
+3DGS
+16.992
+22.393
+24.492
+0.556
+0.788
+0.850
+0.352
+0.182
+0.141
+FSGS
+19.644
+26.436
+28.488
+0.637
+0.847
+0.888
+0.312
+0.168
+0.139
+CoR-GS
+19.246
+26.273
+28.489
+0.650
+0.849
+0.891
+0.342
+0.175
+0.132
+DropGaussian
+19.475
+26.452
+28.488
+0.652
+0.852
+0.891
+0.320
+0.173
+0.138
+AD-GS (Ours)
+19.724
+27.139
+28.964
+0.678
+0.867
+0.902
+0.285
+0.142
+0.113
+Table 2. Quantitative results on the LLFF dataset under different view settings.
+LLFF
+Model
+PSNR ↑\uparrow
+SSIM ↑\uparrow
+LPIPS ↓\downarrow
+3-view
+6-view
+9-view
+3-view
+6-view
+9-view
+3-view
+6-view
+9-view
+3DGS
+18.90
+22.57
+24.02
+0.632
+0.757
+0.799
+0.269
+0.182
+0.151
+FSGS
+19.50
+23.25
+24.56
+0.655
+0.776
+0.815
+0.269
+0.185
+0.151
+CoR-GS
+19.59
+23.33
+24.75
+0.674
+0.780
+0.817
+0.271
+0.187
+0.152
+DropGaussian
+19.72
+23.52
+24.89
+0.674
+0.786
+0.824
+0.266
+0.182
+0.148
+AD-GS (Ours)
+20.06
+23.54
+25.02
+0.699
+0.793
+0.830
+0.237
+0.170
+0.142
+4. Experiments
+4.1. Experimental Settings
+We conduct experiments on the LLFF (Mildenhall et al., 2019), Mip-NeRF360 (Barron et al., 2022), and Tanks & Temples (Knapitsch et al., 2017) datasets. Our train-test data splits are the same as that in previous studies (Zhang et al., 2024b; Zhu et al., 2024; Park et al., 2025).
+For LLFF and Tanks & Temples, we train with 3, 6, and 9 input views per scene. For Mip-NeRF360, we report results with 12 and 24 training views. We assume known camera intrinsics and extrinsics, which is relevant in applications such as remote presence, and virtual exploration, where other sensors may be deployed to obtain camera parameters.
+To assess model performance, we compute structural similarity index (SSIM), peak signal to noise ratio (PSNR), and learned perceptual image patch similarity (LPIPS) between the rendered images and the ground-truth target views.
+Figure 4. Qualitative examples on the Mip-NeRF360 dataset (Garden scene) with 24 input views. AD-GS reconstructs the videocamera and the texture in the background better than the other models.
+Figure 5. Qualitative example on the Mip-NeRF360 dataset (Kitchen scene) with 12 input views. The AD-GS prediction is closest to the ground truth; the other models suffer from ghosting artifacts.
+Figure 6. Qualitative example on the LLFF dataset (T-Rex scene) with 3 input views. AD-GS manages to reconstruct fine-grained background details, while other models fail to do so. In particular, the 3DGS reconstruction is noisy, while CoR-GS suffers from excessive smoothing.
+4.2. Comparisons
+We evaluate the performance of our proposed method against various sparse input 3DGS models such as FSGS (Zhu et al., 2024), CoR-GS (Zhang et al., 2024b), and DropGaussian (Park et al., 2025), along with vanilla 3DGS on all three datasets. All models are trained on datasets using the code provided by the respective authors. Implementation details and hyperparameters are provided in the supplementary. Importantly, all hyperparameters are fixed across all datasets and scenes.
+4.3. Results
+Tables 1, 2 and 3 present the quantitative comparisons on all three datasets. We see that AD-GS consistently achieves superior performance on all metrics, for different number of input views and across all datasets. We see that AD-GS offers larger improvements when the number of input views is smaller. For instance, on the LLFF dataset with 3 input views, AD-GS improves SSIM from 0.674 (CoR-GS) to 0.699. Similarly, for LPIPS, our method achieves a notable gain over DropGaussian, reducing the score from 0.266 to 0.237, indicating better perceptual quality.
+Figs. 4, 5, 6, 8, 9, 10, 11 and 12 show the qualitative results across various scenes from all datasets. AD-GS is able to recover fine-scale textures and detailed structures that other methods tend to oversmooth or miss entirely. It maintains sharper object boundaries and better geometric fidelity, particularly noticeable in scenes with complex edges and discontinuities. Moreover, AD-GS suppresses floaters and noisy artifacts more effectively, resulting in better reconstructions. Its surface reconstructions also exhibit higher smoothness and realism, especially in areas with gradual depth variations. Thus our alternating training strategy offers benefits across a diverse range of sparse-view scenarios.
+We also experiment with how our model performs as the number of input views reaches the dense setup. Fig. 7 illustrates that as the number of input views increases, AD-GS consistently outperforms 3DGS and converges more quickly towards the performance level of 3DGS in dense-view settings. We also see that there is no degradation in the performance of AD-GS with respect to 3DGS in the dense setting. This suggests a graceful performance convergence of AD-GS from the sparse to the dense view scenarios.
+Fig. 15 shows superior reconstruction of AD-GS across sparse and dense view scenarios.
+Table 3. Quantitative results on the Mip-NeRF360 dataset under different view settings.
+Mip-NeRF360
+Model
+PSNR ↑\uparrow
+SSIM ↑\uparrow
+LPIPS ↓\downarrow
+12-view
+24-view
+12-view
+24-view
+12-view
+24-view
+3DGS
+17.36
+22.06
+0.496
+0.701
+0.403
+0.253
+FSGS
+18.51
+23.11
+0.547
+0.720
+0.411
+0.275
+CoR-GS
+19.42
+23.20
+0.579
+0.728
+0.410
+0.272
+DropGaussian
+19.18
+23.28
+0.575
+0.732
+0.412
+0.277
+AD-GS(Ours)
+19.66
+23.68
+0.593
+0.750
+0.386
+0.249
+4.4. Ablation Study
+We perform a detailed ablation study to evaluate the impact of each component in our AD-GS framework in Table 4. Our AD-GS pipeline uses both alternating densification (Alt-Dfn) and alternating losses (Alt-Loss). By alternating losses, we refer to our strategy of having different losses in different phases. To assess the individual contributions of these components, we compare against ablated variants that disable either component. In addition, we run another model to show the need for our densification approach. In particular, we employ only the combined loss ℒds\mathcal{L_{\text{ds}}} throughout training without alternate densification.
+Our AD-GS model achieves the best performance across both LLFF (3/9-view) and Mip-NeRF360 (12-view) datasets. Disabling alternating densification (Row A) causes a noticeable drop in SSIM, indicating the importance of our alternate densification strategy. Similarly, removing alternating losses while retaining alternating densification (Row B) results in weaker SSIM, confirming the role of regularization in stabilizing geometry during sparse-view learning. We also evaluate a variant (Row C) trained with the full combined loss across all iterations without alternating losses. This results in excessive regularization, which hampers the model’s ability to recover details, highlighting the necessity of phase-specific loss scheduling.
+Fig. 13 and Fig. 14 illustrate the impact of ablations.
+Table 4. Ablation study on LLFF and Mip-NeRF360 datasets using SSIM.
+Model / SSIM ↑\uparrow
+LLFF
+Mip-NeRF360
+3 views
+9 views
+12 views
+Ours (AD-GS)
+0.699
+0.830
+0.593
+No Alt Dfn. (A)
+0.688
+0.803
+0.568
+No Alt Loss (B)
+0.644
+0.796
+0.542
+No Alt Dfn. + Comb. Loss (C)
+0.671
+0.799
+0.566
+4.5. Limitations
+While AD-GS demonstrates strong performance in sparse-view synthesis, it has a few limitations. Our framework requires two concurrently trained 3DGS models for pseudo-view consistency, which increases memory and computational overhead during training. Secondly, the pseudo-view consistency loss may be ineffective in situations where both models suffer from similar artifacts. Lastly, our approach tends to correct for the errors after they have been introduced by incorrect densification. It may be interesting to study geometry consistent densification and/or explore priors or learning based models to understand adaptive densification.
+5. Conclusion
+We present AD-GS, a novel framework designed for high-quality novel view synthesis under sparse input settings. By alternating between high and low densification phases, our approach establishes a self-correcting training mechanism that balances geometric regularization with detail recovery. Through this controlled training strategy, AD-GS mitigates overfitting and suppresses artifacts such as floaters, leading to improved scene reconstruction.
+AD-GS achieves state-of-the-art performance on challenging benchmarks, producing significantly better reconstructions compared to existing baselines. In future, one could investigate whether adaptive durations of the two densification phases could further enhance performance.
+Figure 7. SSIM vs number of input views for AD-GS and 3DGS on the entire LLFF dataset. As the number of input views increases, our model performance converges to the dense-input 3DGS performance. Note that different scenes have different numbers of dense input views.
+Figure 8. Qualitative example on the LLFF dataset (Horns scene) with 3 input views. The AD-GS better reconstructs the window and the details of the fixture behind it.
+Figure 9. Qualitative examples on the Mip-NeRF360 dataset (Room scene) with 24 input views. AD-GS reconstructs the pillow and carpet texture, better than the competing models. The orange colored artifacts in other models can be seen as floater artifacts in other models.
+Figure 10. Qualitative examples on the Tanks & Temples dataset (Family scene) with 3 input views. AD-GS replicates the geometry of the bench accurately.
+Figure 11. Qualitative examples on the LLFF dataset (Horns Scene) with 6 input views. AD-GS reconstructs the shape of the light fixture better than the other models.
+Figure 12.  Qualitative examples on the Tanks & Temples dataset (Barn (top) and Church (bottom) scene) with 3 input views. AD-GS reconstructs the structure with finer details and surfaces better than the other models.
+(a) Ablation A: AD-GS without alternating densification struggles to learn finer details and instead predicts a smoother representation.
+(b) Ablation B: AD-GS without alternating loss leads to noisy depth maps with poor object structure.
+Figure 13. Qualitative comparisons under different ablation settings
+Figure 14. Ablation C: AD-GS with full combined loss but no alternating densification is unable to learn fine details and predicts a smooth output.
+Figure 15. Qualitative comparison on the LLFF dataset (Horns scene): AD-GS vs. 3DGS with increasing number of input views.
+AD-GS produces much cleaner and more stable reconstructions whereas 3DGS exhibits significant artifacts under sparse-view settings (e.g., 3 views) as seen in the green boxes. As the number of input views increases, the quality of AD-GS continues to improve and eventually converges to the performance of the dense-view 3DGS model.
+References
+Barron et al. (2022)
+Jonathan T. Barron, Ben Mildenhall, Dor Verbin, Pratul P. Srinivasan, and Peter Hedman. 2022.
+Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+Charatan et al. (2024)
+David Charatan, Sizhe Lester Li, Andrea Tagliasacchi, and Vincent Sitzmann. 2024.
+pixelSplat: 3D Gaussian Splats from Image Pairs for Scalable Generalizable 3D Reconstruction. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). 19457–19467.
+Chen and Williams (1993)
+Shenchang Eric Chen and Lance Williams. 1993.
+View Interpolation for Image Synthesis. In Proceedings of the Computer Graphics and Interactive Techniques (SIGGRAPH).
+doi:10.1145/166117.166153
+Chen et al. (2022)
+Xingyu Chen, Qi Zhang, Xiaoyu Li, Yue Chen, Ying Feng, Xuan Wang, and Jue Wang. 2022.
+Hallucinated Neural Radiance Fields in the Wild. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). 12943–12952.
+Chen et al. (2024)
+Yuedong Chen, Haofei Xu, Chuanxia Zheng, Bohan Zhuang, Marc Pollefeys, Andreas Geiger, Tat-Jen Cham, and Jianfei Cai. 2024.
+Mvsplat: Efficient 3d gaussian splatting from sparse multi-view images. In European Conference on Computer Vision (ECCV). Springer, 370–386.
+Deng et al. (2022)
+Kangle Deng, Andrew Liu, Jun-Yan Zhu, and Deva Ramanan. 2022.
+Depth-Supervised NeRF: Fewer Views and Faster Training for Free. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+Fan et al. (2024)
+Zhiwen Fan, Kairun Wen, Wenyan Cong, Kevin Wang, Jian Zhang, Xinghao Ding, Danfei Xu, Boris Ivanovic, Marco Pavone, Georgios Pavlakos, Zhangyang Wang, and Yue Wang. 2024.
+InstantSplat: Sparse-view Gaussian Splatting in Seconds.
+arXiv preprint arXiv:2403.20309 (2024).
+Flynn et al. (2016)
+John Flynn, Ivan Neulander, James Philbin, and Noah Snavely. 2016.
+DeepStereo: Learning to Predict New Views from the World’s Imagery. In Proceedings of the IEEE/CVF conference on Computer Vision and Pattern Recognition (CVPR). 5515–5524.
+Gortler et al. (1996)
+Steven J. Gortler, Radek Grzeszczuk, Richard Szeliski, and Michael F. Cohen. 1996.
+The Lumigraph. In Proceedings of the Computer Graphics and Interactive Techniques (SIGGRAPH).
+doi:10.1145/237170.237200
+Grubert et al. (2025)
+Glenn Grubert, Florian Barthel, Anna Hilsmann, and Peter Eisert. 2025.
+Improving Adaptive Density Control for 3D Gaussian Splatting.
+In Proceedings of the 20th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications (VISIGRAPP 2025) 2, 31 (2025), 610–621.
+Jiang et al. (2024)
+Kaiwen Jiang, Yang Fu, Mukund Varma T, Yash Belhe, Xiaolong Wang, Hao Su, and Ravi Ramamoorthi. 2024.
+A Construct-Optimize Approach to Sparse View Synthesis without Camera Pose. In ACM SIGGRAPH 2024 Conference Papers. 1–11.
+Kerbl et al. (2023)
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 2023.
+3D Gaussian Splatting for Real-Time Radiance Field Rendering.
+ACM Transactions on Graphics (TOG) 42, 4 (July 2023).
+Knapitsch et al. (2017)
+Arno Knapitsch, Jaesik Park, Qian-Yi Zhou, and Vladlen Koltun. 2017.
+Tanks and Temples: Benchmarking Large-Scale Scene Reconstruction.
+ACM Trans. Graph. 36, 4 (2017).
+Leroy et al. (2024)
+Vincent Leroy, Yohann Cabon, and Jérôme Revaud. 2024.
+Grounding Image Matching in 3D with MASt3R. In European Conference on Computer Vision. Springer, 71–91.
+Levoy and Hanrahan (1996)
+Marc Levoy and Pat Hanrahan. 1996.
+Light Field Rendering. In Proceedings of the Computer Graphics and Interactive Techniques (SIGGRAPH).
+doi:10.1145/237170.237199
+Mildenhall et al. (2019)
+Ben Mildenhall, Pratul P. Srinivasan, Rodrigo Ortiz-Cayon, Nima Khademi Kalantari, Ravi Ramamoorthi, Ren Ng, and Abhishek Kar. 2019.
+Local Light Field Fusion: Practical View Synthesis with Prescriptive Sampling Guidelines.
+ACM Transactions on Graphics (TOG) 38, 4 (July 2019), 1–14.
+doi:10.1145/3306346.3322980
+Mildenhall et al. (2020)
+Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. 2020.
+NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. In Proceedings of the European Conference on Computer Vision (ECCV).
+Miyato et al. (2018)
+Takeru Miyato, Shin-ichi Maeda, Masanori Koyama, and Shin Ishii. 2018.
+Virtual Adversarial Training: A Regularization Method for Supervised and Semi-Supervised Learning.
+IEEE transactions on Pattern Analysis and Machine Intelligence(TPAMI) 41, 8 (2018), 1979–1993.
+Niemeyer et al. (2022)
+Michael Niemeyer, Jonathan T. Barron, Ben Mildenhall, Mehdi S. M. Sajjadi, Andreas Geiger, and Noha Radwan. 2022.
+RegNeRF: Regularizing Neural Radiance Fields for View Synthesis From Sparse Inputs. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+Paliwal et al. (2024)
+Avinash Paliwal, Wei Ye, Jinhui Xiong, Dmytro Kotovenko, Rakesh Ranjan, Vikas Chandra, and Nima Khademi Kalantari. 2024.
+CoherentGS: Sparse Novel View Synthesis with Coherent 3D Gaussians. In European Conference on Computer Vision (ECCV). Springer, 19–37.
+Park et al. (2025)
+Hyunwoo Park, Gun Ryu, and Wonjun Kim. 2025.
+DropGaussian: Structural Regularization for Sparse-view Gaussian Splatting.
+arXiv preprint arXiv:2504.00773 (2025).
+Ranftl et al. (2021)
+René Ranftl, Alexey Bochkovskiy, and Vladlen Koltun. 2021.
+Vision Transformers for Dense Prediction.
+Proceedings of the IEEE International Conference on Computer Vision (ICCV) (2021).
+Ranftl et al. (2022)
+René Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, and Vladlen Koltun. 2022.
+Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-Shot Cross-Dataset Transfer.
+IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 44, 3 (2022).
+Rota Bulò et al. (2024)
+Samuel Rota Bulò, Lorenzo Porzi, and Peter Kontschieder. 2024.
+Revising Densification in Gaussian Splatting. In European Conference on Computer Vision (ECCV). Springer, 347–362.
+Shih et al. (2020)
+Meng-Li Shih, Shih-Yang Su, Johannes Kopf, and Jia-Bin Huang. 2020.
+3D Photography using Layered Depth Imaging (LDI) and learning-based inpainting model. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). 8028–8038.
+Somraj et al. (2023)
+Nagabhushan Somraj, Adithyan Karanayil, and Rajiv Soundararajan. 2023.
+SimpleNeRF: Regularizing Sparse Input Neural Radiance Fields with Simpler Solutions. In Proceedings of the ACM Special Interest Group on Computer Graphics and Interactive Techniques - Asia (SIGGRAPH-Asia).
+Somraj and Soundararajan (2023)
+Nagabhushan Somraj and Rajiv Soundararajan. 2023.
+ViP-NeRF: Visibility Prior for Sparse Input Neural Radiance Fields. In Proceedings of the ACM Special Interest Group on Computer Graphics and Interactive Techniques (SIGGRAPH).
+doi:10.1145/3588432.3591539
+Wang et al. (2025)
+Zhanke Wang, Guanhua Wu, Zhiyan Wang, Lu Xiao, Runling Liu, Jiahao Wu, and Ronggang Wang. 2025.
+HDA-GS: Hierarchical Density-Controlled for Anisotropic 3D Gaussian Splatting. In ICASSP 2025-2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 1–5.
+Yang et al. (2023)
+Jiawei Yang, Marco Pavone, and Yue Wang. 2023.
+FreeNeRF: Improving Few-shot Neural Rendering with Free Frequency Regularization.
+(June 2023).
+Ye et al. (2024)
+Botao Ye, Sifei Liu, Haofei Xu, Li Xueting, Marc Pollefeys, Ming-Hsuan Yang, and Peng Songyou. 2024.
+No Pose, No Problem: Surprisingly Simple 3D Gaussian Splats from Sparse Unposed Images.
+arXiv preprint arXiv:2410.24207 (2024).
+Zhang et al. (2024b)
+Jiawei Zhang, Jiahe Li, Xiaohan Yu, Lei Huang, Lin Gu, Jin Zheng, and Xiao Bai. 2024b.
+CoR-GS: Sparse-View 3D Gaussian Splatting via Co-Regularization. In European Conference on Computer Vision (ECCV). Springer, 335–352.
+Zhang et al. (2025)
+Shangzhan Zhang, Jianyuan Wang, Yinghao Xu, Nan Xue, Christian Rupprecht, Xiaowei Zhou, Yujun Shen, and Gordon Wetzstein. 2025.
+FLARE: Feed-forward Geometry, Appearance and Camera Estimation from Uncalibrated Sparse Views.
+arXiv preprint arXiv:2502.12138 (2025).
+Zhang et al. (2024a)
+Zheng Zhang, Wenbo Hu, Yixing Lao, Tong He, and Hengshuang Zhao. 2024a.
+Pixel-GS: Density Control with Pixel-aware Gradient for 3D Gaussian Splatting. In European Conference on Computer Vision (ECCV). Springer, 326–342.
+Zhou et al. (2018)
+Tinghui Zhou, Richard Tucker, John Flynn, Graham Fyffe, and Noah Snavely. 2018.
+Stereo Magnification: Learning View Synthesis Using Multiplane Images.
+ACM Transactions on Graphics (TOG) 37, 4 (July 2018).
+Zhu et al. (2024)
+Zehao Zhu, Zhiwen Fan, Yifan Jiang, and Zhangyang Wang. 2024.
+FSGS: Real-Time Few-shot View Synthesis using Gaussian Splatting. In European Conference on Computer Vision (ECCV). Springer, 145–163.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

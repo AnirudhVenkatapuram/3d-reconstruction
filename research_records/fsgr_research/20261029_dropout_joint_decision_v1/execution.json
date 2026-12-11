@@ -1,0 +1,24 @@
+{
+  "job_id": "22152025",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:20:00",
+    "--dependency=afterany:22141099:22149917:22141149:22152024:22149763:22151349",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=fsgr_dropout_joint_screen",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_dropout_joint_decision_v1/decide_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_dropout_joint_decision_v1/decide_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_dropout_joint_decision_v1/decide.sh"
+  ],
+  "input_sha256": {
+    "PLAN.json": "856634fb9f2443e96d226b99cfb9a2137320a64d1ee895ade3a82b9664d6e23a",
+    "decide.py": "55196c1d7d052a6812da0aecd49b0448a13ae1fef34f7dc19013fb8b6298b52b",
+    "dropout_screen.py": "e23befbe43180607d50f2023501bccce22beac574f54dfbd70e58c2469bebe16"
+  },
+  "administrative_update": "Before dependency release: verify own source/plan hashes and all case-spec hashes; no scientific screen change."
+}

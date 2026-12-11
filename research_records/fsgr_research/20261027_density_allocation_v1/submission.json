@@ -1,0 +1,71 @@
+{
+  "jobs": {
+    "canary": "22078513",
+    "pilot": "22078514",
+    "report": "22078515"
+  },
+  "attempts": [
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--constraint=a6000|a40",
+        "--gres=gpu:1",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/%x_%A_%a.err",
+        "--job-name=fsgr_density_canary",
+        "--time=00:20:00",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/source/scripts/canary.sh"
+      ],
+      "stdout": "22078513\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--constraint=a6000|a40",
+        "--gres=gpu:1",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/%x_%A_%a.err",
+        "--job-name=fsgr_density_pilot",
+        "--time=00:30:00",
+        "--array=0-2%1",
+        "--dependency=afterok:22078513",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/source/scripts/pilot.sh"
+      ],
+      "stdout": "22078514\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=2",
+        "--mem=8G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/%x_%A_%a.err",
+        "--job-name=fsgr_density_report",
+        "--time=00:05:00",
+        "--dependency=afterany:22078514",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/source/scripts/collect_evidence_revision.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1"
+      ],
+      "stdout": "22078515\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}

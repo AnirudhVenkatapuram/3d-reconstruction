@@ -1,0 +1,51 @@
+{
+  "status": "HISTORICAL_ACCOUNTING_ONLY",
+  "created_utc": "2026-11-07T16:12:30.665218+00:00",
+  "plan": "local_artifacts/fsgr_research/20261101_feature_interactions_replication_v1/PLAN.json",
+  "plan_sha256": "5a2f8ffcb6065597b9d859c3ab2b48a32c934dbd1ab094b5ca38c4394001549c",
+  "array": "22260747",
+  "tasks": [
+    {
+      "case": "heldout_s42",
+      "arm": "l1_feature",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "missing_pairs",
+      "task_id": 20
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "density_feature",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "missing_pairs",
+      "task_id": 21
+    },
+    {
+      "case": "heldout_s43",
+      "arm": "feature_b1e5",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_replication",
+      "task_id": 26
+    },
+    {
+      "case": "heldout_s44",
+      "arm": "feature_b1e5",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_replication",
+      "task_id": 31
+    }
+  ],
+  "sacct_raw": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES|Timelimit\n22260747_20|fsgr_feature_budget_full|COMPLETED|0:0|12:42:18|billing=177,cpu=4,gres/gpu=1,mem=32G,node=1|1-00:00:00\n22260747_21|fsgr_feature_budget_full|COMPLETED|0:0|11:43:05|billing=177,cpu=4,gres/gpu=1,mem=32G,node=1|1-00:00:00\n22260747_26|fsgr_feature_budget_full|COMPLETED|0:0|11:44:08|billing=177,cpu=4,gres/gpu=1,mem=32G,node=1|1-00:00:00\n22260747_31|fsgr_feature_budget_full|COMPLETED|0:0|11:42:08|billing=177,cpu=4,gres/gpu=1,mem=32G,node=1|1-00:00:00\n",
+  "limitations": [
+    "These are historical configurations, not measured proposed B2 routes.",
+    "Elapsed multiplied by allocated single GPU records the GPU allocation duration, not GPU utilization or a forecast of a new implementation.",
+    "Old fit scoring and proposed B2 extra backward costs differ."
+  ]
+}

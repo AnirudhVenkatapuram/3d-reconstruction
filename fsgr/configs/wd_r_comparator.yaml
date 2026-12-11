@@ -1,0 +1,15 @@
+# Published WD-R objective adapter, not an original FSGR contribution.
+# Explicit sigma=4 pixels -> log2_sigma=2 in the upstream API.
+# Settings start from the paper's Mip-NeRF360 outdoor configuration.
+reconstruction_objective: wd_r
+wd_sigma: 4.0
+wd_gamma: 0.028
+wd_original_weight: 11.11111111111111
+wd_warmup_steps: 3000
+guidance_mode: activation
+alpha: 1.0
+ssim_lambda: 0.2
+saliency_weighted_l1: false
+densify_saliency_lambda: 0.0
+enable_perceptual_loss: false
+beta: 0.0

@@ -1,0 +1,20 @@
+{
+  "job_id": "22118435",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:20:00",
+    "--dependency=afterok:22118429",
+    "--job-name=fsgr_heldout_attention_prepare",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t02_heldout_attention_release_v1/release_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t02_heldout_attention_release_v1/release_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t02_heldout_attention_release_v1/release.sh"
+  ],
+  "status": "waiting_for_train_only_85_image_cache",
+  "release_script_sha256": "229e2053a3a0dee2ee8e6476de3959816fbd3f4b6d0a49295a78e76c9e0488fb",
+  "release_plan_sha256": "1e3729d61e26036db9ba5d9846d4b9deae435cfb53a06eb974141b0905d39e6f"
+}

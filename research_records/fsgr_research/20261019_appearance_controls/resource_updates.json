@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-10-19T14:20:55.250954+00:00",
+  "reason": "Allow both 48GB SM8.6 A6000 and A40 nodes for a shorter production-GPU queue; source and algorithm unchanged. Record node/GPU type before any timing interpretation.",
+  "updates": [
+    {
+      "variant": "dense_dc_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21582719",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "dense_linear_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21582720",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "native_sh_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21582721",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "stock_continue",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21582722",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "stock_fixed_background",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21582723",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

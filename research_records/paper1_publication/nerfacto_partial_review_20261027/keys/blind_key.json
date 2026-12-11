@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "package": "paper1_nerfacto_partial_review_20261027",
+    "evidence_status": "canonical_nerfacto_partial_v2",
+    "summary_sha256": "eca15192ce4f57019ab50b6d7b7bc32260d44ba5d773050f2357d82b76e40149",
+    "manifest_sha256": "712cae60304b821cc067ba6008d16593ed241d3e98b6d23c18501b51644d141b",
+    "scope": "Nerfacto only: three calibration pipelines by recreation/renderer-held-out exposure; not a NeRF versus 3DGS comparison",
+    "selection": "First/middle/last lexicographically sorted designated targets; no metric selection",
+    "scene": "t02",
+    "budget": 100,
+    "seed": 42
+  },
+  "keys": [
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000030",
+      "code": "A",
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000030",
+      "code": "B",
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000030",
+      "code": "C",
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000030",
+      "code": "D",
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000030",
+      "code": "E",
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000030",
+      "code": "F",
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000047",
+      "code": "A",
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000047",
+      "code": "B",
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000047",
+      "code": "C",
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000047",
+      "code": "D",
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000047",
+      "code": "E",
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000047",
+      "code": "F",
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000092",
+      "code": "A",
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000092",
+      "code": "B",
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000092",
+      "code": "C",
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000092",
+      "code": "D",
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "track": "reconstruction"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000092",
+      "code": "E",
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "track": "heldout"
+    },
+    {
+      "panel_id": "nerfacto_partial_t02_100_s42_image_000092",
+      "code": "F",
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "track": "reconstruction"
+    }
+  ]
+}

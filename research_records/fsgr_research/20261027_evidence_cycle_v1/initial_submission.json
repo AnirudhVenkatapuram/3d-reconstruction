@@ -1,0 +1,19 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=8G",
+    "--time=00:10:00",
+    "--job-name=fsgr_evidence_advance",
+    "--dependency=afterany:22076743",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/advance_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/advance_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/source/scripts/advance_evidence_revision.py --controller-dir /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1 --parent-run /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_combination_v1 --phase combo"
+  ],
+  "returncode": 0,
+  "stdout": "22077257\n",
+  "stderr": ""
+}

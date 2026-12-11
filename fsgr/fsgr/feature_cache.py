@@ -39,6 +39,14 @@ class CacheEntry:
         }
 
 
+@dataclass
+class SaliencyGuide:
+    """Photometric/ADC guide without unused token tensors or perceptual targets."""
+
+    saliency: torch.Tensor
+    tokens: None = None
+
+
 class FeatureCache:
     """Disk cache of FSGR ``GuideFeatures`` keyed by image stem.
 
@@ -150,8 +158,16 @@ class FeatureCache:
             guide = guide.to(device)
         return guide
 
+    def load_saliency(self, stem: str, *, device: Optional[torch.device] = None) -> torch.Tensor:
+        """Read just the importance map; avoid decompressing unused feature arrays."""
+        if stem not in self._entries:
+            raise KeyError(f"stem {stem!r} not in cache {self.root}")
+        with np.load(self._entries[stem].npz_path) as data:
+            saliency = torch.from_numpy(np.asarray(data["saliency"], dtype=np.float32))
+        return saliency.to(device) if device is not None else saliency
+
     def entries(self) -> Iterable[CacheEntry]:
         return self._entries.values()
 
 
-__all__ = ["FeatureCache", "CacheEntry"]
+__all__ = ["FeatureCache", "CacheEntry", "SaliencyGuide"]

@@ -1,0 +1,17 @@
+{
+  "job_id": "22151349",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:10:00",
+    "--job-name=fsgr_consistency_prepare",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_consistency_preparation_v1/prepare_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_consistency_preparation_v1/prepare_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_consistency_preparation_v1/prepare.sh"
+  ],
+  "quality_jobs_submitted": false
+}

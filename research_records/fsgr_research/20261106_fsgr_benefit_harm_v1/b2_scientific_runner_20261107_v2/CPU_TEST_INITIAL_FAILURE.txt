@@ -1,0 +1,20 @@
+test_all_release_barriers_fail (test_fit_core.FitTests.test_all_release_barriers_fail) ... ok
+test_all_routes (test_fit_core.FitTests.test_all_routes) ... ok
+test_bad_model_step_refused (test_fit_core.FitTests.test_bad_model_step_refused) ... ERROR
+test_bad_schedule_refused (test_fit_core.FitTests.test_bad_schedule_refused) ... ok
+test_entry_refuses (test_fit_core.FitTests.test_entry_refuses) ... ok
+test_full_schedule_and_callback_order (test_fit_core.FitTests.test_full_schedule_and_callback_order) ... ok
+
+======================================================================
+ERROR: test_bad_model_step_refused (test_fit_core.FitTests.test_bad_model_step_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_scientific_runner_20261107_v1/test_fit_core.py", line 38, in test_bad_model_step_refused
+    with self.assertRaises(RuntimeError): fit_core.run_schedule(t, None, None, None, None, lambda s: None)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_schedule() takes 5 positional arguments but 6 were given
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.137s
+
+FAILED (errors=1)

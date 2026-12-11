@@ -1,0 +1,46 @@
+{
+  "array_index": 0,
+  "job_id": "22651044",
+  "limitations": [
+    "does not execute GPU trainer or verify source resize provenance",
+    "official SfM camera and points include held-out registration",
+    "teacher context not verified",
+    "CPU-only probe replaces tensor pin_memory with identity; GPU pinned-memory path not checked"
+  ],
+  "scene": "deep_blending_playroom",
+  "status": "PASS_ACTUAL_CPU_BATCH_ONLY",
+  "train_batch": {
+    "camera_wh": [
+      1264,
+      832
+    ],
+    "image_shape": [
+      832,
+      1264,
+      3
+    ],
+    "keys": [
+      "image",
+      "image_idx"
+    ]
+  },
+  "train_stem": "DSC05778.jpg",
+  "training_count": 192,
+  "validation_batch": {
+    "camera_wh": [
+      1264,
+      832
+    ],
+    "image_shape": [
+      832,
+      1264,
+      3
+    ],
+    "keys": [
+      "image",
+      "image_idx"
+    ]
+  },
+  "validation_count": 11,
+  "validation_stem": "DSC05805.jpg"
+}

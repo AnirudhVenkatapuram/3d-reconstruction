@@ -1,0 +1,85 @@
+{
+  "jobs": {
+    "audit": "21571462",
+    "dense_photo": "21571463",
+    "full_native_reference": "21582723",
+    "anchored_reference": "21584457",
+    "native_4_warm": "21589586",
+    "native_8_warm": "21584454",
+    "native_7_warm": "21590273",
+    "native_11_warm": "21590274",
+    "summary": "21590275"
+  },
+  "attempts": [
+    {
+      "key": "native_7_warm",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=native_7_warm",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_native_7_warm",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21590273\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "native_11_warm",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=native_11_warm",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_native_11_warm",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21590274\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "summary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/logs/%x_%j.err",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:10:00",
+        "--dependency=afterany:21590273:21590274",
+        "--job-name=bounded_summary",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/source/scripts/collect_bounded_pilot.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle"
+      ],
+      "stdout": "21590275\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ],
+  "reused_artifacts": {
+    "branches": [
+      "audit",
+      "dense_photo",
+      "full_native_reference",
+      "anchored_reference",
+      "native_4_warm",
+      "native_8_warm"
+    ],
+    "from": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research",
+    "reason": "Completed immutable native controls with original optimizer history, fixed background and matched600-view sequence."
+  }
+}

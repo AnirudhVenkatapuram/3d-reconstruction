@@ -1,0 +1,234 @@
+{
+  "R0": "COMPLETE",
+  "R1": "PASS_TO_R2",
+  "R2": "PASS_TO_R3_DESIGN",
+  "evidence": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_reliable_allocation_v1",
+  "R2_declaration_sha256": "3b410233d813072d1c471c65790e54248f0cd25534f4f9d717acb7ded7ca9895",
+  "next": "New master/design decision before any new method, sweep, cap or parked alternative",
+  "jobs": {
+    "t02": {
+      "records": {
+        "job_id": "22525596",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=gpu",
+          "--cpus-per-task=4",
+          "--mem=32G",
+          "--time=00:30:00",
+          "--job-name=allocation_replay_records",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/records_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/records_%A_%a.err",
+          "--constraint=a6000",
+          "--gres=gpu:1",
+          "--array=0,4%1",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/worker.sh"
+        ]
+      },
+      "replay_check": {
+        "job_id": "22525597",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=gpu",
+          "--cpus-per-task=4",
+          "--mem=32G",
+          "--time=00:30:00",
+          "--job-name=allocation_replay_replay_check",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/replay_check_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/replay_check_%A_%a.err",
+          "--constraint=a6000",
+          "--gres=gpu:1",
+          "--array=2",
+          "--dependency=afterok:22525596",
+          "--kill-on-invalid-dep=yes",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/worker.sh"
+        ]
+      },
+      "gate": {
+        "job_id": "22525598",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=standard",
+          "--cpus-per-task=2",
+          "--mem=12G",
+          "--time=00:20:00",
+          "--job-name=allocation_replay_gate",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/gate_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/gate_%A_%a.err",
+          "--dependency=afterany:22525597",
+          "--kill-on-invalid-dep=yes",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/gate.sh"
+        ]
+      },
+      "remaining": {
+        "job_id": "22525706",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=gpu",
+          "--cpus-per-task=4",
+          "--mem=32G",
+          "--time=00:30:00",
+          "--job-name=allocation_replay_remaining",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/remaining_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/remaining_%A_%a.err",
+          "--constraint=a6000",
+          "--gres=gpu:1",
+          "--array=1,3,5,6,7%1",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/worker.sh"
+        ]
+      },
+      "collect": {
+        "job_id": "22525709",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=standard",
+          "--cpus-per-task=2",
+          "--mem=12G",
+          "--time=00:20:00",
+          "--job-name=allocation_replay_collect",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/collect_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/collect_%A_%a.err",
+          "--dependency=afterany:22525706",
+          "--kill-on-invalid-dep=yes",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t02/collect.sh"
+        ]
+      }
+    },
+    "t04": {
+      "records": {
+        "job_id": "22525599",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=gpu",
+          "--cpus-per-task=4",
+          "--mem=32G",
+          "--time=00:30:00",
+          "--job-name=allocation_replay_records",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/records_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/records_%A_%a.err",
+          "--constraint=a6000",
+          "--gres=gpu:1",
+          "--array=0,4%1",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/worker.sh"
+        ]
+      },
+      "replay_check": {
+        "job_id": "22525600",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=gpu",
+          "--cpus-per-task=4",
+          "--mem=32G",
+          "--time=00:30:00",
+          "--job-name=allocation_replay_replay_check",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/replay_check_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/replay_check_%A_%a.err",
+          "--constraint=a6000",
+          "--gres=gpu:1",
+          "--array=2",
+          "--dependency=afterok:22525599",
+          "--kill-on-invalid-dep=yes",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/worker.sh"
+        ]
+      },
+      "gate": {
+        "job_id": "22525601",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=standard",
+          "--cpus-per-task=2",
+          "--mem=12G",
+          "--time=00:20:00",
+          "--job-name=allocation_replay_gate",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/gate_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/gate_%A_%a.err",
+          "--dependency=afterany:22525600",
+          "--kill-on-invalid-dep=yes",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/gate.sh"
+        ]
+      },
+      "remaining": {
+        "job_id": "22525707",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=gpu",
+          "--cpus-per-task=4",
+          "--mem=32G",
+          "--time=00:30:00",
+          "--job-name=allocation_replay_remaining",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/remaining_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/remaining_%A_%a.err",
+          "--constraint=a6000",
+          "--gres=gpu:1",
+          "--array=1,3,5,6,7%1",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/worker.sh"
+        ]
+      },
+      "collect": {
+        "job_id": "22525708",
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=ml_at_uva",
+          "--partition=standard",
+          "--cpus-per-task=2",
+          "--mem=12G",
+          "--time=00:20:00",
+          "--job-name=allocation_replay_collect",
+          "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/collect_%A_%a.out",
+          "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/collect_%A_%a.err",
+          "--dependency=afterany:22525707",
+          "--kill-on-invalid-dep=yes",
+          "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261105_reliable_allocation_v1/r2/t04/collect.sh"
+        ]
+      }
+    }
+  },
+  "checks": "33 native-environment CPU tests passed",
+  "completed_forks": 16,
+  "running_or_pending": "remaining first-stage recorder/replay dependencies; do not duplicate",
+  "new_prior_art_note": "RELATED_WORK_PRECHECK.md",
+  "failed_forks": 0,
+  "R3": "SCIENTIFIC_FAIL_NO_GO",
+  "R3_training_submitted": true,
+  "running_research_jobs": [],
+  "R2_GPU_wall_hours": 0.43527777777777776,
+  "R3_scientific_fits_submitted": 30,
+  "R3_canary_arrays": [
+    "22527167",
+    "22527168"
+  ],
+  "R3_global_gate": "22527169",
+  "R3_correctness_probes_passed": 6,
+  "R3_correctness_probes_remaining": 0,
+  "R3_full_arrays": [
+    "22527416",
+    "22527417"
+  ],
+  "R3_collector": "22527418",
+  "R3_scientific_fits_completed": 30,
+  "R3_failed_execution_tasks": 0,
+  "R4": "NOT_RUN_ENTRY_GATE_FAILED",
+  "R5": "COMPLETE_NO_GO",
+  "cycle_done": true,
+  "publication_objective_achieved": false,
+  "terminal_report": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_reliable_allocation_v1/r5/20261106_terminal_v1",
+  "terminal_decision_sha256": "8072797f296d7e0d8a6914e4e66387bc72a18bdd4711c3255e3408e97bc07ea0"
+}

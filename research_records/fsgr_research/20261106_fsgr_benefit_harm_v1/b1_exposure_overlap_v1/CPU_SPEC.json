@@ -1,0 +1,14 @@
+{
+  "phase": "B1",
+  "task": "t02_historical_test_exact_overlap",
+  "created_utc": "2026-11-07T14:12:42.941979+00:00",
+  "purpose": "read-only data exposure identity audit; never inspect model outputs",
+  "script_sha256": "5722087d14b6aaeb0f86bf12ef60d3b61f4460c166ae7ab2dd80183d0940410f",
+  "account": "ml_at_uva",
+  "partition": "standard",
+  "cpus": 1,
+  "memory": "4G",
+  "time_limit": "00:10:00",
+  "gpu": 0,
+  "expected_limitation": "missing historical interleaved test manifest and re-encoding may leave overlap unresolved"
+}

@@ -1,0 +1,33 @@
+{
+  "background": "black, no alpha",
+  "bitwise_equal": false,
+  "elapsed_seconds": 28.974054894410074,
+  "global_cosine_similarity": 0.96132493019104,
+  "input_shape": [
+    756,
+    1008,
+    3
+  ],
+  "job_id": "22635197",
+  "limitations": [
+    "one image and one training resolution",
+    "CPU float32 vs CUDA output not verified",
+    "historical cached tokens fp16",
+    "this does not establish all-image or all-training-stage equivalence"
+  ],
+  "mask": "none per transforms",
+  "max_abs_difference": 30.843555450439453,
+  "mean_abs_difference": 0.5003970265388489,
+  "mean_patch_cosine": 0.9577082991600037,
+  "min_patch_cosine": 0.8647659420967102,
+  "mse": 0.5724863409996033,
+  "native_downscale_factor": 4,
+  "status": "COMPLETE_ONE_CPU_IMAGE_ONLY",
+  "stem": "image_000001",
+  "tensor_shape": [
+    1369,
+    2048
+  ],
+  "training_step": 1001,
+  "user_tolerance_mse_or_cosine": false
+}

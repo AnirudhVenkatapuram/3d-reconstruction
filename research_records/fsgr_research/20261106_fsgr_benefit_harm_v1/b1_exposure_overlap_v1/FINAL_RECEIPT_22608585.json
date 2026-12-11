@@ -1,0 +1,24 @@
+{
+  "phase": "B1",
+  "task_id": "t02_historical_test_exact_overlap",
+  "slurm_job_id": "22608585",
+  "account": "ml_at_uva",
+  "partition": "standard",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:00:09",
+  "scientific_fitting": false,
+  "gpu": 0,
+  "result": "PARTIAL_MISSING_MANIFEST",
+  "identity_linkage": "PARTIAL_SOURCE_IDENTITY_LINKAGE",
+  "finding": "current t02 image_000092.png shares source JPEG bytes with old nested test frame; one inspected historical metric file lists image_000092 stem",
+  "limitation": "past decision/viewing history and other exposures remain unresolved; no image quality was inspected",
+  "artifacts": [
+    "CPU_SPEC.json",
+    "audit_overlap.py",
+    "RESULTS_22608585.json",
+    "SOURCE_LINKAGE_22608585.json",
+    "slurm-22608585.out",
+    "ACCOUNTING_22608585.txt"
+  ]
+}

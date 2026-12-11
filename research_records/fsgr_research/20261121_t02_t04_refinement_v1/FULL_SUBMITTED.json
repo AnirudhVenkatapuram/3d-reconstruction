@@ -1,0 +1,14 @@
+{
+  "job_id": "23292600",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--time=02:00:00",
+    "--array=0-11",
+    "--job-name=t02t04_refinement",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/fit_%A_%a.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/fit_%A_%a.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/endpoint.slurm"
+  ],
+  "release_sha256": "1e253f9ded88188053b66718ecad1c43d748e46d8d4f5654d0823ff2feb76273"
+}

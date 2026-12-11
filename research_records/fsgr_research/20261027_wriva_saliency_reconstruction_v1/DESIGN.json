@@ -1,0 +1,22 @@
+{
+  "protocol": "reconstruction",
+  "pose_source": "WRIVA",
+  "seed": 42,
+  "steps": 3000,
+  "learning_rate_factor": 0.1,
+  "num_train": 100,
+  "num_val": 5,
+  "num_reporting": 10,
+  "train_val_overlap": 5,
+  "train_reporting_overlap": 10,
+  "test_selection": false,
+  "arms": [
+    "stock",
+    "fsgr_disabled",
+    "saliency_05",
+    "saliency_10"
+  ],
+  "purpose": "Continuation discovery, not full-from-scratch ablation",
+  "primary": "DreamSim open_clip_vitb32",
+  "selection": "Validation only. Require improvement vs matched native continuation, >=80% views no worse, no regression >max(.001,.05*reference), and mean improvement vs frozen. t04 confirmation/new training seed required before method claim."
+}

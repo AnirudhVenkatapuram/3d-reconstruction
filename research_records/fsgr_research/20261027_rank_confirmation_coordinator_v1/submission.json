@@ -1,0 +1,17 @@
+{
+  "job_id": "22086474",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--job-name=fsgr_rank_confirmation",
+    "--dependency=afterany:22085158:22085264",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_rank_confirmation_coordinator_v1/summary_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_rank_confirmation_coordinator_v1/summary_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_rank_confirmation_coordinator_v1/source/collect_rank_confirmation.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research"
+  ]
+}

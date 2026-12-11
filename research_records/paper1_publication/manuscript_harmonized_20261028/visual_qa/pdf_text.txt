@@ -1,0 +1,951 @@
+     Calibration and Representation in Outdoor Scene Recreation:
+                 A Controlled Diagnostic Benchmark
+                                     Author information pending
+
+                                               2026-10-28
+
+
+    Working manuscript: 216/216 cells complete; all-A6000 training; human review pending
+
+                                                 Abstract
+          Image-based scene recreation depends on calibration, rendering representation, and the ge-
+      ometric support of the available photographs. We deﬁne a controlled comparison of WRIVA
+      reference calibration, COLMAP and VGGT, each paired with Nerfacto and Splatfacto. The
+      primary task is ﬁdelity at observed images; a supporting track excludes those same images
+      from renderer ﬁtting while retaining identical calibration exposure. Spatially distributed nested
+      subsets retain 100%, 90% and 75% of a ﬁxed candidate support pool. DreamSim is the pri-
+      mary metric, accompanied by PSNR, SSIM, LPIPS and registration/rendering coverage. The
+      completed canonical matrix contains 216 renderer ﬁts: two captures of one outdoor site, two
+      exposure tracks, three support budgets, six pipelines and three training seeds. All 216 ﬁts have
+      ﬁnite image metrics and pass executed control checks. Calibration coverage remains unequal:
+      COLMAP supplies 8/10 designated targets on the ﬁrst capture and 3/30 on the second, whereas
+      WRIVA and VGGT supply every target. We retain conditional quality and six-method common-
+      support summaries separately. All renderer ﬁts in the current cohort use NVIDIA RTX A6000:
+      111 existing ﬁts were preserved and 105 other-GPU ﬁts were repeated under identical frozen
+      scientiﬁc recipes. On the six-method common target sets, Splatfacto has lower DreamSim in
+      100/108 matched renderer pairs across budgets, sources and seeds; all eight reversals occur in
+      the second capture’s renderer-held-out track. This working study provides complete descrip-
+      tive measurements and blinded canonical failure panels. Human veriﬁcation remains pending;
+      the two captures from one site do not support a universal method ranking or population-level
+      interaction claim.
+
+
+1     Introduction
+Recreating an outdoor site from photographs requires a pipeline to estimate camera parameters,
+recover a representation of scene geometry and appearance, and reproduce images under changing
+visibility. Vegetation, reﬂective facades, repetitive structures and moving people challenge diﬀerent
+stages of this process. Image-quality scores summarize the ﬁnal error but do not identify whether
+it arises from calibration, limited capture support, or the renderer’s response to inconsistent obser-
+vations.
+    Scene-speciﬁc ﬁtting is appropriate when the application requires a faithful recreation of ob-
+served site appearance. Reproducing images used during ﬁtting and synthesizing renderer-unseen
+images answer diﬀerent questions. An image may also be used to estimate cameras while remaining
+excluded from renderer ﬁtting. We make these information boundaries explicit rather than using a
+single ambiguous train/test label.
+
+
+                                                     1
+    Our comparison crosses three calibration pipelines with two rendering methods. The factorial
+matrix itself has close precedents: NVS-HO uses COLMAP/VGGT with Nerfacto/Splatfacto [1],
+and camera-estimation benchmarks already evaluate downstream NeRF and Gaussian renderings [9].
+The question motivating our study is narrower: which calibration-dependent representation diﬀer-
+ences persist when observed-view ﬁtting, renderer exposure, registration coverage and geometric
+capture support are distinguished?
+    This working study provides a frozen spatial sampling and exposure protocol, a complete audited
+216-cell descriptive matrix, and blinded canonical panels for human veriﬁcation of matched-view
+failures. The recoverable data comprise two camera trajectories of one site. We do not claim
+independent-site replication, a universal method ranking, or a new rendering algorithm.
+
+
+2     Related work
+Calibration and rendering. COLMAP estimates camera and scene structure through SfM [11],
+while VGGT predicts cameras and scene geometry with a feedforward model [14]. NeRF and
+Gaussian Splatting use diﬀerent scene representations and optimization procedures [6, 10]; we use
+the Nerfacto and Splatfacto implementations in Nerfstudio [12]. Changing a complete calibration
+pipeline may change intrinsics, distortion handling and initialization as well as extrinsics. We
+therefore avoid calling a pipeline contrast an isolated pose-error eﬀect.
+
+Closest benchmarks. NVS-HO evaluates handheld-object captures with the same two render-
+ers and COLMAP/VGGT, including reﬁnement variants [1]. Meza et al. evaluate classical and
+feedforward calibration through NeRF/GS image quality, using ﬁxed splits and handling unregis-
+tered views [9]. Princeton365 compares reference and COLMAP cameras for both renderers and
+reports calibration failures [5]. These precedents preclude a novelty claim based only on our matrix,
+reference calibration, or coverage reporting.
+
+Capture support and perceptual failure. NerfBaselines emphasizes consistent evaluation [7];
+Nerfbusters discusses artifacts in casual captures [15]. Mind the Gap studies matched-count spatial
+holdout, ranking changes and cross-representation generalization [4]. Thus our historical contigu-
+ous/interleaved comparison is a supporting protocol ablation. WRIVA/ULTRRA already supplies
+a challenging real-world site-modeling setting with heterogeneous cameras [13]; KC-3DGS reports
+DreamSim and other metrics on this setting [2]. Our perceptual metric choice is inherited, and
+does not establish human preference without validation [3, 8].
+
+
+3     Controlled benchmark protocol
+3.1   Data and unit of replication
+The accessible exports contain 100 images in capture t02 and 300 in t04, both at site A01
+(JHU/APL). Reference camera-center diameters are 52.42 m and 269.01 m, respectively. Their
+vertical spans are 1.16 m and 5.23 m. Although t04 carries a varying-altitudes category name, the
+surviving input pool does not establish a complete altitude intervention. We analyze measured
+geometry descriptors rather than inferring acquisition conditions from a category label. Multiple
+captures of one site provide capture diversity, not independent-site replication.
+    WRIVA camera exports are a dataset reference with their original calibration provenance. Dis-
+agreement with those cameras is not independently veriﬁed absolute pose error. Reference geometry
+
+
+                                                 2
+                                                                    Frozen spatial master splits; reconstruction includes all fixed evaluation images in training
+
+                            t02: 100% non-evaluation pool                                                                 t02: 75% spatial subset                                                       t02: 75% prefix on same pool (control)
+                         85 pool + 15 fixed evaluation images                                                       64 pool + 15 fixed evaluation images                                                 64 pool + 15 fixed evaluation images
+                                               20                                                                                         20                                                                                     20
+                      WRIVA reference y (m)
+
+
+
+
+                                                                                                                 WRIVA reference y (m)
+
+
+
+
+                                                                                                                                                                                                        WRIVA reference y (m)
+                                               10                                                                                         10                                                                                     10
+
+                                                   0                                                                                          0                                                                                      0
+
+                                               10                                                                                         10                                                                                     10
+
+                                               20                                                                                         20                                                                                     20
+                                                         10 0         10                                                                            10 0         10                                                                        10 0         10
+                                                       WRIVA reference x (m)                                                                      WRIVA reference x (m)                                                                  WRIVA reference x (m)
+                        t04: 100% non-evaluation pool                                                                  t04: 75% spatial subset                                                         t04: 75% prefix on same pool (control)
+                     255 pool + 45 fixed evaluation images                                                      192 pool + 45 fixed evaluation images                                                  192 pool + 45 fixed evaluation images
+                                     100                                                                                        100                                                                                    100
+      WRIVA reference y (m)
+
+
+
+
+                                                                                                 WRIVA reference y (m)
+
+
+
+
+                                                                                                                                                                                        WRIVA reference y (m)
+                                              50                                                                                         50                                                                                     50
+
+                                              0                                                                                          0                                                                                      0
+
+                                              50                                                                                         50                                                                                     50
+
+                                     100                                                                                        100                                                                                    100
+
+                                                         100          0                                                                             100          0                                                                         100          0
+                                                       WRIVA reference x (m)                                                                      WRIVA reference x (m)                                                                  WRIVA reference x (m)
+                                                                               Unselected pool                             Selected pool                      Fixed validation   Fixed scoring views
+
+
+Figure 1: Reference geometry of the revised master splits and nested spatial subsets, with a same-
+pool preﬁx diagnostic. This is a camera-support analysis, not a result of renderer training. Both
+captures belong to one site.
+
+
+is used consistently to construct splits; no calibration method selects its own easiest support images.
+
+3.2               Spatially distributed nested support
+One master split per capture ﬁxes diagnostic targets (10% of images) and validation identities (5%).
+Farthest-point sampling (FPS) selects targets from the complete reference pool, validation from its
+remainder, and a fresh ordering of the remaining candidate support pool. The ﬁrst ⌈0.75M ⌉,
+⌈0.90M ⌉ and M elements of that ordering deﬁne the nested budgets. For camera centers ci and
+rotations Ri , the FPS distance is
+                                                                                            v
+                                                                                            u                                                                                         !2
+                                                                                            u ∥c − c ∥ 2                                                                 θ(Ri Rj⊤ )
+                                                                                  d(i, j) = t
+                                                                                                i   j 2
+                                                                                                          +                                                                                      ,                                                               (1)
+                                                                                                                                                  D                          π
+
+where D is the center diameter of the current selection pool and θ is the full SO(3) geodesic angle,
+including roll. The initial camera is farthest from the pool mean center; ﬁlename order breaks ties.
+There is no sampling RNG. The method distributes views in position and orientation but does not
+guarantee equal visibility or exact preservation of the trajectory’s convex hull.
+    Historical nested subsets were ﬁlename preﬁxes. They must not be relabeled as spatial sampling
+or compared numerically against new targets as a paired budget eﬀect. Figure 1 documents the
+revised protocol.
+
+
+
+                                                                                                                                                        3
+Table 1: Nominal v2 image counts. Calibration union equals recreation-ﬁtting count in both tracks;
+actual registration coverage is reported separately.
+                 Capture   Budget   Support    Val.   Targets   Recreation   Held-out
+                 t02         100%         85     5        10          100         85
+                 t02          90%         77     5        10           92         77
+                 t02          75%         64     5        10           79         64
+                 t04         100%        255    15        30          300        255
+                 t04          90%        230    15        30          275        230
+                 t04          75%        192    15        30          237        192
+
+
+3.3   Recreation and renderer-held-out tracks
+The primary recreation track ﬁts selected support plus all ﬁxed diagnostic and validation images. Its
+scores measure observed-view ﬁdelity. The supporting renderer-held-out track ﬁts selected support
+only and scores the same diagnostic images. Both tracks use the same calibration image union and
+reuse the same calibration solution within a capture/budget. Consequently the supporting track
+is renderer holdout with target-assisted calibration, rather than strict exclusion of target imagery
+from every pipeline stage.
+    Percentages describe the candidate support pool, not total recreation-ﬁtting images. Fixed
+target exposure creates a support ﬂoor in recreation. Validation images included in that ﬁtting
+set are not an independent generalization set; primary checkpoints use ﬁxed ﬁnal iterations. A
+recreation/holdout contrast includes the extra target observations and training count, and is called
+a target-inclusion eﬀect rather than pure memorization. A matched-count replacement control
+would be needed to isolate image identity from the count change.
+
+3.4   Calibration, rendering and eﬀective controls
+The controlled matrix is WRIVA/COLMAP/VGGT × Nerfacto/Splatfacto at each budget and
+exposure track. Seeds 42, 43 and 44 repeat renderer ﬁtting. Two captures, two tracks, three budgets
+and six pipeline combinations yield 216 completed renderer cells. Seeds quantify optimization
+variability conditional on the calibration and split; they do not replace independent sites.
+    Within each renderer, parameters are common across calibration sources. Camera reﬁnement is
+disabled in the primary supplied-calibration comparison. Canonical source/target pixel hashes
+are checked, as are scene normalization, collider behavior, explicit Gaussian initialization and
+culling/densiﬁcation policy. All 108 Nerfacto ﬁts use the native TCNN backend; the 216 exe-
+cuted control records pass. Both renderers use black backgrounds, ﬁxed supplied cameras and the
+same canonical reference grid. Splatfacto starts from an explicit 50,000-Gaussian random initial-
+ization; its seed-speciﬁc tensors are hashed and shared across calibration conditions at each seed.
+The native renderer recipes retain distinct eﬀective collider settings (Nerfacto disabled, Splatfacto
+enabled) and renderer-speciﬁc optimization policies. Initialization is recorded rather than inferred
+from a requested conﬁguration value. Diﬀerent camera models and intrinsics remain part of the
+calibration pipeline unless explicitly held ﬁxed. All ﬁts use the ﬁxed ﬁnal 30,000-update checkpoint.
+Equal iterations are a reproducible budget, not evidence of equal compute or convergence; per-run
+training time and peak GPU memory are retained in the control audit.
+    A focused additional comparison can freeze full-pool calibration while reducing renderer support,
+versus recalibrating each subset. Their diﬀerence diagnoses the consequence of recalibration under
+reduced support. It remains a pipeline intervention if intrinsics or initialization also change. No
+
+
+                                                  4
+results of that additional comparison are claimed here.
+
+3.5   Metrics, coverage and statistical units
+DreamSim is primary; PSNR, SSIM and LPIPS are complementary. Canonical measurements
+pin DreamSim 0.2.1, variant open_clip_vitb32, with parameter identities and exact scored ref-
+erence/prediction PNG hashes. The historical pilot reports an unknown package version and re-
+mains separate. Lower DreamSim/LPIPS and higher PSNR/SSIM indicate better image agreement.
+DreamSim does not measure accurate 3D geometry by itself.
+    For designated targets T and successfully scored subset S, report coverage |S|/|T | and condi-
+tional mean quality on S separately. Identify calibration, training and rendering failures. Pair
+pipeline contrasts only on an explicit common target intersection, and print its denominator. This
+conditional comparison does not remove the operational signiﬁcance of missing targets.
+    For calibration p, budget b and track t, deﬁne
+                                      1 X
+                          ∆p,b,t =           [Di,p,Splatfacto,b,t − Di,p,Nerfacto,b,t ] .                     (2)
+                                     |S| i∈S
+
+Diﬀerences between ∆s characterize calibration-dependent renderer contrasts; their changes across
+budgets describe support sensitivity. Compare same-target recreation and held-out scores only
+when calibration and renderer controls match. Analyze target images within capture and seed
+before describing cross-capture patterns. Adjacent images and seeds are not independent scene
+replicates. With one site, avoid population-level interaction tests and retain per-capture/seed
+estimates instead of a misleading narrow conﬁdence interval.
+
+
+4     Completed canonical measurements
+The canonical summary currently records 216 planned combinations, with 216 completed scored
+cells and 0 documented calibration failures out of 216 intended cells. Only completed measurements
+are shown; pending cells are not quality measurements or failures. These cells must pass provenance,
+coverage and completion checks before ﬁnal release. All 216 intended cells are complete, with 72
+ﬁts at each training seed 42,43,44. The historical mixed-device matrix, including its earlier 90
+successes and 126 infrastructure recoveries, is preserved. The current eﬀective manifest selects 111
+existing A6000 ﬁts and 105 completed A6000 replacements. Missing Ninja and the unnecessary
+empty-validation launch guard were execution/setup failures, not observed representation failures.
+Every completed metric artifact and conﬁguration has checked provenance; these checks establish
+reproducible measurement identity, not deterministic training.
+
+                    Table 2: Canonical full-budget measurements for the supplied co-
+                    hort. Conditional and six-method-common DreamSim are means
+                    and sample standard deviations across training seeds 42/43/44.
+                    Counts are printed for each seed; the common set has 8 targets
+                    for t02 and 3 for t04. Full-target WRIVA/VGGT means remain
+                    visible. These are descriptive within-site measurements; training
+                    hardware is reported separately.
+
+      Capture / track / source / ren-             n/N       Conditional D Common n              Common D
+      derer
+      t02 / heldout / colmap / nerfacto       8,8,8/10 0.3403 ± 0.0082                8,8,8 0.3403 ± 0.0082
+
+
+                                                        5
+      Capture / track / source / ren-            n/N         Conditional D Common n        Common D
+      derer
+      t02 / heldout / colmap / splat-         8,8,8/10 0.3082 ± 0.0115         8,8,8 0.3082 ± 0.0115
+      facto
+      t02 / heldout / vggt / nerfacto      10,10,10/10   0.4326   ±   0.0140   8,8,8   0.4127   ±   0.0137
+      t02 / heldout / vggt / splatfacto    10,10,10/10   0.3581   ±   0.0126   8,8,8   0.3287   ±   0.0112
+      t02 / heldout / wriva / nerfacto     10,10,10/10   0.4189   ±   0.0096   8,8,8   0.3961   ±   0.0159
+      t02 / heldout / wriva / splatfacto   10,10,10/10   0.3683   ±   0.0098   8,8,8   0.3426   ±   0.0152
+      t02 / reconstruction / colmap /         8,8,8/10   0.1893   ±   0.0167   8,8,8   0.1893   ±   0.0167
+      nerfacto
+      t02 / reconstruction / colmap /         8,8,8/10 0.0465 ± 0.0139         8,8,8 0.0465 ± 0.0139
+      splatfacto
+      t02 / reconstruction / vggt / ner-   10,10,10/10 0.2761 ± 0.0162         8,8,8 0.2650 ± 0.0326
+      facto
+      t02 / reconstruction / vggt /        10,10,10/10 0.0851 ± 0.0387         8,8,8 0.1038 ± 0.0482
+      splatfacto
+      t02 / reconstruction / wriva /       10,10,10/10 0.2574 ± 0.0174         8,8,8 0.2443 ± 0.0237
+      nerfacto
+      t02 / reconstruction / wriva /       10,10,10/10 0.0949 ± 0.0333         8,8,8 0.1147 ± 0.0415
+      splatfacto
+      t04 / heldout / colmap / nerfacto       3,3,3/30 0.4818 ± 0.0420         3,3,3 0.4818 ± 0.0420
+      t04 / heldout / colmap / splat-         3,3,3/30 0.3966 ± 0.0522         3,3,3 0.3966 ± 0.0522
+      facto
+      t04 / heldout / vggt / nerfacto      30,30,30/30   0.7140   ±   0.0094   3,3,3   0.7814   ±   0.0097
+      t04 / heldout / vggt / splatfacto    30,30,30/30   0.6705   ±   0.0056   3,3,3   0.7295   ±   0.0127
+      t04 / heldout / wriva / nerfacto     30,30,30/30   0.5564   ±   0.0129   3,3,3   0.5361   ±   0.0199
+      t04 / heldout / wriva / splatfacto   30,30,30/30   0.4241   ±   0.0182   3,3,3   0.5224   ±   0.0761
+      t04 / reconstruction / colmap /         3,3,3/30   0.3825   ±   0.0262   3,3,3   0.3825   ±   0.0262
+      nerfacto
+      t04 / reconstruction / colmap /         3,3,3/30 0.0805 ± 0.0610         3,3,3 0.0805 ± 0.0610
+      splatfacto
+      t04 / reconstruction / vggt / ner-   30,30,30/30 0.6924 ± 0.0041         3,3,3 0.7750 ± 0.0049
+      facto
+      t04 / reconstruction / vggt /        30,30,30/30 0.2091 ± 0.0097         3,3,3 0.3611 ± 0.0253
+      splatfacto
+      t04 / reconstruction / wriva /       30,30,30/30 0.4865 ± 0.0160         3,3,3 0.5185 ± 0.0228
+      nerfacto
+      t04 / reconstruction / wriva /       30,30,30/30 0.1255 ± 0.0110         3,3,3 0.3155 ± 0.0805
+      splatfacto
+
+
+    Table 2 retains full available-target quality alongside the six-method intersection. COLMAP’s
+conditional support is 8/10 on t02 and 3/30 on t04 at every budget. The other sources score 10/10
+and 30/30, respectively. Three t04 targets cannot represent ﬁdelity on the missing 27. Empty
+validation in these COLMAP packs is allowed because all runs use the ﬁxed ﬁnal checkpoint; it
+does not restore absent scoring cameras. Full metrics and all support budgets appear in Appendix A.
+
+4.1   Completed training-hardware harmonization
+All 216 current renderer ﬁts use NVIDIA RTX A6000, so every paired renderer and recreation/held-
+out contrast shares the GPU model. The earlier cohort had only 22/108 renderer pairs on the
+same GPU model and is retained as historical evidence. Replacements were chosen solely by
+recorded GPU identity, before examining quality: 43 full-support ﬁts and 31 each at 90% and 75%
+
+                                                         6
+Table 3: Recorded GPU model by renderer for the completed 216-cell cohort. Calibration execution
+hardware is separate from renderer-training hardware.
+                                 GPU                       Nerfacto    Splatfacto
+                                 NVIDIA RTX A6000              108              108
+
+
+Table 4: Descriptive Splatfacto-minus-Nerfacto DreamSim on six-method common targets (8/10
+t02; 3/30 t04), across three budgets, three calibration sources and three seeds. Negative favors
+Splatfacto. Counts are correlated ﬁts within one site, not independent scene replications.
+             Capture / track            Pairs   Splatfacto wins   Mean ∆                     Range
+             t02   /   heldout            27                 27       -0.0686     -0.1193 to -0.0047
+             t02   /   reconstruction     27                 27       -0.1679     -0.2299 to -0.0651
+             t04   /   heldout            27                 19       -0.0328    -0.1393 to +0.0860
+             t04   /   reconstruction     27                 27       -0.3618     -0.5510 to -0.0897
+
+
+support. All scientiﬁc ﬁelds, training seeds, source/target pixels and frozen native worker recipes
+were preserved; new outputs do not overwrite original ﬁts.
+    The completed cohort passes all 216 provenance/control checks. The versioned collector honors
+each cell’s already-pinned runner source hash, including the 36 empty-validation recovery cells. Its
+predecessor’s single generic hash assumption was a collection failure, corrected without changing
+training or metric artifacts. Renderer-training hardware balance does not imply identical hardware
+for calibration estimation. It also does not establish bitwise CUDA determinism, equal convergence,
+or replication at additional sites.
+
+4.2   Paired renderer contrasts and scope
+Across the three budgets, three calibration sources and three seeds, Splatfacto has lower DreamSim
+in 100/108 paired ﬁts evaluated on each group’s six-method target intersection. It wins all 54
+recreation comparisons and all 27 t02 renderer-held-out comparisons. The remaining track, t04
+held-out, has 19/27 Splatfacto wins and eight reversals. These counts describe correlated within-
+capture ﬁts, not 108 independent scenes or a statistical population interaction.
+    At full support on all 30 t04 targets, WRIVA DreamSim is 0.4865 ± 0.0160 for Nerfacto and
+0.1255 ± 0.0110 for Splatfacto in recreation; corresponding renderer-held-out values are 0.5564 ±
+0.0129 and 0.4241±0.0182. VGGT reaches 0.6924±0.0041 and 0.2091±0.0097 in recreation, versus
+0.7140 ± 0.0094 and 0.6705 ± 0.0056 in renderer holdout. These are means and sample standard
+deviations across the three training seeds. Their diﬀerence illustrates why observed-view ﬁtting
+and renderer transfer must remain separate. COLMAP’s full-support conditional values use only
+three targets; favorable quality on those targets cannot establish the best pipeline for all 30.
+    Calibration disagreement and rendered appearance are diagnostic evidence, not unique causal
+explanations. In particular, camera-center alignment alone may select a poor orientation gauge;
+large aligned rotation discrepancies require checks of center/rotation alignment and coordinate
+conventions before being interpreted as pose failure. RGB errors alone cannot isolate calibration
+from visibility, intrinsics, initialization or optimization. Budget results in the supplement remain
+descriptive changes in the frozen nested-support protocol.
+
+
+
+
+                                                       7
+Figure 2: Unrated canonical t02/image_000030, renderer-held-out track, full support and seed 42.
+All six methods share exact reference pixels; labels are blinded and exact native pairs remain in
+the local provenance package. This all-A6000 panel does not establish artifact prevalence, human
+preference or an isolated representation eﬀect.
+
+
+5    Observable failure taxonomy and human veriﬁcation
+Labels describe visible symptoms, and can co-occur across either representation. We distinguish
+diﬀuse detail loss (blur), fragments or streaks intruding into the image (ﬂoaters), continuous
+haze/obscuration (opacity), transient-object mismatch (dynamic), reﬂection/glass mismatch (spec-
+ular), and absent reference content (missing object). A symptom does not identify its unique 3D
+cause. Use overall severity anchors 0 (no visible failure), 1 (localized/minor), 2 (conspicuous but
+usable scene) and 3 (dominant/severely corrupted).
+    The canonical review package enumerates all ﬁxed designated targets at full support and seed
+42 in both exposure tracks and captures: 80 panels with 480 method slots. The 364 available
+predictions use checksum-veriﬁed scored PNGs; 116 unavailable calibration targets remain explicit
+and receive no artifact rating. The six-method intersection and all additional WRIVA/VGGT
+targets are therefore represented without metric ranking. A–F identities shuﬄe independently per
+panel; the forms begin unrated. No human ratings have been received, and machine inspection
+is not treated as human veriﬁcation. Figure 2 is the ﬁrst designated t02 target in ﬁlename order,
+selected without consulting scores.
+    Canonical panels are now tied to exact completed checkpoints and cover both tracks/captures at
+full support. Additional budgets can be sampled separately; keep metric-ranked extremes explicitly
+labeled. Obtain human ratings before revealing method identities or scores, preserve raw responses,
+report denominators and annotator agreement when multiple raters participate, and never transfer
+a pilot annotation to a new target/checkpoint identity.
+
+
+6    Discussion and limitations
+The completed matrix separates observed-view ﬁdelity, renderer transfer and operational coverage.
+Training on one GPU model removes the earlier systematic GPU-allocation diﬀerence from the
+
+
+                                                8
+current comparisons. The observed renderer ordering remains conditional on these native recipes,
+target intersections, calibration pipelines and captures; it is not a representation-family law. The
+recoverable data provide only one site’s two captures. Claims about outdoor scenes generally require
+additional independent sites, while a completed local study should be described as a controlled
+diagnostic case study.
+    The spatial sampling rule uses reference geometry, whose availability may not match every
+deployment. Its normalized center/orientation distance does not model occlusion or guarantee equal
+photometric support. Targets included in recreation support the representation at every budget.
+Target-assisted camera estimation makes the supporting track conditional on that information.
+Training seeds do not replicate camera-estimator uncertainty. RGB metrics and appearance labels
+do not establish physical geometry, nor do they resolve dynamic-scene ambiguity. These limitations
+shape the scope of any eventual result.
+    The contiguous/interleaved comparison remains a separate supporting ablation; diﬀerent target
+sets cannot be subtracted as a same-view capture-budget eﬀect. FSGR changes optimization using
+VGGT-derived features with WRIVA calibration, so it belongs in a matched extension rather than
+the factorial matrix. No completed FSGR comparison is claimed in this manuscript.
+
+
+7    Conclusion
+A useful calibration/rendering benchmark must say which images each stage sees, which designated
+targets it can serve, and how geometric support is reduced. The canonical 216-cell matrix now
+provides complete descriptive measurements with spatial support, true training-seed repetition and
+exact pixel provenance. The completed all-A6000 cohort favors Splatfacto in 100/108 matched
+common-target DreamSim contrasts, with all reversals in one renderer-held-out capture. Unequal
+calibration coverage, target-assisted calibration, native recipe diﬀerences and one-site sampling
+remain consequential limits. Human veriﬁcation is pending; the evidence supports a diagnostic
+case study rather than a general interaction or universally superior pipeline claim.
+
+
+Data, code and tool use
+Split membership, source hashes, conﬁgurations, metric artifacts and exact checkpoint identities
+are retained in the experiment manifests. Local image review artifacts remain outside the code
+repository; public imagery release must follow the dataset’s redistribution terms. The source builder
+records input hashes and refuses a ﬁnal release when required evidence is incomplete.
+    The authors used a generative AI coding assistant to help inspect experiment provenance, de-
+velop evaluation tooling and prepare manuscript drafts. Exploratory machine-assisted observations
+were kept separate from human veriﬁcation. Named human authors must review the ﬁnal analyses,
+references and text and take responsibility for the work. No AI system is an author.
+
+
+A     Full canonical metric supplement
+
+
+
+
+                                                 9
+     Table 5: Available canonical v2 cells. Metrics average supplied
+     scored seed means; DreamSim ± is the sample standard deviation
+     across those seeds. The support label retains each seed target count
+     and its designated denominator. Partial groups are not complete
+     three-seed estimates.
+
+Capture / track / budget /            DreamSim ↓ PSNR ↑ SSIM ↑ LPIPS ↓
+source / renderer
+t02 / heldout / 75 / colmap / ner-   0.402 ± 0.004   14.84    0.411         0.630
+facto
+3/3 scored seeds; views 8,8,8/10
+t02 / heldout / 75 / colmap /        0.312 ± 0.048   14.80    0.396         0.504
+splatfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / heldout / 75 / vggt /          0.456 ± 0.006   14.44    0.373         0.685
+nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 75 / vggt /          0.367 ± 0.004   14.73    0.348         0.546
+splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 75 / wriva /         0.430 ± 0.006   14.60    0.379         0.673
+nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 75 / wriva /         0.365 ± 0.012   14.30    0.345         0.557
+splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 90 / colmap / ner-   0.354 ± 0.024   14.91    0.420         0.608
+facto
+3/3 scored seeds; views 8,8,8/10
+t02 / heldout / 90 / colmap /        0.313 ± 0.016   15.05    0.410         0.499
+splatfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / heldout / 90 / vggt /          0.423 ± 0.002   14.74    0.375         0.678
+nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 90 / vggt /          0.352 ± 0.011   14.67    0.359         0.556
+splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 90 / wriva /         0.424 ± 0.019   14.46    0.378         0.677
+nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 90 / wriva /         0.371 ± 0.032   14.51    0.355         0.556
+splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+
+
+
+
+                                        10
+Capture / track / budget /           DreamSim ↓ PSNR ↑ SSIM ↑ LPIPS ↓
+source / renderer
+t02 / heldout / 100 / colmap /      0.340 ± 0.008   14.95   0.420   0.611
+nerfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / heldout / 100 / colmap /      0.308 ± 0.012   15.02   0.411   0.501
+splatfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / heldout / 100 / vggt /        0.433 ± 0.014   14.76   0.375   0.683
+nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 100 / vggt /        0.358 ± 0.013   14.86   0.361   0.559
+splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 100 / wriva /       0.419 ± 0.010   14.78   0.384   0.677
+nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / heldout / 100 / wriva /       0.368 ± 0.010   14.31   0.362   0.566
+splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 75 /         0.247 ± 0.008   18.61   0.522   0.536
+colmap / nerfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / reconstruction / 75 /         0.029 ± 0.004   25.57   0.808   0.215
+colmap / splatfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / reconstruction / 75 / vggt    0.272 ± 0.017   17.80   0.478   0.605
+/ nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 75 / vggt    0.058 ± 0.032   25.48   0.776   0.260
+/ splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 75 / wriva   0.245 ± 0.008   17.94   0.485   0.593
+/ nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 75 / wriva   0.058 ± 0.017   24.66   0.767   0.270
+/ splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 90 /         0.219 ± 0.031   19.24   0.532   0.520
+colmap / nerfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / reconstruction / 90 /         0.038 ± 0.024   24.95   0.796   0.222
+colmap / splatfacto
+3/3 scored seeds; views 8,8,8/10
+
+
+
+
+                                       11
+Capture / track / budget /            DreamSim ↓ PSNR ↑ SSIM ↑ LPIPS ↓
+source / renderer
+t02 / reconstruction / 90 / vggt     0.256 ± 0.012   18.64   0.485   0.599
+/ nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 90 / vggt     0.052 ± 0.010   25.03   0.754   0.287
+/ splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 90 / wriva    0.251 ± 0.033   18.29   0.480   0.591
+/ nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 90 / wriva    0.081 ± 0.047   24.19   0.741   0.310
+/ splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 100 /         0.189 ± 0.017   19.40   0.540   0.515
+colmap / nerfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / reconstruction / 100 /         0.046 ± 0.014   25.05   0.771   0.259
+colmap / splatfacto
+3/3 scored seeds; views 8,8,8/10
+t02 / reconstruction / 100 / vggt    0.276 ± 0.016   18.06   0.478   0.607
+/ nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 100 / vggt    0.085 ± 0.039   23.98   0.724   0.327
+/ splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 100 /         0.257 ± 0.017   18.15   0.479   0.598
+wriva / nerfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t02 / reconstruction / 100 /         0.095 ± 0.033   23.44   0.722   0.329
+wriva / splatfacto
+3/3    scored    seeds;     views
+10,10,10/10
+t04 / heldout / 75 / colmap / ner-   0.649 ± 0.062   10.69   0.288   0.830
+facto
+3/3 scored seeds; views 3,3,3/30
+t04 / heldout / 75 / colmap /        0.707 ± 0.021   10.93   0.314   0.819
+splatfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / heldout / 75 / vggt /          0.720 ± 0.008   10.45   0.381   0.829
+nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+
+
+
+
+                                        12
+Capture / track / budget /            DreamSim ↓ PSNR ↑ SSIM ↑ LPIPS ↓
+source / renderer
+t04 / heldout / 75 / vggt /          0.664 ± 0.010   11.22   0.355   0.811
+splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 75 / wriva /         0.555 ± 0.012   12.67   0.419   0.780
+nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 75 / wriva /         0.440 ± 0.004   14.07   0.412   0.671
+splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 90 / colmap / ner-   0.436 ± 0.019   14.45   0.439   0.703
+facto
+3/3 scored seeds; views 3,3,3/30
+t04 / heldout / 90 / colmap /        0.347 ± 0.039   14.75   0.404   0.600
+splatfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / heldout / 90 / vggt /          0.723 ± 0.003   10.27   0.384   0.845
+nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 90 / vggt /          0.660 ± 0.005   11.51   0.367   0.820
+splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 90 / wriva /         0.550 ± 0.013   12.60   0.418   0.767
+nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 90 / wriva /         0.435 ± 0.011   14.13   0.415   0.678
+splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 100 / colmap /       0.482 ± 0.042   14.04   0.426   0.731
+nerfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / heldout / 100 / colmap /       0.397 ± 0.052   14.35   0.396   0.631
+splatfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / heldout / 100 / vggt /         0.714 ± 0.009   10.47   0.373   0.846
+nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 100 / vggt /         0.670 ± 0.006   11.44   0.362   0.830
+splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+
+
+
+
+                                        13
+Capture / track / budget /           DreamSim ↓ PSNR ↑ SSIM ↑ LPIPS ↓
+source / renderer
+t04 / heldout / 100 / wriva /       0.556 ± 0.013   12.65   0.426   0.772
+nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / heldout / 100 / wriva /       0.424 ± 0.018   14.37   0.426   0.673
+splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 75 /         0.634 ± 0.008   11.84   0.367   0.763
+colmap / nerfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / reconstruction / 75 /         0.161 ± 0.012   26.73   0.667   0.437
+colmap / splatfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / reconstruction / 75 / vggt    0.713 ± 0.006   10.57   0.413   0.825
+/ nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 75 / vggt    0.135 ± 0.018   24.12   0.683   0.467
+/ splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 75 / wriva   0.473 ± 0.023   13.79   0.485   0.722
+/ nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 75 / wriva   0.095 ± 0.006   24.40   0.703   0.407
+/ splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 90 /         0.384 ± 0.013   15.62   0.471   0.660
+colmap / nerfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / reconstruction / 90 /         0.047 ± 0.044   26.85   0.757   0.321
+colmap / splatfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / reconstruction / 90 / vggt    0.715 ± 0.006   10.36   0.399   0.840
+/ nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 90 / vggt    0.179 ± 0.003   23.18   0.657   0.511
+/ splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 90 / wriva   0.479 ± 0.022   13.93   0.484   0.731
+/ nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+
+
+
+
+                                       14
+Capture / track / budget /           DreamSim ↓ PSNR ↑ SSIM ↑ LPIPS ↓
+source / renderer
+t04 / reconstruction / 90 / wriva   0.111 ± 0.004   23.92   0.687   0.428
+/ splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 100 /        0.383 ± 0.026   15.38   0.475   0.688
+colmap / nerfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / reconstruction / 100 /        0.081 ± 0.061   25.69   0.722   0.373
+colmap / splatfacto
+3/3 scored seeds; views 3,3,3/30
+t04 / reconstruction / 100 / vggt   0.692 ± 0.004   10.79   0.410   0.822
+/ nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 100 / vggt   0.209 ± 0.010   23.11   0.647   0.521
+/ splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 100 /        0.487 ± 0.016   13.80   0.481   0.741
+wriva / nerfacto
+3/3    scored    seeds;     views
+30,30,30/30
+t04 / reconstruction / 100 /        0.126 ± 0.011   23.44   0.680   0.441
+wriva / splatfacto
+3/3    scored    seeds;     views
+30,30,30/30
+
+
+
+
+                                       15
+B     Historical pilot evidence
+The following measurements precede the harmonized protocol. They use one renderer seed (42),
+30,000 iterations, and historical target identities. Nerfacto reﬁnes cameras while Splatfacto does not;
+collider behavior diﬀers within Nerfacto, Gaussian culling/densiﬁcation diﬀers within Splatfacto,
+and WRIVA/Splatfacto reference grids diﬀer by one pixel from the other cells. Initialization is
+not fully established. These are descriptive pipeline results, not estimates of isolated calibration or
+representation eﬀects.
+
+B.1    Recreation on the observed site images
+At full historical support, all three Splatfacto pipelines reproduce the ﬁrst capture with lower mean
+DreamSim than their corresponding Nerfacto pipelines. This describes trained-image ﬁdelity under
+the historical conﬁgurations. It does not establish transfer to unseen cameras or a general ranking
+of representation families.
+
+B.2    Supporting renderer-held-out observations
+On the ﬁrst capture, the historical mean Splatfacto-minus-Nerfacto DreamSim contrast is approx-
+imately +0.044 with WRIVA calibration, −0.059 with COLMAP and −0.060 with VGGT. The
+apparent renderer ordering depends on the calibration pipeline. The diﬀerence from recreation
+is informative for follow-up, but historical runs do not isolate renderer target inclusion under an
+identical eﬀective calibration and conﬁguration. Across-image variation is not seed variability, and
+a single seed cannot establish robust interaction.
+
+B.3    Conditional quality and missing targets
+The second capture supplies a concrete denominator problem: COLMAP scores 11 of 30 designated
+images at all historical budgets; the other calibration sources score all 30. Its favorable conditional
+DreamSim cannot be ranked against full-target means without accounting for the missing 19 views.
+The category name alone also does not turn these results into a causal altitude experiment. The
+measured camera support and actual target availability must accompany the image metrics.
+
+B.4    Nested historical budgets
+Historical 100/90/75 budget subsets retain a decreasing preﬁx of the candidate pool. They mix
+frame count with trajectory support. Nonmonotonic quality at reduced budgets could reﬂect calibra-
+tion, visibility, optimizer behavior or changing successful registration. The revised FPS protocol
+
+
+Table 6: Historical recreation, t02, 100% support; scored images occur in renderer ﬁtting. Single
+seed; unmatched pilot controls.
+               Pipeline              n/N    DreamSim ↓     PSNR ↑    SSIM ↑    LPIPS ↓
+               WRIVA + NeRF         10/10          0.288     15.65     0.322      0.700
+               WRIVA + 3DGS         10/10          0.102     23.56     0.755      0.293
+               COLMAP + NeRF        10/10          0.287     15.61     0.340      0.704
+               COLMAP + 3DGS        10/10          0.113     21.01     0.656      0.369
+               VGGT + NeRF          10/10          0.235     16.75     0.357      0.659
+               VGGT + 3DGS          10/10          0.084     21.39     0.653      0.355
+
+
+                                                  16
+Table 7: Historical renderer-held-out, t02, 100% support; target-assisted calibration. Single seed;
+unmatched pilot controls.
+              Pipeline              n/N    DreamSim ↓    PSNR ↑    SSIM ↑   LPIPS ↓
+              WRIVA + NeRF         10/10         0.359     15.30    0.313      0.718
+              WRIVA + 3DGS         10/10         0.403     14.23    0.307      0.554
+              COLMAP + NeRF        10/10         0.334     15.03    0.340      0.706
+              COLMAP + 3DGS        10/10         0.276     14.88    0.319      0.567
+              VGGT + NeRF          10/10         0.351     15.78    0.328      0.706
+              VGGT + 3DGS          10/10         0.291     14.78    0.298      0.568
+
+
+Table 8: Historical recreation, t04, 100% support. COLMAP quality is conditional on 11/30
+designated targets, so rows do not share evaluation support.
+              Pipeline              n/N    DreamSim ↓    PSNR ↑    SSIM ↑   LPIPS ↓
+              WRIVA + NeRF         30/30         0.596     14.45    0.376      0.811
+              WRIVA + 3DGS         30/30         0.217     22.80    0.649      0.502
+              COLMAP + NeRF        11/30         0.326     16.23    0.421      0.686
+              COLMAP + 3DGS        11/30         0.067     23.09    0.688      0.379
+              VGGT + NeRF          30/30         0.687     12.83    0.345      0.844
+              VGGT + 3DGS          30/30         0.401     19.42    0.537      0.669
+
+
+provides a separate, explicitly measured intervention in support density; its completed measure-
+ments appear in the canonical tables, not these pilot tables.
+   The historical pilot contact sheet remains an unrated provenance example:
+
+
+
+
+                                                17
+Table 9: Historical t02 DreamSim across preﬁx budgets, single seed. All ten historical target
+identities are ﬁxed within each track; these are not the revised FPS subsets.
+                      Track and pipeline            100%    90%     75%
+                      Recreation: WRIVA + NeRF      0.288   0.302   0.278
+                      Recreation: WRIVA + 3DGS      0.102   0.109   0.049
+                      Recreation: COLMAP + NeRF     0.287   0.290   0.279
+                      Recreation: COLMAP + 3DGS     0.113   0.120   0.053
+                      Recreation: VGGT + NeRF       0.235   0.288   0.305
+                      Recreation: VGGT + 3DGS       0.084   0.101   0.083
+                      Held-out: WRIVA + NeRF        0.359   0.407   0.404
+                      Held-out: WRIVA + 3DGS        0.403   0.416   0.383
+                      Held-out: COLMAP + NeRF       0.334   0.333   0.336
+                      Held-out: COLMAP + 3DGS       0.276   0.296   0.330
+                      Held-out: VGGT + NeRF         0.351   0.358   0.356
+                      Held-out: VGGT + 3DGS         0.291   0.314   0.300
+
+
+
+
+Figure 3: Historical t02/image_000095 renderer-held-out pilot. Pixel grids and conﬁgurations
+diﬀer. Key:A: VGGT + 3DGS; B: WRIVA + NeRF; C: WRIVA + 3DGS; D: COLMAP + 3DGS;
+E: COLMAP + NeRF; F: VGGT + NeRF. No pilot annotation is transferred to a canonical
+checkpoint.
+
+
+
+
+                                             18
+References
+ [1] Musawar Ali, Manuel Carranza-García, Nicola Fioraio, Samuele Salti, and Luigi Di Stefano.
+     NVS-HO: A Benchmark for Novel View Synthesis of Handheld Objects, 2026. URL https:
+     //arxiv.org/abs/2602.05822.
+
+ [2] Vivekjyoti Banerjee, Abhay Yadav, Rama Chellappa, and Aniket Roy. KC-3DGS: Kurtosis-
+     Constrained Gaussian Splatting for High-Fidelity View Synthesis, 2026. URL https://arxiv.
+     org/abs/2606.03120.
+
+ [3] Stephanie Fu, Netanel Tamir, Shobhita Sundaram, Lucy Chai, Richard Zhang, Tali Dekel,
+     and Phillip Isola. DreamSim: Learning New Dimensions of Human Visual Similarity using
+     Synthetic Data, 2023. URL https://arxiv.org/abs/2306.09344.
+
+ [4] Gaoxiang Jia and Vikram Appia. Mind the Gap: Standard 3DGS Evaluation Primarily Mea-
+     sures Near-Trajectory Interpolation, 2026. URL https://arxiv.org/abs/2607.01556.
+
+ [5] Karhan Kayan, Stamatis Alexandropoulos, Rishabh Jain, Yiming Zuo, Erich Liang, and Jia
+     Deng. Princeton365: A Diverse Dataset with Accurate Camera Pose, 2025. URL https:
+     //arxiv.org/abs/2506.09035.
+
+ [6] Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 3D Gaussian
+     Splatting for Real-Time Radiance Field Rendering, 2023. URL https://arxiv.org/abs/
+     2308.04079.
+
+ [7] Jonas Kulhanek and Torsten Sattler. NerfBaselines: Consistent and Reproducible Evaluation
+     of Novel View Synthesis Methods, 2024. URL https://arxiv.org/abs/2406.17345.
+
+ [8] Pedro Martin, António Rodrigues, João Ascenso, and Maria Paula Queluz. GS-QA: Compre-
+     hensive Quality Assessment Benchmark for Gaussian Splatting View Synthesis, 2025. URL
+     https://arxiv.org/abs/2502.13196.
+
+ [9] Jhacson Meza, Martin R. Oswald, and Torsten Sattler. Benchmarking Eﬃcient & Eﬀective
+     Camera Pose Estimation Strategies for Novel View Synthesis, 2026. URL https://arxiv.
+     org/abs/2603.20428.
+
+[10] Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoor-
+     thi, and Ren Ng. NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis,
+     2020. URL https://arxiv.org/abs/2003.08934.
+
+[11] Johannes L. Schönberger and Jan-Michael Frahm.     Structure-From-Motion Revisited.
+     In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition,
+     pages 4104–4113, 2016. URL https://openaccess.thecvf.com/content_cvpr_2016/html/
+     Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html.
+
+[12] Matthew Tancik, Ethan Weber, Evonne Ng, Ruilong Li, Brent Yi, Justin Kerr, Terrance Wang,
+     Alexander Kristoﬀersen, Jake Austin, Kamyar Salahi, Abhik Ahuja, David McAllister, and
+     Angjoo Kanazawa. Nerfstudio: A Modular Framework for Neural Radiance Field Development,
+     2023. URL https://arxiv.org/abs/2302.04264.
+
+
+
+
+                                             19
+[13] ULTRRA Workshop Organizers. ULTRRA: Unconstrained Large-scale Three-dimensional
+     Reconstruction and Rendering across Altitudes. WACV 2025 workshop and challenge web-
+     site, 2025. URL https://sites.google.com/view/ultrra-wacv-2025. Accessed 19 October
+     2026.
+
+[14] Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and
+     David Novotny. VGGT: Visual Geometry Grounded Transformer, 2025. URL https://arxiv.
+     org/abs/2503.11651.
+
+[15] Frederik Warburg, Ethan Weber, Matthew Tancik, Aleksander Holynski, and Angjoo
+     Kanazawa. Nerfbusters: Removing Ghostly Artifacts from Casually Captured NeRFs, 2023.
+     URL https://arxiv.org/abs/2304.10532.
+
+
+
+
+                                           20
+

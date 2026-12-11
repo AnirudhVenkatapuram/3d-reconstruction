@@ -1,0 +1,111 @@
+{
+  "status": "complete_validation_discovery",
+  "pose_source": "WRIVA",
+  "reporting_test_scored": false,
+  "protocols": {
+    "reconstruction": {
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1",
+      "status": "complete_discovery_only",
+      "candidates": {
+        "saliency_05": {
+          "vs_frozen": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.8,
+            "large_regressions": [],
+            "pass_gate": true
+          },
+          "vs_native": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.6,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "vs_disabled": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.6,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "qualified_for_confirmation": false
+        },
+        "saliency_10": {
+          "vs_frozen": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.8,
+            "large_regressions": [],
+            "pass_gate": true
+          },
+          "vs_native": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.8,
+            "large_regressions": [],
+            "pass_gate": true
+          },
+          "vs_disabled": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.8,
+            "large_regressions": [],
+            "pass_gate": true
+          },
+          "qualified_for_confirmation": true
+        }
+      },
+      "control_mean_dreamsim_difference": 4.7934055328366365e-05,
+      "num_train": 100,
+      "num_validation": 5
+    },
+    "heldout": {
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1",
+      "status": "complete_discovery_only",
+      "candidates": {
+        "saliency_05": {
+          "vs_frozen": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.6,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "vs_native": {
+            "mean_improved": false,
+            "fraction_not_worse": 0.4,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "vs_disabled": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.4,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "qualified_for_confirmation": false
+        },
+        "saliency_10": {
+          "vs_frozen": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.4,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "vs_native": {
+            "mean_improved": false,
+            "fraction_not_worse": 0.4,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "vs_disabled": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.4,
+            "large_regressions": [],
+            "pass_gate": false
+          },
+          "qualified_for_confirmation": false
+        }
+      },
+      "control_mean_dreamsim_difference": 0.0002811551094055176,
+      "num_train": 85,
+      "num_validation": 5
+    }
+  },
+  "cross_protocol_candidates": [],
+  "positive_method_claim": false
+}

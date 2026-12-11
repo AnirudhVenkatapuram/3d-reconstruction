@@ -1,0 +1,6 @@
+ImportError while loading conftest '/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/tests/conftest.py'.
+github/jhapl-nerf/fsgr/tests/conftest.py:19: in <module>
+    import torch
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/torch/__init__.py:405: in <module>
+    from torch._C import *  # noqa: F403
+E   ImportError: libcufft.so.11: failed to map segment from shared object

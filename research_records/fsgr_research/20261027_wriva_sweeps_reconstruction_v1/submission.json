@@ -1,0 +1,18 @@
+{
+  "job_id": "22082883",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=gpu",
+    "--constraint=a6000|a40",
+    "--gres=gpu:1",
+    "--cpus-per-task=4",
+    "--mem=32G",
+    "--time=00:15:00",
+    "--job-name=fsgr_wriva_sweep",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_reconstruction_v1/logs/%x_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_reconstruction_v1/logs/%x_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_reconstruction_v1/source/render.sh"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-10-19T20:03:59.970153+00:00",
+  "all_17_jobs_completed": true,
+  "integrity_checks_passed": 288,
+  "scenes": {
+    "t02": {
+      "validation_means": {
+        "full_native_reference": 0.06297847429911295,
+        "anchored_reference": 0.06234950621922811,
+        "native_7_warm": 0.06210432449976603
+      },
+      "test_means": {
+        "full_native_reference": 0.05102242032686869,
+        "anchored_reference": 0.04850810170173645,
+        "native_7_warm": 0.04809724092483521
+      },
+      "candidate_improvement_over_base_percent": 20.13815648012113,
+      "candidate_vs_position_fixed_percent": -0.39323762821792396,
+      "gate_pass": false
+    },
+    "t04": {
+      "validation_means": {
+        "full_native_reference": 0.21444740692774455,
+        "anchored_reference": 0.21277941200468276,
+        "native_7_warm": 0.21158801317214965
+      },
+      "test_means": {
+        "full_native_reference": 0.21139368613560994,
+        "anchored_reference": 0.20845761762724982,
+        "native_7_warm": 0.208314847946167
+      },
+      "candidate_improvement_over_base_percent": 2.3008296487191715,
+      "candidate_vs_position_fixed_percent": -0.5599220438239016,
+      "gate_pass": true
+    }
+  },
+  "decision": "Do not claim robust quality or proceed to efficient-head development under the current gate. Mean-quality signal replicated; next investigation should target per-view stability, with unchanged gate and fresh evaluation evidence."
+}

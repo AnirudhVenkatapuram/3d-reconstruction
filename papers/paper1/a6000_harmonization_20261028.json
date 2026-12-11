@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "account": "ml_at_uva",
+  "tag": "20261028_a6000_harmonization_v1",
+  "status": "105 hardware replacements queued; immutable 216-cell cohort collector depends on all successes",
+  "stage": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1",
+  "dispatch": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/dispatch.json",
+  "dispatch_sha256": "414c06da79e31debed770d23878bfbec2d351bbcf99d28d182f7138b500452c5",
+  "baseline_manifest": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_effective_20261027.json",
+  "effective_manifest": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/effective_manifest.json",
+  "immutable_files": {
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/effective_manifest.json": "b59f24a6d924f97ae5e9d848c6e5aa085a510eb5cba7ec4efb9cbe897323e507",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/ordinary104.json": "ffbe7d4d46864a183a43d65593332861c411a67dc3e564b566ca49034fc91ea9",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/empty_validation1.json": "45a09dff59f40386df61cca642b05a8ff8716938ff32712d17b943fdd81f0e8f",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/BASELINE_AUDIT.json": "77044278c1a7d7a797566205319d8b9208c0fcbb232a0d84559809c287f259a9",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/dispatch_source/paper1_v2_harmonize_a6000.py": "d96c4dc800ac3b19bb5aa459dbd325e42bd4117f338bd45deedf91f5e0f92706",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/dispatch_source/paper1_v2_batch_env.py": "1c87e59912296ce927e114780357ffe269f4ae56b68046468786aed4ae5be0b9"
+  },
+  "batch_script_sha256": {
+    "train_array.slurm": "5da67eec8d679c1603b9b1005bebead18e235702872f1a12c89581bf2387d61e",
+    "collect.slurm": "db1622d784d48198d9465a88bdc3bcbffda84de3102dc9a3e00277f64cce5917"
+  },
+  "preserved_count": 111,
+  "replacement_count": 105,
+  "aggregate_concurrency": 3,
+  "collect_command": [
+    "/home/qzf7nj/.conda/envs/ns2/bin/python",
+    "/scratch/qzf7nj/wriva/paper1_v2/source_snapshots/canonical_spatial_v2a/paper1_v2_collect.py",
+    "--manifest",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/effective_manifest.json",
+    "--output",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/results",
+    "--validate-controls"
+  ],
+  "future_collection_script": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collect.slurm",
+  "jobs": {
+    "training": {
+      "job_id": "22092492",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--constraint=a6000",
+        "--gres=gpu:1",
+        "--cpus-per-task=4",
+        "--mem=32G",
+        "--time=04:00:00",
+        "--array=0-104%3",
+        "--job-name=p1_a6000_harmonize",
+        "--output=/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/logs/train_%A_%a.out",
+        "--error=/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/logs/train_%A_%a.err",
+        "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/train_array.slurm"
+      ],
+      "array": "0-104%3"
+    },
+    "collector": {
+      "job_id": "22092493",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=2",
+        "--mem=16G",
+        "--time=00:30:00",
+        "--dependency=afterok:22092492",
+        "--kill-on-invalid-dep=yes",
+        "--job-name=p1_a6000_collect",
+        "--output=/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/logs/collect_%j.out",
+        "--error=/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/logs/collect_%j.err",
+        "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collect.slurm"
+      ]
+    }
+  },
+  "submitted_utc": "2026-10-28T04:00:18.536021+00:00",
+  "public_receipt": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/a6000_harmonization_20261028.json"
+}

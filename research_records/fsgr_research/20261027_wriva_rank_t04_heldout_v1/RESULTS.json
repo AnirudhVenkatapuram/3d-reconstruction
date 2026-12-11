@@ -1,0 +1,131 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 64.34672890801448,
+      "initial_gaussians": 470793,
+      "final_gaussians": 470793,
+      "aggregate": {
+        "psnr": 14.117814000447591,
+        "ssim": 0.4501911650101344,
+        "lpips": 0.6351167023181915,
+        "dreamsim": 0.3925767024358114,
+        "dreamsim_std": 0.23421450302700864,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "fsgr_disabled": {
+      "status": "complete",
+      "training_seconds": 64.09146377909929,
+      "initial_gaussians": 470793,
+      "final_gaussians": 470793,
+      "aggregate": {
+        "psnr": 14.117672411600749,
+        "ssim": 0.450191401441892,
+        "lpips": 0.6351245999336242,
+        "dreamsim": 0.39257106781005857,
+        "dreamsim_std": 0.23423511104773573,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_rank": {
+      "status": "complete",
+      "training_seconds": 76.93696507101413,
+      "initial_gaussians": 470793,
+      "final_gaussians": 470793,
+      "aggregate": {
+        "psnr": 14.119944508870443,
+        "ssim": 0.45031979779402415,
+        "lpips": 0.6350208044052124,
+        "dreamsim": 0.392255699634552,
+        "dreamsim_std": 0.23403152354035384,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "fsgr_disabled": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.4666666666666667,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6666666666666666,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "advance_to_replication": false
+    },
+    "saliency_rank": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6666666666666666,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.5333333333333333,
+        "large_regressions": [],
+        "pass_gate": false
+      }
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "fsgr_disabled": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_rank": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_heldout_v1/human_review/index.html"
+}

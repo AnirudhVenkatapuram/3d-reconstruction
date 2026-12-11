@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-07T16:04:39.941739+00:00",
+  "phase": "B1",
+  "job_id": "22611778",
+  "account": "ml_at_uva",
+  "partition": "standard",
+  "gpu_hours": 0,
+  "status": "PASS",
+  "capture_summary": {
+    "t02": {
+      "expected": 85,
+      "actual": 85,
+      "issues": []
+    },
+    "t04": {
+      "expected": 255,
+      "actual": 255,
+      "issues": []
+    }
+  },
+  "result_sha256": "ab7c565923075556ada35819ead3e29bd8b15e5cf5d6c2bcb7c027092af81cb1",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22611778|b1_guide_ids|COMPLETED|0:0|00:00:08|billing=2,cpu=1,mem=4G,node=1\n",
+  "scope": "historical guide ID and file hash only; no live feature, batch, camera or teacher validation"
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PROVISIONAL_MASK_SLICING_PROTOTYPE",
+  "candidate_sha256": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e",
+  "limitations": [
+    "Original parser eval_mode=all is used only to obtain metadata; prototype slicing is not integrated in the training harness.",
+    "Supplied 3D points and camera registration are target-assisted for proposed held-out views; renderer fitting and teacher context must separately enforce training IDs.",
+    "No RGB images rendered, evaluated or fitted."
+  ],
+  "scenes": {
+    "mip360_bicycle": {
+      "status": "ERROR",
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/mask_loader_audit.py\", line 17, in <module>\n    split=dataclasses.replace(outputs,image_filenames=[outputs.image_filenames[i] for i in indices],cameras=outputs.cameras[indices]); got=[x.name for x in split.image_filenames]\n                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/tensor_dataclass.py\", line 154, in __getitem__\n    assert isinstance(indices, tuple)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "mip360_garden": {
+      "status": "ERROR",
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/mask_loader_audit.py\", line 17, in <module>\n    split=dataclasses.replace(outputs,image_filenames=[outputs.image_filenames[i] for i in indices],cameras=outputs.cameras[indices]); got=[x.name for x in split.image_filenames]\n                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/tensor_dataclass.py\", line 154, in __getitem__\n    assert isinstance(indices, tuple)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "mip360_room": {
+      "status": "ERROR",
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/mask_loader_audit.py\", line 17, in <module>\n    split=dataclasses.replace(outputs,image_filenames=[outputs.image_filenames[i] for i in indices],cameras=outputs.cameras[indices]); got=[x.name for x in split.image_filenames]\n                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/tensor_dataclass.py\", line 154, in __getitem__\n    assert isinstance(indices, tuple)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "tanks_temples_train": {
+      "status": "ERROR",
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/mask_loader_audit.py\", line 17, in <module>\n    split=dataclasses.replace(outputs,image_filenames=[outputs.image_filenames[i] for i in indices],cameras=outputs.cameras[indices]); got=[x.name for x in split.image_filenames]\n                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/tensor_dataclass.py\", line 154, in __getitem__\n    assert isinstance(indices, tuple)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "tanks_temples_truck": {
+      "status": "ERROR",
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/mask_loader_audit.py\", line 17, in <module>\n    split=dataclasses.replace(outputs,image_filenames=[outputs.image_filenames[i] for i in indices],cameras=outputs.cameras[indices]); got=[x.name for x in split.image_filenames]\n                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/tensor_dataclass.py\", line 154, in __getitem__\n    assert isinstance(indices, tuple)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "deep_blending_playroom": {
+      "status": "ERROR",
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/mask_loader_audit.py\", line 17, in <module>\n    split=dataclasses.replace(outputs,image_filenames=[outputs.image_filenames[i] for i in indices],cameras=outputs.cameras[indices]); got=[x.name for x in split.image_filenames]\n                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/tensor_dataclass.py\", line 154, in __getitem__\n    assert isinstance(indices, tuple)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  }
+}

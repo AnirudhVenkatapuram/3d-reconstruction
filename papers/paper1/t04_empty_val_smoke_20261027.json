@@ -1,0 +1,26 @@
+{
+  "job_id": "22068820",
+  "manifest": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/manifest.json",
+  "cell_index": 30,
+  "output": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/smoke_nerfacto700",
+  "iterations": 700,
+  "expected_scored_count": 3,
+  "expected_runner_sha256": "e8479a1e104da25b9d6e1e1211763f6b5612e314b9648e2ccb34dbd10aae77ea",
+  "submission": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=gpu,interactive",
+    "--gres=gpu:1",
+    "--constraint=a6000|a40|a100|rtx_3090",
+    "--cpus-per-task=4",
+    "--mem=32G",
+    "--time=00:20:00",
+    "--job-name=p1v2_emptyval_smoke",
+    "--output",
+    "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/smoke_%j.out",
+    "--error",
+    "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/smoke_%j.err",
+    "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_t04_colmap_empty_val_v1/smoke_nerfacto700.slurm"
+  ]
+}

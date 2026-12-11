@@ -1,0 +1,173 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 93.09809318184853,
+      "initial_gaussians": 891975,
+      "final_gaussians": 891975,
+      "aggregate": {
+        "psnr": 23.54966468811035,
+        "ssim": 0.7288901090621949,
+        "lpips": 0.3300622940063477,
+        "dreamsim": 0.06380858421325683,
+        "dreamsim_std": 0.04564048602154059,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "native_allocation": {
+      "status": "complete",
+      "training_seconds": 106.43446056824178,
+      "initial_gaussians": 891975,
+      "final_gaussians": 1200000,
+      "aggregate": {
+        "psnr": 23.178203964233397,
+        "ssim": 0.7139164686203003,
+        "lpips": 0.343012273311615,
+        "dreamsim": 0.068577241897583,
+        "dreamsim_std": 0.050053921195641386,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "guided_allocation": {
+      "status": "complete",
+      "training_seconds": 171.23680698126554,
+      "initial_gaussians": 891975,
+      "final_gaussians": 1200000,
+      "aggregate": {
+        "psnr": 23.22752113342285,
+        "ssim": 0.7162381529808044,
+        "lpips": 0.34008715152740476,
+        "dreamsim": 0.07038246393203736,
+        "dreamsim_std": 0.059531114415428306,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "native_allocation": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [
+          {
+            "image": "image_000050",
+            "change": 0.010731279850006104
+          },
+          {
+            "image": "image_000055",
+            "change": 0.01001960039138794
+          },
+          {
+            "image": "image_000061",
+            "change": 0.003974318504333496
+          }
+        ],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [
+          {
+            "image": "image_000050",
+            "change": 0.011572420597076416
+          },
+          {
+            "image": "image_000061",
+            "change": 0.009573936462402344
+          }
+        ],
+        "pass_gate": false
+      },
+      "advance_to_replication": false
+    },
+    "guided_allocation": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [
+          {
+            "image": "image_000055",
+            "change": 0.037820279598236084
+          }
+        ],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [
+          {
+            "image": "image_000055",
+            "change": 0.032409608364105225
+          },
+          {
+            "image": "image_000061",
+            "change": 0.0023031234741210938
+          }
+        ],
+        "pass_gate": false
+      },
+      "advance_to_replication": false,
+      "vs_native_allocation": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [
+          {
+            "image": "image_000055",
+            "change": 0.027800679206848145
+          }
+        ],
+        "pass_gate": false
+      },
+      "allocation_qualified": false
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "native_allocation": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "guided_allocation": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/human_review/index.html"
+}

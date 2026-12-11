@@ -1,0 +1,25 @@
+Could not load tinycudann: Unknown compute capability. Ensure PyTorch with CUDA support is installed.
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:32: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float32)
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:38: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+test_partial_teacher_refused_before_native_load (test_setup_hook.NativeSetup.test_partial_teacher_refused_before_native_load) ... ok
+test_prefix_native_setup (test_setup_hook.NativeSetup.test_prefix_native_setup) ... Done loading Nerfstudio checkpoint from /tmp/tmpi5hh0v7p/step-000001000.ckpt
+ok
+test_release_block (test_setup_hook.NativeSetup.test_release_block) ... ok
+test_source_identity_rejects_modified_or_unpinned_class (test_setup_hook.NativeSetup.test_source_identity_rejects_modified_or_unpinned_class) ... ok
+test_teacher_native_setup (test_setup_hook.NativeSetup.test_teacher_native_setup) ... Done loading Nerfstudio checkpoint from /tmp/tmpquxk3nqf/step-000000123.ckpt
+ok
+test_wrong_mode_refuses_and_removes_hook (test_setup_hook.NativeSetup.test_wrong_mode_refuses_and_removes_hook) ... ok
+test_mismatched_teacher_refused (test_eval_hook.EvalTests.test_mismatched_teacher_refused) ... ok
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpm7lyhaxc/step-000000123.ckpt
+ok
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmph2gr1_p_/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.097s
+
+OK

@@ -1,0 +1,221 @@
+{
+  "capture": "t04",
+  "job_id": "22555779",
+  "cuda_visible_devices": "",
+  "source_plan_sha256": "5243481ae7a46a61895e102da64f4483f8e8a5411092d5fdcae654a60da17b37",
+  "rows": [
+    {
+      "seed": 42,
+      "arm": "N",
+      "model_target": "SplatfactoModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": true,
+        "feature": false,
+        "route": null,
+        "map": null
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "Z",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": false,
+        "feature": false,
+        "route": null,
+        "map": null
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "S",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": "S",
+        "map": null
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "F",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": "F",
+        "map": null
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "R",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": "R",
+        "map": null
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "A",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": false,
+        "feature": false,
+        "route": null,
+        "map": "aligned"
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "T",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": false,
+        "feature": false,
+        "route": null,
+        "map": "shifted"
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "FA",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": null,
+        "map": "aligned"
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "N",
+      "model_target": "SplatfactoModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": true,
+        "feature": false,
+        "route": null,
+        "map": null
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "Z",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": false,
+        "feature": false,
+        "route": null,
+        "map": null
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "S",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": "S",
+        "map": null
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "F",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": "F",
+        "map": null
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "R",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": "R",
+        "map": null
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "A",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": false,
+        "feature": false,
+        "route": null,
+        "map": "aligned"
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "T",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": false,
+      "policy": {
+        "native": false,
+        "feature": false,
+        "route": null,
+        "map": "shifted"
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "FA",
+      "model_target": "FsgrModel",
+      "paused_target": "PausedTrainer",
+      "feature_enabled": true,
+      "policy": {
+        "native": false,
+        "feature": true,
+        "route": null,
+        "map": "aligned"
+      }
+    }
+  ],
+  "trainer_setup_called": false,
+  "gpu_used": false,
+  "cuda_available": false,
+  "launch_guard_passed": true,
+  "status": "CONFIG_ONLY_PASS"
+}

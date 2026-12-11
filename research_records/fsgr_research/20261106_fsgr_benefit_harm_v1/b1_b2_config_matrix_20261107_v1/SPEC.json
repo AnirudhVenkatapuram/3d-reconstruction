@@ -1,0 +1,24 @@
+{
+  "status": "CONFIG_AUDIT_ONLY_NOT_RELEASED",
+  "constructor": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/prepare_b2.py",
+  "constructor_sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8",
+  "native_target": "nerfstudio.models.splatfacto.SplatfactoModel",
+  "wrapper_target": "fsgr.model.FsgrModel",
+  "native_source_dir": "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/models",
+  "teacher_checkpoint": "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9",
+  "captures": {
+    "t02": {
+      "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100",
+      "token_cache": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache",
+      "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/source/python/fsgr",
+      "wrapper_source_sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+    },
+    "t04": {
+      "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t04/heldout/100",
+      "token_cache": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t04_heldout_v1/cache",
+      "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/source/python/fsgr",
+      "wrapper_source_sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+    }
+  },
+  "native_source_sha256": "85aa04d985e970955a2d9fff1a70daf7bf2ef7273885a92a54b9ae2c96faa070"
+}

@@ -1,0 +1,58 @@
+Could not load tinycudann: Unknown compute capability. Ensure PyTorch with CUDA support is installed.
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:32: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float32)
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:38: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+test_camera_and_model_mutation_detected (test_eval_guard.Tests.test_camera_and_model_mutation_detected) ... ok
+test_hard_block (test_eval_guard.Tests.test_hard_block) ... ok
+test_unfrozen_wrong_class_and_setup_factor_refused (test_eval_guard.Tests.test_unfrozen_wrong_class_and_setup_factor_refused) ... ok
+test_verified_restore_then_render_and_denials (test_eval_guard.Tests.test_verified_restore_then_render_and_denials) ... ok
+test_adapter_source_guards_before_target_loop (test_eval_integration.Integration.test_adapter_source_guards_before_target_loop) ... ok
+test_digest_detects_tensor_and_camera_changes (test_eval_integration.Integration.test_digest_detects_tensor_and_camera_changes) ... ok
+test_missing_authority_and_public_paths_refuse (test_eval_integration.Integration.test_missing_authority_and_public_paths_refuse) ... ok
+test_bad_digest_missing_key_dtype_and_class (test_attestation.Attestation.test_bad_digest_missing_key_dtype_and_class) ... ok
+test_blocked_public_entry (test_attestation.Attestation.test_blocked_public_entry) ... ok
+test_exact_tensors_keys_and_rng (test_attestation.Attestation.test_exact_tensors_keys_and_rng) ... ok
+test_mutation_and_modes_refused (test_attestation.Attestation.test_mutation_and_modes_refused) ... ok
+test_arbitrary_symlink_and_bad_hash_refused (test_hf_links.HuggingFaceLinks.test_arbitrary_symlink_and_bad_hash_refused) ... ok
+test_blob_symlink_or_changed_identity_refused (test_hf_links.HuggingFaceLinks.test_blob_symlink_or_changed_identity_refused) ... ok
+test_exact_relative_snapshot_and_rng (test_hf_links.HuggingFaceLinks.test_exact_relative_snapshot_and_rng) ... ok
+test_mismatch_and_public_release_refused (test_hf_links.HuggingFaceLinks.test_mismatch_and_public_release_refused) ... ok
+test_exact_teacher_bound_to_authority (test_teacher_bound.Binding.test_exact_teacher_bound_to_authority) ... ok
+test_public_attestation_not_caller_authorized (test_teacher_bound.Binding.test_public_attestation_not_caller_authorized) ... ok
+test_canonical_snapshot_matches_exact_live_alias (test_alias_binding.AliasBinding.test_canonical_snapshot_matches_exact_live_alias) ... ok
+test_arbitrary_symlink_and_bad_hash_refused (test_hf_links.HuggingFaceLinks.test_arbitrary_symlink_and_bad_hash_refused) ... ok
+test_blob_symlink_or_changed_identity_refused (test_hf_links.HuggingFaceLinks.test_blob_symlink_or_changed_identity_refused) ... ok
+test_exact_relative_snapshot_and_rng (test_hf_links.HuggingFaceLinks.test_exact_relative_snapshot_and_rng) ... ok
+test_mismatch_and_public_release_refused (test_hf_links.HuggingFaceLinks.test_mismatch_and_public_release_refused) ... ok
+test_native_eval_with_bound_synthetic_safetensors (test_eval_bound.EvalBound.test_native_eval_with_bound_synthetic_safetensors) ... ✅ Done loading checkpoint from /tmp/tmpyl4nmb5a/step-000000123.ckpt
+ok
+test_mismatched_teacher_refused (test_eval_hook.EvalTests.test_mismatched_teacher_refused) ... ok
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpzzq21_a0/step-000000123.ckpt
+ok
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmp9wji7fyq/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+test_mismatched_teacher_refused (test_eval_hook.EvalTests.test_mismatched_teacher_refused) ... ok
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpsmfuwzs_/step-000000123.ckpt
+ok
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpwti_l98r/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+test_arm_maps_to_hook_and_exit (test_scoped_adapter.Scoped.test_arm_maps_to_hook_and_exit) ... ok
+test_unknown_arm_and_direct_renderer_block (test_scoped_adapter.Scoped.test_unknown_arm_and_direct_renderer_block) ... ok
+test_bad_file_hash (test_adapter.Tests.test_bad_file_hash) ... ok
+test_bound_journal (test_adapter.Tests.test_bound_journal) ... ok
+test_default_entry_blocked (test_adapter.Tests.test_default_entry_blocked) ... ok
+test_exclusive_fsynced_events (test_adapter.Tests.test_exclusive_fsynced_events) ... ok
+test_fake_two_process_failure_stops (test_adapter.Tests.test_fake_two_process_failure_stops) ... ok
+test_offline_environment (test_adapter.Tests.test_offline_environment) ... ok
+test_timeout_preserved (test_adapter.Tests.test_timeout_preserved) ... ok
+test_unresolved_metadata (test_adapter.Tests.test_unresolved_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.136s
+
+OK

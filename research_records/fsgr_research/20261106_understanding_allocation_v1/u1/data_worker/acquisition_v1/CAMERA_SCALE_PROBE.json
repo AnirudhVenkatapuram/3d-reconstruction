@@ -1,0 +1,81 @@
+{
+  "status": "PROSPECTIVE_PROBE_NOT_RELEASED",
+  "rule": "for uncorrected PINHOLE camera width W,height H and common target dimensions w,h: sx=w/W,sy=h/H; fx,cx *= sx; fy,cy *= sy; width=w,height=h; no image resampling; zero-origin linear-coordinate convention",
+  "qualification": "This pins a scale-only convention. Actual image-resize origin/filter provenance is unknown; half-pixel convention differs by at most 0.5*abs(1-s) pixels in principal point. No claim image generation convention is known. Quality was not inspected.",
+  "scenes": {
+    "tanks_temples_train": {
+      "status": "PASS_METADATA_PROBE",
+      "source_cameras_sha256": "25d6f6bc51d126c680a5f5598bae17722d9b29030eb0b9b0b242406f508b9cc0",
+      "derived_cameras_sha256": "2c5e9c93df99974a064e09dea5f8faaaa6e644ea07721b250af8e6f00f8bb97a",
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_train",
+      "cameras": [
+        {
+          "camera_id": 1,
+          "source_width": 1959,
+          "source_height": 1090,
+          "target_width": 980,
+          "target_height": 545,
+          "source_parameters": [
+            1159.5880733038061,
+            1164.6601287484507,
+            979.5,
+            545.0
+          ],
+          "derived_parameters": [
+            580.090000938096,
+            582.3300643742253,
+            490.0,
+            272.5
+          ],
+          "sx": 0.5002552322613578,
+          "sy": 0.5,
+          "half_pixel_difference_abs": [
+            0.2498723838693211,
+            0.25
+          ],
+          "registered_views": 301
+        }
+      ],
+      "parser_registered_images": 301,
+      "parser_point_count": 182686,
+      "source_images_and_points_symlinked": true
+    },
+    "tanks_temples_truck": {
+      "status": "PASS_METADATA_PROBE",
+      "source_cameras_sha256": "f183f5e1a0ddbca7bb4e1e12c74ee2939069ea69929710a5af0692d3f53e3ac5",
+      "derived_cameras_sha256": "73c5d017506289508f5048db73210c0ba1c916aceb31bdd7a78ea59c683d4b9b",
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_truck",
+      "cameras": [
+        {
+          "camera_id": 1,
+          "source_width": 1957,
+          "source_height": 1091,
+          "target_width": 979,
+          "target_height": 546,
+          "source_parameters": [
+            1163.2547280302354,
+            1156.280404988286,
+            978.5,
+            545.5
+          ],
+          "derived_parameters": [
+            581.9245675736333,
+            578.6701201866216,
+            489.5,
+            273.0
+          ],
+          "sx": 0.5002554931016863,
+          "sy": 0.5004582951420715,
+          "half_pixel_difference_abs": [
+            0.24987225344915687,
+            0.24977085242896424
+          ],
+          "registered_views": 251
+        }
+      ],
+      "parser_registered_images": 251,
+      "parser_point_count": 136029,
+      "source_images_and_points_symlinked": true
+    }
+  }
+}

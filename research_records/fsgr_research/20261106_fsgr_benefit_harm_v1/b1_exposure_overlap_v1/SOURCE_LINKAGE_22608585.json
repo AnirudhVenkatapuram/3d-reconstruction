@@ -1,0 +1,102 @@
+{
+  "status": "PARTIAL_SOURCE_IDENTITY_LINKAGE",
+  "created_utc": "2026-11-07T14:14:17.341864+00:00",
+  "input_result_sha256": "da68cbbe8516c118d65953ede0d4e53569ad5e7d7e2dbe35726cd5e832125948",
+  "canonical_manifest": "/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/canonical_manifest.json",
+  "canonical_manifest_sha256": "2f7e186ef9f343cecf88443413b8655d0322fc8047f4578cf6c98d3cb7dc77fe",
+  "historical_example_metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/fsgr_nested_100_A1_sal_l1_19510493_with_dreamsim_open_clip_vitb32.json",
+  "historical_example_metric_sha256": "47f69446a86137d75931000967cd5c92b35299d22cb8c1ccb7986dd8f7ba1bc9",
+  "historical_example_split": "test",
+  "historical_example_num_images": 10,
+  "rows": [
+    {
+      "current_frame": "images/image_000030.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000030.jpg",
+      "canonical_source_sha256": "af4d51cf83be935a8f24d1e95bc2595bdc5c20d62df2b980ff38f3086add1088",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000031.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000031.jpg",
+      "canonical_source_sha256": "a5f66b31dcdb8cecd6b9039d1e7259022f3433de0d4503b6d843eba4bf40c07b",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000035.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000035.jpg",
+      "canonical_source_sha256": "98a3e4ef510286cb792975fc239a7ef2a71bbeafc60259cf1912c8aeba0837a9",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000038.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000038.jpg",
+      "canonical_source_sha256": "618a58ad339310d04846b4fae107b038d08c0895d5ccf6d1d2104e5aa25416ff",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000045.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000045.jpg",
+      "canonical_source_sha256": "2c75ba1d88ca17fcb4d399145c96233258c14e026fcb7eeaf4bd7707d83b1111",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000047.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000047.jpg",
+      "canonical_source_sha256": "c0b8179c0e4ea7b5556f3468ff0c4051201665cff69fb147128c5a99436f731b",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000057.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000057.jpg",
+      "canonical_source_sha256": "8abe998f93dc668f0ac93e4da1479218aac312c166d88e46143f895dd7346058",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000065.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000065.jpg",
+      "canonical_source_sha256": "21afbc2554210d977e358f3d13b73823e1b3c36e8733e4dd68cd1e01cba31a76",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000090.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000090.jpg",
+      "canonical_source_sha256": "23947cb9034b495c12c673cc0fd0089ba82c63fca4602110f573f8c5d7a6b45b",
+      "old_source_hits": []
+    },
+    {
+      "current_frame": "images/image_000092.png",
+      "current_png_matches_canonical_manifest": true,
+      "canonical_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000092.jpg",
+      "canonical_source_sha256": "42b6528ac35ec097f70b0b0f7e01bd13ca53883d5b3932a0043e84f4d8fb1c04",
+      "old_source_hits": [
+        {
+          "pack": "old_nested",
+          "frame": "images/image_000092.jpg",
+          "old_source_sha256": "42b6528ac35ec097f70b0b0f7e01bd13ca53883d5b3932a0043e84f4d8fb1c04",
+          "stem_in_example_scored_output": true
+        },
+        {
+          "pack": "old_nested_train_incl",
+          "frame": "images/image_000092.jpg",
+          "old_source_sha256": "42b6528ac35ec097f70b0b0f7e01bd13ca53883d5b3932a0043e84f4d8fb1c04",
+          "stem_in_example_scored_output": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "canonical manifest supplies source mapping and hashes; no reimplementation of undistortion was performed",
+    "the inspected historical scored file identifies the images_4 variant by stem; individual viewing and decision influence are unknown",
+    "missing interleaved test manifest and uninspected past studies leave further exposures unresolved",
+    "exact matching source bytes is sufficient for the reported source-photo overlap; nonmatches do not rule out recoding or other mappings"
+  ]
+}

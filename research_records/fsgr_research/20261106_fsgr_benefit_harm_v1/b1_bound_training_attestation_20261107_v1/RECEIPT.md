@@ -1,0 +1,5 @@
+# Fitting-time teacher binding with resident attestation — blocked
+
+CPU_TEST.txt: eight synthetic tests pass. Private training-input binding invokes the independently authority-bound resident-teacher verification once upon first lazy-load, before returning the teacher to feature training, and retains the existing object identity, frozen and no-gradient checks on later uses. A tiny synthetic safetensors test confirms matching teacher accepted once and altered teacher refused; `_preflight` is mocked, so no real camera, cache or data guard is validated. Public binding and teacher authority remain hard blocked; no real teacher, GPU, data or jobs used.
+
+This is a separate version, not a modification of frozen scientific runner v5. Its control-scope/provider wiring, authority lock, actual cache/camera behavior and correct callback integration must be separately versioned and reviewed before release. The helper's attestation repeats at least three ~5GB snapshot reads and may require device-to-host transfers; full timing/memory and its share of correctness and fitting/scoring budget remain unknown pending actual authorized measurement. No quality outcomes or release.

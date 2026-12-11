@@ -1,0 +1,19 @@
+{
+  "updated_utc": "2026-10-27T23:26:56.788818+00:00",
+  "account": "ml_at_uva",
+  "jobs": [
+    22080636,
+    22080638
+  ],
+  "constraint_before": "a6000",
+  "constraint_after": "a6000|a40",
+  "partition": "gpu",
+  "reason": "Broaden compatible sm86 48GB devices to shorten queue delay. Scientific settings/source unchanged; no cross-hardware timing claim. Reduced excess host-memory request and canary wall-time limit; jobs started promptly after scheduler reevaluation. Allow two independent arms per protocol concurrently to shorten completion. Arrays write separate directories; scientific settings unchanged.",
+  "memory_before": "64G",
+  "memory_after": "32G",
+  "canary_time_before": "30min",
+  "canary_time_after": "15min",
+  "array_throttle_before": 1,
+  "array_throttle_after": 2,
+  "pilot_time_limit": "15min"
+}

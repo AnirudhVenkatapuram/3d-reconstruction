@@ -1,0 +1,1840 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "runs": [
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1521.2699941708706,
+      "peak_gpu_memory_bytes": 625213952
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 822.1214887602255,
+      "peak_gpu_memory_bytes": 625213952
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1127.203647104092,
+      "peak_gpu_memory_bytes": 625213952
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 430.6137749776244,
+      "peak_gpu_memory_bytes": 1740260864
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 439.94847265118733,
+      "peak_gpu_memory_bytes": 1696864256
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 417.3729394450784,
+      "peak_gpu_memory_bytes": 1606697984
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 908.9238903119985,
+      "peak_gpu_memory_bytes": 624656896
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1236.140936358017,
+      "peak_gpu_memory_bytes": 625213952
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 900.2204148669989,
+      "peak_gpu_memory_bytes": 625213952
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 432.49013382568955,
+      "peak_gpu_memory_bytes": 1801222656
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 791.5657898709178,
+      "peak_gpu_memory_bytes": 1890201600
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 460.3352223560214,
+      "peak_gpu_memory_bytes": 1797295616
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 911.302497248631,
+      "peak_gpu_memory_bytes": 624656896
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1172.97206477914,
+      "peak_gpu_memory_bytes": 625213952
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1072.5474905995652,
+      "peak_gpu_memory_bytes": 624656896
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 447.2602472342551,
+      "peak_gpu_memory_bytes": 1977893888
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 439.27785256598145,
+      "peak_gpu_memory_bytes": 1575437824
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 429.99035629071295,
+      "peak_gpu_memory_bytes": 1631876608
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1572.704169370234,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 920.6841774960048,
+      "peak_gpu_memory_bytes": 625209344
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1112.8656150773168,
+      "peak_gpu_memory_bytes": 625209344
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 488.7011216459796,
+      "peak_gpu_memory_bytes": 2747985920
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 481.16725416947156,
+      "peak_gpu_memory_bytes": 2259843584
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 485.73552767466754,
+      "peak_gpu_memory_bytes": 2634552832
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1701.5361911099972,
+      "peak_gpu_memory_bytes": 624929280
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 909.6930217500776,
+      "peak_gpu_memory_bytes": 623803904
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 894.8004069440067,
+      "peak_gpu_memory_bytes": 623803904
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 483.5972168939188,
+      "peak_gpu_memory_bytes": 2240130048
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 465.454495947808,
+      "peak_gpu_memory_bytes": 2206237184
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 469.413993823342,
+      "peak_gpu_memory_bytes": 2176250368
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1061.9852799866349,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1445.3350791480007,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1052.3153090979904,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 479.1932797189802,
+      "peak_gpu_memory_bytes": 2846958592
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 492.0798770915717,
+      "peak_gpu_memory_bytes": 3002440704
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 485.70928312372416,
+      "peak_gpu_memory_bytes": 2285080064
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1069.890427686274,
+      "peak_gpu_memory_bytes": 624932352
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1305.2021562722512,
+      "peak_gpu_memory_bytes": 628012544
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1014.5764037398621,
+      "peak_gpu_memory_bytes": 624932352
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 455.61993312928826,
+      "peak_gpu_memory_bytes": 1995640320
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 449.6535920179449,
+      "peak_gpu_memory_bytes": 1854074368
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 446.25870216079056,
+      "peak_gpu_memory_bytes": 1860048896
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1513.194680658169,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1724.9366125609995,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1427.5177875910013,
+      "peak_gpu_memory_bytes": 624930816
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 451.7861419096589,
+      "peak_gpu_memory_bytes": 1957060096
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 459.28495365474373,
+      "peak_gpu_memory_bytes": 1842323968
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 458.5859867082909,
+      "peak_gpu_memory_bytes": 1818037760
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1027.4222498890013,
+      "peak_gpu_memory_bytes": 624932352
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1387.500226106,
+      "peak_gpu_memory_bytes": 628012544
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1047.539330424741,
+      "peak_gpu_memory_bytes": 624932352
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 465.3220050819218,
+      "peak_gpu_memory_bytes": 1965972992
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 446.16465738392435,
+      "peak_gpu_memory_bytes": 1877187584
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 444.9518229039386,
+      "peak_gpu_memory_bytes": 1920873984
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 913.6564725372009,
+      "peak_gpu_memory_bytes": 623802368
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1045.7886599060148,
+      "peak_gpu_memory_bytes": 628007936
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 977.1590298097581,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 473.3862099889666,
+      "peak_gpu_memory_bytes": 2356739584
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 512.3039331343025,
+      "peak_gpu_memory_bytes": 2741227008
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 495.15903790295124,
+      "peak_gpu_memory_bytes": 2793948672
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1256.4928567558527,
+      "peak_gpu_memory_bytes": 624926208
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1468.224741879003,
+      "peak_gpu_memory_bytes": 624926208
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1286.8825834151357,
+      "peak_gpu_memory_bytes": 628006400
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 501.91146300081164,
+      "peak_gpu_memory_bytes": 2625398272
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 477.3836412189994,
+      "peak_gpu_memory_bytes": 2311612416
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 472.20837566349655,
+      "peak_gpu_memory_bytes": 2246981120
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1547.2105154795572,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1406.7212967819978,
+      "peak_gpu_memory_bytes": 628007936
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1159.4153638416901,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 463.328572075814,
+      "peak_gpu_memory_bytes": 2295899136
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 512.5928714657202,
+      "peak_gpu_memory_bytes": 2695139840
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 493.12274948786944,
+      "peak_gpu_memory_bytes": 2760287744
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1255.6545902108774,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1749.4153876286,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1025.0949252438731,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 472.8032277096063,
+      "peak_gpu_memory_bytes": 2115724288
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 453.8815710609779,
+      "peak_gpu_memory_bytes": 1929696768
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 446.94123967923224,
+      "peak_gpu_memory_bytes": 1991726080
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1393.5042466110026,
+      "peak_gpu_memory_bytes": 624926208
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1723.7527868219986,
+      "peak_gpu_memory_bytes": 624926208
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 2060.398041890003,
+      "peak_gpu_memory_bytes": 624926208
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 441.1167663699016,
+      "peak_gpu_memory_bytes": 1867132928
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 452.3989490075037,
+      "peak_gpu_memory_bytes": 1912432640
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 463.15849494654685,
+      "peak_gpu_memory_bytes": 1934244352
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1532.5399999520741,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1198.954117398709,
+      "peak_gpu_memory_bytes": 628007936
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1315.3429762152955,
+      "peak_gpu_memory_bytes": 624927744
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 469.4027376687154,
+      "peak_gpu_memory_bytes": 2011571200
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 458.0205997489393,
+      "peak_gpu_memory_bytes": 1963243008
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 446.9826903529465,
+      "peak_gpu_memory_bytes": 2060311552
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 966.0708137229085,
+      "peak_gpu_memory_bytes": 624921600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1261.6088081700727,
+      "peak_gpu_memory_bytes": 624921600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1039.7272960362025,
+      "peak_gpu_memory_bytes": 628001792
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 475.765710667707,
+      "peak_gpu_memory_bytes": 2538090496
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 501.83330675866455,
+      "peak_gpu_memory_bytes": 2814583296
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 522.8652683012187,
+      "peak_gpu_memory_bytes": 2955557888
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1041.4940509144217,
+      "peak_gpu_memory_bytes": 624921600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1157.065377115272,
+      "peak_gpu_memory_bytes": 624921600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1098.3172581358813,
+      "peak_gpu_memory_bytes": 628001792
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 477.0734393047169,
+      "peak_gpu_memory_bytes": 2719596032
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 480.75384709239006,
+      "peak_gpu_memory_bytes": 2159486464
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 480.8350568630267,
+      "peak_gpu_memory_bytes": 2364153856
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1015.3160449694842,
+      "peak_gpu_memory_bytes": 624921600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1557.8836722080596,
+      "peak_gpu_memory_bytes": 624921600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1582.755725463001,
+      "peak_gpu_memory_bytes": 628001792
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 479.55601291172206,
+      "peak_gpu_memory_bytes": 2828131840
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 511.2998317675665,
+      "peak_gpu_memory_bytes": 2696758272
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 480.49982727877796,
+      "peak_gpu_memory_bytes": 2394766336
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 2284.888322426006,
+      "peak_gpu_memory_bytes": 629423616
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1379.1254263594747,
+      "peak_gpu_memory_bytes": 629423616
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1573.495331150014,
+      "peak_gpu_memory_bytes": 629423616
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 351.1990725407377,
+      "peak_gpu_memory_bytes": 1545367040
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 355.87901759147644,
+      "peak_gpu_memory_bytes": 1656105472
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 354.13241496984847,
+      "peak_gpu_memory_bytes": 1542298112
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1277.962672390975,
+      "peak_gpu_memory_bytes": 619740160
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1556.4090672135353,
+      "peak_gpu_memory_bytes": 619740160
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1211.9659192487597,
+      "peak_gpu_memory_bytes": 619740160
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 720.3818217311054,
+      "peak_gpu_memory_bytes": 2253211136
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 718.8246431946754,
+      "peak_gpu_memory_bytes": 2177395200
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 725.551249823533,
+      "peak_gpu_memory_bytes": 2489449984
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1571.4445345350541,
+      "peak_gpu_memory_bytes": 629423616
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1583.1069401409986,
+      "peak_gpu_memory_bytes": 629423616
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1203.8257769336924,
+      "peak_gpu_memory_bytes": 629423616
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 335.3486120291054,
+      "peak_gpu_memory_bytes": 2012854272
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 539.1576581932604,
+      "peak_gpu_memory_bytes": 2060311552
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 349.233399188146,
+      "peak_gpu_memory_bytes": 2099804160
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1024.629554072395,
+      "peak_gpu_memory_bytes": 629406720
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1518.8082257108763,
+      "peak_gpu_memory_bytes": 629406720
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1066.8643528930843,
+      "peak_gpu_memory_bytes": 629406720
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 358.50345644005574,
+      "peak_gpu_memory_bytes": 1555527680
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 353.64584345184267,
+      "peak_gpu_memory_bytes": 1612999680
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 354.76539359614253,
+      "peak_gpu_memory_bytes": 1550444544
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1198.6578843835741,
+      "peak_gpu_memory_bytes": 619738624
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1924.0062760543078,
+      "peak_gpu_memory_bytes": 619738624
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1162.4581596674398,
+      "peak_gpu_memory_bytes": 619738624
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 770.3619102740195,
+      "peak_gpu_memory_bytes": 2449260544
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 720.1746907010674,
+      "peak_gpu_memory_bytes": 2335115776
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 747.8856568736956,
+      "peak_gpu_memory_bytes": 2433356800
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1487.0367400567047,
+      "peak_gpu_memory_bytes": 629406720
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1218.467060152907,
+      "peak_gpu_memory_bytes": 629406720
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1253.6223129713908,
+      "peak_gpu_memory_bytes": 629406720
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 351.011262755841,
+      "peak_gpu_memory_bytes": 2103688192
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 344.6620767535642,
+      "peak_gpu_memory_bytes": 2008572928
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 354.596945527941,
+      "peak_gpu_memory_bytes": 2040007680
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1465.4946794910356,
+      "peak_gpu_memory_bytes": 629414400
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 2614.4723507598974,
+      "peak_gpu_memory_bytes": 629414400
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1501.296682510525,
+      "peak_gpu_memory_bytes": 629414400
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 357.10489283595234,
+      "peak_gpu_memory_bytes": 1616144384
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 355.4299282319844,
+      "peak_gpu_memory_bytes": 1570912256
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 539.7799515346996,
+      "peak_gpu_memory_bytes": 1597652480
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1594.2360840489855,
+      "peak_gpu_memory_bytes": 619740160
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1540.032738163136,
+      "peak_gpu_memory_bytes": 619740160
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1165.8826236352324,
+      "peak_gpu_memory_bytes": 619740160
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 694.3046849146485,
+      "peak_gpu_memory_bytes": 2135400960
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 695.474279258051,
+      "peak_gpu_memory_bytes": 2186513408
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 692.1039050549734,
+      "peak_gpu_memory_bytes": 2055886336
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1041.3177145365626,
+      "peak_gpu_memory_bytes": 629414400
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1350.0291796640013,
+      "peak_gpu_memory_bytes": 629414400
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1503.8867995087057,
+      "peak_gpu_memory_bytes": 629414400
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 335.72343935165554,
+      "peak_gpu_memory_bytes": 1711630848
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 341.5210449974984,
+      "peak_gpu_memory_bytes": 1813833728
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 340.8852327056229,
+      "peak_gpu_memory_bytes": 1801469952
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1059.0956989955157,
+      "peak_gpu_memory_bytes": 629397504
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1236.420735255815,
+      "peak_gpu_memory_bytes": 629397504
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 2775.1733311340213,
+      "peak_gpu_memory_bytes": 629397504
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 362.0436182857957,
+      "peak_gpu_memory_bytes": 1612089856
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 344.0285582989454,
+      "peak_gpu_memory_bytes": 1485274112
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 357.80418950039893,
+      "peak_gpu_memory_bytes": 1560435200
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1536.8339218790643,
+      "peak_gpu_memory_bytes": 619738624
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1174.3083822880872,
+      "peak_gpu_memory_bytes": 619738624
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1402.585493638995,
+      "peak_gpu_memory_bytes": 619738624
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 718.6411534979707,
+      "peak_gpu_memory_bytes": 2009859584
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 733.2233329992741,
+      "peak_gpu_memory_bytes": 2435475456
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 735.622101938352,
+      "peak_gpu_memory_bytes": 2481819136
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1606.3488168241456,
+      "peak_gpu_memory_bytes": 629397504
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1802.5896190019848,
+      "peak_gpu_memory_bytes": 629397504
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 3062.461119931191,
+      "peak_gpu_memory_bytes": 629397504
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 343.56369320768863,
+      "peak_gpu_memory_bytes": 1704854016
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 339.6869700309471,
+      "peak_gpu_memory_bytes": 1698951168
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 524.0832531219348,
+      "peak_gpu_memory_bytes": 1727301120
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1462.715028462997,
+      "peak_gpu_memory_bytes": 629400576
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1063.1334813162684,
+      "peak_gpu_memory_bytes": 629400576
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1472.354334172007,
+      "peak_gpu_memory_bytes": 629400576
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 364.4256732724607,
+      "peak_gpu_memory_bytes": 1574098944
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 361.8425025588367,
+      "peak_gpu_memory_bytes": 1604731904
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 362.5786682125181,
+      "peak_gpu_memory_bytes": 1609121792
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1896.805287802592,
+      "peak_gpu_memory_bytes": 619735552
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1204.9115647953004,
+      "peak_gpu_memory_bytes": 619735552
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1169.7859090939164,
+      "peak_gpu_memory_bytes": 619735552
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 858.7719548763707,
+      "peak_gpu_memory_bytes": 3512536064
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 799.5428771730512,
+      "peak_gpu_memory_bytes": 3264929280
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 806.6386119183153,
+      "peak_gpu_memory_bytes": 3090163200
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1851.3337623747066,
+      "peak_gpu_memory_bytes": 629400576
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1583.4001267249696,
+      "peak_gpu_memory_bytes": 629400576
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1642.9073551455513,
+      "peak_gpu_memory_bytes": 629400576
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 342.72344619128853,
+      "peak_gpu_memory_bytes": 1635142656
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 533.1332479473203,
+      "peak_gpu_memory_bytes": 1707372544
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 347.36065576877445,
+      "peak_gpu_memory_bytes": 1673369600
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 1045.6442617382854,
+      "peak_gpu_memory_bytes": 629382144
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 1595.6512102760025,
+      "peak_gpu_memory_bytes": 629382144
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 1150.6014605266973,
+      "peak_gpu_memory_bytes": 629382144
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 42,
+      "training_seconds": 352.6333101429045,
+      "peak_gpu_memory_bytes": 1465400832
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 43,
+      "training_seconds": 549.697767496109,
+      "peak_gpu_memory_bytes": 1523741696
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "wriva",
+      "seed": 44,
+      "training_seconds": 538.292067877017,
+      "peak_gpu_memory_bytes": 1449675776
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 1184.6087093241513,
+      "peak_gpu_memory_bytes": 619734016
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 1516.1150507470593,
+      "peak_gpu_memory_bytes": 619734016
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 1165.3776728976518,
+      "peak_gpu_memory_bytes": 619734016
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 42,
+      "training_seconds": 823.1803832966834,
+      "peak_gpu_memory_bytes": 3630509568
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 43,
+      "training_seconds": 788.3614949705079,
+      "peak_gpu_memory_bytes": 3215247872
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "colmap",
+      "seed": 44,
+      "training_seconds": 477.44866841379553,
+      "peak_gpu_memory_bytes": 2620556288
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 1327.8986172005534,
+      "peak_gpu_memory_bytes": 629382144
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 1862.1140137156472,
+      "peak_gpu_memory_bytes": 629382144
+    },
+    {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 1302.2060127127916,
+      "peak_gpu_memory_bytes": 629382144
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 42,
+      "training_seconds": 537.7426782329567,
+      "peak_gpu_memory_bytes": 1578098688
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 43,
+      "training_seconds": 544.9711024584249,
+      "peak_gpu_memory_bytes": 1651303424
+    },
+    {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "pose_source": "vggt",
+      "seed": 44,
+      "training_seconds": 355.09771077055484,
+      "peak_gpu_memory_bytes": 1628808704
+    }
+  ],
+  "renderer_controls": {
+    "nerfacto": {
+      "appearance_embed_dim": "32",
+      "average_init_density": "0.01",
+      "background_color": "'black'",
+      "base_res": "16",
+      "collider_params": "{'far_plane': 6.0, 'near_plane': 2.0}",
+      "disable_scene_contraction": "False",
+      "distortion_loss_mult": "0.002",
+      "enable_collider": "False",
+      "eval_num_rays_per_chunk": "32768",
+      "far_plane": "1000.0",
+      "features_per_level": "2",
+      "hidden_dim": "64",
+      "hidden_dim_color": "64",
+      "hidden_dim_transient": "64",
+      "implementation": "'tcnn'",
+      "interlevel_loss_mult": "1.0",
+      "log2_hashmap_size": "19",
+      "loss_coefficients": "{'rgb_loss_coarse': 1.0, 'rgb_loss_fine': 1.0}",
+      "max_res": "2048",
+      "near_plane": "0.05",
+      "num_levels": "16",
+      "num_nerf_samples_per_ray": "48",
+      "num_proposal_iterations": "2",
+      "num_proposal_samples_per_ray": "(256, 96)",
+      "orientation_loss_mult": "0.0001",
+      "pred_normal_loss_mult": "0.001",
+      "predict_normals": "False",
+      "prompt": "None",
+      "proposal_initial_sampler": "'piecewise'",
+      "proposal_net_args_list": "[{'hidden_dim': 16, 'log2_hashmap_size': 17, 'max_res': 128, 'num_levels': 5, 'use_linear': False}, {'hidden_dim': 16, 'log2_hashmap_size': 17, 'max_res': 256, 'num_levels': 5, 'use_linear': False}]",
+      "proposal_update_every": "5",
+      "proposal_warmup": "5000",
+      "proposal_weights_anneal_max_num_iters": "1000",
+      "proposal_weights_anneal_slope": "10.0",
+      "use_appearance_embedding": "True",
+      "use_average_appearance_embedding": "True",
+      "use_gradient_scaling": "False",
+      "use_proposal_weight_anneal": "True",
+      "use_same_proposal_network": "False",
+      "use_single_jitter": "True"
+    },
+    "splatfacto": {
+      "background_color": "'black'",
+      "collider_params": "{'far_plane': 6.0, 'near_plane': 2.0}",
+      "color_corrected_metrics": "False",
+      "cull_alpha_thresh": "0.1",
+      "cull_scale_thresh": "0.5",
+      "cull_screen_size": "0.15",
+      "densify_grad_thresh": "0.0008",
+      "densify_size_thresh": "0.01",
+      "enable_collider": "True",
+      "eval_num_rays_per_chunk": "4096",
+      "grid_shape": "(16, 16, 8)",
+      "loss_coefficients": "{'rgb_loss_coarse': 1.0, 'rgb_loss_fine': 1.0}",
+      "max_gauss_ratio": "10.0",
+      "n_split_samples": "2",
+      "num_downscales": "2",
+      "num_random": "50000",
+      "output_depth_during_training": "False",
+      "prompt": "None",
+      "random_init": "True",
+      "random_scale": "3.0",
+      "rasterize_mode": "'classic'",
+      "refine_every": "100",
+      "reset_alpha_every": "30",
+      "resolution_schedule": "3000",
+      "sh_degree": "3",
+      "sh_degree_interval": "1000",
+      "split_screen_size": "0.05",
+      "ssim_lambda": "0.2",
+      "stop_screen_size_at": "4000",
+      "stop_split_at": "15000",
+      "use_absgrad": "True",
+      "use_bilateral_grid": "False",
+      "use_scale_regularization": "False",
+      "warmup_length": "500"
+    }
+  },
+  "splat_initialization_by_seed": {
+    "42": {
+      "features_dc": "3b9532c2e0055017f4533a0ca9e2d126369efbc2378ad74709de7f0a2391376a",
+      "features_rest": "177ffe9ef4bc54e6880afccabfbdb0273a15b89c0e663eabeeb8e9cda211f21f",
+      "means": "6c1cd497b0d4b7b882de15820e8b3f0dadba4cdab325efa07bd84f2b285a9654",
+      "opacities": "8ef55956261c313a626093eb6156defff47ea10cf598c1b5659fcf28ad308762",
+      "quats": "37d5dd55cb26e57ef14a540d8296c4c79ecd0316c0aa4676cc1777480c34fb0b",
+      "scales": "9f934428ca1c9d6a8750cdbc71027f2f6d752a5a8dddd43866f9ae989c608dc6"
+    },
+    "43": {
+      "features_dc": "fbcff821af67cc13dab9cc3cc0b3d6411efe89b885cfac98dce126b23a718282",
+      "features_rest": "177ffe9ef4bc54e6880afccabfbdb0273a15b89c0e663eabeeb8e9cda211f21f",
+      "means": "54e7c988a63d58f0ac27ed468beaf3406660aea482ccd7bfb4236969bd8373f5",
+      "opacities": "8ef55956261c313a626093eb6156defff47ea10cf598c1b5659fcf28ad308762",
+      "quats": "c5cd24c3f2000b1c86534c46828cec0835daed84e8238b56d1eb4a81b57ca7d4",
+      "scales": "4674f27f212dcecce33dec7896c374ca39ad99c2aa2bf4f1a2598f5cbf8944a7"
+    },
+    "44": {
+      "features_dc": "6e01427ae18210e92cdf5c2dac71790f0cdc9168a3aff1930383401832aa1b36",
+      "features_rest": "177ffe9ef4bc54e6880afccabfbdb0273a15b89c0e663eabeeb8e9cda211f21f",
+      "means": "1bd435132f41171d184f54ee0b1ce03423d86298702845a2b727c2713e805210",
+      "opacities": "8ef55956261c313a626093eb6156defff47ea10cf598c1b5659fcf28ad308762",
+      "quats": "30f563118e435c3d41cb6147db1ef3c2a274f9beebd0caf03bba91482f815744",
+      "scales": "9f7699b50fe11c2cb9413e7cb5c7a2b55cfa19bbf697ece0b1c81e5061020a92"
+    }
+  }
+}

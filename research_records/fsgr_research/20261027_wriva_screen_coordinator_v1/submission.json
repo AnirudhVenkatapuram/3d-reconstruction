@@ -1,0 +1,36 @@
+{
+  "saliency": {
+    "job_id": "22081283",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--account=ml_at_uva",
+      "--partition=standard",
+      "--cpus-per-task=1",
+      "--mem=2G",
+      "--time=00:05:00",
+      "--job-name=fsgr_wriva_joint",
+      "--dependency=afterany:22080639:22080640",
+      "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v1/saliency_%j.out",
+      "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v1/saliency_%j.err",
+      "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v1/source/collect_wriva_saliency.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research --family saliency"
+    ]
+  },
+  "guide_placement": {
+    "job_id": "22081284",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--account=ml_at_uva",
+      "--partition=standard",
+      "--cpus-per-task=1",
+      "--mem=2G",
+      "--time=00:05:00",
+      "--job-name=fsgr_wriva_joint",
+      "--dependency=afterany:22081193:22081197",
+      "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v1/guide_placement_%j.out",
+      "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v1/guide_placement_%j.err",
+      "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v1/source/collect_wriva_saliency.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research --family guide_placement"
+    ]
+  }
+}

@@ -1,0 +1,1927 @@
+{
+  "cache_dir": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache",
+  "heldout_stems": [
+    "image_000020",
+    "image_000030",
+    "image_000031",
+    "image_000035",
+    "image_000038",
+    "image_000045",
+    "image_000047",
+    "image_000050",
+    "image_000055",
+    "image_000057",
+    "image_000061",
+    "image_000065",
+    "image_000076",
+    "image_000090",
+    "image_000092"
+  ],
+  "limitations": [
+    "metadata snapshot, not fresh byte verification",
+    "cached tokens only gate matched-GT branch; historical token teacher hash unknown",
+    "does not verify actual initialized trainer or GPU teacher"
+  ],
+  "new_input_bytes_rehashed": false,
+  "prior_audit_job_id": "22611991",
+  "prior_audit_result_sha256": "63a8106859352b3b780ad670c7ff61928eae3cb7780c5aebe3609e55053fc54e",
+  "prior_audit_spec_sha256": "4fc22708c176ddd851230070f53e21b9c7312464086c010b8f7ca2027eb3abd5",
+  "prior_token_header_audit_sha256": "392cef810ced69a63cf9070c081f5e5b9a02a99589326144a0315dabdcdf8c28",
+  "scene": "t02",
+  "schema": "B2_BINDING_CATALOG_DRAFT_V1",
+  "teacher_files": {
+    "config.json": {
+      "file": {
+        "device": 2535588659,
+        "inode": 17371639134210686977,
+        "mtime_ns": 1778466936156431997,
+        "path": "/sfs/weka/scratch/qzf7nj/cache/huggingface/hub/models--facebook--VGGT-1B/blobs/303bf21400e2723e8ff9c0c7ceb6d86859b1ddeb",
+        "size": 62
+      },
+      "sha256_from_audit": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+    },
+    "model.safetensors": {
+      "file": {
+        "device": 2535588659,
+        "inode": 1874994693349572609,
+        "mtime_ns": 1778466956657163543,
+        "path": "/sfs/weka/scratch/qzf7nj/cache/huggingface/hub/models--facebook--VGGT-1B/blobs/f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+        "size": 5026367224
+      },
+      "sha256_from_audit": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e"
+    }
+  },
+  "teacher_snapshot": "/sfs/weka/scratch/qzf7nj/cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9",
+  "train": {
+    "image_000001": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 159805516936249345,
+        "mtime_ns": 1793143105988299181,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000001.npz",
+        "size": 15520848
+      },
+      "guide_sha256_from_audit": "18700b8dcb4e9a6b761a927801712058adb209c8a2c044b3d4570383264b13a4",
+      "image": {
+        "device": 2535588659,
+        "inode": 7478906793067937793,
+        "mtime_ns": 1792443884838101067,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000001.png",
+        "size": 1174890
+      },
+      "image_sha256_from_audit": "0231a26f337a702feba73442a421ce9eba6393eff4b64d5cfda8ca551e146e7f",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000002": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 11379346270085906433,
+        "mtime_ns": 1793143107029308284,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000002.npz",
+        "size": 15521561
+      },
+      "guide_sha256_from_audit": "843c6961bca71fba90315b7ffc81942cce76a600fbe458fe8719460418be077d",
+      "image": {
+        "device": 2535588659,
+        "inode": 2918759298288844801,
+        "mtime_ns": 1792443885048104536,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000002.png",
+        "size": 1202625
+      },
+      "image_sha256_from_audit": "bee8cdc737ecb2eb07ecd7efed934579aac375a15e2b2ae60899a1c5ade1cdab",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000003": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 4642935450515341313,
+        "mtime_ns": 1793143108113317797,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000003.npz",
+        "size": 15556124
+      },
+      "guide_sha256_from_audit": "4d6b67cffdf14a7d22afe74030df09329e2d9142f162081245e6336eeb8b1119",
+      "image": {
+        "device": 2535588659,
+        "inode": 2604763554778513409,
+        "mtime_ns": 1792443885262108157,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000003.png",
+        "size": 1552667
+      },
+      "image_sha256_from_audit": "84b4dfd7a77c1057dda2f9df99ca0473ff25576d338f61a39974658ed949c560",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000004": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 522400844234031105,
+        "mtime_ns": 1793143109144326829,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000004.npz",
+        "size": 15541444
+      },
+      "guide_sha256_from_audit": "cddde0fe73a108f81809af92534127f710bda7f50b40cd5479be2b1bd5af25e7",
+      "image": {
+        "device": 2535588659,
+        "inode": 1886130798051852289,
+        "mtime_ns": 1792443885477111710,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000004.png",
+        "size": 1057346
+      },
+      "image_sha256_from_audit": "befff13642b674d23f59ce11d399fbbc94a25dd75b2a7028bd012c3880f94db9",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000005": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16381249267556155393,
+        "mtime_ns": 1793143110180335905,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000005.npz",
+        "size": 15520431
+      },
+      "guide_sha256_from_audit": "08c22f902f3a774d78be588584287d5de4b0e3e0374ee9b90264ac72807465f9",
+      "image": {
+        "device": 2535588659,
+        "inode": 4811586951294484481,
+        "mtime_ns": 1792443885679115130,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000005.png",
+        "size": 1026553
+      },
+      "image_sha256_from_audit": "3ef9db124f050ae6eeb0f6caec6cf93a0424d48d275990ba895352353c507319",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000006": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 284997508791271425,
+        "mtime_ns": 1793143111213344955,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000006.npz",
+        "size": 15564468
+      },
+      "guide_sha256_from_audit": "077226e1cc7fd28a9d06d76c3d6401e757f1855b58b3e88ab29a972202bdfbfa",
+      "image": {
+        "device": 2535588659,
+        "inode": 7647188378683834369,
+        "mtime_ns": 1792443885891118650,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000006.png",
+        "size": 1345086
+      },
+      "image_sha256_from_audit": "802a331e0d7a766d72e9d3262d91948f82a8257ddf01ca1bc25c00e052139a8b",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000007": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 13885098603306942465,
+        "mtime_ns": 1793143112252353972,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000007.npz",
+        "size": 15522725
+      },
+      "guide_sha256_from_audit": "69f5f848d21a163b381441c509e311bd2bf607e780569df61b83787fa9192db4",
+      "image": {
+        "device": 2535588659,
+        "inode": 12500719190893527041,
+        "mtime_ns": 1792443886093122036,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000007.png",
+        "size": 1166974
+      },
+      "image_sha256_from_audit": "4d7265e5e9a53c7f89227a8724a14ec7c1268b66b50e663bcd89401026f9f71e",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000008": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 5310675969818361857,
+        "mtime_ns": 1793143113292363168,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000008.npz",
+        "size": 15515721
+      },
+      "guide_sha256_from_audit": "32a79c7ff3577f2feb62d5a3c1cf55dcaa3edd5b1ef600e61cf7471a6a67d642",
+      "image": {
+        "device": 2535588659,
+        "inode": 1247575656898953217,
+        "mtime_ns": 1792443886292125355,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000008.png",
+        "size": 1154455
+      },
+      "image_sha256_from_audit": "073d2cad78e3350f603046b78b083664713f0ddcbaa230ae720b8c1edc2978bc",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000009": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 17837568348825583617,
+        "mtime_ns": 1793143114325372167,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000009.npz",
+        "size": 15608292
+      },
+      "guide_sha256_from_audit": "aa0deda6e7b395cef05617114634b2f7552d251b296512f5320d978cadfa8240",
+      "image": {
+        "device": 2535588659,
+        "inode": 17704966798983561217,
+        "mtime_ns": 1792443886496128791,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000009.png",
+        "size": 1040827
+      },
+      "image_sha256_from_audit": "51973558c8551d7450dfb9b9e39fd98fef7d305d90120819c2b233d33009b491",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000010": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 7180564736706215937,
+        "mtime_ns": 1793143115371381381,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000010.npz",
+        "size": 15577696
+      },
+      "guide_sha256_from_audit": "476eb79b57b73fa67263c91cb9c86fa8c49d927210ff25f611f345a2c4860fbb",
+      "image": {
+        "device": 2535588659,
+        "inode": 3061740131676651521,
+        "mtime_ns": 1792443886778133586,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000010.png",
+        "size": 1453217
+      },
+      "image_sha256_from_audit": "0099696825f97fac756e024fb2fed74d96e37574d773aff3cae2b182ba06cf51",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000011": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 11639173045268774913,
+        "mtime_ns": 1793143116422390571,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000011.npz",
+        "size": 15549369
+      },
+      "guide_sha256_from_audit": "3c212cd737b17717bea84bcab6e84eeb4598e7608ca88ae4a5cb96cbec501af4",
+      "image": {
+        "device": 2535588659,
+        "inode": 11931844750981267457,
+        "mtime_ns": 1792443887007137459,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000011.png",
+        "size": 1401405
+      },
+      "image_sha256_from_audit": "7de6fe1c2e8961d003f575159cde9a21239093aeee5554e63fec8c5bcdb85ad5",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000012": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 18050445513756180481,
+        "mtime_ns": 1793143117452399577,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000012.npz",
+        "size": 15565960
+      },
+      "guide_sha256_from_audit": "adfa9fdeaea2b012eb405809cceff9ca97c481fdffdfedd06ebdfc032d868f73",
+      "image": {
+        "device": 2535588659,
+        "inode": 4318978242562228225,
+        "mtime_ns": 1792443887267141749,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000012.png",
+        "size": 937101
+      },
+      "image_sha256_from_audit": "0956df7b827a28ee8bba354e6a3c97c8d4b3d541a2e3dbe268fd58502e54b995",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000013": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 17531813071418163201,
+        "mtime_ns": 1793143118484408652,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000013.npz",
+        "size": 15554803
+      },
+      "guide_sha256_from_audit": "df1ef555407e79290e5a29f94f1ba243feaa8d1227d3f8f42d7b1e19612cc25c",
+      "image": {
+        "device": 2535588659,
+        "inode": 857009962408542209,
+        "mtime_ns": 1792443887627147784,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000013.png",
+        "size": 1385761
+      },
+      "image_sha256_from_audit": "fbd5c679e5acd7edea5f5af1bb06777824aa46633ca9ba30618c7f3cd882c3d4",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000014": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 135714114143584257,
+        "mtime_ns": 1793143119585418298,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000014.npz",
+        "size": 15549244
+      },
+      "guide_sha256_from_audit": "89baad32dcfea35fe0bf6bdab4c6ff456c8ab1c5cdfbb022f5b924da9953e5d6",
+      "image": {
+        "device": 2535588659,
+        "inode": 4231152159632916481,
+        "mtime_ns": 1792443888126156166,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000014.png",
+        "size": 1135449
+      },
+      "image_sha256_from_audit": "d3abc1880c35b1989370339ad920c7206fad1d13759fa10a1fc07dff70f510c8",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000015": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 6574537718965796865,
+        "mtime_ns": 1793143120672427719,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000015.npz",
+        "size": 15572644
+      },
+      "guide_sha256_from_audit": "9be4d7ae7fdf8b3f2ada4f48d981494936fda7415f7a1d94658b3de3c8b82aff",
+      "image": {
+        "device": 2535588659,
+        "inode": 2323086925843529729,
+        "mtime_ns": 1792443888484162150,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000015.png",
+        "size": 1101372
+      },
+      "image_sha256_from_audit": "ab09ea72fb7654cdfaf87f4309adb8912905ae15972f802ca5e727d3fc3de789",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000016": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16319384091967094785,
+        "mtime_ns": 1793143121758437335,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000016.npz",
+        "size": 15523424
+      },
+      "guide_sha256_from_audit": "ad0cf3e60a68122ee24d145c434feb4a00a29cba084fae122ef37ba03386bc50",
+      "image": {
+        "device": 2535588659,
+        "inode": 12169362571850809345,
+        "mtime_ns": 1792443889035171352,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000016.png",
+        "size": 1207018
+      },
+      "image_sha256_from_audit": "4b70b2ec632fe751937f12914613101b2d195539ffa67b0dd233976607e40306",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000017": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 15725173044266729473,
+        "mtime_ns": 1793143122850446884,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000017.npz",
+        "size": 15552383
+      },
+      "guide_sha256_from_audit": "798cbdb35427599d69c097572a595276a65e159be9eab84794a434d6cde7c2cb",
+      "image": {
+        "device": 2535588659,
+        "inode": 17876129490532761601,
+        "mtime_ns": 1792443889574180438,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000017.png",
+        "size": 990751
+      },
+      "image_sha256_from_audit": "293f8972fbc49a39e600d26eccfe6cd7bae633e6ed53db10eace32453cf88349",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000018": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 14344806044405465089,
+        "mtime_ns": 1793143123939456441,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000018.npz",
+        "size": 15551184
+      },
+      "guide_sha256_from_audit": "63df9b283304a999809b8372d56da3a70e781924d3bccc9d397ca1d08d0036e1",
+      "image": {
+        "device": 2535588659,
+        "inode": 9775519106209415169,
+        "mtime_ns": 1792443890078188852,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000018.png",
+        "size": 1063636
+      },
+      "image_sha256_from_audit": "7d770514c45b8d7eb5c85d4836ad9d32dcdc37b1dd80ef5cdbf18414bdf61459",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000019": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 4046693738456481793,
+        "mtime_ns": 1793143124977465518,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000019.npz",
+        "size": 15526134
+      },
+      "guide_sha256_from_audit": "7dc9111a41b7b486b63f31d9c23770dda456634e75fdc2278475b8aaffd69ab7",
+      "image": {
+        "device": 2535588659,
+        "inode": 5967667473162436609,
+        "mtime_ns": 1792443890430194753,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000019.png",
+        "size": 1317435
+      },
+      "image_sha256_from_audit": "6e4e4cac94c37b6b4368623e5b572c7f2897f0753b73e1b0480d7d4efea31d41",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000021": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 3179703246186610689,
+        "mtime_ns": 1793143126010474584,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000021.npz",
+        "size": 15597316
+      },
+      "guide_sha256_from_audit": "4e7b743fca9875329cfaa1b0af55bcf71432e67acfb4121b17a122c2495f5d19",
+      "image": {
+        "device": 2535588659,
+        "inode": 10959768233661628417,
+        "mtime_ns": 1792443890891202447,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000021.png",
+        "size": 1292948
+      },
+      "image_sha256_from_audit": "39534506dd7947682a248c669a161681f98545c6e2e387c9b6c2a9d0be44bf72",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000022": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9773873109512355841,
+        "mtime_ns": 1793143127041483599,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000022.npz",
+        "size": 15559198
+      },
+      "guide_sha256_from_audit": "6de6b92d1d63dfc6e1f6738bc46e58680d9db620699b1f013f6bc6605f9c8e4c",
+      "image": {
+        "device": 2535588659,
+        "inode": 397315700452950017,
+        "mtime_ns": 1792443891118206320,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000022.png",
+        "size": 1219604
+      },
+      "image_sha256_from_audit": "c8126f75c50269c0bf1f1cc833afe4a11c52b2acfb00c08da641d1bc2a407555",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000023": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 1394004839099334657,
+        "mtime_ns": 1793143128069492622,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000023.npz",
+        "size": 15522617
+      },
+      "guide_sha256_from_audit": "969f6c90d23ffb80ffa1499f1510856d6b8cffd48eb372074914627447e74a70",
+      "image": {
+        "device": 2535588659,
+        "inode": 4866221813665824769,
+        "mtime_ns": 1792443891487212522,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000023.png",
+        "size": 1249000
+      },
+      "image_sha256_from_audit": "27427ab6ccadddac4e83d78ff24381a75922a89aef49718923c3293f611e22bc",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000024": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16927190600578629633,
+        "mtime_ns": 1793143129106501707,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000024.npz",
+        "size": 15532490
+      },
+      "guide_sha256_from_audit": "8b99d707930e7b0e10b9d5c4b074af263f8ba466464274b3df9fba767e6baea3",
+      "image": {
+        "device": 2535588659,
+        "inode": 16205464093726146561,
+        "mtime_ns": 1792443891731216578,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000024.png",
+        "size": 1434551
+      },
+      "image_sha256_from_audit": "fbcc1de0bc4e9ea818b3d20224bd1316c09e48303a228197c8f6a8a8fae432c1",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000025": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9651286331659976705,
+        "mtime_ns": 1793143130164510976,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000025.npz",
+        "size": 15559886
+      },
+      "guide_sha256_from_audit": "587aaa252ddcc32155bc313a5f262e44e9c4dd33110b5c7f2f3aa359d144938c",
+      "image": {
+        "device": 2535588659,
+        "inode": 5235281192048197633,
+        "mtime_ns": 1792443891981220752,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000025.png",
+        "size": 1053260
+      },
+      "image_sha256_from_audit": "f832161fe993a1c022f0fbc7f5c580d51898d9fdea3916983bd75b6997b16300",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000026": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 17587647454872272897,
+        "mtime_ns": 1793143131204520086,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000026.npz",
+        "size": 15545906
+      },
+      "guide_sha256_from_audit": "ef2b1091d22773dd9860ad0b60c4ffcf3380b6f8689c1487b21260ecf0814b9f",
+      "image": {
+        "device": 2535588659,
+        "inode": 817185299846725633,
+        "mtime_ns": 1792443892208224608,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000026.png",
+        "size": 1289844
+      },
+      "image_sha256_from_audit": "377f7399e86a0b6ebff8f5c7828c3678e559009054c76cb1d861c2053c2ba492",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000027": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2339853760178618369,
+        "mtime_ns": 1793143132232529092,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000027.npz",
+        "size": 15508026
+      },
+      "guide_sha256_from_audit": "1d7352e6630002a9283e5cc645a1994c07d9dfda6f3b2f79cfffef51834535b6",
+      "image": {
+        "device": 2535588659,
+        "inode": 621092061906731009,
+        "mtime_ns": 1792443892588230961,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000027.png",
+        "size": 1160128
+      },
+      "image_sha256_from_audit": "f0cf578c642f7364457816e8741ccd41217d82dbb31fdc10a1807c935c781793",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000028": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 4107146507107303425,
+        "mtime_ns": 1793143133266538151,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000028.npz",
+        "size": 15528915
+      },
+      "guide_sha256_from_audit": "40479bd89e88b1317c5bc0b71de025b1c5dff6f38a28032a579b7d6bef18ceb2",
+      "image": {
+        "device": 2535588659,
+        "inode": 14530426938003161089,
+        "mtime_ns": 1792443892856235454,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000028.png",
+        "size": 1021855
+      },
+      "image_sha256_from_audit": "140bffb255f9bbce4d4e5f27ca493e13d6553a6f08c492536579859c39d60117",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000029": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 8949952442729234433,
+        "mtime_ns": 1793143134300547209,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000029.npz",
+        "size": 15564011
+      },
+      "guide_sha256_from_audit": "a554ac7849ab7a126bc8696d82d075a3331a2a567db277ef9ae7510e267fc48c",
+      "image": {
+        "device": 2535588659,
+        "inode": 1849971482016088065,
+        "mtime_ns": 1792443893062238924,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000029.png",
+        "size": 1369515
+      },
+      "image_sha256_from_audit": "dd375a2ad0f53aadf749ef8db3d958a2ab0010eb1eed8b33de41ea4047b25c7c",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000032": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 18184514883353051137,
+        "mtime_ns": 1793143135329556105,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000032.npz",
+        "size": 15600307
+      },
+      "guide_sha256_from_audit": "705af9b5ee3a60822721d09bf8a5d3f061e921a242af4298576d5b68b6579338",
+      "image": {
+        "device": 2535588659,
+        "inode": 12559897235045285889,
+        "mtime_ns": 1792443893656248779,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000032.png",
+        "size": 1305485
+      },
+      "image_sha256_from_audit": "c0a7dc65404df9db4ba21cc2df33925dfebcd4741855f77c1dfe8483db766a42",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000033": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 12686707943146389505,
+        "mtime_ns": 1793143136361565265,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000033.npz",
+        "size": 15526625
+      },
+      "guide_sha256_from_audit": "a6962018a6ef9845a3f0c4c4cfd3e795cacd26150b044a55e552b8e849b8810b",
+      "image": {
+        "device": 2535588659,
+        "inode": 8734439219802275841,
+        "mtime_ns": 1792443893874252399,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000033.png",
+        "size": 1135662
+      },
+      "image_sha256_from_audit": "ba6822eddbb5572cb09e4b3c1326916483be3424c51fcdfa5bd748f387706efc",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000034": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 5884372286562369537,
+        "mtime_ns": 1793143137395574323,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000034.npz",
+        "size": 15522460
+      },
+      "guide_sha256_from_audit": "2cac2ed3fe8c3ee0a3f7a8983639b9be2e59b55e5ccc475de2c9e38d91a4ae02",
+      "image": {
+        "device": 2535588659,
+        "inode": 10339637851028455425,
+        "mtime_ns": 1792443894103256374,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000034.png",
+        "size": 1264873
+      },
+      "image_sha256_from_audit": "9aee15fc83e61c9101478e79c75b7f6100a133a249c6e156a30d2bbd968cdb92",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000036": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 14542356154545668097,
+        "mtime_ns": 1793143138424583338,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000036.npz",
+        "size": 15541303
+      },
+      "guide_sha256_from_audit": "8758d2d235293df34603178cc980911b688516ffe7d6f0b9418bbe255150df41",
+      "image": {
+        "device": 2535588659,
+        "inode": 16113791983762997249,
+        "mtime_ns": 1792443894518263279,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000036.png",
+        "size": 1088353
+      },
+      "image_sha256_from_audit": "2473be446ea021079cb4e0a6b261f822ef7f7ed65263d5d3936c23dec3c04ae4",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000037": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 6821677820252061697,
+        "mtime_ns": 1793143139459592405,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000037.npz",
+        "size": 15561487
+      },
+      "guide_sha256_from_audit": "a15a605bf0e5954fb70d96bf9c81ab01a6c4b8fb2d3917aab4b24d5e4ab7f743",
+      "image": {
+        "device": 2535588659,
+        "inode": 11798864786643156993,
+        "mtime_ns": 1792443894735266951,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000037.png",
+        "size": 1512316
+      },
+      "image_sha256_from_audit": "c6ff0d1cc2c3d71063dd8ca98a2263e94d563eb2c31ebbf8e796272afcdc644e",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000039": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16139397952651788289,
+        "mtime_ns": 1793143140489601411,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000039.npz",
+        "size": 15511471
+      },
+      "guide_sha256_from_audit": "f2a2ef00191b0b135a361cfbc3af70c6c43ee1adf7c66c8d8ba4d70fbc0ae916",
+      "image": {
+        "device": 2535588659,
+        "inode": 15152523407167586305,
+        "mtime_ns": 1792443895157274008,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000039.png",
+        "size": 1237474
+      },
+      "image_sha256_from_audit": "cbcb65784b07ae18910ca91bd9923c050778c0d1366590ee4bb9da723dacbf81",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000040": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 895304359071318017,
+        "mtime_ns": 1793143141520610460,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000040.npz",
+        "size": 15566831
+      },
+      "guide_sha256_from_audit": "15b619f8a27bce7c50afd32b796c4369b874d651dcfc70527073281436a79b5b",
+      "image": {
+        "device": 2535588659,
+        "inode": 13517457360127066113,
+        "mtime_ns": 1792443895380277797,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000040.png",
+        "size": 1298505
+      },
+      "image_sha256_from_audit": "095ad8464e5b55a31c33ca6dc223145490828f4683752500d51593bcdbf12ead",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000041": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 3943496046510538753,
+        "mtime_ns": 1793143142550619484,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000041.npz",
+        "size": 15538609
+      },
+      "guide_sha256_from_audit": "ce63bbeab09763b7d993102ab7bb1d817462a04810c7fc1ab6578bbf69ee04b8",
+      "image": {
+        "device": 2535588659,
+        "inode": 14513090918298615809,
+        "mtime_ns": 1792443895595281316,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000041.png",
+        "size": 1377817
+      },
+      "image_sha256_from_audit": "14456c02a31004f76344a3e817ae10bc207053ef7ac3345f4a3c37ea35d87dd6",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000042": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 13955687632853860353,
+        "mtime_ns": 1793143143585628500,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000042.npz",
+        "size": 15510277
+      },
+      "guide_sha256_from_audit": "be0ab5c9396d4eeefe94a424974f5d61bc065f3a92a21e2f0280573ecd2f3a98",
+      "image": {
+        "device": 2535588659,
+        "inode": 6825963807597723649,
+        "mtime_ns": 1792443895815285106,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000042.png",
+        "size": 1263652
+      },
+      "image_sha256_from_audit": "962c876559efc0af38f237751aebe56a5161afa632656540ed9bad18a04ce22f",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000043": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 14451478115414310913,
+        "mtime_ns": 1793143144622637636,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000043.npz",
+        "size": 15547720
+      },
+      "guide_sha256_from_audit": "cbf0be202465a311bafda2702dc45fffa79397133e31b41323ca097d5f15766f",
+      "image": {
+        "device": 2535588659,
+        "inode": 14736545760489373697,
+        "mtime_ns": 1792443896030288676,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000043.png",
+        "size": 1240138
+      },
+      "image_sha256_from_audit": "20ab6baf35c4818c36bea214f943e4fcaa12f8147665633e7109e95f1f66c80a",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000044": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 3823674810450903041,
+        "mtime_ns": 1793143145656646694,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000044.npz",
+        "size": 15541409
+      },
+      "guide_sha256_from_audit": "f7ca1519a200eddd399c2dab4316a875846be9613d08882e542b980ea00f79f5",
+      "image": {
+        "device": 2535588659,
+        "inode": 9245454604300582913,
+        "mtime_ns": 1792443896256292447,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000044.png",
+        "size": 1430887
+      },
+      "image_sha256_from_audit": "75ae2dd2cd1826e855475082bfd08b548b11da42ed81e592b889a48856a561f3",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000046": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 1345693191721189377,
+        "mtime_ns": 1793143146692655770,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000046.npz",
+        "size": 15550559
+      },
+      "guide_sha256_from_audit": "995952cdf8a1d3af84895c7f889efecaba06a9af6177c83fbfc4186db0a8db53",
+      "image": {
+        "device": 2535588659,
+        "inode": 11445058930786500609,
+        "mtime_ns": 1792443896702299974,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000046.png",
+        "size": 1491066
+      },
+      "image_sha256_from_audit": "13ee23e2910102e344a05b2e01eae3ca90b58a5d0a2bb45f160fce4b95f68ddb",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000048": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 10320279252823965697,
+        "mtime_ns": 1793143147726664811,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000048.npz",
+        "size": 15553336
+      },
+      "guide_sha256_from_audit": "3b8e32c952b0befc03926f853b4ba810e4438998638670fe5caeb45abe9483d1",
+      "image": {
+        "device": 2535588659,
+        "inode": 3617955786475765761,
+        "mtime_ns": 1792443897185307985,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000048.png",
+        "size": 1489343
+      },
+      "image_sha256_from_audit": "ead196540bc746e6e93149d6df0f2f63bce2b0ca05f05ed54fdc6bedf6987d4f",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000049": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 911437444283301889,
+        "mtime_ns": 1793143148758673869,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000049.npz",
+        "size": 15563252
+      },
+      "guide_sha256_from_audit": "6debb73c0945db629f2a0016fb297544224521f5d3b2b5ed1f766ab078e07299",
+      "image": {
+        "device": 2535588659,
+        "inode": 16715949280841039873,
+        "mtime_ns": 1792443897569314490,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000049.png",
+        "size": 1086792
+      },
+      "image_sha256_from_audit": "58bc46c4d28ac9183b38652b9aad58aa8be43fc25bc000baac3fb8ec6f03a95a",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000051": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16688154207513018369,
+        "mtime_ns": 1793143149792682928,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000051.npz",
+        "size": 15547167
+      },
+      "guide_sha256_from_audit": "7c2e9b5697cadf4a87ba1f22c57ef8b2899c2a4383e1df32e4531214576577c6",
+      "image": {
+        "device": 2535588659,
+        "inode": 3988147777024688129,
+        "mtime_ns": 1792443898082323005,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000051.png",
+        "size": 1271963
+      },
+      "image_sha256_from_audit": "0b430f51bb2f9745125eb8d168ef6aa6d3fbbb6f3788d3b153fec04e28d1704d",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000052": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 3972560174720483329,
+        "mtime_ns": 1793143150830692021,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000052.npz",
+        "size": 15533425
+      },
+      "guide_sha256_from_audit": "11aa7d067d70162055cee971df4f3b3ef6f996faf3f3ea3ef0b5628903c91bc7",
+      "image": {
+        "device": 2535588659,
+        "inode": 17506937293073809409,
+        "mtime_ns": 1792443898293326508,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000052.png",
+        "size": 1150256
+      },
+      "image_sha256_from_audit": "a3b79aaa3238a27658238f11c2e3bba920461bc721d2a34ff77274027efd6f57",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000053": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 12790935545529499649,
+        "mtime_ns": 1793143151868701114,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000053.npz",
+        "size": 15564371
+      },
+      "guide_sha256_from_audit": "0574a76ab5737517d4cdd14b748eb41fd1f28ef23be74cc77c26ea527e63f440",
+      "image": {
+        "device": 2535588659,
+        "inode": 14035270463817187329,
+        "mtime_ns": 1792443898493329877,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000053.png",
+        "size": 1080111
+      },
+      "image_sha256_from_audit": "e11c5654244c5e3d8986970053231d154c49a9ba0c886c934e45deade38c3d98",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000054": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 18326703642196049921,
+        "mtime_ns": 1793143152896710120,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000054.npz",
+        "size": 15513868
+      },
+      "guide_sha256_from_audit": "470d2ab5f651768d3006e185ad422b22288ccbd3eeea21d925cd8bdf2df6e075",
+      "image": {
+        "device": 2535588659,
+        "inode": 17164165855752224769,
+        "mtime_ns": 1792443898697333280,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000054.png",
+        "size": 1205138
+      },
+      "image_sha256_from_audit": "cacb7c48bad402ffe3087b718afcf54599335061a1e237750f6b83a9cc92a3a3",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000056": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16079502544134406145,
+        "mtime_ns": 1793143153928719042,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000056.npz",
+        "size": 15565504
+      },
+      "guide_sha256_from_audit": "cc7238cfcc1b6d7ed02bd05b21f365cb000f61bf5ee3400c4eb48b31313bb4b9",
+      "image": {
+        "device": 2535588659,
+        "inode": 538019481260720129,
+        "mtime_ns": 1792443899140340808,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000056.png",
+        "size": 1108936
+      },
+      "image_sha256_from_audit": "0a1fcfe4c421937714f0e7c345a6c20d3c401a789c81270a55d353bd06fab466",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000058": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 15313584559754641409,
+        "mtime_ns": 1793143154961728211,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000058.npz",
+        "size": 15564876
+      },
+      "guide_sha256_from_audit": "1131729d481572ec86ac342cf377203dc302982fab0702137ff7a854ed1c9053",
+      "image": {
+        "device": 2535588659,
+        "inode": 4917737700502798337,
+        "mtime_ns": 1792443899583348403,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000058.png",
+        "size": 1115655
+      },
+      "image_sha256_from_audit": "8ae6d21eec3ca90330efcc62343c2e9329f736c070f6efb16100c82e350ee1af",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000059": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9212046330101039105,
+        "mtime_ns": 1793143155991737217,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000059.npz",
+        "size": 15566835
+      },
+      "guide_sha256_from_audit": "f87f8d8bc060822299d3bd45ce6fe584f9a479c8458d47a6eddd224314ddb3a3",
+      "image": {
+        "device": 2535588659,
+        "inode": 18077272826167623681,
+        "mtime_ns": 1792443899827352528,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000059.png",
+        "size": 1337139
+      },
+      "image_sha256_from_audit": "23c23f1c47264918c5a1912348f8bb1d21570048ba56dbf05d3980ee1eac4ed6",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000060": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 11001880816887398401,
+        "mtime_ns": 1793143157025746292,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000060.npz",
+        "size": 15500846
+      },
+      "guide_sha256_from_audit": "9f6afcaf0a1eeab7c222326454a8d5815efbaf8236568471632b079ff34533a8",
+      "image": {
+        "device": 2535588659,
+        "inode": 10853228912432054273,
+        "mtime_ns": 1792443900057356481,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000060.png",
+        "size": 1256405
+      },
+      "image_sha256_from_audit": "6b0b24d56d727eb1d04130d88badc5ad5b7d6bd3c9263e93c9ab9122d42b555a",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000062": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 11502191390540955649,
+        "mtime_ns": 1793143158056755274,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000062.npz",
+        "size": 15540087
+      },
+      "guide_sha256_from_audit": "3c7055bc0b6891ab9a386ea206eed1c20e4ee79e243d593a333985f96e9e01bd",
+      "image": {
+        "device": 2535588659,
+        "inode": 5761659962900152321,
+        "mtime_ns": 1792443900492363923,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000062.png",
+        "size": 1106047
+      },
+      "image_sha256_from_audit": "f2e31bfd58b83427dc5258d15617c22e9c7b320694e7e0429b407990c0289fe5",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000063": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 15306308531205832705,
+        "mtime_ns": 1793143159084764211,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000063.npz",
+        "size": 15559643
+      },
+      "guide_sha256_from_audit": "06b52cae570e40d8b1c0ce9d9d15b968336f58d272ba04cb6e8d1fdc67aad428",
+      "image": {
+        "device": 2535588659,
+        "inode": 16358871705622216705,
+        "mtime_ns": 1792443900712367754,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000063.png",
+        "size": 1227870
+      },
+      "image_sha256_from_audit": "2d555e387871f4715849ea1e5ceb928e04928ebfc55ac74b605a07626f8e0732",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000064": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2086929648277651457,
+        "mtime_ns": 1793143160118773338,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000064.npz",
+        "size": 15543993
+      },
+      "guide_sha256_from_audit": "806ee1a36f036c563fd3832d7b9903ed8c964c60a181139d1cd375f28f2a2d00",
+      "image": {
+        "device": 2535588659,
+        "inode": 4454360779867881473,
+        "mtime_ns": 1792443900910371123,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000064.png",
+        "size": 979934
+      },
+      "image_sha256_from_audit": "d9276c2871c27aa1e355781987532fddeaaf358c7aee0dcd1d8f13fe95935001",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000066": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 3194051911238942721,
+        "mtime_ns": 1793143161151782438,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000066.npz",
+        "size": 15589936
+      },
+      "guide_sha256_from_audit": "6cd5389ba52d1bdaa55dbeb4bbb3c2ba0d14b471349773de9d8b5b6c71a7d52d",
+      "image": {
+        "device": 2535588659,
+        "inode": 13644605113819004929,
+        "mtime_ns": 1792443901369379079,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000066.png",
+        "size": 1340137
+      },
+      "image_sha256_from_audit": "cd335539f9679748649cde563d43aff95cf41870aabfbbd8c6157d49cdd94997",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000067": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 13801582659918299137,
+        "mtime_ns": 1793143162181791462,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000067.npz",
+        "size": 15538056
+      },
+      "guide_sha256_from_audit": "37f3341b8098d50939ddb66648f169d4143e8cc6c6285434cf8319e6bb1ed1d9",
+      "image": {
+        "device": 2535588659,
+        "inode": 6700791540473462785,
+        "mtime_ns": 1792443901622383376,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000067.png",
+        "size": 1401158
+      },
+      "image_sha256_from_audit": "105a771dac8de28caa4a71f18e3ef827ba55655f3e915da4ee95da64659b1832",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000068": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 10237684085485993985,
+        "mtime_ns": 1793143163215800520,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000068.npz",
+        "size": 15563583
+      },
+      "guide_sha256_from_audit": "caf5271b06134680258d1846e21aa3203d2330394f1298a70021c03fc8eb218b",
+      "image": {
+        "device": 2535588659,
+        "inode": 11794598404544397313,
+        "mtime_ns": 1792443901908388376,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000068.png",
+        "size": 1143085
+      },
+      "image_sha256_from_audit": "f06767078c0972541f34c47bc132eda2f06245472f854efb6d692e6725d36330",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000069": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2581772544562561025,
+        "mtime_ns": 1793143164249809528,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000069.npz",
+        "size": 15573183
+      },
+      "guide_sha256_from_audit": "52334400caebc21ec6cf90a22a78434cf9638389655c3c11b7baa9a73705de4a",
+      "image": {
+        "device": 2535588659,
+        "inode": 4827966419702382593,
+        "mtime_ns": 1792443902146392347,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000069.png",
+        "size": 1420527
+      },
+      "image_sha256_from_audit": "de6ea37e96c81d132b87cf7f0c7051c91edae5370bad98f6a97bf313a5e6b9f6",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000070": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16567317885094658049,
+        "mtime_ns": 1793143165287818638,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000070.npz",
+        "size": 15574524
+      },
+      "guide_sha256_from_audit": "75ea7797638477bb907c4b68b41b0f722e624e9761b3a172a7db76eb413128c7",
+      "image": {
+        "device": 2535588659,
+        "inode": 10317501658806091777,
+        "mtime_ns": 1792443902711402074,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000070.png",
+        "size": 1400580
+      },
+      "image_sha256_from_audit": "2359437f61b22eccb793acc8d4ce869e358aafb846c48611e59ce23e4e5f60d9",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000071": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 17046878418015944705,
+        "mtime_ns": 1793143166321827730,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000071.npz",
+        "size": 15552336
+      },
+      "guide_sha256_from_audit": "8928fd8bc0c30cecb78d48b5b3f04846ac88956c856e50780dd5ffac3bca9cb6",
+      "image": {
+        "device": 2535588659,
+        "inode": 3973309101114589185,
+        "mtime_ns": 1792443903068408243,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000071.png",
+        "size": 1047377
+      },
+      "image_sha256_from_audit": "f65433fde0df1375079de5bb58589bf348e533de8e3e8cee8f87a52028973778",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000072": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2469820041502326785,
+        "mtime_ns": 1793143167356836781,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000072.npz",
+        "size": 15565869
+      },
+      "guide_sha256_from_audit": "d6e8a97bde19ce3dcacf3c3afefb3ac23a800c7f10636d34c6216c3c84397a09",
+      "image": {
+        "device": 2535588659,
+        "inode": 1335304840633909249,
+        "mtime_ns": 1792443903282411954,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000072.png",
+        "size": 1047865
+      },
+      "image_sha256_from_audit": "c528f8dceb2375dfe999137a2e342e8823135c5a24929901b32c73482bee7f8b",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000073": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16421801836089245697,
+        "mtime_ns": 1793143168392845839,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000073.npz",
+        "size": 15528565
+      },
+      "guide_sha256_from_audit": "7f62538a584e51f26d871ac5bdd781d597acb2645ea81c65b67cfa683f4e01ec",
+      "image": {
+        "device": 2535588659,
+        "inode": 6871998747282178049,
+        "mtime_ns": 1792443903502415667,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000073.png",
+        "size": 1334784
+      },
+      "image_sha256_from_audit": "53c043c50db6966705a42252839288672996ef1db87166baaab524229343c160",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000074": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 15300556634226884609,
+        "mtime_ns": 1793143169437854994,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000074.npz",
+        "size": 15529228
+      },
+      "guide_sha256_from_audit": "39e28342809d171398f08647b8b4f81403f6c4586cf2f3dd3cac23b43851c9b6",
+      "image": {
+        "device": 2535588659,
+        "inode": 12011911257334087681,
+        "mtime_ns": 1792443903719419464,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000074.png",
+        "size": 1069287
+      },
+      "image_sha256_from_audit": "85b37e909bd2a384e731c964d6f1cd1b268fbd2efb499019c17a3924c6456ed8",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000075": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9957149743342026753,
+        "mtime_ns": 1793143170466864043,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000075.npz",
+        "size": 15582850
+      },
+      "guide_sha256_from_audit": "ec537e86d9f05c85dc14eb99c24e172529fa2a45b795db29f402ffbfe919af34",
+      "image": {
+        "device": 2535588659,
+        "inode": 739225456854892545,
+        "mtime_ns": 1792443903970423727,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000075.png",
+        "size": 1320216
+      },
+      "image_sha256_from_audit": "a25259efc966332ccb2d3e80020845715d6152b65a85f3fb617a269a7df3044c",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000077": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 7166163065860587521,
+        "mtime_ns": 1793143171493873040,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000077.npz",
+        "size": 15536036
+      },
+      "guide_sha256_from_audit": "ecdc3930799b5a4e6051a636d8296c6e210e2727302cfeeb2c17d15e8d151333",
+      "image": {
+        "device": 2535588659,
+        "inode": 4373193440111099905,
+        "mtime_ns": 1792443904427431564,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000077.png",
+        "size": 1194354
+      },
+      "image_sha256_from_audit": "e8ea8d4e910f588bc0ce939968118c1e606b05d8bec0f7e4aeab87d422994f7a",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000078": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 1139321001256353793,
+        "mtime_ns": 1793143172521882046,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000078.npz",
+        "size": 15530562
+      },
+      "guide_sha256_from_audit": "3d6bb78bc35230a1a25dc71444edc1c839fb3338700bbb50a8171f814044981c",
+      "image": {
+        "device": 2535588659,
+        "inode": 16128067314598805505,
+        "mtime_ns": 1792443904641435309,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000078.png",
+        "size": 1217041
+      },
+      "image_sha256_from_audit": "79904756c2f6153635a8379f735429f4725b9b2f0b75594bf22d5d00cb42228d",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000079": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9440646441446014977,
+        "mtime_ns": 1793143173554891094,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000079.npz",
+        "size": 15598854
+      },
+      "guide_sha256_from_audit": "4b5c4ef5f1bdc3a6ad36bae95958d2b4306f70348bdce61a298fffadbba9c439",
+      "image": {
+        "device": 2535588659,
+        "inode": 18272467412965785601,
+        "mtime_ns": 1792443904880439366,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000079.png",
+        "size": 1486691
+      },
+      "image_sha256_from_audit": "d1e8866ed8802c28d227e74024f4d2db968e8546f0d3bcb19f757d4995432c35",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000080": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 4819358436595662849,
+        "mtime_ns": 1793143174584900100,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000080.npz",
+        "size": 15583554
+      },
+      "guide_sha256_from_audit": "6582a5782fd4f59fa2f934b07d2a122f4e6bc110d0a57c11b61bbe16d2f19114",
+      "image": {
+        "device": 2535588659,
+        "inode": 1836829706423959553,
+        "mtime_ns": 1792443905097443044,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000080.png",
+        "size": 1102452
+      },
+      "image_sha256_from_audit": "1c1c3984785957f74df546aaa20f3516371dd39a300ed373677d276ece71248b",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000081": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2226649858419982337,
+        "mtime_ns": 1793143175615909149,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000081.npz",
+        "size": 15569219
+      },
+      "guide_sha256_from_audit": "9b7771e8328ec34a5a1d01a660b425c4a53cebb0f9fb010d169f6d08c2bf1235",
+      "image": {
+        "device": 2535588659,
+        "inode": 9482192592798285825,
+        "mtime_ns": 1792443905299446515,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000081.png",
+        "size": 990435
+      },
+      "image_sha256_from_audit": "656fdc41c07fb7b05bd6fc229097fdbd8b2a95b1beabf430d0ef63f0c05c7cb5",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000082": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 3474561472839548929,
+        "mtime_ns": 1793143176653918242,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000082.npz",
+        "size": 15520242
+      },
+      "guide_sha256_from_audit": "43cb2fae21c2f90fea2467b93436df001f48c5cb3f34559fdccf9a7a1c2db7f6",
+      "image": {
+        "device": 2535588659,
+        "inode": 14674183494570868737,
+        "mtime_ns": 1792443905525450501,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000082.png",
+        "size": 1184052
+      },
+      "image_sha256_from_audit": "cfc8a61349bc1f06f303bb73f80a114e9f38ddcf55485ca48a5fbf43414b93eb",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000083": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 6995557924426219521,
+        "mtime_ns": 1793143177683927266,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000083.npz",
+        "size": 15535735
+      },
+      "guide_sha256_from_audit": "b07baa9e8ee704891f33ea7458cabddc37d91fd03b8d8fbdce06eef02963727d",
+      "image": {
+        "device": 2535588659,
+        "inode": 137605756380184577,
+        "mtime_ns": 1792443905738454059,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000083.png",
+        "size": 1143415
+      },
+      "image_sha256_from_audit": "2fc1a8cc9686be9ce4931dc5aa1a859cd329899bd6ba26c9c9dc5b58d0ca4720",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000084": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 15515982132424474625,
+        "mtime_ns": 1793143178716936230,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000084.npz",
+        "size": 15542422
+      },
+      "guide_sha256_from_audit": "4994d6c2e6eaefe26a564440ee001492e712107d62b2a8751368033b570a812c",
+      "image": {
+        "device": 2535588659,
+        "inode": 7694835618153693185,
+        "mtime_ns": 1792443905968458029,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000084.png",
+        "size": 1278262
+      },
+      "image_sha256_from_audit": "6a7fb2d4f41a653202bcb6b06bd6d974a9bfd6e7e2319c22526a23d72ecd47c7",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000085": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 7936194655923273729,
+        "mtime_ns": 1793143179756945375,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000085.npz",
+        "size": 15569528
+      },
+      "guide_sha256_from_audit": "340b24e1960f5f2964864abf6a24e2a63eb92ee4243abe5f7a7ca2a2aa4df41e",
+      "image": {
+        "device": 2535588659,
+        "inode": 12628675798420422657,
+        "mtime_ns": 1792443906216462291,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000085.png",
+        "size": 1495234
+      },
+      "image_sha256_from_audit": "00550ba2fcf089b6d92c4dd623fa7b002109982f452d74d972d8a742ce3f3606",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000086": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9655795910111854593,
+        "mtime_ns": 1793143180787954459,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000086.npz",
+        "size": 15548684
+      },
+      "guide_sha256_from_audit": "083873370a4e15747b9252bf91261331cda0f023728950894018a0449effc31a",
+      "image": {
+        "device": 2535588659,
+        "inode": 3784824050429067265,
+        "mtime_ns": 1792443906449466312,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000086.png",
+        "size": 1440946
+      },
+      "image_sha256_from_audit": "2f7a77233e998bea015dc6c9dff86c08ba16471f9213ddf76dab3be2a9d1fb79",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000087": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 1905861581707935745,
+        "mtime_ns": 1793143181822963407,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000087.npz",
+        "size": 15562692
+      },
+      "guide_sha256_from_audit": "b061bdce650f9f1c9530c36e612f20aa80b6cf4dfd05eb23fab265d50f0c9054",
+      "image": {
+        "device": 2535588659,
+        "inode": 971576020921155585,
+        "mtime_ns": 1792443906685470419,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000087.png",
+        "size": 1344623
+      },
+      "image_sha256_from_audit": "1558abd6a7acbb1e23a32902d04b0e005176509305f28d693f8ddd49eaab200e",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000088": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 7578613241748914177,
+        "mtime_ns": 1793143182854972515,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000088.npz",
+        "size": 15556895
+      },
+      "guide_sha256_from_audit": "a939359417219dc4463b269662ddabe004b8d949e620891ddc13e94e82de2bb7",
+      "image": {
+        "device": 2535588659,
+        "inode": 15459422154353934337,
+        "mtime_ns": 1792443906962475111,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000088.png",
+        "size": 1272797
+      },
+      "image_sha256_from_audit": "00c0ccc0db9425ce7e6e0b33a79e83da39b88d02dbb4826a046eed89accd7227",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000089": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 4814404606925799425,
+        "mtime_ns": 1793143183886981607,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000089.npz",
+        "size": 15567858
+      },
+      "guide_sha256_from_audit": "676d744198cbea7bb035dfdcfb77268f1e00e70fe778ff99460150c719fbc667",
+      "image": {
+        "device": 2535588659,
+        "inode": 3941804145671864321,
+        "mtime_ns": 1792443907191479081,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000089.png",
+        "size": 1337448
+      },
+      "image_sha256_from_audit": "fbf74e0704d3ebf098ed009bfc715c6362e3fadd46d6056fc5c6218b2384c6fe",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000091": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2477493898246291457,
+        "mtime_ns": 1793143184917990640,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000091.npz",
+        "size": 15533854
+      },
+      "guide_sha256_from_audit": "4871a8fe57611100b9c9af838bcf498d60eae565243b0285dbd2eec96e7f191a",
+      "image": {
+        "device": 2535588659,
+        "inode": 17483048955081916417,
+        "mtime_ns": 1792443908010493070,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000091.png",
+        "size": 1252096
+      },
+      "image_sha256_from_audit": "e044e4eec977e99f1e3c7bbac5a2d92148d345cc861b9d9c928555554d03b5b1",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000093": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 8050274657208631297,
+        "mtime_ns": 1793143185954999724,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000093.npz",
+        "size": 15601048
+      },
+      "guide_sha256_from_audit": "fa29079e1fbe8d345d6c4d20433fe9b71a6a433902b0e9fcf3565be25f80553b",
+      "image": {
+        "device": 2535588659,
+        "inode": 9227294761997959169,
+        "mtime_ns": 1792443908454500786,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000093.png",
+        "size": 1091682
+      },
+      "image_sha256_from_audit": "c42a36d6359c859778fb8d214b89c9f03f330c172eedba37a631ea8514f5d154",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000094": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 11211977780321386497,
+        "mtime_ns": 1793143186991008800,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000094.npz",
+        "size": 15527537
+      },
+      "guide_sha256_from_audit": "b081e0abb434d189ea35cdce9c26e819152355607ea53be91da2ab6360a041db",
+      "image": {
+        "device": 2535588659,
+        "inode": 16658687397989711873,
+        "mtime_ns": 1792443908674504600,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000094.png",
+        "size": 1114797
+      },
+      "image_sha256_from_audit": "3683fd0fa6e31105c74b03d3fa0c8ab5da1437bd3ba5ba2f80723d998e0ecb32",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000095": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 6317379367090913281,
+        "mtime_ns": 1793143188012017693,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000095.npz",
+        "size": 15594115
+      },
+      "guide_sha256_from_audit": "b0847de3924964a32470fb4b316f1c8bee24b59a1880db5cdc165c1d94b6e818",
+      "image": {
+        "device": 2535588659,
+        "inode": 15758574293278261249,
+        "mtime_ns": 1792443908923508880,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000095.png",
+        "size": 1322173
+      },
+      "image_sha256_from_audit": "f351d23e6416d3c1e68d665336ab79263261241c7412c57f78f6623c328cae15",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000096": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 16006981670044631041,
+        "mtime_ns": 1793143189039026640,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000096.npz",
+        "size": 15544835
+      },
+      "guide_sha256_from_audit": "5bc3ae788dca97c43bfcdc0e5dd3975b29500ba4c95fb2f00061e6a4bec57171",
+      "image": {
+        "device": 2535588659,
+        "inode": 9477098213367808001,
+        "mtime_ns": 1792443909166513039,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000096.png",
+        "size": 1195554
+      },
+      "image_sha256_from_audit": "033a55e001b8a1ead929e75aae643a5380f9ee95173e1807a841c2cdc802ad91",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000097": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 9712603356355166209,
+        "mtime_ns": 1793143190069035680,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000097.npz",
+        "size": 15553507
+      },
+      "guide_sha256_from_audit": "74084278280537232af1e4e11709faeffc057a63d2fccba08ae0d8dc2e46119d",
+      "image": {
+        "device": 2535588659,
+        "inode": 5628052516639408129,
+        "mtime_ns": 1792443909445517850,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000097.png",
+        "size": 1125816
+      },
+      "image_sha256_from_audit": "7c8774968346d429aff603a803244479423d4f1224e6785ea397a61bcbe26109",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000098": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 14620383257888227329,
+        "mtime_ns": 1793143191100044780,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000098.npz",
+        "size": 15520628
+      },
+      "guide_sha256_from_audit": "8b938bc12d59163447c18f0075ff0128ff9355eb6fa33d44dbac7246fd5845ff",
+      "image": {
+        "device": 2535588659,
+        "inode": 696872757548941313,
+        "mtime_ns": 1792443909692522129,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000098.png",
+        "size": 1221322
+      },
+      "image_sha256_from_audit": "20825793275017181ba8b7e7b73a61a956ce27be95461d134b6c38d9ad568b8a",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000099": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 12692610729810788353,
+        "mtime_ns": 1793143192126053785,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000099.npz",
+        "size": 15515856
+      },
+      "guide_sha256_from_audit": "808a29698b50859d6e15d968dc3a961de2e9d004cbd947585594cf48750cfbd8",
+      "image": {
+        "device": 2535588659,
+        "inode": 18020321347877797889,
+        "mtime_ns": 1792443909918525996,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000099.png",
+        "size": 1250513
+      },
+      "image_sha256_from_audit": "b43cb5791380e5ccdb943760f20c870e01902fa96c03323ef6875e6b00a2874b",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    },
+    "image_000100": {
+      "guide": {
+        "device": 2535588659,
+        "inode": 2936627649837006849,
+        "mtime_ns": 1793143193154062638,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/image_000100.npz",
+        "size": 15558913
+      },
+      "guide_sha256_from_audit": "16fce0dcdc21b56b22d55609d9749598c0f2cd79da2e9113f9b46715ab0995fd",
+      "image": {
+        "device": 2535588659,
+        "inode": 16287297618264850433,
+        "mtime_ns": 1792443910143529880,
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/canonical/t02/images/image_000100.png",
+        "size": 1452531
+      },
+      "image_sha256_from_audit": "5d3b83a1734c64ac1e69e9cdf2322ef79261f924a8983ebca291d65e52e810d5",
+      "tokens_shape": [
+        1369,
+        2048
+      ]
+    }
+  }
+}

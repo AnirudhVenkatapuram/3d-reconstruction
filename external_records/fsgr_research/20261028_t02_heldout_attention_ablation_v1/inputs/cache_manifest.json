@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "pack": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100",
+  "training_stems": [
+    "image_000001",
+    "image_000002",
+    "image_000003",
+    "image_000004",
+    "image_000005",
+    "image_000006",
+    "image_000007",
+    "image_000008",
+    "image_000009",
+    "image_000010",
+    "image_000011",
+    "image_000012",
+    "image_000013",
+    "image_000014",
+    "image_000015",
+    "image_000016",
+    "image_000017",
+    "image_000018",
+    "image_000019",
+    "image_000021",
+    "image_000022",
+    "image_000023",
+    "image_000024",
+    "image_000025",
+    "image_000026",
+    "image_000027",
+    "image_000028",
+    "image_000029",
+    "image_000032",
+    "image_000033",
+    "image_000034",
+    "image_000036",
+    "image_000037",
+    "image_000039",
+    "image_000040",
+    "image_000041",
+    "image_000042",
+    "image_000043",
+    "image_000044",
+    "image_000046",
+    "image_000048",
+    "image_000049",
+    "image_000051",
+    "image_000052",
+    "image_000053",
+    "image_000054",
+    "image_000056",
+    "image_000058",
+    "image_000059",
+    "image_000060",
+    "image_000062",
+    "image_000063",
+    "image_000064",
+    "image_000066",
+    "image_000067",
+    "image_000068",
+    "image_000069",
+    "image_000070",
+    "image_000071",
+    "image_000072",
+    "image_000073",
+    "image_000074",
+    "image_000075",
+    "image_000077",
+    "image_000078",
+    "image_000079",
+    "image_000080",
+    "image_000081",
+    "image_000082",
+    "image_000083",
+    "image_000084",
+    "image_000085",
+    "image_000086",
+    "image_000087",
+    "image_000088",
+    "image_000089",
+    "image_000091",
+    "image_000093",
+    "image_000094",
+    "image_000095",
+    "image_000096",
+    "image_000097",
+    "image_000098",
+    "image_000099",
+    "image_000100"
+  ],
+  "transforms_sha256": "80d610d47b9200206e348cbdb3ad809a7d6f07273988078bfc1dc3d62ee02f8c",
+  "maps": {
+    "magnitude": {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/magnitude",
+      "provenance_sha256": "686af09cbe9e235ca7d4d3c114b15b4667806ab47088c68c2afc2f2d1f4f5068"
+    },
+    "attention": {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/attention",
+      "provenance_sha256": "6d98b4aa770f682eb6822e98c44ef0ad228a346c1f56caeee4b5c1be00942594"
+    },
+    "shuffled_attention": {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/shuffled_attention",
+      "provenance_sha256": "d3d1cdacd36f14f58a2f08ba3b95d59af3578459704a7635de674b863ae4b645"
+    }
+  },
+  "extraction_definition": {
+    "layer": -1,
+    "query": "camera_only",
+    "heads": "mean",
+    "source_query_views": "all four",
+    "key_softmax": "all keys incl special",
+    "context_size": 4
+  },
+  "context_membership": {
+    "image_000001": [
+      "image_000001",
+      "image_000011",
+      "image_000081",
+      "image_000079"
+    ],
+    "image_000002": [
+      "image_000002",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000003": [
+      "image_000003",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000004": [
+      "image_000004",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000005": [
+      "image_000005",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000006": [
+      "image_000006",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000007": [
+      "image_000007",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000008": [
+      "image_000008",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000009": [
+      "image_000009",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000010": [
+      "image_000010",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000011": [
+      "image_000011",
+      "image_000001",
+      "image_000081",
+      "image_000079"
+    ],
+    "image_000012": [
+      "image_000012",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000013": [
+      "image_000013",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000014": [
+      "image_000014",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000015": [
+      "image_000015",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000016": [
+      "image_000016",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000017": [
+      "image_000017",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000018": [
+      "image_000018",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000019": [
+      "image_000019",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000021": [
+      "image_000021",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000022": [
+      "image_000022",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000023": [
+      "image_000023",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000024": [
+      "image_000024",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000025": [
+      "image_000025",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000026": [
+      "image_000026",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000027": [
+      "image_000027",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000028": [
+      "image_000028",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000029": [
+      "image_000029",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000032": [
+      "image_000032",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000033": [
+      "image_000033",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000034": [
+      "image_000034",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000036": [
+      "image_000036",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000037": [
+      "image_000037",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000039": [
+      "image_000039",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000040": [
+      "image_000040",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000041": [
+      "image_000041",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000042": [
+      "image_000042",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000043": [
+      "image_000043",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000044": [
+      "image_000044",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000046": [
+      "image_000046",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000048": [
+      "image_000048",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000049": [
+      "image_000049",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000051": [
+      "image_000051",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000052": [
+      "image_000052",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000053": [
+      "image_000053",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000054": [
+      "image_000054",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000056": [
+      "image_000056",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000058": [
+      "image_000058",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000059": [
+      "image_000059",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000060": [
+      "image_000060",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000062": [
+      "image_000062",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000063": [
+      "image_000063",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000064": [
+      "image_000064",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000066": [
+      "image_000066",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000067": [
+      "image_000067",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000068": [
+      "image_000068",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000069": [
+      "image_000069",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000070": [
+      "image_000070",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000071": [
+      "image_000071",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000072": [
+      "image_000072",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000073": [
+      "image_000073",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000074": [
+      "image_000074",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000075": [
+      "image_000075",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000077": [
+      "image_000077",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000078": [
+      "image_000078",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000079": [
+      "image_000079",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000080": [
+      "image_000080",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000081": [
+      "image_000081",
+      "image_000001",
+      "image_000011",
+      "image_000079"
+    ],
+    "image_000082": [
+      "image_000082",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000083": [
+      "image_000083",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000084": [
+      "image_000084",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000085": [
+      "image_000085",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000086": [
+      "image_000086",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000087": [
+      "image_000087",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000088": [
+      "image_000088",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000089": [
+      "image_000089",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000091": [
+      "image_000091",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000093": [
+      "image_000093",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000094": [
+      "image_000094",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000095": [
+      "image_000095",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000096": [
+      "image_000096",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000097": [
+      "image_000097",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000098": [
+      "image_000098",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000099": [
+      "image_000099",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ],
+    "image_000100": [
+      "image_000100",
+      "image_000001",
+      "image_000011",
+      "image_000081"
+    ]
+  },
+  "preprocessing": "official VGGT load_and_preprocess_images mode=pad; BICUBIC; invert white padding; rank on valid image region only",
+  "normalization": "tie-aware pixel midranks after inverse-padding; average about0.5; tests ranking rather than raw attention confidence",
+  "gpu_parity_sha256": "d94d2a0caca75c94cbc9d4885a918f7421752e393a53985980798e868733ecf6",
+  "diagnostics_sha256": "e13ea25434f7dd8f309c2d07186d9e9a8936694e443843e439bc22821814fd9f",
+  "raw_sha256": {
+    "image_000097.npz": "8dea83c9f1c0445e2c50d31a5120bc173ea5e9904a12781a6fcc8c9e1c0a8648",
+    "image_000044.npz": "c12873a0102d76f68dbd7684a601b994c44bffb3bab02d6ea04709fc48cbe45c",
+    "image_000084.npz": "acc26eea9d5c1f56e71fa6b38e19a2c5b2691e010cd9930bccd7478a2c9143da",
+    "image_000063.npz": "d43eb0fa14a60d515f6a6a5a47052db012f15e2efbb3cad78db5fb51ee0cd34e",
+    "image_000071.npz": "2a8ccd7f1c845edc13503615318a28e9fa7b4a21974c0586e46046632a2d5bd1",
+    "image_000019.npz": "013a5266b136c95500f9339faa3f93428ad11274d47dfc9073a45fa9fd8f9039",
+    "image_000001.npz": "3a60b37ee560a382fb2c0dd59fc1c9d9c41c97eca57e9e683d2abe2359a94e60",
+    "image_000015.npz": "d63b1374c29c4b839127ea161ac3e1a9256d65c0ee54d7b9c02f910984f498b9",
+    "image_000037.npz": "ba621d31d6343084431ef06279b0a55dee38be5c4ed26823dc89cd36921c4634",
+    "image_000095.npz": "28f9e0d40d5b8863cc571a637f354a049bef9e2f28fbe84b93ebc87b181f70c8",
+    "image_000041.npz": "872a56382bf84ea6ea8fe50a089954f9a155007d5d9f035d7d596e36fe4f1567",
+    "image_000070.npz": "3ad2833f13c1fa28f1518a1f0883fe9e6074b44f536c1c92a77d60c17f8fd170",
+    "image_000072.npz": "81d1080d186f1c82f777c18453fa71771af479f3e9440737ea55f8afc2f1fc10",
+    "image_000085.npz": "e285972382b8cde3973e51cf44701d7524197343e17809ef264e79213283ced0",
+    "image_000039.npz": "aa56e9673c977c4633089bd720d1aeeacc364b88516bb874b60edfae206216e1",
+    "image_000006.npz": "65c4d335c5b3da75d4c219470f17ed983bf391afdaddb5936b9c5ae52019947c",
+    "image_000089.npz": "a8b4b62198b79f38d1b12aa0af92ff6d7e07db815ac7a1eb3a686d8110ec2da3",
+    "image_000027.npz": "81e753a5287baad1f608cdbf6215610e3a0003a6324e39f4895d2d534a19795a",
+    "image_000099.npz": "7b0345ea138a8c9c6f5bf0fd5c193131cfa34475ff08a9a74007e06c6848c01d",
+    "image_000075.npz": "47dcab0630be62cd7f81ad07c59fd813d4a77bcf23abf6a72bf63648def6c04f",
+    "image_000040.npz": "bc722797ea09205e4caa6e5214392cbd4582b9c41243cf68a23a478a9fa0bae4",
+    "image_000036.npz": "96201e59606812d7b0de2fd1b23c0a748aa4a581d9e20bc00f0430e160e3ffdf",
+    "image_000056.npz": "00e83e5609a97c4cc60506568d1fdd6f79e3ca8359efa72323919d58c4430b4a",
+    "image_000081.npz": "480f83080acfb98d7e4fd2f516b8644ccf34a844b20dd362350caed0e8c65a7c",
+    "image_000060.npz": "6e5deb609e7b3feda274d1eb20c8bd4146774f6e8d0c302b6914ad26e00eb61a",
+    "image_000054.npz": "d6db775b3bdc66ded92e8ac3ff12064ece868f8c22f45b3080328004400858e7",
+    "image_000010.npz": "b57f77f7699c52e4e1e9f83f6ed72e48c4029cb16dfe7e4901cf39f1e3d5c1fe",
+    "image_000007.npz": "b9c137135ee88ab173645abf25241a2ab80de813c7a524b0fd419bf46c70db99",
+    "image_000032.npz": "1c2de1bf7ace5c997edd57973f24dca53b2002690829e82cc9a95f05cc3ef290",
+    "image_000074.npz": "15acc3f6610a9c0b2a3d9dbffd28abdbf3790f02f47ccfbe41013b69a61db918",
+    "image_000079.npz": "16f38f2f802b1462ae54be666861664f19f2ea90cd571de092d1dbc27ef0415e",
+    "image_000009.npz": "63427bfa44784cc1d41f9c4ca92c3c74ce8f8b4d44ba2c53d7504a596db819a7",
+    "image_000012.npz": "c00481711f4ec3a5827082dd5c2d580648318f801b2fd326710dcdf31029ac3c",
+    "image_000003.npz": "a5ca6cad87502e2d3a954f460b6e5aee9285b2898ca91ca871f97de64d384c35",
+    "image_000062.npz": "3f05c2c1920c47e8d877a6b4cd73fc8bcaa113886dd424dfed1e86da3f73fe23",
+    "image_000016.npz": "8c10793b823ddaf067710e0538ac91a4ce30bebb91b133f1d5aa55a17e56e6d3",
+    "image_000043.npz": "8e216a7b739f7a952e96ada996287e5a23409ac5bf88966993760439b566ada1",
+    "image_000059.npz": "970452b7068863f5aec5c2b217a6a81b84a798cf5a071816c95fd59e1a201b37",
+    "image_000034.npz": "6256279f6b97ce755227432d274cecd782b18d92f7c488c6f122036a4a9222af",
+    "image_000025.npz": "e4f65ab81382820cd67cd5594c3b8cc125137d1d1a47b82baa57aab57b96e5d4",
+    "image_000098.npz": "8403650e1d191bdb6544052dc30e1803b669a5eaeb61eb7de3e3b7f10a71ad75",
+    "image_000022.npz": "7242ca49fbbfaf29c5dbfc48f9219f1de37c324726b3f752335f7da39341a5b7",
+    "image_000086.npz": "92ade3c650f9556abe912c468cfc6c6e9894e57d925e770c781e5a993824fceb",
+    "image_000011.npz": "9217bcdeb5331cd4b5e0cb2508bce64e85c55fa53a006676d4fe2c29959ff632",
+    "image_000069.npz": "0996ff5a965ee8916160b5173e5e935719e02e59654fb29939b2b8d34afae967",
+    "image_000066.npz": "74321209368c5cdec843119641db5d2cd6c0826acca0b24df04ecae14d1b0ef6",
+    "image_000029.npz": "457259b28a9f5d765e1b0da048da5dd523098340fdad16ea9e8a37d3ea7f9390",
+    "image_000067.npz": "857fc97d28f5c07ee24cacd8d3c3db52ad1dce84dda38f93a6b2cc0c8ac3a323",
+    "image_000082.npz": "2ae453bd256afcfa89eec1ad863bd3b258782168335e610129d07e823bf38934",
+    "image_000049.npz": "16d5a770bdc424e4f34583631031db9f52f3bb7cc886e92c4316b35055d4176a",
+    "image_000017.npz": "c33cb6c4630af3cd0dcf4c6efdfff75cfcf7b15cfa2ddb93d957e25fdf36d10b",
+    "image_000064.npz": "f2ccf7cb18c6b169e13e1c580c497882c2f1d117809cc1c51ccc15d754a7cb11",
+    "image_000077.npz": "1d11d0259c7840447c6ed97802c8ee25dd6aa99f4ae0f66c4c1451ae8e7ad21b",
+    "image_000094.npz": "72c52a402817ccbdaa57cf848e9083f37e18e4ebed61d22443f094bc0737dc1d",
+    "image_000087.npz": "6fc732579bd3ae50c4e72927b2edbea84c38e8b0101109676f49de3504070fec",
+    "image_000078.npz": "1567bb80c91f50d9bc45c59f338a3354fe2c27cfd44d4561cf8488fb8417efbb",
+    "image_000051.npz": "2ce5b4bf9d60f65ede09396191ebb844b3dcc5e9de0b7ef26151330aa4473925",
+    "image_000023.npz": "cb9fe292e81a4c63c8e5360e4bf422fdfe3b85678f235b5aa9bbeb87ad1fbb53",
+    "image_000018.npz": "7c37c00fa9636ecec9ae214d66434eb2741f45cff39832cbea103eef78c9ebb8",
+    "image_000002.npz": "faaee91644a8188607928d8740b0f34e9830445908b27882df321f2641b84385",
+    "image_000058.npz": "f5287ee04336ee9c20b6b8c14f5378d4bff29e70bdc1dfede5ff76900748b074",
+    "image_000096.npz": "aec1a7451688393395edeea77e0c2ef9b7dbb3a3a27097cc0c414a9fe065eae4",
+    "image_000004.npz": "b5e9f2382f8d05cd266220a9791be73cb723aecf88331e24a09894906985df98",
+    "image_000052.npz": "aff88dc2099ef8c2f5ab0157f67ebf3feb17185e5de08369603f31299afff792",
+    "image_000100.npz": "076567b985ec3d884fa62cdeccde1ec058a0bf1b169859857771717bc6a7e453",
+    "image_000091.npz": "8c74f518402f57487d69f4d8ee192b59d78e84915ab1352c7a3ddc5ac4afbeb7",
+    "image_000005.npz": "5d16d8c32e2d4dc1f6777c3c3ff6e4dac073b90f494b2306abad49c9b2f3ea5d",
+    "image_000046.npz": "5549636a1592d5ca646dc9498fdc94993dd04fce6eb8d966c49b5036a20def05",
+    "image_000088.npz": "aa02c4dd1ae8167df1c03b1c1b7bce77f76b7685eedac957bf1201fa2ef0a206",
+    "image_000024.npz": "0212b2bfe5e053208150428430b52ea6a0aa15b5c6b1c7a0caa9ee5454725459",
+    "image_000028.npz": "c4219c0b8cd01bbbb896ed36d0861aeba3112d8f9894ef91f03d85510e0bf9e5",
+    "image_000008.npz": "98de53b714851fbc39222bc5d98f79861af5900f9e16c6e15bc7780394ea4c08",
+    "image_000013.npz": "6d520fedf0b8a84e0380b88295febd9585089294b921e616a9ab9ee7e6322749",
+    "image_000080.npz": "4d5ce2dfc19f7646de89e9c07763ede1bfef6c0af3c0f60af05e839f057ec2a8",
+    "image_000014.npz": "0180d22c4e11cdd30415536cfb6875af90fda92455fa3f460971a6d0f56c5479",
+    "image_000073.npz": "e6c14a524ba7bdc3c4c2839d5743ee24c57692513fac4b9b770367dcc836ed47",
+    "image_000093.npz": "c232493087275f47b85192839d3f65002406694c1776a177da80b82bad3a056e",
+    "image_000083.npz": "983460cbca2f9c2b379a2ff5d8f2ab63f4c827aef44567dfcf1d14ac24619319",
+    "image_000021.npz": "7b53f612668ca22ec18130f41deff22bf31550d8557f06155b7018071bc4987f",
+    "image_000048.npz": "9a8289ee8d857128ab34a4983e631567456bebd797af626b18bc5f65b318722a",
+    "image_000026.npz": "cc76b9fd251dd09a993c9e3e1f5128d076ffe2dda8db73ed867fcb7b9b596f1f",
+    "image_000042.npz": "406adcbd3de987eb5114b9bb615d422c60d90912da9ceab00ba728ebfa612614",
+    "image_000033.npz": "b8605417ca58c87fd11deef8a858e397a4e8b5362f635b348785a218a2b3b7b8",
+    "image_000068.npz": "e05c3cdb2d8593a7e2fb9c85fee348ff4dcf5fefa4104f751a1f07688a64c418",
+    "image_000053.npz": "10c7756ecb3fe14fb706fcdb4190fc889816474602429c6705e6039a74d8ab66"
+  },
+  "protocol": "heldout",
+  "train_only": true,
+  "evaluation_images_intentionally_in_training": false,
+  "reporting_test_scored": false
+}

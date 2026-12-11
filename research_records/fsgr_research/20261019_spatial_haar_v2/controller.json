@@ -1,0 +1,18 @@
+{
+  "job": "21572026",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:10:00",
+    "--dependency=afterany:21572024",
+    "--job-name=spatial_decision",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_spatial_haar_v2/logs/%x_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_spatial_haar_v2/logs/%x_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_spatial_haar_v2/advance_bounded_study.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_spatial_haar_v2"
+  ],
+  "source_sha256": "b37d04c59c7cdf93fdf8429c50ca090994e74aac2690fc947387d584618209c9"
+}

@@ -1,0 +1,7 @@
+# U1 collector handoff
+
+Owner: collector; date 2026-11-06; status: candidate implementation complete, unreleased. Created `local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/collector_worker_v1/` with CLI, tests and README. It queries real sacct at runtime and validates pinned source, account, partition, A6000 receipt, event and cost evidence; eight CPU mock/synthetic tests pass. First test invocation failed because the test path was written relative to the wrong working directory; corrected before the passing test. No jobs submitted; no shared board edits. Limitations: no master-frozen contract, real GPU device receipt producer, event worker integration or actual scheduler-driven collection; input inventory completeness and same-user authorship are not independently proven. Next: master review/integrate with worker and frozen specs, then real correctness gate after U1 pass.
+
+## Version 2
+
+Independent review found `JobIDRaw` uses numeric allocated IDs on this cluster, while worker receipts use `<array>_<index>`. Preserved v1 and created `u1/collector_worker_v2/`, querying canonical `JobID`. Ten CPU tests passed, including an end-to-end mocked event collection using actual `sacct` rows from array 22527416; a read-only live query confirmed these rows. The current v3 U2 `phase_contract.py` also uses JobIDRaw and needs the same correction in its own versioned worker before release. No new jobs or GPU work.

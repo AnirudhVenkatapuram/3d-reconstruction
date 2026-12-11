@@ -1,0 +1,169 @@
+{
+  "created_utc": "2026-10-28T01:23:33.370679+00:00",
+  "confidence_policy": "quantile",
+  "depth_arms": [
+    "depth_001"
+  ],
+  "depth_loss_weight": 0.001,
+  "training_steps": 30000,
+  "warmup_steps": 1000,
+  "ramp_steps": 1000,
+  "patch_size": 32,
+  "discovery_capture": "t02",
+  "discovery_training_seed": 42,
+  "discovery_report_sha256": "bca1aaef58c157f7be6af9bb99df80bfb0ddd926fbd8fbd7d4125529c912bba6",
+  "rationale": "Only tested setting improves aggregate validation DreamSim in both protocols against the stronger ordinary native continuation; per-view preservation gates remain failed.",
+  "phase": "diagnostic_fixed_setting_replication_not_robustness_promotion",
+  "original_advancement_gate_passed": false,
+  "positive_method_claim": false,
+  "departure_from_gate_only_advancement": "Run diagnostic replication despite failed discovery per-view gate to determine whether the mean gain and failure tradeoff reproduce. Do not relabel the failed gate or claim robustness.",
+  "confirmation_cases": [
+    {
+      "capture": "t04",
+      "training_seed": 42,
+      "protocol": "reconstruction"
+    },
+    {
+      "capture": "t04",
+      "training_seed": 42,
+      "protocol": "heldout"
+    },
+    {
+      "capture": "t02",
+      "training_seed": 43,
+      "protocol": "reconstruction"
+    },
+    {
+      "capture": "t02",
+      "training_seed": 43,
+      "protocol": "heldout"
+    }
+  ],
+  "controls": [
+    "matched fresh native30k with expected-depth output enabled",
+    "original native30k",
+    "stronger native33k continuation"
+  ],
+  "confirmation_evaluation": "Canonical validation only; same primary DreamSim and original per-view gates, report PSNR/SSIM/LPIPS/point count. Report all cases without retuning.",
+  "test_results_used_for_choice": false,
+  "reporting_tests_scored": false,
+  "combinations": "Do not combine the rank saliency branch: its locked confirmation failed. First isolate geometric-prior reproducibility.",
+  "discovery_summary": {
+    "reconstruction_v1": {
+      "stock_depth_output": {
+        "psnr": 23.97989730834961,
+        "ssim": 0.730156409740448,
+        "lpips": 0.3196432739496231,
+        "dreamsim": 0.048765134811401364,
+        "dreamsim_std": 0.0272835161330298,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_001": {
+        "psnr": 24.322786712646483,
+        "ssim": 0.7458681702613831,
+        "lpips": 0.29523637890815735,
+        "dreamsim": 0.045039236545562744,
+        "dreamsim_std": 0.04016305529739294,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_01": {
+        "psnr": 22.654073333740236,
+        "ssim": 0.6945443987846375,
+        "lpips": 0.3797967344522476,
+        "dreamsim": 0.1592983841896057,
+        "dreamsim_std": 0.21335452705033323,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "reconstruction_v2": {
+      "stock_depth_output": {
+        "psnr": 23.97989730834961,
+        "ssim": 0.730156409740448,
+        "lpips": 0.3196432739496231,
+        "dreamsim": 0.048765134811401364,
+        "dreamsim_std": 0.0272835161330298,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_001": {
+        "psnr": 22.472549819946288,
+        "ssim": 0.6897018074989318,
+        "lpips": 0.3926319360733032,
+        "dreamsim": 0.1608823299407959,
+        "dreamsim_std": 0.21260751075419945,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_01": {
+        "psnr": 22.602031707763672,
+        "ssim": 0.6941295742988587,
+        "lpips": 0.38086776435375214,
+        "dreamsim": 0.1658359169960022,
+        "dreamsim_std": 0.23622863664943394,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "heldout_v1": {
+      "stock_depth_output": {
+        "psnr": 14.397096824645995,
+        "ssim": 0.36121706366539,
+        "lpips": 0.5503689885139466,
+        "dreamsim": 0.33168845176696776,
+        "dreamsim_std": 0.12177676684424298,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_001": {
+        "psnr": 15.145113945007324,
+        "ssim": 0.3677140176296234,
+        "lpips": 0.5384908735752105,
+        "dreamsim": 0.27532323598861697,
+        "dreamsim_std": 0.07676277250615468,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_01": {
+        "psnr": 15.26452465057373,
+        "ssim": 0.3640886306762695,
+        "lpips": 0.5347557723522186,
+        "dreamsim": 0.30848380327224734,
+        "dreamsim_std": 0.12255359317888331,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "heldout_v2": {
+      "stock_depth_output": {
+        "psnr": 14.397096824645995,
+        "ssim": 0.36121706366539,
+        "lpips": 0.5503689885139466,
+        "dreamsim": 0.33168845176696776,
+        "dreamsim_std": 0.12177676684424298,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_001": {
+        "psnr": 14.914167594909667,
+        "ssim": 0.3647464454174042,
+        "lpips": 0.5357505977153778,
+        "dreamsim": 0.29706928730010984,
+        "dreamsim_std": 0.09411197763140723,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "depth_01": {
+        "psnr": 15.517334747314454,
+        "ssim": 0.37166654467582705,
+        "lpips": 0.5240520894527435,
+        "dreamsim": 0.2723198771476746,
+        "dreamsim_std": 0.09367144283592807,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  }
+}

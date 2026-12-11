@@ -1,0 +1,39 @@
+{
+  "updated_utc": "2026-11-22T00:54:03.422129+00:00",
+  "status": "MATERIAL_NOVELTY_CORRECTION",
+  "missed_prior_work": "GaussFlaw: Fine-Grained Perceptual Diagnosis for3DGaussianSplatting,arXiv2611.02767v1,2November2026",
+  "review_failure": "Prior15November bounded review missed a close prior despite its earlier publication. Do not interpret prior no-exact-match language as current novelty support.",
+  "verified_primary_sections": [
+    "Artifact Taxonomy",
+    "GeoCritic representation/multitask prediction",
+    "Targeted Rectification",
+    "Experimental setup and operation ablations"
+  ],
+  "direct_overlap": [
+    "Regional artifact localization and8class labeling",
+    "Depth+RGB learned diagnostic model",
+    "Category-specific densification,attribute correction,outlier pruning",
+    "Baseline-defined crops shared by methods and local perceptual metrics"
+  ],
+  "categories": [
+    "Floater",
+    "Needle Stretch",
+    "Structure Missing",
+    "Transparent Haze",
+    "Ghosting",
+    "Over-smooth",
+    "High-frequency Blur",
+    "Specular Collapse"
+  ],
+  "limits": [
+    "Reported benchmark performance is not verified t02/t04 performance",
+    "Symptom labels do not prove unique causal diagnosis",
+    "Code/weights availability not verified in this update"
+  ],
+  "research_implication": "Generic classify-localize-refine pipeline is already directly studied. Preserve current authorized component stress tests as discovery; no novelty claim from running on two campus captures alone. Exact publication claim needs renewed comparison.",
+  "other_related": {
+    "Vis4GS": "Primitive-linked blur/needle scoring and visual diagnostic workflow",
+    "PuzzleSimilarity": "Cross-reference artifact localization using other captured views, not an8class classifier"
+  },
+  "jobs": "No jobs started,cancelled or altered for this literature update"
+}

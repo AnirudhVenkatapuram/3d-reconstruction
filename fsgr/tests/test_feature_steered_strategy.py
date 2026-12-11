@@ -8,6 +8,8 @@ piece that needs an apples-to-apples sanity check vs splatfacto's stock
 from __future__ import annotations
 
 import torch
+import pytest
+import torch.nn.functional as F
 
 from fsgr.feature_steered_strategy import (
     modulated_grow_threshold,
@@ -59,3 +61,41 @@ def test_sample_saliency_at_means2d() -> None:
     assert sampled.shape == (1, 3)
     assert sampled[0, 0].item() > 0.5
     assert sampled[0, 1].item() == 0.0  # OOB
+
+
+@pytest.mark.parametrize("width,height", [(252, 189), (504, 378), (1008, 756)])
+def test_sample_saliency_matches_resized_loss_map(width, height):
+    # A nonconstant map catches registration errors even when samples are in bounds.
+    sal = torch.arange(35, dtype=torch.float32).reshape(5, 7) / 34
+    points = torch.tensor([[0., 0.], [width-1., height-1.],
+                           [width//2, height//2], [width-2., 1.]])
+    resized = F.interpolate(sal[None, None], size=(height, width),
+                            mode="bilinear", align_corners=False)[0, 0]
+    expected = resized[points[:, 1].long(), points[:, 0].long()]
+    actual = sample_saliency_at_means2d(sal, points, width, height)
+    torch.testing.assert_close(actual, expected)
+
+
+def test_sample_saliency_uses_render_bounds_with_smaller_cache():
+    points = torch.tensor([[[800., 600.], [1007., 755.], [1008., 600.], [-1., 0.]]])
+    actual = sample_saliency_at_means2d(torch.ones(518, 518), points, 1008, 756)
+    torch.testing.assert_close(actual, torch.tensor([[1., 1., 0., 0.]]))
+
+
+def test_sparse_guide_steps_average_only_actual_guide_observations():
+    pytest.importorskip("gsplat")
+    from fsgr.feature_steered_strategy import make_feature_steered_strategy
+    strategy = make_feature_steered_strategy(absgrad=False, refine_scale2d_stop_iter=0)
+    params = dict(means=torch.nn.Parameter(torch.zeros(2, 3)))
+    state = strategy.initialize_state(scene_scale=1.)
+    projected = torch.zeros(1, 2, 2, requires_grad=True)
+    projected.grad = torch.ones_like(projected)
+    info = dict(width=2, height=2, n_cameras=1, radii=torch.ones(1, 2),
+                gaussian_ids=torch.arange(2), means2d=projected,
+                saliency_map=torch.full((2,2), .8))
+    strategy._update_state(params, state, info)
+    info.pop("saliency_map")
+    strategy._update_state(params, state, info)
+    torch.testing.assert_close(state["count"], torch.full((2,), 2.))
+    torch.testing.assert_close(state["saliency_count"], torch.ones(2))
+    torch.testing.assert_close(state["saliency_sum"] / state["saliency_count"], torch.full((2,), .8))

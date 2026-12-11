@@ -1,0 +1,11 @@
+# Optimizer-history study: complete, original gate narrowly failed
+
+All three GPU controls completed successfully. Local reporting and integrity checks completed after canceling pending CPU reporting allocations; local_finalization.json records the same reporting commands and original Slurm provenance. All91 unit tests passed.
+
+Validation DreamSim: restarted four-variable adapter0.0640916; restarted native four-variable0.0640444; state-preserving adapter0.0623794; state-preserving native four-variable0.0623742. Warm and cold native/adapter pairs agree within.000284 per-view DreamSim across both reporting splits, inside the original.001 threshold. Loaded active counters advance30000→30600, every frozen tensor/counter is unchanged, and exported adapter rendering reproduces. Restoring first/second moments plus counters closes most of the cold-start quality gap; this does not isolate which component of optimizer history causes the effect.
+
+The warm adapter approximately matches ordinary full fixed-background native0.0623639 with14.75x fewer optimized variables. It retains95.73% of the strongest anchored native improvement, but is1.113% worse than that0.0616927 reference. The unchanged quality gate fails only the within1% criterion; improvement retention,4/5 improving views and per-view regression checks pass. The threshold is not relaxed. The four-variable architecture-quality claim is closed, with no replication or semantic-allocation expansion.
+
+These are useful optimization baselines but establish no architecture novelty, full-scene compression, or intrinsic speed/memory saving. Hardware differed and native controls retained inactive optimizer states; optimized partial-update baselines and matched-hardware timing would be required for cost claims. Original reconstruction view overlaps are unchanged; test remains reporting-only.
+
+Next question is a separate native capacity oracle: add3 SH DC coefficients while keeping45 angular coefficients fixed, for7 variables per Gaussian (or11 with rotation). It tests whether a compact diffuse-plus-footprint head merits implementation. It is not a relaxation of the closed four-variable claim. Protocol in ../20261019_diffuse_footprint_oracle/PLAN.md.

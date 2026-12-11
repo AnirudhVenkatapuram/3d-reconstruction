@@ -1,0 +1,5 @@
+Could not load tinycudann: Unknown compute capability. Ensure PyTorch with CUDA support is installed.
+/sfs/gpfs/tardis/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:32: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float32)
+/sfs/gpfs/tardis/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:38: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd

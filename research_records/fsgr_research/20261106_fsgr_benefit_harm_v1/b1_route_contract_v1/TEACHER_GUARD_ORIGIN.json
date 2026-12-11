@@ -1,0 +1,12 @@
+{
+  "status": "CANDIDATE_NOT_RELEASED",
+  "original_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/source_worker/u2_worker_integrated_20261106_v1/teacher_data_guard.py",
+  "original_sha256": "0cf9319b2fca109e8c8efe8c3e5fd57b7eb27a0f1285fe7eacb0edf12e8508ba",
+  "modification": "Accept B route arm IDs; reject preloaded teacher without verified provenance; other guard logic retained",
+  "limitations": [
+    "source-derived CPU mock tests only",
+    "actual feature teacher, batch identities, RNG and GPU trainer unverified",
+    "must install guard before route adapter and verify wrapping interactions",
+    "old token cache teacher extraction weight hash unverified"
+  ]
+}

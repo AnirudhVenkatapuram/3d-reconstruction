@@ -1,0 +1,502 @@
+{
+  "arm": "saliency_rank",
+  "canary": true,
+  "steps": 3,
+  "seconds": 4.539289491251111,
+  "source_checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+  "gaussians": 460710,
+  "rebound_optimizer_groups": [
+    "features_dc",
+    "features_rest",
+    "means",
+    "opacities",
+    "quats",
+    "scales"
+  ],
+  "final_gaussians": 460710,
+  "density_refinement": false,
+  "density_budget": null,
+  "learning_rate_factor": 0.1,
+  "guide_cache_audit": {
+    "entries": 300,
+    "train_only": true,
+    "provenance_sha256": "0db13fb459d1fd8df8df777e7dd7f878cb53a5857f0dcac6dcfb69d43e9f279a",
+    "normalized_weights": true,
+    "saliency_l1_lambda": 1.0
+  },
+  "optimizer_before": {
+    "means": {
+      "learning_rates": [
+        1.5999999999999995e-07
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "scales": {
+      "learning_rates": [
+        0.0005
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "quats": {
+      "learning_rates": [
+        0.0001
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "features_dc": {
+      "learning_rates": [
+        0.00025
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "features_rest": {
+      "learning_rates": [
+        1.25e-05
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    },
+    "opacities": {
+      "learning_rates": [
+        0.005000000000000001
+      ],
+      "step_range": [
+        30000.0,
+        30000.0
+      ]
+    }
+  },
+  "optimizer_after": {
+    "means": {
+      "learning_rates": [
+        1.5999999999999998e-07
+      ],
+      "step_range": [
+        30003.0,
+        30003.0
+      ]
+    },
+    "scales": {
+      "learning_rates": [
+        0.0005
+      ],
+      "step_range": [
+        30003.0,
+        30003.0
+      ]
+    },
+    "quats": {
+      "learning_rates": [
+        0.0001
+      ],
+      "step_range": [
+        30003.0,
+        30003.0
+      ]
+    },
+    "features_dc": {
+      "learning_rates": [
+        0.00025
+      ],
+      "step_range": [
+        30003.0,
+        30003.0
+      ]
+    },
+    "features_rest": {
+      "learning_rates": [
+        1.25e-05
+      ],
+      "step_range": [
+        30003.0,
+        30003.0
+      ]
+    },
+    "opacities": {
+      "learning_rates": [
+        0.005000000000000001
+      ],
+      "step_range": [
+        30003.0,
+        30003.0
+      ]
+    }
+  },
+  "residual_actual_layers": null,
+  "train_images": [
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000001.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000002.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000003.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000004.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000005.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000006.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000007.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000008.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000009.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000010.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000011.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000012.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000013.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000014.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000015.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000016.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000017.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000018.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000019.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000020.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000021.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000022.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000023.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000024.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000025.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000026.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000027.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000028.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000029.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000030.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000031.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000032.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000033.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000034.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000035.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000036.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000037.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000038.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000039.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000040.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000041.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000042.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000043.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000044.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000045.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000046.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000047.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000048.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000049.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000050.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000051.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000052.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000053.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000054.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000055.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000056.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000057.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000058.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000059.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000060.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000061.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000062.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000063.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000064.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000065.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000066.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000067.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000068.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000069.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000070.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000071.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000072.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000073.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000074.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000075.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000076.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000077.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000078.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000079.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000080.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000081.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000082.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000083.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000084.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000085.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000086.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000087.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000088.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000089.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000090.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000091.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000092.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000093.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000094.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000095.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000096.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000097.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000098.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000099.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000100.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000101.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000102.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000103.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000104.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000105.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000106.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000107.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000108.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000109.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000110.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000111.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000112.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000113.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000114.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000115.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000116.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000117.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000118.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000119.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000120.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000121.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000122.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000123.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000124.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000125.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000126.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000127.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000128.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000129.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000130.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000131.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000132.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000133.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000134.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000135.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000136.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000137.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000138.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000139.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000140.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000141.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000142.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000143.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000144.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000145.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000146.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000147.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000148.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000149.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000150.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000151.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000152.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000153.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000154.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000155.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000156.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000157.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000158.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000159.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000160.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000161.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000162.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000163.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000164.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000165.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000166.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000167.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000168.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000169.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000170.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000171.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000172.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000173.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000174.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000175.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000176.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000177.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000178.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000179.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000180.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000181.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000182.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000183.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000184.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000185.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000186.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000187.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000188.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000189.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000190.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000191.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000192.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000193.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000194.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000195.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000196.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000197.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000198.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000199.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000200.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000201.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000202.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000203.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000204.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000205.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000206.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000207.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000208.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000209.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000210.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000211.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000212.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000213.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000214.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000215.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000216.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000217.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000218.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000219.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000220.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000221.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000222.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000223.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000224.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000225.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000226.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000227.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000228.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000229.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000230.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000231.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000232.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000233.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000234.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000235.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000236.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000237.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000238.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000239.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000240.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000241.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000242.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000243.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000244.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000245.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000246.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000247.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000248.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000249.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000250.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000251.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000252.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000253.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000254.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000255.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000256.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000257.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000258.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000259.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000260.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000261.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000262.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000263.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000264.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000265.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000266.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000267.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000268.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000269.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000270.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000271.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000272.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000273.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000274.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000275.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000276.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000277.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000278.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000279.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000280.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000281.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000282.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000283.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000284.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000285.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000286.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000287.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000288.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000289.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000290.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000291.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000292.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000293.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000294.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000295.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000296.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000297.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000298.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000299.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000300.png"
+  ],
+  "validation_images": [
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000006.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000043.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000045.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000078.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000087.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000089.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000156.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000159.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000170.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000184.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000190.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000221.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000222.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000244.png",
+    "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000296.png"
+  ],
+  "reporting_test_evaluator_loaded": false,
+  "reporting_test_scored": false,
+  "train_validation_overlap": 15,
+  "train_reporting_overlap": 30,
+  "peak_cuda_bytes": 735959040,
+  "log": [
+    {
+      "step": 30000,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000058.png",
+      "loss": 0.10305020213127136,
+      "gaussians": 460710,
+      "losses": {
+        "main_loss": 0.10305020213127136,
+        "perceptual_vggt": 0.0,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30001,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000013.png",
+      "loss": 0.07937096059322357,
+      "gaussians": 460710,
+      "losses": {
+        "main_loss": 0.07937096059322357,
+        "perceptual_vggt": 0.0,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    },
+    {
+      "step": 30002,
+      "image": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t04/reconstruction/100/images/image_000141.png",
+      "loss": 0.09027412533760071,
+      "gaussians": 460710,
+      "losses": {
+        "main_loss": 0.09027412533760071,
+        "perceptual_vggt": 0.0,
+        "scale_reg": 0.0
+      },
+      "guidance": {}
+    }
+  ]
+}

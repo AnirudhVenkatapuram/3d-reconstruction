@@ -1,0 +1,673 @@
+DomeGS: Perceptually Consistent Background Completion for Unbounded 3D Gaussian Splatting in Virtual Reality
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1 Introduction
+2 Related works
+2.1 Distant Background Representations for VR
+2.2 Generative Environment Completion
+2.3 3DGS for Unbounded Scene Reconstruction
+3 Methodology
+3.1 Preliminaries and Problem Formulation
+3.2 Stage I: Panorama Extraction and Outpainting
+3.3 Stage II: Scene-Adaptive Dataset Preparation
+3.4 Stage III: Unified Sky Gaussian Optimization
+4 Ablation: Generative Environment Completion
+5 User Study
+5.1 Participants
+5.2 Apparatus
+5.3 Experimental Task
+5.4 Independent Variables
+5.5 Dependent Measures
+5.6 Hypotheses
+5.7 Experimental Protocol
+5.8 Statistical Analysis
+6 User Study Results
+6.1 Immersion and Background Consistency (H1H_{1})
+6.2 Preconceived Presence and Preference (H2H_{2})
+6.3 Task Performance and Manipulation Checks (H3H_{3})
+6.4 Cybersickness and Comfort
+6.5 Automated Vision-Language Quality Evaluation
+7 Discussion
+8 Conclusion
+References
+License: CC BY 4.0
+arXiv:2610.37172v1 [cs.GR] 27 Oct 2026
+\onlineid
+1955
+\vgtccategoryResearch
+\vgtcinsertpkg\teaser
+We present DomeGS a method for filling missing background in 3D Gaussian Splatting scenes. It is directly incorporated with the scene by utilizing outpainted panorama view, followed by scene-adaptive dataset preparation, which expands the set of training views to incorporate previously missing background. Finally, the scene is fine-tuned according to both original and added views to achieve a unified Gaussian Splatting scene. This design encourages preserving depth and realism, enabling immersive VR environment creation.
+DomeGS: Perceptually Consistent Background Completion for Unbounded 3D Gaussian Splatting in Virtual Reality
+Code: \urlhttps://github.com/Anastasiya999/DomeGS
+Anastasiya Pechko
+Jagiellonian University
+††thanks: e-mail: anastasiya.pechko@doctoral.uj.edu.pl, Doctoral School in the Exact Sciences, Jagiellonian University
+Agata Szymańska
+Jagiellonian University
+††thanks: e-mail: agata.szymanska@doctoral.uj.edu.pl, Doctoral School in the Social Sciences, Jagiellonian University,
+Krakow, Poland
+Piotr Borycki
+Jagiellonian University
+Ideas Research Institute
+††thanks: e-mail: piotr.borycki@doctoral.uj.edu.pl, Doctoral School in the Exact Sciences, Jagiellonian University
+Joanna Szelewska
+Jagiellonian University
+Ideas Research Institute
+††thanks: e-mail: joanna.szelewska@doctoral.uj.edu.pl, Doctoral School in the Exact Sciences, Jagiellonian University
+Michał Mnich
+Jagiellonian University
+††thanks: e-mail: michal.mnich@uj.edu.pl
+Slawomir Konrad Tadeja
+University of Cambridge
+††thanks: e-mail: skt40@cam.ac.uk
+Przemysław Spurek
+Jagiellonian University
+Ideas Research Institute
+††thanks: e-mail: przemyslaw.spurek@uj.edu.pl
+Abstract
+The growing need for high-quality 3D content remains among the most prevalent challenges in virtual reality (VR). Recently, novel view synthesis techniques have enabled rapid content creation, with the 3D Gaussian Splatting (3DGS) emerging as one of the most promising methods for generating high-fidelity 3D scenes. However, using 3DGS to reconstruct unbounded outdoor scenes can leave horizons incomplete due to missing data or a lack of distant geometric constraints. Such incompleteness can break immersion, compromising VR’s core characteristic. A typical workaround in traditional VR systems is a textured cube (skybox) or sphere (skydome) surrounding the environment to create the illusion of a distant background. However, these approaches struggle to blend seamlessly with the reconstructed 3DGS geometry. To address these issues, we introduce the DomeGS framework , which incorporates the skydome concept not as a flat background shell, but as a part of the reconstructed Gaussian Splatting 3D scene. By integrating the horizon and sky into the 3DGS representation, our method provides a unified, scene-consistent environment bridging foregrounds and backgrounds for greater realism. Experimental evaluation with N=36N=36 users demonstrates that DomeGS significantly increases spatial presence (p=0.042p=0.042) and realism (p=0.042p=0.042) compared to the skybox baseline.
+keywordsVirtual reality, VR, skybox, skydome, Gaussian Splatting, 3DGS.
+1 Introduction
+Realistic, highly immersive experiences are a core requirement in spatial interfaces such as virtual reality (VR) [30, 9] and a primary objective within the spatial computing community [16, 42]. A key factor shaping these experiences is the high-quality 3D content that populates fully virtual environments [32]. Recently, 3D Gaussian Splatting (3DGS) [20] has emerged as a promising method of scene representation and rendering for interactive VR systems, providing high-fidelity 3D reconstruction while also enabling complex physics-aware interactions [17, 26]. 3DGS is a real-time view synthesis method that offers high visual quality at frame rates feasible for head-mounted displays (HMDs).
+3DGS works best when reconstructing near-field, bounded scenes with compelling depth cues. However, when we attempt to reconstruct unbounded outdoor environments, 3DGS reveals a critical constraint caused by sparseness or entirely missing far-field detail in the capture data (e.g. skies, distant facades, and the horizon). Without sufficient multi-view parallax and geometric landmarks, the 3DGS optimization process lacks the details needed to accurately triangulate depth in these regions [1]. As a result, standard 3DGS models fail to reconstruct plausible geometry in the distance [27, 36]. In immersive VR, this failure can negatively affect immersion, as users may encounter jagged boundaries, floating artifacts, or gaps in the virtual environment that break the illusion of a continuous unbounded outdoor scene [38, 43] (see Fig. DomeGS: Perceptually Consistent Background Completion for Unbounded 3D Gaussian Splatting in Virtual Reality).
+A common workaround to mask these missing regions, natively supported in game engines such as Unity11
+1
+Unity 6.1 User Manual, \urlhttps://docs.unity3d.com/6000.1/Documentation/Manual/skyboxes-using.html, is to project a panoramic image onto an infinitely distant skybox. Here, recent advancements have made significant strides in unbounded 3D scene generation [7, 8] through development of sophisticated diffusion models capable of synthesizing high-quality 360∘360^{\circ} panoramas [18, 37, 41], and extended them to layered 3D representations [39, 44]. While these completion methods can successfully synthesize missing backgrounds, modular frameworks facilitate their integration [40], treating the background as an infinite cubemap. However, directly compositing such a pre-existing map with the reconstructed scene can cause color or illumination discrepancies and result in inconsistent, implausible integration between the reconstructed scene and the panoramic background, visually noticeable between the near-field Gaussians and the far-field backdrop (see Fig. 1).
+To address this, we introduce DomeGS, a novel framework for perceptually consistent background completion for 3DGS scene reconstruction. Rather than relegating the far-field to a post-processed 2D backdrop, our method constructs a scene with a background inspired by skydome-like approaches (i.e. an alternative to a skybox solution based on a textured sphere instead of a cube to surround the virtual environment) directly within the Gaussian representation. We first extract a partial panorama from the near-field scene and complete the missing distant background regions using a 360∘360^{\circ}-specialized generative model. Crucially, we then use this completed map to supervise a secondary optimization stage, where we seed and refine new Gaussians on a finite-radius distant sphere. This unification of the near-field scene and the far-field skydome into a single 3DGS asset offered by our DomeGS ensures that the entire environment responds cohesively to user movement. The result is a geometrically continuous background plausibly integrated with the 3DGS scene. Furthermore, we experimentally compared the DomeGS method with the skybox baseline and showed significant increases in sense of presence (p=0.042p=0.042) and realism (p=0.042p=0.042). In summary, our main contributions are threefold:
+1.
+We offer a unified pipeline for extending unbounded 3DGS scenes specifically designed to preserve depth cues and realism in an immersive VR environment.
+2.
+We effectively integrate 360∘360^{\circ}-aware generative outpainting into a Gaussian-based skydome, achieving photometric alignment and coherent background completion without degrading the primary reconstructed scene.
+3.
+Results of a comprehensive within-subjects user study demonstrating that our DomeGS methods significantly enhance 3DGS-based background consistency under motion, spatial presence, and experienced realism compared to the classical infinite skybox baseline while eliciting comparable behavior and comfort.
+2 Related works
+Here, we first reviewed classical approaches to representing distant backgrounds in VR, such as skybox and skydome. Next, we reviewed generative methods for 3D environment completion as well as their current limitations. Finally, we specifically reviewed limited approaches for completing 3DGS reconstructions.
+Figure 1: 3DGS scene integration in game engines, illustrated using Unity. Top row: Raw 3DGS, rendered without any background completion, exhibiting missing sky regions and boundary floaters. Middle row: Naive integration with a cubemap skybox fills the missing background but introduces visible seams and illumination mismatch. Bottom row: Our method achieves seamless background integration without visible artifacts.
+2.1 Distant Background Representations for VR
+A standard way to create the illusion of distant backgrounds in 3D environments is the skybox approach, which maps panoramic imagery onto an effectively infinite cubemap [13], as a high-dynamic-range image (HDRI) to encode both appearance and illumination for image-based lighting. In conventional pipelines, such a decoupling strategy, where the skybox surrounds explicit mesh geometry representing foreground elements, allows environmental conditions to be adjusted simply by swapping the HDRI, without touching the underlying meshes. An alternative approach, namely skydome, represents the environment on a finite spherical or hemispherical surface, introducing depth-dependent motion parallax under viewer translation. Unlike the skybox, it must be manually constructed and integrated as a custom mesh and shader22
+2
+Skydome tutorial: \urlhttps://www.rastertek.com/tertut10.html., making it unsuitable as a baseline without dedicated implementation. Although less common as a default environment representation, this finite spatial extent is relevant to VR, where motion parallax provides important cues for depth, self-motion, and scene scale [2, 15].
+2.2 Generative Environment Completion
+Generative methods have recently enabled the synthesis of environment content beyond the observed regions, supporting unbounded scene generation, novel-view extrapolation [7, 8], as well as full 360∘360^{\circ} panorama generation [18, 37, 41]. In a conventional pipeline, a pre-existing 360∘360^{\circ} panoramic file, such as a high dynamic range image (HDRI), can be freely replaced or adjusted as the foreground geometry and its appearance are controlled independently. This differs for scenes reconstructed from captured images, such as a 3DGS-based scene, because the environment’s appearance and illumination are implicitly baked into the reconstruction, so an independently chosen HDRI may introduce inconsistent colors, lighting, or visual cues at the foreground-background boundary. Therefore, the missing environment must be synthesized consistently with the 3D scene rather than treated as an independent component.
+Recent methods have further extended generative environment synthesis to explorable 3D representations by converting generated panoramas into 3D Gaussian representations [39, 44]. However, these approaches generate new environments or scenes rather than completing the unobserved surroundings of an existing 3DGS reconstruction under explicit scene-consistency constraints. To the best of our knowledge, this setting remains unexplored. Our work addresses this gap by generating novel views conditioned on the captured scene and reconstructing them as a finite Gaussian skydome around the existing 3DGS representation, extending the scene with spatially coherent background content while preserving depth-dependent motion parallax.
+2.3 3DGS for Unbounded Scene Reconstruction
+3D Gaussian Splatting (3DGS) [20] combines high-fidelity view synthesis with real-time rendering for high-quality, thus attracting increasing interest from the domain of spatial interfaces [17] as it can reconstruct indoor and outdoor scenes, as well as support other applications [24, 29]. However, its structure-from-motion (SfM)-based initialization provides limited support for plausibly reconstructing distant regions of the environment, such as the skies or horizon, especially since their details are often sparse or missing from the input imagery data. This is particularly challenging for using 3DGS to reconstruct unbounded outdoor scenes, where nearby scene content may be well represented while distant environmental regions remain unobserved.
+Existing methods address this by removing or separately modeling such
+regions, including sky masking in WildGaussians [21]
+and a finite spherical Gaussian shell in EnvMap-GS [27].
+EnvMap-GS fits that shell to observed background radiance and can bake it
+into an environment map; it does not generate missing sky, and baking
+again yields an infinite, no-parallax backdrop.
+However, these approaches do not address synthesizing environmental content that is entirely absent from the input imagery. Moreover, their evaluation typically considers static viewpoints rather than movement in immersive environments, where continuous viewpoint changes can reveal inconsistencies in distant scene content and horizon cues.
+3 Methodology
+The goal of our method is to create an impressive environment featuring a reconstructed scene and additional outpainting background (see Fig. DomeGS: Perceptually Consistent Background Completion for Unbounded 3D Gaussian Splatting in Virtual Reality). This section first introduces the necessary preliminaries and then presents our proposed pipeline, which consists of three main stages. (I) Panorama Extraction and Outpainting generates a seamless equirectangular environment map from the existing scene; (II) Scene-Adaptive Dataset Preparation converts that 2D panorama into a geometrically grounded, multi-view supervision dataset; and (III) Unified Sky Gaussian Optimization fuses this dataset with the original scene into a single 3DGS representation.
+3.1 Preliminaries and Problem Formulation
+We develop our method on top of 3DGS [20], which represents a 3D environment as an unstructured collection of explicit 3D Gaussians 𝒢={gi}i=1N\mathcal{G}=\{g_{i}\}_{i=1}^{N}. Each primitive gig_{i} is parameterized by a tuple (μi,Σi,αi,ci)(\mu_{i},\Sigma_{i},\alpha_{i},c_{i}), where μi∈ℝ3\mu_{i}\in\mathbb{R}^{3} is its center position, Σi∈ℝ3×3\Sigma_{i}\in\mathbb{R}^{3\times 3} is a 3D covariance matrix (factorized into scaling SiS_{i} and rotation quaternion RiR_{i}), αi∈[0,1]\alpha_{i}\in[0,1] is the opacity, and cic_{i} denotes view-dependent spherical harmonics (SH) coefficients. Given a 6DoF camera pose 𝐓=[𝐑∣𝐭]∈SE⁡(3)\mathbf{T}=[\mathbf{R}\mid\mathbf{t}]\in\mathrm{SE}(3) representing an HMD eye viewpoint, primitives are projected onto the image plane and alpha-blended via a tile-based rasterizer to render novel views in real time.
+Achieving immersive experience in VR relies on unrestricted 6DoF navigation. However, an initial scene 𝒢0={gi}i=1N0\mathcal{G}_{0}=\{g_{i}\}_{i=1}^{N_{0}} reconstructed from a collection of training views leaves peripheral regions unmodeled. Standard, naive background completion fails because immersion depends on two conditions:
+(1) Radiometric Coherence: The created background must seamlessly match the baked illumination, tone, and color balance of 𝒢0\mathcal{G}_{0}, preventing horizon boundary artifacts.
+(2) Kinematic Parallax: Under translational head movement tHMDt_{\text{HMD}}, the background must preserve realistic, depth-consistent motion parallax rather than being static, as in traditional skyboxes.
+To achieve these requirements, we formulate our objective as expanding 𝒢0\mathcal{G}_{0} with a background Gaussian collection 𝒢bg={gj}j=1Nbg\mathcal{G}_{\text{bg}}=\{g_{j}\}_{j=1}^{N_{\text{bg}}} into a unified scene:
+𝒢=𝒢0∪𝒢bg\mathcal{G}=\mathcal{G}_{0}\cup\mathcal{G}_{\text{bg}}
+where 𝒢bg\mathcal{G}_{\text{bg}} is anchored on a distant, finite-radius spherical shell, enabling joint rasterization with 𝒢0\mathcal{G}_{0} under arbitrary HMD poses.
+3.2 Stage I: Panorama Extraction and Outpainting
+To initialize background completion we place a virtual panorama camera at the trajectory centroid 𝐞=1K​∑k=1K𝐭k\mathbf{e}=\frac{1}{K}\sum_{k=1}^{K}\mathbf{t}_{k} and exclude Gaussians intersecting an exclusion sphere of radius rr around 𝐞\mathbf{e}:
+𝒢pano={gi∈𝒢0|‖μi−𝐞‖2>r+simax},\mathcal{G}_{\text{pano}}=\left\{\,g_{i}\in\mathcal{G}_{0}\;\middle|\;\|\mu_{i}-\mathbf{e}\|_{2}>r+s_{i}^{\max}\,\right\},
+(1)
+where simaxs_{i}^{\max} is the maximum scaling factor of primitive ii. We then render an equirectangular projection image I0I_{0} from 𝐞\mathbf{e} using 𝒢pano\mathcal{G}_{\text{pano}} (Fig. 2) and construct a binary completion mask MM, where M=1M=1 indicates unobserved sky and background voids.
+To complete the missing environment without boundary artifacts, we employ a two-stage generative process:
+(1) Global Outpainting: A 360∘360^{\circ}-aware latent diffusion model [25] is conditioned on I0I_{0} and MM to fill missing background, generating an initial panorama I(1)I^{(1)}.
+(2) Wrap-Seam Harmonization: To eliminate boundary discontinuities at the 360∘360^{\circ} wrap seam, we cyclically shift I(1)I^{(1)} by 180∘180^{\circ} to recenter the panorama. A vertical strip mask MseamM_{\text{seam}} centered at the new boundary is inpainted with a secondary diffusion pass, yielding a seamless panorama sI(2)I^{(2)}.
+3.3 Stage II: Scene-Adaptive Dataset Preparation
+Figure 2:  Experimental scenes used in our study, rendered as equirectangular projections from 𝒢pano\mathcal{G}_{\mathrm{pano}}. The four outdoor unbounded 3DGS reconstructions are divided into two scene types: Close-range (top: Garden, Bear) and Panoramic (bottom: Buddha, Tower).
+Geometric Parameter Estimation.
+To properly incorporate the 2D completed panorama I(2)I^{(2)} within 3D space, we dynamically calculate two geometric parameters:
+(1) Background Shell Radius (RR): To ensure the skydome encompasses all foreground geometry without intersecting near-field objects, we estimate the shell radius from the distribution of visible scene depths rendered from centroid 𝐞\mathbf{e}:
+R=m⋅Quantileq​({‖μi−𝐞‖2:i∈Vcube}),R=m\cdot\mathrm{Quantile}_{q}\!\left(\{\|\mu_{i}-\mathbf{e}\|_{2}:i\in V_{\text{cube}}\}\right),
+(2)
+where VcubeV_{\text{cube}} denotes Gaussians visible across a 6-face cubemap, with quantile q=98%q=98\% and scale factor m=1m=1.
+(2) Optimal Base Pitch (ψ⋆\psi^{\star}): Casual captures often exhibit an asymmetric vertical camera distribution. We determine an optimal base camera pitch ψ⋆\psi^{\star} by evaluating probe cameras relative to the world up-vector 𝐮up\mathbf{u}_{\text{up}}, maximizing visible scene density while penalizing unobserved sky voids:
+ψ⋆=arg⁡maxψ⁡(|𝒢⁡(ψ)∩𝒢f​g||𝒢f​g|−λψ​|𝒢⁡(ψ)∖𝒢f​g||𝒢⁡(ψ)|),\psi^{\star}=\arg\max_{\psi}\left(\frac{|\mathcal{G}(\psi)\cap\mathcal{G}_{fg}|}{|\mathcal{G}_{fg}|}-\lambda_{\psi}\frac{|\mathcal{G}(\psi)\setminus\mathcal{G}_{fg}|}{|\mathcal{G}(\psi)|}\right),
+(3)
+where 𝒢f​g\mathcal{G}_{fg} is the set of confident foreground Gaussians with Gaussian opacity (αi\alpha_{i}) greater than or equal to a fixed threshold (τα\tau_{\alpha}), λψ=0.3\lambda_{\psi}=0.3 is a hyperparameter, and 𝒢⁡(ψ)\mathcal{G}(\psi) is the set of primitives visible at pitch ψ\psi.
+In addition, 3DGS models trained on bounded trajectories frequently accumulate degenerate, low-opacity Gaussians outside the capture frustum. We must remove these unconstrained primitives to not corrupt the newly synthesized background. We cast a set of “look-back” probe cameras yaw-flipped by 180∘180^{\circ} and pitched away from the primary scene (ψl​b\psi_{lb}). Primitives visible in these views, 𝒢l​b\mathcal{G}_{lb}, are identified as backside floaters and pruned via
+𝒢′=𝒢0∖𝒢l​b\mathcal{G}^{\prime}=\mathcal{G}_{0}\setminus\mathcal{G}_{lb}. Full derivations of ψ⋆\psi^{\star} and ψlb\psi_{\mathrm{lb}}, along with the fixed threshold τα\tau_{\alpha} and search settings, are provided in the supplementary material.
+With the cleaned scene 𝒢′\mathcal{G}^{\prime} and geometry parameters R,ψ⋆R,\psi^{\star}, we synthesize a multi-view dataset IsupI_{\text{sup}} across stratified camera rings at varying vertical pitch angles: downward ground views (pdownp_{\text{down}}), horizontal transition views (pscenep_{\text{scene}}), and upward sky views (pbgp_{\text{bg}}). These bands serve distinct functional roles and are assigned role-dependent supervision targets:
+Isup​(𝐓)={I𝒢′​(𝐓),p=pdown,I𝒢′​(𝐓)+Ibg​(𝐓)⊙(1−α⁡(𝐓)),p∈{pscene,pbg},I_{\text{sup}}(\mathbf{T})=\begin{cases}I_{\mathcal{G}^{\prime}}(\mathbf{T}),&p=p_{\text{down}},\\[2.0pt]
+I_{\mathcal{G}^{\prime}}(\mathbf{T})+I_{\text{bg}}(\mathbf{T})\odot\big(1-\alpha(\mathbf{T})\big),&p\in\{p_{\text{scene}},p_{\text{bg}}\},\end{cases}
+(4)
+where I𝒢′​(𝐓)I_{\mathcal{G}^{\prime}}(\mathbf{T}) and α⁡(𝐓)∈[0,1]\alpha(\mathbf{T})\in[0,1] are the rendered RGB image using camera 𝐓\mathbf{T} and accumulated 2D opacity from 𝒢′\mathcal{G}^{\prime} against a black background. The background image Ibg​(𝐓)I_{\text{bg}}(\mathbf{T}) is obtained by casting camera rays from 𝐓\mathbf{T}, computing their intersection with the bounding sphere of radius RR and sampling the completed panorama I(2)I^{(2)}.
+Figure 3: Comparison of generators for completing the same masked panorama: (A) initial panorama with missing regions; (B) FLUX.2-dev, with a color mismatch; (C) FLUX.1-Fill-dev, with repeated structures; (D) 512-inpainting-ema, with discontinuity at the horizon; (E) Nano Banana, with a visible sky seam; and (F) FLUX.2-klein-base-9B and 360 ERP LoRA, with better color consistency and reduced seam artifacts, selected for the VR conditions.
+This role-dependent formulation resolves boundary seams by treating foreground silhouettes and distant background content through physically grounded alpha compositing. Consequently, it guides newly optimized background Gaussians to populate empty regions behind foreground geometry, eliminating boundary clipping without explicit mesh segmentation or manual refinement.
+3.4 Stage III: Unified Sky Gaussian Optimization
+The optimization stage initializes from the floater-cleaned initial scene 𝒢′\mathcal{G}^{\prime} and metadata (𝐞,R)(\mathbf{e},R). To preserve captured foreground structures while integrating background into the scene, we fix Gaussians within radius rf=maxk⁡‖𝐭k−𝐞‖2r_{f}=\max_{k}\|\mathbf{t}_{k}-\mathbf{e}\|_{2} throughout optimization. Primitives outside rfr_{f} remain trainable and protected from pruning, size-based culling, and opacity resets. To represent the background, we initialize a set of seed Gaussians 𝒢seed\mathcal{G}_{\text{seed}} distributed across an upper-hemispherical shell centered at 𝐞\mathbf{e}:
+𝝁j=𝐞+rj​𝐝j,𝐝j∼Unif⁡(𝕊+2),rj∼Unif⁡([γ​R,R]),\boldsymbol{\mu}_{j}=\mathbf{e}+r_{j}\mathbf{d}_{j},\quad\mathbf{d}_{j}\sim\mathrm{Unif}(\mathbb{S}^{2}_{+}),\quad r_{j}\sim\mathrm{Unif}([\gamma R,R]),
+(5)
+where 𝕊+2={𝐝∈𝕊2∣𝐝⋅𝐮up≥0}\mathbb{S}^{2}_{+}=\{\mathbf{d}\in\mathbb{S}^{2}\mid\mathbf{d}\cdot\mathbf{u}_{\text{up}}\geq 0\} denotes the unit upper hemisphere in the world coordinates, and γ=0.99\gamma=0.99 defines the shell thickness across all scenes. These Gaussians are initialized with scales adapted to the local sampling density, then optimized together with the original scene.
+At each training step, we sample a synthetic camera pose 𝐓\mathbf{T} alongside its supervision target IsupI_{\text{sup}} (Eq. 4), render the current scene I^𝒢​(𝐓)\hat{I}_{\mathcal{G}}(\mathbf{T}), and minimize a joint photometric and geometric objective:
+ℒ=ℒphoto+λshell​ℒshell+λplan​ℒplan.\mathcal{L}=\mathcal{L}_{\text{photo}}+\lambda_{\text{shell}}\mathcal{L}_{\text{shell}}+\lambda_{\text{plan}}\mathcal{L}_{\text{plan}}.
+(6)
+The photometric loss ℒphoto\mathcal{L}_{\text{photo}} combines an ℒ1\mathcal{L}_{1} color difference with structural dissimilarity (D-SSIM) [20]:
+ℒphoto=(1−λds)​‖I^𝒢−Isup‖1+λds​(1−SSIM⁡(I^𝒢,Isup)),\mathcal{L}_{\text{photo}}=(1-\lambda_{\text{ds}})\,\|\hat{I}_{\mathcal{G}}-I_{\text{sup}}\|_{1}+\lambda_{\text{ds}}\,\big(1-\mathrm{SSIM}(\hat{I}_{\mathcal{G}},I_{\text{sup}})\big),
+(7)
+where λds\lambda_{\text{ds}} balances high-frequency per-pixel accuracy with structural consistency.
+To supervise 3D background integration, we introduce two additional regularizers applied to the background Gaussians 𝒢bg\mathcal{G}_{\text{bg}} obtained from densification of 𝒢seed\mathcal{G}_{\text{seed}}. First, a radial shell loss penalizes primitives that leave a spherical shell:
+ℒshell=1|𝒢bg|​∑gj∈𝒢bg(max⁡(0,dj−R)+max⁡(0,γ​R−dj))2,\mathcal{L}_{\text{shell}}=\frac{1}{|\mathcal{G}_{\text{bg}}|}\sum_{g_{j}\in\mathcal{G}_{\text{bg}}}\left(\max(0,\,d_{j}-R)+\max(0,\,\gamma R-d_{j})\right)^{2},
+(8)
+where dj=‖𝝁j−𝐞‖2d_{j}=\|\boldsymbol{\mu}_{j}-\mathbf{e}\|_{2}. Second, a planarity loss discourages spiked Gaussians by aligning shortest axis 𝐚jmin\mathbf{a}_{j}^{\min} with the radial direction 𝐫^j=(𝝁j−𝐞)/‖𝝁j−𝐞‖2\hat{\mathbf{r}}_{j}=(\boldsymbol{\mu}_{j}-\mathbf{e})/\|\boldsymbol{\mu}_{j}-\mathbf{e}\|_{2} from the shell centre:
+ℒplan=1|𝒢bg|​∑gj∈𝒢bgsjmaxsjmin+ϵ​(1−|𝐚jmin⋅𝐫^j|),\mathcal{L}_{\text{plan}}=\frac{1}{|\mathcal{G}_{\text{bg}}|}\sum_{g_{j}\in\mathcal{G}_{\text{bg}}}\frac{s_{j}^{\max}}{s_{j}^{\min}+\epsilon}\Big(1-\big|\mathbf{a}_{j}^{\min}\cdot\hat{\mathbf{r}}_{j}\big|\Big),
+(9)
+During optimization, Gaussians from 𝒢seed\mathcal{G}_{\text{seed}} are densified into the final background 𝒢bg\mathcal{G}_{\text{bg}}. While the primitives from 𝒢seed\mathcal{G}_{\text{seed}} are protected from pruning and deletion, this restriction does not apply to newly created Gaussians, allowing the model to capture fine details while removing redundant primitives. Additionally, scale-based culling is disabled across all background primitives to maintain extensive spatial coverage. The resulting unified representation combines fine-tuned scene and optimized background 𝒢=𝒢′∪𝒢bg\mathcal{G}=\mathcal{G}^{\prime}\cup\mathcal{G}_{\text{bg}}.
+4 Ablation: Generative Environment Completion
+We outpainted the panorama using a generative model and used the same completed panorama in both VR conditions. Because the input represents a 360°environment, the missing content must be completed while preserving continuity across the spherical image. Several tested methods produced visible problems, for instance, 512-inpainting-ema [28] and Nano Banana [12] produced seams at the image boundaries, FLUX.1-Fill-dev [3] repeated parts of the scene, and FLUX.2-dev [4] produced color mismatches (see Fig. 3).
+Among the tested methods, FLUX.2-klein-base-9B with a 360°ERP LoRA provided the best overall result, with better color consistency and reduced seam artifacts (see Fig. 3). The full candidate list and the two-stage wrap procedure used to remove the remaining ERP join are reported in the supplementary material.
+Figure 4: Bird-search task design. (a) Teleport pad and target
+placement logic: pads are positioned along the original camera
+trajectory, targets spawn outside a ±65∘\pm 65^{\circ} front exclusion zone
+and within scene-dependent vertical elevation bands, with radial
+distance scaled to local scene geometry. (b) Task flow: the
+participant teleports to a pad, the corresponding target becomes
+visible, and the participant turns to locate and acquire it before
+proceeding to the next pad.
+5 User Study
+We evaluated how background integration affects the perception of completed 3DGS scenes. The study follows a fully counterbalanced within-subjects design. Every participant experienced all four 3DGS scenes under both background rendering technologies (DomeGS and Skybox), resulting in a repeated-measures evaluation. To control for potential ordering, learning, and fatigue effects, we counterbalanced the presentation order on two levels, i.e. the sequence of technologies was balanced between participants (forming two groups: Skybox-first vs. DomeGS-first), while the presentation order of the four scenes within each block was randomized across participants using six distinct Latin-square sequences. The relevant ethics committee approved the user study.
+5.1 Participants
+We recruited N=36N=36 participants, satisfying an a priori power analysis targeting ≈80%{\approx}80\% statistical power to detect a medium within-subjects effect size (dz≈0.5d_{z}\approx 0.5, analytic minimum N=34N=34).
+Volunteers (31 male, 5 female) aged 20-37 years (M=26.2M=26.2, S​D=3.8SD=3.8) completed the study. Prior VR/AR experience was generally low (median 0 years, M=0.8M=0.8, S​D=1.3SD=1.3), while self-reported gaming experience averaged 11.7 years (S​D=7.2SD=7.2). Participants were divided into two groups. The only difference was the order in which we presented the methods. Between-group statistical tests confirmed that demographic variables did not differ significantly between the two order groups (all p>0.22p>0.22), confirming balanced baseline characteristics across groups (see Tab. 1).
+5.2 Apparatus
+The VR environment was facilitated with a Meta Quest Pro VR HMD connected wirelessly to a dedicated computer through Meta Quest Air Link over a 5/6 GHz Wi-Fi network. The environments were rendered in Unity operating at a stable 90 Hz refresh rate. The host rendering workstation was equipped with an Intel Core i7-14700K CPU (3.40 GHz), 32.0 GB of RAM, and an NVIDIA GeForce RTX 4070 SUPER GPU, running Windows 11 Home. Participants interacted with the scenes using Meta Quest Touch Pro hand-held controllers.
+5.3 Experimental Task
+We designed a structured bird-search task (see Fig. 4) to elicit broad 360∘360^{\circ} visual exploration while actively guiding participants’ attention to the upper hemisphere and horizon i.e. the area where the visual differences between the Skybox and our DomeGS parallax are most prevalent (see Fig. 5). We deliberately selected such focused task instead of a free-exploration, exhaustive task to standardize visual attention across conditions and keep individual exposure within a concise time frame (≈\approx2–3 minutes per scene).
+Table 1: Participant demographics by presentation order (first Skybox, or first DomeGS).
+N=36N{=}36 Participants
+Skybox→\rightarrowDomeGS
+DomeGS→\rightarrowSkybox
+Age (yr)
+M=26.2M=26.2 (S​D=3.8SD=3.8)
+M=25.4M=25.4 (S​D=3.6SD=3.6)
+M=26.9M=26.9 (S​D=4.0SD=4.0)
+VR/AR (yr)
+M=0.8M=0.8 (S​D=1.3SD=1.3)
+M=1.1M=1.1 (S​D=1.7SD=1.7)
+M=0.4M=0.4 (S​D=0.6SD=0.6)
+Gaming (yr)
+M=11.7M=11.7 (S​D=7.2SD=7.2)
+M=10.9M=10.9 (S​D=5.8SD=5.8)
+M=12.4M=12.4 (S​D=8.4SD=8.4)
+Gender (M/F)
+31 / 5
+16 / 2
+15 / 3
+We placed teleport pads at viewpoints derived from the camera poses used to train the 3D Gaussian Splatting reconstruction, so that participants always view the scene from angles where the reconstruction is most reliable. This keeps viewpoint selection consistent across scenes, and helps ensure that immersion ratings reflect differences between the sky representations, rather than artifacts from viewing undersampled or poorly reconstructed scene components. We reused the same pad layout and visit order for both DomeGS and Skybox within a scene, so participants followed an identical path regardless of which representation they experienced.
+We used a procedural target placement system (see Fig. 4), i.e. in each trial exactly one target (a bird) was assigned to each teleport pad and became visible only after the participant teleported to that pad. To avoid immediate target discovery upon arrival, we excluded targets from the frontal ±65∘\pm 65^{\circ} region, requiring participants to search laterally and toward the rear. In addition, target elevation was calibrated to the scene geometry: [−5∘,+45∘][-5^{\circ},+45^{\circ}] for ground-level scenes (Garden, Bear) and [−15∘,+40∘][-15^{\circ},+40^{\circ}] for elevated platform scenes (Buddha, Tower). We adjusted these ranges to account for differences in scene geometry and keep search difficulty comparable across scene types. For example, in elevated scenes the greater amount of open sky makes targets easier to notice against a relatively uniform background, so we shifted the elevation range downward and capped it at +40∘+40^{\circ}. In contrast, searches in the lower parts could be more difficult due to denser near-field geometry and greater occlusion. We therefore allowed a wider upward range, up to +45∘+45^{\circ}.
+Radial target distances were scaled to the environment geometry, ranging from 35%35\% to 85%85\% of the maximum inter-pad distance (3.03.0-12.0​m12.0\mathrm{m}), with the participant’s viewpoint fixed at a standard standing eye height of 1.6​m1.6\mathrm{m} above the pad. To prevent spatial memorization across repeated visits, target positions alternated between two counterbalanced bird-spawn layouts (α\alpha and β\beta), in which the teleport pads were fixed and only the
+birds’ azimuthal positions around each pad changed.
+Figure 5: Parallax behavior under forward translation for DomeGS (left) and Skybox (right), shown before and after movement
+in two scenes. Top (Garden): the Skybox’s static background causes a visible mismatch with the foreground as the user moves, while DomeGS maintains alignment. Bottom (Bear): the Skybox tree fails to scale with proximity, whereas DomeGS’s parallax reflects the change in distance.
+5.4 Independent Variables
+The study follows a within-subjects 2×22\times 2 factorial design with two independent variables: technology (i.e. Skybox (baseline) vs. DomeGS (our)) and scene type (i.e. Panoramic vs. Close). Every participant explores each 3DGS scene completed under both technologies, maintaining identical foreground Gaussians, the same panorama I⋆I^{\star}, and matched teleportation viewpoints (see Fig. 4).
+We selected four outdoor 3DGS reconstructions representing two spatial characteristics (see Fig. 2). The Panoramic environments (Buddha, Tower) are open, aerial scenes dominated by distant backgrounds. In contrast, the Close environments (Garden [1], Bear [14]) contain more nearby geometry and foreground objects. We included both types to ensure technology effects were not tied to a single capture style or source. Using different scene types also lets us examine whether the observed effects vary across reconstructions. Each participant experienced all four environments under both rendering conditions in a fully crossed repeated-measures design (4 scenes ×\times 2 technologies). In the supplementary material demo.mp4, we also present examples of scenes using both technologies.
+5.5 Dependent Measures
+We collected several types of measures, including in-task perceptual ratings, validated questionnaires, and behavioral data.
+Following protocols demonstrating that single-item presence measures are psychometrically valid [5] and enable sensitive, low-intrusion in-VR assessment [6, 35], we adapted this approach using two single-item micro-probes inside the VR immediately after each bird-search trial (≈\approx15-25 s), rated on a 7-point Likert-like scale (−3-3 to +3+3). Higher IMM scores indicate stronger perceived immersion and presence, while higher scores on the custom SKY probe indicate better perceived background consistency and stability during movement and teleportation. This resulted in N=288N=288 observations per measure, allowing us to compare scenes while minimizing disruption to the VR experience. The exact item wording for IMM and SKY is reported in the supplementary material.
+After exposure to either DomeGS or Skybox condition, participants completed the Igroup Presence Questionnaire (IPQ-PL) adapted for Polish samples  [31], previously used in the VR context [11, 33, 34], and adapted to their native tongue, comprising 13 items rated on a −3-3 to +3+3 scale. Following the IPQ-PL scoring procedure, we analyzed general presence (G1), spatial presence (SP), involvement (INV), and experienced realism (REAL), together with an overall IPQ score. At the end of the session, participants indicated their forced-choice or tied preference across four dimensions: (1) overall immersion, (2) close-range inspection, (3) panoramic viewing, and (4) willingness for prolonged stay. We also administered the Simulator Sickness Questionnaire (SSQ) [19] before and after the experiment to monitor potential cybersickness symptoms.
+To verify that task difficulty remained balanced across background rendering conditions, we logged: (1) total bird-search duration, defined as the time elapsed from search initiation until the final target was located; (2) head trajectory length, defined as cumulative head displacement excluding discrete teleportation jumps (>0.5>0.5 m); and (3) target discovery latency, defined as the time required to locate individual target pads within each trial.
+5.6 Hypotheses
+While the Skybox baseline leaves the background statically locked to the viewpoint during locomotion, DomeGS embeds the completed environment into finite 3D Gaussians. In VR, this provides natural motion parallax between foreground and background content during movement and teleportation (see Fig. 5). Therefore, we hypothesize improvement in perceived immersion, perceived visual consistency, and user preference:
+H1H_{1} (Immersion & Consistency): DomeGS yields significantly higher perceived immersion (IMM) and background consistency under motion (SKY) than Skybox.
+H2H_{2} (Presence & Preference): DomeGS leads to higher perceived presence and is subjectively preferred over Skybox.
+Furthermore, the accompanying experimental task was designed not to be difficult but to elicit broad visual exploration of the whole virtual environment. Therefore, we also hypothesize equivalence in the execution performance:
+H3H_{3} (Task Performance Equivalence): Measurable behavior (i.e. search duration, head path length, and rotational exploration) does not differ between Skybox and DomeGS.
+5.7 Experimental Protocol
+Individual sessions lasted ≈\approx30-40   min (including ≈\approx15-25  min of total HMD exposure) and were carried out in five phases.
+First, participants reviewed data protection, signed the consent form, completed a demographic survey, and filled out the baseline Simulator Sickness Questionnaire (SSQpre\text{SSQ}_{\text{pre}}). Next, we familiarized themselves with the VR environment and interaction, including teleportation locomotion and target interaction, and the bird-search task.
+During the experimental phase, participants visited the four scenes (Buddha, Tower, Garden, Bear) in their assigned counterbalanced sequence under their initial representation condition (DomeGS or Skybox) and target layout (α\alpha or β\beta). Each scene followed a standard trial pipeline, i.e. a 30 s observation phase on pad0\text{pad}_{0}, the three-pad target search task, and an in-VR micro-probe (≈\approx15-25 s). After the fourth scene, participants completed the mid-session sickness survey (SSQmid\text{SSQ}_{\text{mid}}) and the first presence questionnaire (IPQ1\text{IPQ}_{1}) during a mandatory ≈\approx3 min rest break.
+Next, participants revisited the scenes in the same order under the alternate representation and mirrored target layout.
+After exiting VR, participants completed the second presence questionnaire (IPQ2\text{IPQ}_{2}), the forced-choice technology preference survey, and the final simulator sickness questionnaire (SSQpost\text{SSQ}_{\text{post}}).
+5.8 Statistical Analysis
+We analyzed the micro-probe ratings, i.e. IMM and SKY ratings (N=288N=288) using Linear Mixed-Effects Models (LMMs; Gaussian family, bobyqa optimizer) fitted with Residual Maximum Likelihood (REML). Each model included used technology (DomeGS vs. Skybox), scene (Buddha, Tower, Garden, Bear), and their two-way interaction as fixed effects, alongside a random intercept for participants.
+We tested fixed effects with Satterthwaite’s approximation for degrees of freedom and computed 95% Wald confidence intervals. We verified residual normality using Q-Q plots. We adjusted post-hoc pairwise contrasts using the Holm-Bonferroni method. If the interaction was significant, we used the GAMLj33
+3
+GAMLj: \urlhttps://gamlj.github.io/ pairwise cell table (Holm over all 28 pairs) for follow-up.
+For block-level IPQ subscales, we first tested pairwise differences (DomeGS−Skybox\text{DomeGS{}}-\text{Skybox}) for normality using the Shapiro-Wilk test. If the assumption of normality was met (p≥0.05p\geq 0.05), paired tt-tests were conducted; otherwise, two-tailed paired Wilcoxon signed-rank tests were used. PP-values across the five IPQ subscales (G1, SP, INV, REAL, and Total) were adjusted using the Holm method.
+We recorded the presentation order of DomeGS and Skybox to control for order effects, then encoded each preference response as +1+1 for (DomeGS), 00 for equal, and −1-1 for Skybox. Next, we evaluated directional preference using two-tailed exact binomial tests on non-tied responses against an equal-preference baseline (p0=0.5p_{0}=0.5). Moreover, we compared pre-session and post-session SSQ scores using paired tests to assess cybersickness onset.
+To verify that search difficulty was unconfounded across rendering conditions, behavioral logs (i.e. search duration, head path, and yaw++pitch) were tested for equivalence with Two One-Sided Tests
+(TOST) [22] against a medium SESOI (dz≈0.5d_{z}{\approx}0.5) mapped to raw bounds (±60\pm 60 s, ±6\pm 6 m, ±2600∘\pm 2600^{\circ}). We also reported paired tt-tests of a zero difference. As a sensitivity check that the same metrics can detect known difficulty, we compared Close vs. Panoramic person means collapsed across technology with paired tt-tests. As a protocol check, we tested whether the person-level DomeGS−-Skybox difference itself differed by order in which participants experienced each completion method (Welch tt on the two order arms).
+6 User Study Results
+6.1 Immersion and Background Consistency (H1H_{1})
+Table 2: LMM results for IMM and SKY micro-probe items (N=288N{=}288 visits, 36 participants). Δ\Delta is the estimated marginal difference between DomeGS and Skybox (DomeGS−{}-{}Skybox) on the −3​…+3-3\ldots{+}3 scale; positive values indicate higher ratings for DomeGS. 95% CIs show the uncertainty around Δ\Delta. Holm-adjusted pp values account for the two overall technology comparisons (SKY and IMM). dd is the corresponding standardized effect size. t​e​c​h​n​o​l​o​g​y×s​c​e​n​etechnology\times scene (SKY F⁡(3,245)=4.10F(3,245){=}4.10, p=0.007p{=}0.007;
+IMM F⁡(3,245)=0.81F(3,245){=}0.81, p=0.488p{=}0.488) tested whether the technology difference varies across scenes.
+Item
+Δ\Delta
+95% CI
+F⁡(1,245)F(1,245)
+Holm pp
+dd
+SKY
++1.24+1.24
+[0.95,1.53][0.95,1.53]
+70.7070.70
+<0.001<0.001
+0.850.85
+IMM
++0.44+0.44
+[0.21,0.68][0.21,0.68]
+14.0114.01
+<0.001<0.001
+0.350.35
+Figure 6: Participant-level micro-probe estimation plots (N=36N=36): (a) Perceived Immersion (IMM) and (b) Background Consistency under motion (SKY). Left subpanels show raw distributions for (B) DomeGS and (S) Skybox via boxplots (medians and IQRs), jittered points (individual participants), and diamond markers (group means). Right subpanels display the paired mean difference (DomeGS−Skybox\text{DomeGS{}}-\text{Skybox}) with its 95% confidence interval (dashed line indicates zero difference; ∗ Holm p<.05p<.05, ∗∗∗ Holm p<.001p<.001).
+In terms of perceived immersion (IMM), the immersion ratings were significantly higher for DomeGS compared to Skybox (see Fig. 6a; Δ=+0.44\Delta{=}{+}0.44, 95% CI [0.21,0.68][0.21,0.68], Holm p<0.001p{<}0.001, d=0.35d{=}0.35). The technology ×\times scene interaction was not significant (F⁡(3,245)=0.81F(3,245){=}0.81, p=0.488p{=}0.488), indicating that the advantage of DomeGS over the baseline did not significantly differ across scenes.
+With respect to background consistency under motion (SKY), DomeGS ratings were significantly higher than Skybox on average (see Fig. 6b; Δ=+1.24\Delta{=}{+}1.24, Holm p<0.001p<0.001, d=0.85d{=}0.85). The technology ×\times scene interaction was significant (F⁡(3,245)=4.10F(3,245){=}4.10, p=.007p{=}.007), indicating that although D​o​m​e​G​SDomeGS{} was overall better than S​k​y​b​o​xSkybox, the size of this advantage varied across scenes. Scene-wise contrasts showed that DomeGS significantly outperformed the baseline in three scenes, with the largest difference in Buddha (Δ=+2.08\Delta{=}+2.08, Holm p<0.001p<0.001), followed by Bear (Δ=+1.14\Delta{=}{+}1.14, Holm p=0.002p{=}0.002), Garden (Δ=+1.08\Delta{=}+1.08, p=0.004p{=}0.004). The difference for the Tower scene was smaller (Δ=+0.67\Delta=+0.67) and was not statistically significant after correction (Holm p=0.225p=0.225). The Tower also had relatively high ratings under the Skybox condition, compared with the remaining three scenes (all Holm p<0.001p{<}0.001).
+The LMM results used to evaluate H1H_{1} are summarized in Tab. 2 and Fig. 6. Full model coefficients, random-effect estimates, and scene-wise pairwise comparisons are provided in the supplementary material. Based on these results, we conclude that H1H_{1} is supported and that DomeGS yields significantly higher perceived immersion (IMM) and background consistency under motion (SKY) than the traditional Skybox baseline.
+6.2 Preconceived Presence and Preference (H2H_{2})
+Participants generally preferred DomeGS over Skybox for overall immersion, panoramic viewing, and willingness to prolong their stay within the virtual scenes (see Fig. 7). The strongest preference was for longer VR visit, with 75.0%75.0\% of participants choosing DomeGS compared with only 8.3%8.3\% for Skybox (Holm p<0.001p<0.001). For Panoramic scenes and overall immersion, DomeGS was chosen by 69.4%69.4\% (Holm p=0.004p=0.004) and 66.7%66.7\% (Holm p=0.004p=0.004) of participants, respectively.
+In Close scenes (i.e. Garden, Bear), DomeGS was preferred by 52.8%52.8\% of participants, compared with 22.2%22.2\% for Skybox, with the difference not reaching the corrected significance threshold (Holm p=0.0522p=0.0522, 25.0%25.0\% of participants reported no preference, the highest tie rate among the four measures). This difference across scene types is consistent with theories of visual depth perception and spatial layout [10, 15]. In cluttered close-range scenes, dense foreground geometry already provides sufficient local depth and motion cues, which may reduce reliance on distant background cues. In contrast, open panoramic scenes are dominated by the horizon and distant environment, making the spatial continuity offered by our DomeGS important for maintaining immersion [10, 15].
+Figure 7: End-of-session comparative preference distributions (N=36N=36). Stacked horizontal bars show the proportion of participants favoring DomeGS (blue), Equal (gray), and Skybox (orange). Statistical annotations denote Holm-adjusted two-tailed exact binomial tests against chance on non-tied choices (∗padj<0.05{}^{*}p_{\text{adj}}<0.05, padj∗⁣∗<0.01{}^{**}p_{\text{adj}}<0.01, ∗∗∗padj<0.001{}^{***}p_{\text{adj}}<0.001).
+At the same time, preference did not differ by order in which participants experienced the technology (Fisher’s exact test on non-tied responses, all p>0.58p{>}0.58). Among participants with complete, non-tied preference profiles, a Cochran’s test likewise found no significant differences in DomeGS-choice rates across the four scenes.
+IPQ scores showed acceptable internal consistency in both conditions (DomeGS α=0.86\alpha{=}0.86; Skybox α=0.80\alpha{=}0.80). Shapiro-Wilk tests on paired differences were inconsistent across subscales (some p<0.05p{<}0.05, others p≥0.05p{\geq}0.05), therefore we applied two-sided Wilcoxon signed-rank tests to all five outcomes and Holm-adjusted pp-values.
+DomeGS received higher mean scores than Skybox across all IPQ subscales (see Fig. 8). After Holm correction, spatial presence (SP) (1.731.73 vs. 1.411.41, Δ=+0.32\Delta=+0.32, Holm p=0.042p=0.042) and experienced realism (REAL) (0.360.36 vs. −0.07-0.07, Δ=+0.44\Delta=+0.44, Holm p=0.042p=0.042) were significant. General presence (G1), involvement (INV), and total score favored DomeGS but were not significant after correction (Holm p=0.117p=0.117, p=0.374p=0.374, and p=0.055p=0.055, respectively). The full Wilcoxon statistics, including means, confidence intervals, and test statistics for all subscales, are reported in the supplementary material. The interaction between presentation order and technology exposure was not statistically significant for any measure (all Holm p≥0.142p\geq 0.142), suggesting that participants’ preferences were not significantly influenced by order of exposure to each technology.
+These findings provide partial support for H2H_{2}, suggesting that DomeGS leads to statistically higher spatial presence (SP) (1.731.73 vs. 1.411.41, Δ=+0.32\Delta=+0.32, Holm p=0.042p=0.042) and experienced realism (REAL) (0.360.36 vs. −0.07-0.07, Δ=+0.44\Delta=+0.44, Holm p=0.042p=0.042), and is significantly preferred over Skybox for Panoramic scenes.
+Figure 8: Block-level IPQ presence scores across representation conditions (N=36N=36): (a) general presence (G1), (b) spatial presence (SP), (c) involvement (INV), (d) experienced realism (REAL), and (e) total presence. Box plots show medians and interquartile ranges (IQRs); jittered points show individual participant ratings on the [−3,+3][-3,+3] scale (DomeGS in blue, Skybox in orange); and diamond markers indicate group means. Overhead brackets denote Holm-adjusted significance (∗Holm p<0.05p<0.05, n.s.: Holm p≥0.05p\geq 0.05).
+6.3 Task Performance and Manipulation Checks (H3H_{3})
+To evaluate H3H_{3} whether measurable behavior did not differ between Skybox and DomeGS, we tested whether person-level search duration, head path, and rotational exploration (yaw++pitch) were equivalent under DomeGS vs. Skybox (see Fig. 9, Tab. 3). TOST against a medium SESOI (dz≈0.5d_{z}{\approx}0.5; δ=±60\delta{=}\pm 60 s, ±6\pm 6 m, ±2600∘\pm 2600^{\circ}) rejected nonequivalence for all three metrics (all pTOST≤0.005p_{\mathrm{TOST}}{\leq}0.005): each 90% CI of Δ\Delta (DomeGS−-Skybox) lay inside its bound.
+In addition, we analyzed head orientation (yaw ++ pitch) to verify that participants actively engaged with the background. Participants showed broad 360∘360^{\circ} visual exploration in both conditions, characterized by low mean resultant lengths (DomeGS: R=0.094R=0.094; Skybox: R=0.113R=0.113; paired Holm p=0.721p=0.721, dz=0.23d_{z}=0.23) and wide circular standard deviations (128.7∘128.7^{\circ} vs. 123.8∘123.8^{\circ}). They spent more than two-thirds of search time looking above the horizon toward the sky (pitch >0∘>0^{\circ}: 68.8%68.8\% vs. 68.4%68.4\%; Δ=+0.44%\Delta=+0.44\%, Holm p=1.000p=1.000, dz=0.03d_{z}=0.03). Mean vertical pitch was also matched (7.70∘7.70^{\circ} vs. 7.30∘7.30^{\circ}, Holm p=1.000p=1.000). Together, these results suggest that participants explored the background similarly in both conditions, with no evidence of a systematic gaze-angle bias.
+Participants spent more time, followed longer paths, and scanned more in C​l​o​s​eClose scenes than in P​a​n​o​r​a​m​i​cPanoramic scenes (all p<0.01,|dz|≥0.49p<0.01,|d_{z}|\geq 0.49), indicating that these metrics were sensitive to scene layout and consistent with the greater movement and visual-search demands of C​l​o​s​eClose scenes. Interactions between presentation order and technology were not significant for either search time (p=0.135p=0.135) or path (p=0.127p=0.127). Gaze heatmaps, C​l​o​s​eClose vs. P​a​n​o​r​a​m​i​cPanoramic tables, order-group diagnostics, and the remaining Euler TOST tests are in the supplementary material.
+Together, these findings support H3H_{3} that behavioral load (i.e. search duration, head path, and rotational exploration) was equivalent across technologies within a medium effect-size bound, confirming matched task difficulty. Thus, we concluded that the accompanying experimental task was equally difficult across all conditions and elicited the same broad visual exploration pattern.
+Figure 9: Participant-level task performance estimation plots, i.e. (a) total search time and (b) total head path length across all scenes. Left subpanels show raw distributions for DomeGS and Skybox via boxplots (medians and IQRs), jittered points (individual participants), and diamond markers (group means). Right subpanels display the paired mean difference (DomeGS-Skybox) with its 95% confidence interval (dashed line indicates zero difference; n.s. for Holm p≥0.05p\geq 0.05).
+Table 3: Task-load equivalence (H3H_{3}; n=36n{=}36 paired), Δ\Delta is DomeGS−-Skybox with the TOST 90% CI. Bounds δ\delta implement a medium SESOI (dz≈0.5d_{z}{\approx}0.5), pTOST=max⁡(plower,pupper)p_{\mathrm{TOST}}{=}\max(p_{\mathrm{lower}},p_{\mathrm{upper}}).
+Measure
+δ\delta
+Δ\Delta [90% CI]
+NHST pp
+pTOSTp_{\mathrm{TOST}}
+Search time (s)
+±60\pm 60
+−6.7-6.7 [−38.8-38.8, 25.425.4]
+.727.727
+.004.004
+Head path (m)
+±6\pm 6
+−0.40-0.40 [−3.74-3.74, 2.952.95]
+.842.842
+.004.004
+Yaw++pitch (∘)
+±2600\pm 2600
+−220-220 [−1694-1694, 12541254]
+.803.803
+.005.005
+6.4 Cybersickness and Comfort
+SSQ scores [19] analyzed with Wilcoxon did not differ between D​o​m​e​G​SDomeGS{} and S​k​y​b​o​xSkybox; Wilcoxon throughout, Shapiro-Wilk p≤0.005p{\leq}0.005). Total was 16.516.5 vs. 17.917.9 (DomeGS vs. Skybox;
+Δ=−1.35\Delta{=}-1.35, 95% CI [−5.46, 2.75][{-}5.46,\,2.75],
+W=117W{=}117, Holm p=1.000p{=}1.000, dz=−0.11d_{z}{=}-0.11);
+Nausea, Oculomotor, and Disorientation were likewise n.s. (all Holm p=1.000p{=}1.000). Scores stayed in the mild range (Total <20{<}20). Pre-to-post Total accumulation was not significant (14.414.4 to 18.018.0, t⁡(35)=1.21t(35){=}1.21, Holm p=0.931p{=}0.931); Disorientation rose modestly (7.37.3 to 16.216.2, Wilcoxon Holm p=0.05p{=}0.05, dz=0.43d_{z}{=}0.43). The full SSQ descriptives, paired technology contrasts and pre-to-post accumulation are reported
+in the supplementary material.
+6.5 Automated Vision-Language Quality Evaluation
+As an additional sanity check, alongside human perceptual evaluations, we conducted an objective visual quality assessment using a state-of-the-art vision-language model (Qwen3-VL-32B-Instruct) as an automated visual inspector across all test scenes. The rendered viewpoints were evaluated using two protocols:
+(1) Absolute Quality Scoring (1-5 scale), where renders were evaluated across three visual criteria: Boundary Continuity (B), Lighting Coherence (C), and Perspective/Horizon Alignment (P).
+(2) Pairwise Comparison (-2 to +2 scale), where renders from DomeGS and the Skybox were evaluated head-to-head with position swapping. Positive scores indicate preference for DomeGS.
+As summarized in Tab. 4, DomeGS consistently outperforms the traditional Skybox baseline across all datasets and metrics. In absolute scoring, DomeGS achieves higher scores in boundary transition, lighting coherence, and perspective alignment. Furthermore, the position-swapped pairwise evaluation confirms a strong preference for DomeGS across all scenes.
+Table 4: Automated visual quality evaluation using Qwen3-VL-32B. Absolute Scores (1-5 scale): Boundary Continuity (B), Lighting Coherence (C), and Perspective Alignment (P). Pairwise Preference (−2-2 to +2+2 scale): Relative comparison with position swapping (+2=DomeGS+2=\text{DomeGS{}} win, −2=Skybox-2=\text{Skybox} win).
+Skybox (Baseline)
+DomeGS (Ours)
+Scene
+Typology
+B / C / P
+B / C / P
+Pref. Score
+Tower
+Panoramic
+3.22 / 3.38 / 3.31
+4.00 / 4.10 / 3.71
++0.747
+Buddha
+Panoramic
+2.36 / 2.90 / 2.79
+3.43 / 3.58 / 3.58
++1.083
+Garden
+Close
+2.72 / 2.96 / 2.87
+3.69 / 3.68 / 3.70
++0.475
+Bear
+Close
+2.54 / 2.69 / 2.67
+3.38 / 3.46 / 3.52
++0.383
+Mean
+-
+2.71 / 2.98 / 2.91
+3.63 / 3.71 / 3.63
++0.672
+7 Discussion
+In our study, we compared two main conditions that differed only in the far-field representation, i.e. the traditional infinite skybox baseline provided no translational parallax as opposed to the proposed finite DomeGS binding skydome with 3DGS. The potential improvements therefore reflect the far-field representation itself by unifying the near-field scene and the far-field skydome into a single 3DGS asset, ensuring that the entire environment responds cohesively to user movement. In contrast, prior 3DGS pipelines either suppress the sky [21, 36] or generate entire panoramic worlds [39, 44]. These approaches change image content and representation together.
+Moreover, to evaluate our approach’s quality, we conducted a controlled user study to isolate the effect of the far-field representation. The micro-probe ratings following low-intrusion presence assessment protocols [5, 6, 35] suggest that the enhancement was largest for the items targeting the background consistency under motion (SKY, p<0.001p{<}0.001, d=0.85d{=}0.85) and smaller but reliable for perceived immersion (IMM, p<0.001p{<}0.001, d=0.35d{=}0.35, uniform across scenes), which is consistent with presence being shaped by multiple sensorimotor cues [9, 30]. Furthermore, the significant t​e​c​h​n​o​l​o​g​y×s​c​e​n​etechnology\times scene interaction for SKY shows where this benefit was concentrated, namely, it was largest in the Buddha scene and not significant in Tower, where Skybox ratings were already high. Since both scenes belong to the same Panoramic category, the simple taxonomy of panoramic and non-panoramic scenes alone cannot explain this difference. A possible explanation can be tentatively attributed to what the initial reconstruction missed in each scene, i.e. in the case of the Tower scene, it was mainly sky, which was well-approximated with the traditional skybox’s infinite-distance assumption. Whereas the Buddha scene also includes closer terrain and rock formations that this assumption cannot represent correctly, but DomeGS can result in a much larger improvement (Fig. 2).
+We also saw a similar pattern among questionnaire results. Among the IPQ subscales, only the items directly related to the depth cues, i.e. spatial presence (p=0.042p=0.042), as well as experienced realism (p=0.042p=0.042), related to the scene behaving as a physical space should as the viewer moves, were statistically significant.
+In terms of participants’ declared preferences, the only preference contrast that did not reach significance was for Close scenes (p=0.052p{=}0.052), which also had the highest rate of tied responses, which may reflect depth-cue redundancy [10, 15]. In cluttered near-field scenes, nearby geometry already provides strong parallax and occlusion cues, so the background may contribute less additional information. While in open panoramic scenes, where the horizon dominates the view but parallax is naturally weak at that distance, background coherence, the absence of seams at the horizon, is likely the more salient cue driving
+preference.
+Moreover, these observed gains carried no added cost, with SSQ scores remaining mild and statistically non-significant between the Skybox and DomeGS approaches. This is consistent with skydome parallax being geometrically compatible with the user’s own translation, avoiding the visual-vestibular conflict contributing to the induction of simulator sickness symptoms [23].
+8 Conclusion
+In this work, we offer DomeGS, a new background rendering technique that provides enhanced visual fidelity for completing 3DGS scenes. Our pipeline is specifically designed to preserve depth cues and realism in an immersive VR environment. To achieve this, we integrated 360∘360^{\circ}-aware generative outpainting into a Gaussian-based skydome, enabling correctly aligned, coherent background completion without degrading the primary reconstructed scene.
+We systematically compared our approach with a traditional skybox baseline via a comprehensive within-subjects user study with N=36N=36 participants. The results of this experimental comparison demonstrate that 3DGS significantly improves background consistency under motion, spatial presence, and experienced realism compared to the classical skybox baseline.
+Acknowledgments
+This work of P. Spurek, A. Pechko, was supported by the project “Effective rendering of 3D objects using Gaussian Splatting in an Augmented Reality environment” (FENG.02.02-IP.05-0114/23) carried out within the First Team programme of the Foundation for Polish Science co-financed by the European Union under the European Funds for Smart Economy 2021-2027 (FENG). The work of P. Borycki was supported by the National Centre of Science (Poland) Grant No. 2025/57/N/ST6/04389. The work of J. Szelewska was supported by the National Centre of Science (Poland) Grant No. 2025/57/N/ST6/04390.
+The authors acknowledge the use of generative AI tools, namely GPT-5.6, Gemini Flash 3.6, and Grammarly, solely for editorial assistance, grammar enhancement, and improving the text flow. The figures use icons from flaticon 44
+4
+flaticon, \urlhttps://www.flaticon.com/. Due to limited space the exact author attributions can be found in supplementary materials.
+References
+[1]
+J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, and P. Hedman (2022)
+Mip-nerf 360: unbounded anti-aliased neural radiance fields.
+In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition,
+pp. 5470–5479.
+Cited by: §1,
+§5.4.
+[2]
+A. C. Beall, J. M. Loomis, J. W. Philbeck, and T. G. Fikes (1995)
+Absolute motion parallax weakly determines visual scale in real and virtual environments.
+In Human Vision, Visual Processing, and Digital Display VI,
+Proc. SPIE, Vol. 2411, pp. 288–297.
+External Links: Document
+Cited by: §2.1.
+[3]
+Black Forest Labs (2024)
+FLUX.1-Fill-dev.
+Note: \urlhttps://huggingface.co/black-forest-labs/FLUX.1-Fill-dev
+Cited by: §4.
+[4]
+Black Forest Labs (2025)
+FLUX.2-dev.
+Note: \urlhttps://huggingface.co/black-forest-labs/FLUX.2-dev
+Cited by: §4.
+[5]
+S. Bouchard, G. Robillard, J. St-Jacques, S. Dumoulin, M. Patry, and P. Renaud (2004)
+Reliability and validity of a single-item measure of presence in vr.
+In The 3rd IEEE international workshop on haptic, audio and visual environments and their applications,
+pp. 59–61.
+Cited by: §5.5,
+§7.
+[6]
+S. Bouchard, J. St-Jacques, G. Robillard, and P. Renaud (2008)
+Anxiety increases the feeling of presence in virtual reality.
+Presence: Teleoperators and Virtual Environments 17 (4), pp. 376–391.
+Cited by: §5.5,
+§7.
+[7]
+L. Chai, R. Tucker, Z. Li, P. Isola, and N. Snavely (2023)
+Persistent nature: a generative model of unbounded 3d worlds.
+In 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 20863–20874.
+Cited by: §1,
+§2.2.
+[8]
+Z. Chen, G. Wang, and Z. Liu (2023)
+Scenedreamer: unbounded 3d scene generation from 2d image collections.
+IEEE transactions on pattern analysis and machine intelligence 45 (12), pp. 15562–15576.
+Cited by: §1,
+§2.2.
+[9]
+J. J. Cummings and J. N. Bailenson (2016)
+How immersive is enough? a meta-analysis of the effect of immersive technology on user presence.
+Media psychology 19 (2), pp. 272–309.
+Cited by: §1,
+§7.
+[10]
+J. E. Cutting and P. M. Vishton (1995)
+Perceiving layout and knowing distances: the integration, relative potency, and contextual use of different information about depth.
+In Perception of space and motion,
+pp. 69–117.
+Cited by: §6.2,
+§7.
+[11]
+K. Godula, S. Tadeja, D. Hekiert, and M. Igras-Cybulska (2026)
+Endless Runner F0: Loudness-Based and Pitch-Based Voice Control for VR Arcade Games.
+IEEE Transactions on Games  (), pp. 1–11.
+External Links: Document
+Cited by: §5.5.
+[12]
+Google DeepMind (2025)
+Introducing Gemini 2.5 Flash Image.
+Note: \urlhttps://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/Model also known as “Nano Banana”
+Cited by: §4.
+[13]
+N. Greene (1986)
+Environment mapping and other applications of world projections.
+IEEE computer graphics and Applications 6 (11), pp. 21–29.
+Cited by: §2.1.
+[14]
+A. Haque, M. Tancik, A. Efros, A. Holynski, and A. Kanazawa (2023)
+Instruct-nerf2nerf: editing 3d scenes with instructions.
+In Proceedings of the IEEE/CVF International Conference on Computer Vision,
+Cited by: §5.4.
+[15]
+I. P. Howard and B. J. Rogers (2002)
+Seeing in depth, volume 2: depth perception.
+I. Porteous, Toronto.
+Cited by: §2.1,
+§6.2,
+§7.
+[16]
+N. Huang, P. Goswami, V. Sundstedt, Y. Hu, and A. Cheddad (2025)
+Personalized smart immersive XR environments: a systematic literature review.
+The Visual Computer 41 (11), pp. 8593–8626.
+External Links: ISSN 1432-2315,
+Link,
+Document
+Cited by: §1.
+[17]
+Y. Jiang, C. Yu, T. Xie, X. Li, Y. Feng, H. Wang, M. Li, H. Lau, F. Gao, Y. Yang, et al. (2024)
+Vr-gs: a physical dynamics-aware interactive gaussian splatting system in virtual reality.
+In ACM SIGGRAPH 2024 Conference Papers,
+pp. 1–1.
+Cited by: §1,
+§2.3.
+[18]
+N. Kalischek, M. Oechsle, F. Manhardt, P. Henzler, K. Schindler, and F. Tombari (2025)
+Cubediff: repurposing diffusion-based image models for panorama generation.
+In International Conference on Learning Representations,
+Vol. 2025, pp. 81169–81181.
+Cited by: §1,
+§2.2.
+[19]
+R. S. Kennedy, N. E. Lane, K. S. Berbaum, and M. G. Lilienthal (1993)
+Simulator sickness questionnaire: an enhanced method for quantifying simulator sickness.
+The international journal of aviation psychology 3 (3), pp. 203–220.
+Cited by: §5.5,
+§6.4.
+[20]
+B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis (2023)
+3D gaussian splatting for real-time radiance field rendering.
+ACM Transactions on Graphics 42 (4).
+External Links: Link
+Cited by: §1,
+§2.3,
+§3.1,
+§3.4.
+[21]
+J. Kulhanek, S. Peng, Z. Kukelova, M. Pollefeys, and T. Sattler (2024)
+WildGaussians: 3D gaussian splatting in the wild.
+In Proceedings of the 38th International Conference on Neural Information Processing Systems,
+Cited by: §2.3,
+§7.
+[22]
+D. Lakens (2017)
+Equivalence tests: a practical primer for t tests, correlations, and meta-analyses.
+Social psychological and personality science 8 (4), pp. 355–362.
+Cited by: §5.8.
+[23]
+J. J. LaViola Jr (2000)
+A discussion of cybersickness in virtual environments.
+ACM Sigchi Bulletin 32 (1), pp. 47–56.
+Cited by: §7.
+[24]
+K. Li, M. Masuda, S. Schmidt, and S. Mori (2025)
+Radiance fields in xr: a survey on how radiance fields are envisioned and addressed for xr research.
+IEEE Transactions on Visualization and Computer Graphics.
+Cited by: §2.3.
+[25]
+nomadoor (2026)
+FLUX.2 Klein 9B 360 ERP Outpaint LoRA.
+Hugging Face.
+Note: \urlhttps://huggingface.co/nomadoor/flux-2-klein-9B-360-erp-outpaint-loraLoRA adapter for FLUX.2 Klein 9B
+Cited by: §3.2.
+[26]
+A. Pechko, P. Borycki, J. Waczyńska, D. Barczyk, A. Szymańska, S. Tadeja, and P. Spurek (2025)
+GS-verse: mesh-based gaussian splatting for physics-aware interaction in virtual reality.
+arXiv preprint arXiv:2510.11878.
+Cited by: §1.
+[27]
+D. Pintani, A. Caputo, N. Lewis, M. Stamminger, F. Pellacini, and A. Giachetti (2026)
+EnvMap-gs: two-stage outdoor gaussian reconstruction with background-to-environment map baking.
+The Visual Computer 42 (10), pp. 416.
+Cited by: §1,
+§2.3.
+[28]
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer (2022)
+High-resolution image synthesis with latent diffusion models.
+In 2022 IEEE/CVF conference on computer vision and pattern recognition (CVPR),
+pp. 10674–10685.
+Cited by: §4.
+[29]
+H. Schieber, J. Young, T. Langlotz, S. Zollmann, and D. Roth (2025)
+Semantics-controlled gaussian splatting for outdoor scene reconstruction and rendering in virtual reality.
+In 2025 IEEE Conference Virtual Reality and 3D User Interfaces (VR),
+pp. 318–328.
+Cited by: §2.3.
+[30]
+M. Slater (2009)
+Place illusion and plausibility can lead to realistic behaviour in immersive virtual environments.
+Philosophical Transactions of the Royal Society B: Biological Sciences 364 (1535), pp. 3549.
+Cited by: §1,
+§7.
+[31]
+P. Strojny and A. Strojny (2014)
+The immersion questionnaire–polish adaptation and empirical verification of the scale.
+Homo Ludens 1 (6), pp. 171–186.
+Cited by: §5.5.
+[32]
+S. Tadeja (2020)
+Exploring Engineering Applications of Visual Analytics in Virtual Reality.
+Ph.D. Thesis, Apollo - University of Cambridge Repository.
+External Links: Link,
+Document
+Cited by: §1.
+[33]
+S. K. Tadeja, P. Langdon, and P. O. Kristensson (2021)
+Supporting Iterative Virtual Reality Analytics Design and Evaluation by Systematic Generation of Surrogate Clustered Datasets.
+In 2021 IEEE International Symposium on Mixed and Augmented Reality (ISMAR),
+pp. 376–385.
+External Links: Document
+Cited by: §5.5.
+[34]
+S. K. Tadeja, W. Rydlewicz, Y. Lu, T. Bubas, M. Rydlewicz, and P. O. Kristensson (2021)
+Measurement and Inspection of Photo-Realistic 3-D VR Models.
+IEEE Computer Graphics and Applications 41 (6), pp. 143–151.
+External Links: Document
+Cited by: §5.5.
+[35]
+S. Thorp, A. Sævild Ree, and S. Grassini (2022)
+Temporal development of sense of presence and cybersickness during an immersive vr experience.
+Multimodal Technologies and Interaction 6 (5), pp. 31.
+Cited by: §5.5,
+§7.
+[36]
+Y. Wang, J. Wang, R. Gao, Y. Qu, W. Duan, S. Yang, and Y. Qi (2025)
+Look at the sky: sky-aware efficient 3d gaussian splatting in the wild.
+IEEE Transactions on Visualization and Computer Graphics 31 (5), pp. 3481–3491.
+Cited by: §1,
+§7.
+[37]
+T. Wu, C. Zheng, and T. Cham (2024)
+PanoDiffusion: 360-degree panorama outpainting via diffusion.
+In International Conference on Learning Representations,
+Vol. 2024, pp. 43552–43572.
+Cited by: §1,
+§2.2.
+[38]
+H. Xiong, S. Muttukuru, R. Upadhyay, P. Chari, and A. Kadambi (2023)
+Sparsegs: real-time 360 sparse view synthesis using gaussian splatting.
+arXiv e-prints, pp. arXiv–2312.
+Cited by: §1.
+[39]
+S. Yang, J. Tan, M. Zhang, T. Wu, G. Wetzstein, Z. Liu, and D. Lin (2025)
+Layerpano3d: layered 3d panorama for hyper-immersive scene generation.
+In Proceedings of the special interest group on computer graphics and interactive techniques conference conference papers,
+pp. 1–10.
+Cited by: §1,
+§2.2,
+§7.
+[40]
+C. Ye, Y. Nie, J. Chang, Y. Chen, Y. Zhi, and X. Han (2024)
+Gaustudio: a modular framework for 3d gaussian splatting and beyond.
+arXiv preprint arXiv:2403.19632.
+Cited by: §1.
+[41]
+W. Ye, C. Ji, Z. Chen, J. Gao, X. Huang, S. Zhang, W. Ouyang, T. He, C. Zhao, and G. Zhang (2024)
+Diffpano: scalable and consistent text to panorama generation with spherical epipolar-aware diffusion.
+Advances in Neural Information Processing Systems 37, pp. 1304–1332.
+Cited by: §1,
+§2.2.
+[42]
+J. Yuan, B. Yang, K. Wang, P. Pan, L. Ma, X. Zhang, X. Liu, Z. Cui, and Y. Ma (2025)
+ImmerseGen: agent-guided immersive world generation with alpha-textured proxies.
+arXiv preprint arXiv:2506.14315.
+Cited by: §1.
+[43]
+Z. Yuan, H. Huang, Z. Xiong, D. Wang, and G. Yang (2025)
+Robust and efficient 3d gaussian splatting for urban scene reconstruction.
+In 2025 IEEE/CVF International Conference on Computer Vision (ICCV),
+pp. 26209–26219.
+Cited by: §1.
+[44]
+S. Zhou, Z. Fan, D. Xu, H. Chang, P. Chari, T. Bharadwaj, S. You, Z. Wang, and A. Kadambi (2024)
+Dreamscene360: unconstrained text-to-3d scene generation with panoramic gaussian splatting.
+In European Conference on Computer Vision,
+pp. 324–342.
+Cited by: §1,
+§2.2,
+§7.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

@@ -1,0 +1,21 @@
+{
+  "job_id": "23292163",
+  "stage": "actual-trainer smoke only",
+  "array": "0-2,6-8",
+  "array_throttle": null,
+  "wall_minutes_per_task": 20,
+  "maximum_allocated_gpu_hours": 2,
+  "full_fits_released": false,
+  "spec_sha256": "55f59b2c33ca5384b1d0c61d35f82fad249d9b67090b85eb4242c11cfaefd695",
+  "lock_sha256": "d024033e2a1b5f96c5ef7a94a207d5b3e93f81b42965c152629c167b8bcb4e8b",
+  "cpu_check_sha256": "125664e847f43006873edf60e8e1b78e547a5cd921b514c84fd49c6c330e38a5",
+  "updated_utc": "2026-11-22T00:28:41.704336+00:00",
+  "smoke_status": "ALL6_COMPLETED_0:0",
+  "smoke_actual_gpu_seconds": 610,
+  "smoke_audit": "PASS_CORRECTNESS_ONLY",
+  "fresh_evaluation_job": "23292414",
+  "fresh_evaluation_minutes_ceiling": 5,
+  "release_gate_cpu_job": "23292440",
+  "fresh_evaluation_status": "ALL6_COMPLETED_0:0",
+  "release_gate_status": "PENDING_SCHEDULER_AT_LAST_CHECK"
+}

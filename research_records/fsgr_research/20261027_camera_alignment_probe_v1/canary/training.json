@@ -1,0 +1,46 @@
+{
+  "steps": 3,
+  "seconds": 5.750718401744962,
+  "gpu": "NVIDIA A40",
+  "translation_bound": 0.001983272135257721,
+  "rotation_bound_degrees": 1.0,
+  "learning_rate": 0.001,
+  "gaussian_hashes_before": {
+    "features_dc": "4c21d8beca0fc069be8f03aa43681a3b2935e4cc56353647ef00d6d8f4221c0c",
+    "features_rest": "a2c9ae5bb41d40a16bb9675e5540ab9e9e9f1efda7644ecb23ace4fee00d6bef",
+    "means": "26078c385534cdd5ba722d99b4d7017a81c5f5b366f13766877c9e3b797fa8e4",
+    "opacities": "c8b53cc7d7376bd2de4d36738b3ddd7b9cf3bd069d90a401d0435c9113ed8797",
+    "quats": "f2bcbeae3d82173006d6c193f0a967f7d5f416c75cd50e644f4c463349dadc69",
+    "scales": "fcc5664e57a65f552de6b18811a3cf984cdeae7b0c7f0aafcfca3fe24eb4bc80"
+  },
+  "gaussian_hashes_after": {
+    "features_dc": "4c21d8beca0fc069be8f03aa43681a3b2935e4cc56353647ef00d6d8f4221c0c",
+    "features_rest": "a2c9ae5bb41d40a16bb9675e5540ab9e9e9f1efda7644ecb23ace4fee00d6bef",
+    "means": "26078c385534cdd5ba722d99b4d7017a81c5f5b366f13766877c9e3b797fa8e4",
+    "opacities": "c8b53cc7d7376bd2de4d36738b3ddd7b9cf3bd069d90a401d0435c9113ed8797",
+    "quats": "f2bcbeae3d82173006d6c193f0a967f7d5f416c75cd50e644f4c463349dadc69",
+    "scales": "fcc5664e57a65f552de6b18811a3cf984cdeae7b0c7f0aafcfca3fe24eb4bc80"
+  },
+  "geometry_unchanged": true,
+  "translation_norm_median": 0.0,
+  "rotation_degrees_median": 0.0,
+  "train_validation_overlap": 5,
+  "train_reporting_overlap": 10,
+  "reporting_test_evaluator_loaded": false,
+  "reporting_test_scored": false,
+  "claim": "Calibration-only diagnostic; no FSGR architecture or scene-geometry improvement",
+  "log": [
+    {
+      "step": 0,
+      "image": "image_000082",
+      "photo": 0.0968230664730072,
+      "gradient_norm": 7.9269537925720215
+    },
+    {
+      "step": 2,
+      "image": "image_000004",
+      "photo": 0.07909692823886871,
+      "gradient_norm": 6.921994686126709
+    }
+  ]
+}

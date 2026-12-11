@@ -1,0 +1,2237 @@
+{
+  "started_utc": "2026-11-02T01:29:57.747210+00:00",
+  "finished_utc": "2026-11-02T01:30:02.472223+00:00",
+  "planned": 94,
+  "scheduler_counts": {
+    "COMPLETED": 68,
+    "RUNNING": 9,
+    "PENDING": 17
+  },
+  "verified_complete": 68,
+  "audit_failed": 0,
+  "rehashed_scored_pngs": 1280,
+  "blocks": [
+    {
+      "block": "growth_t02",
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1",
+      "planned": 30,
+      "scheduler_counts": {
+        "COMPLETED": 26,
+        "RUNNING": 3,
+        "PENDING": 1
+      },
+      "verified_complete": 26,
+      "audit_failed": 0,
+      "jobs": {
+        "prefix": {
+          "job_id": "22259861"
+        },
+        "canary": {
+          "job_id": "22259862"
+        },
+        "verify": {
+          "job_id": "22259863",
+          "state": "COMPLETED",
+          "exitcode": "0:0",
+          "elapsed": "00:00:05",
+          "account": "ml_at_uva"
+        },
+        "full": {
+          "job_id": "22260102"
+        },
+        "collect": {
+          "job_id": "22260103",
+          "state": "PENDING",
+          "exitcode": "0:0",
+          "elapsed": "00:00:00",
+          "account": "ml_at_uva"
+        }
+      },
+      "collector_output_exists": false
+    },
+    {
+      "block": "growth_t04",
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1",
+      "planned": 30,
+      "scheduler_counts": {
+        "COMPLETED": 30
+      },
+      "verified_complete": 30,
+      "audit_failed": 0,
+      "jobs": {
+        "prefix": {
+          "job_id": "22259869"
+        },
+        "canary": {
+          "job_id": "22259870"
+        },
+        "verify": {
+          "job_id": "22259871",
+          "state": "COMPLETED",
+          "exitcode": "0:0",
+          "elapsed": "00:00:07",
+          "account": "ml_at_uva"
+        },
+        "full": {
+          "job_id": "22260479"
+        },
+        "collect": {
+          "job_id": "22260480",
+          "state": "COMPLETED",
+          "exitcode": "0:0",
+          "elapsed": "00:00:11",
+          "account": "ml_at_uva"
+        }
+      },
+      "collector_output_exists": true
+    },
+    {
+      "block": "feature_interactions",
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_feature_interactions_replication_v1",
+      "planned": 32,
+      "scheduler_counts": {
+        "COMPLETED": 12,
+        "RUNNING": 4,
+        "PENDING": 16
+      },
+      "verified_complete": 12,
+      "audit_failed": 0,
+      "jobs": {
+        "canary": {
+          "job_id": "22259889"
+        },
+        "verify": {
+          "job_id": "22259890",
+          "state": "COMPLETED",
+          "exitcode": "0:0",
+          "elapsed": "00:00:04",
+          "account": "ml_at_uva"
+        },
+        "full": {
+          "job_id": "22260747"
+        },
+        "collect": {
+          "job_id": "22260748",
+          "state": "PENDING",
+          "exitcode": "0:0",
+          "elapsed": "00:00:00",
+          "account": "ml_at_uva"
+        }
+      },
+      "collector_output_exists": false
+    },
+    {
+      "block": "feature_graph_zero",
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_feature_graph_zero_control_v1",
+      "planned": 2,
+      "scheduler_counts": {
+        "RUNNING": 2
+      },
+      "verified_complete": 0,
+      "audit_failed": 0,
+      "jobs": {
+        "canary": {
+          "job_id": "22260091"
+        },
+        "verify": {
+          "job_id": "22260092",
+          "state": "COMPLETED",
+          "exitcode": "0:0",
+          "elapsed": "00:00:02",
+          "account": "ml_at_uva"
+        },
+        "full": {
+          "job_id": "22260391"
+        },
+        "collect": {
+          "job_id": "22260392",
+          "state": "PENDING",
+          "exitcode": "0:0",
+          "elapsed": "00:00:00",
+          "account": "ml_at_uva"
+        }
+      },
+      "collector_output_exists": false
+    }
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "arm": "native",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 0,
+      "job_id": "22260102_0",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:56",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "4823c4091c820c31ca8aae1f3799f548e0cc38f494125edaae58962408db845d",
+      "audit_sha256": "334222a4b119912c35ae4385e8cfb64d443f73ff594f8ac432a3391d9e292cb8"
+    },
+    {
+      "seed": 42,
+      "arm": "native_repeat",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 1,
+      "job_id": "22260102_1",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:10",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "57d1b5280880fe09cfeefed8da2792cff9df3eec0b6a4e20398f89425b497e32",
+      "audit_sha256": "081e6717fb90b07c967cd0807760483663ca0984f3ead4c1bbc6eec05cf8a8e4"
+    },
+    {
+      "seed": 42,
+      "arm": "disabled",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 2,
+      "job_id": "22260102_2",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:48",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "ba5e1ad46a9b482474c0c2b521fdd8028c11f3615f15b418e4930abc3af09965",
+      "audit_sha256": "3b83ee69dd33830485df3dac2442b517f06e679b10fa5b8339f3d6c8f129c295"
+    },
+    {
+      "seed": 42,
+      "arm": "disabled_repeat",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 3,
+      "job_id": "22260102_3",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:47",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "975a596bf31e033851a089f09c627a4204faf2b74398e019fb863291c279e0d2",
+      "audit_sha256": "5bb2e362ff4d2976f7a8df26f4c7493c2c454f1467a4c6f78dc0e95125874256"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_uniform",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 4,
+      "job_id": "22260102_4",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/quota_uniform",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:03",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "50c5b8c190f56c87b2d179461f18bc9d941bd57feabac9ee40b2c4968ea658da",
+      "audit_sha256": "c3dcc109c7dd52daf5cd023f634f6eb435631c017cab1498da60c8ae02ba5cce"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_error",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 5,
+      "job_id": "22260102_5",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/quota_error",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:17:07",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "7d50bebc0af78f9dfcab4cd87358b2bf61aee7e91228cb3111e36a5e1d571380",
+      "audit_sha256": "93a19c45d81685ac6655787caf20e180644ef5068d09c01741b4e622d1f6de3d"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_attention",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 6,
+      "job_id": "22260102_6",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/quota_attention",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:27",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "2e7bc86aef5e7abf6a1d0f0ffa8ddf8801d9223ca3effd4531e0682d89e41a32",
+      "audit_sha256": "748f0632b41dbe984f35ed065472d4749ed22e7a46a854ed936f2c474f65e639"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_shifted",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 7,
+      "job_id": "22260102_7",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/quota_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:56",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "05956c0aaa9fafb0378a3d11bcad6cd7e8ae0504b284008fc74806421ca832c9",
+      "audit_sha256": "a5fecf64f1532e28fad6d469cd25c11b5c1137b94f24ffc290990f2f24c923b2"
+    },
+    {
+      "seed": 42,
+      "arm": "threshold_aligned",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 8,
+      "job_id": "22260102_8",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/threshold_aligned",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:18:14",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "80451dd4d893a47270e09fa2771e0229b334b61524a1cdb919fba62db4132ab5",
+      "audit_sha256": "36b14ac544dcbc3beb42f2871b0745637cb9c8be02e2ddfd3ed7b59fb1431a0d"
+    },
+    {
+      "seed": 42,
+      "arm": "threshold_shifted",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 9,
+      "job_id": "22260102_9",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed42/threshold_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:54",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "dcccf63eb214c8c5a292df3a3c9f590d3ec7178952a5b2e8bdb236d28fe07e54",
+      "audit_sha256": "44a9ae05a18ddae173aaeb3786599b089002b13a34c72ec22b81838dd42135ff"
+    },
+    {
+      "seed": 43,
+      "arm": "native",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 10,
+      "job_id": "22260102_10",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:08",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "9552ce0c01be38419b130bee1ef5c02a5760c1a6421845258a11495266c22f0b",
+      "audit_sha256": "62de787184d76294db3c4683f8415a747be37c98b92a6bd7daa89296199516d1"
+    },
+    {
+      "seed": 43,
+      "arm": "native_repeat",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 11,
+      "job_id": "22260102_11",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:45",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "4e3b6fadb6f84bd8e5aa64e7e8f98d6339d6ec40b292c2182da0bc6d04ce9c81",
+      "audit_sha256": "5cc0388d4b868268693eb2636cd5410d2fe78c0da44252316ffcf8c1253a18bb"
+    },
+    {
+      "seed": 43,
+      "arm": "disabled",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 12,
+      "job_id": "22260102_12",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:49",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "019e8d188a05cff7bc97dbab7958363f5c36c251e7415d13a7cf9dc142a0dba3",
+      "audit_sha256": "ff9b164548f8db103c9a894171f2bcb31a4b0b950f0826ba0e7fc41d3e66305c"
+    },
+    {
+      "seed": 43,
+      "arm": "disabled_repeat",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 13,
+      "job_id": "22260102_13",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:17:18",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "bcc21be4c0d156eb614b470f7b442768b91325d3be53d0b838265aca7ac60f65",
+      "audit_sha256": "e184f266168925d416ccabf8b9ab649b4498f9a74274c56d6d60b1918f4bbe3f"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_uniform",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 14,
+      "job_id": "22260102_14",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/quota_uniform",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:38",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "bf5a572b4d38554f67f3e579ebf07d936db4efa063541160cebc50d024ec0b44",
+      "audit_sha256": "e5b108e6fba80c593742d3ba136cae9cc830d55880e2c3c5a1c7420d31a64ed3"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_error",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 15,
+      "job_id": "22260102_15",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/quota_error",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:19",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "510715469a5f923e738bf7cce58da859f59820095b0c0d6521c9ff1427b7eea2",
+      "audit_sha256": "19dadfe2f56594c795d8287da5a4d833d148e141414e9b04b49e0ee5829d574e"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_attention",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 16,
+      "job_id": "22260102_16",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/quota_attention",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:40",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "7e2d72c1b1c7eeaef2dd6f894cd0f42f16830d1ac98a2e24a1ed20a2168811a6",
+      "audit_sha256": "dd31add1cfe9122a88019702a1dbf0661eac3076de6d8de57d5b90686be85869"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_shifted",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 17,
+      "job_id": "22260102_17",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/quota_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:49",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "d643927af1b2f87a4b12616f166eaa3569d0a9f75c4e1db8ce69dc1967e6ab64",
+      "audit_sha256": "eeee0366890a8ee27f596d9c4a479f7258ce70a5f8b0a05c88e4f920b26225a2"
+    },
+    {
+      "seed": 43,
+      "arm": "threshold_aligned",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 18,
+      "job_id": "22260102_18",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/threshold_aligned",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:44",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "e8c6bfc1b78631d198be0847cbe048193cbd94b192b7d0187175b250b4850bf8",
+      "audit_sha256": "33ddbfaf7e7e70e63feb8d86e0574f85ffed2d89c9bdd2d87915a64831d652bc"
+    },
+    {
+      "seed": 43,
+      "arm": "threshold_shifted",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 19,
+      "job_id": "22260102_19",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed43/threshold_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:17:49",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "7a9eb8f49418d3cce808cf3835f9455fee1c337fe45e38def7d41ab47d72246f",
+      "audit_sha256": "8bdb5f28e624f046d8d9c9c3eaa710a025383d10d5ab3b358248437b3c0b0e5d"
+    },
+    {
+      "seed": 44,
+      "arm": "native",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 20,
+      "job_id": "22260102_20",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:52",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "85ba46dfb4254201a841310180f16384a9554d2d95e0b1dfdce7e68a15b42298",
+      "audit_sha256": "48dc2188cc608224cc0b469ded2dafb57cf489bae1c1ed75aea996f60fb633a1"
+    },
+    {
+      "seed": 44,
+      "arm": "native_repeat",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 21,
+      "job_id": "22260102_21",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:22",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "61439a7123f00c5d96da573013b99f4bc078c6f31386caf625d0ea6f496a6c8d",
+      "audit_sha256": "619e214d1e7e4d1ee42776914e2027ba91f537b72e39a19aec9e269a954da27d"
+    },
+    {
+      "seed": 44,
+      "arm": "disabled",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 22,
+      "job_id": "22260102_22",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:10",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "fb0f6bf20a12414fc48d8e30b8ffd1c2bbc2bf517500a904a8553084f13a92a6",
+      "audit_sha256": "cd397a595a019fc2c739e163c0c3faecd0d0fcec3cfa40571ce05b701f41cda8"
+    },
+    {
+      "seed": 44,
+      "arm": "disabled_repeat",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 23,
+      "job_id": "22260102_23",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:31",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "121f7a56de143450a1ce869ea2317a43c35438f60186ab2a8591bcc73f3c17e9",
+      "audit_sha256": "3e0d92e0ea75c079692b897494a0a84b82506aa8f3b3ae29993df1dd859172e6"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_uniform",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 24,
+      "job_id": "22260102_24",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/quota_uniform",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:56",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "1b0b476ab5f4797528478e8cd1d7b4036d5ad5baa53b26e692e2f48410228610",
+      "audit_sha256": "cf9b15bfba793ada82184c9b0a7e941aff677a3b7ed62181f5cecb3aaa0cfbaa"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_error",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 25,
+      "job_id": "22260102_25",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/quota_error",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:16:36",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "b8458881cddcf19aabe59b458eed503b1f876e1a6c8057baeb930cab1e4355ae",
+      "audit_sha256": "57d0ee27e978e392d5660aae14ae36eb242c075aa09d79a608008c03b2386f69"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_attention",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 26,
+      "job_id": "22260102_26",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/quota_attention",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "00:06:49",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "seed": 44,
+      "arm": "quota_shifted",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 27,
+      "job_id": "22260102_27",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/quota_shifted",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "00:04:48",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "seed": 44,
+      "arm": "threshold_aligned",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 28,
+      "job_id": "22260102_28",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/threshold_aligned",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "00:01:26",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "seed": 44,
+      "arm": "threshold_shifted",
+      "block": "growth_t02",
+      "design_block": null,
+      "task_index": 29,
+      "job_id": "22260102_29",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1/full/seed44/threshold_shifted",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "seed": 42,
+      "arm": "native",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 0,
+      "job_id": "22260479_0",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:09",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "804f435ee5b0cf376ceb3fd0a79e1a82b8cfa30055b46f3bf7b01d512f98cd80",
+      "audit_sha256": "c3f77377d33e0a67c002630d524959fedbbae5127b7c49ae5205ad14e4ff199a"
+    },
+    {
+      "seed": 42,
+      "arm": "native_repeat",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 1,
+      "job_id": "22260479_1",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:04",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "d6774f47b173d8b9fdab1f9d126cbefef76f63a76c30b0788d50074ad9486527",
+      "audit_sha256": "9a244afce0ab5dfb4eb8b605db3cbf4df3596285e346a717be6007b72edf2fcc"
+    },
+    {
+      "seed": 42,
+      "arm": "disabled",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 2,
+      "job_id": "22260479_2",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:02",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "98e0d79e451d75e05b627f4abfc506178010556fb8a916887d2d53489d400e6b",
+      "audit_sha256": "6748df321934cc9daf8787cdf3e01fa51772fac31b62b8cbf7f8ed6f5efc56af"
+    },
+    {
+      "seed": 42,
+      "arm": "disabled_repeat",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 3,
+      "job_id": "22260479_3",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:17",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "c9cceaccc35b8eda78d4577cd649ce3b8e06a7b41ee2f8f4e4f5fa9c1527a508",
+      "audit_sha256": "2053c63ccec075e5e2b1983c3f24f8a11c66ee74b918ade9fae13dc0af3bdb04"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_uniform",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 4,
+      "job_id": "22260479_4",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/quota_uniform",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:12",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "8ded26fc7d96385a72e3459c7fd04696f71951594c43cef1939e10e3cfdb978b",
+      "audit_sha256": "aeb9dee19b5f2c611c0c344b7ea6c22d9cdc54e2ea377d214d13106879d1d0c7"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_error",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 5,
+      "job_id": "22260479_5",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/quota_error",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:36",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "b7206254e1b6a5f9310912d0193dff47a95b7fdee0c31ed2ff06c7361ed58f74",
+      "audit_sha256": "92a2841f3e8d0317cc1f8f4ab398f30b9f41e045cef5c7ab4d531157015ad994"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_attention",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 6,
+      "job_id": "22260479_6",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/quota_attention",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:11",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "b764e7d36a48337dea8b62660066c64f3aa57ac9c4ae27599d243389d2c738fc",
+      "audit_sha256": "eb45e2da81ea648b1852c43b8256dee06f2e05b2cab201911d6997bb31ef2706"
+    },
+    {
+      "seed": 42,
+      "arm": "quota_shifted",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 7,
+      "job_id": "22260479_7",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/quota_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:23",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "4b9b43d720eea6dee735f3ba556078a6ef23a2a04f66e095f00d5e374cb55ee9",
+      "audit_sha256": "19904b88995696b6108d3a375fa8a0b9939a4cd36fcf7b1fa6f4be60bdf58fba"
+    },
+    {
+      "seed": 42,
+      "arm": "threshold_aligned",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 8,
+      "job_id": "22260479_8",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/threshold_aligned",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:27",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "11bddc329c82fc01ba3ac9c321e7fdcca2f948631830afd24cdbdf96575c8981",
+      "audit_sha256": "71ee2237e6941a8efd74c1524ae5c9c293c3a5384bc85c431270290177dbf04b"
+    },
+    {
+      "seed": 42,
+      "arm": "threshold_shifted",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 9,
+      "job_id": "22260479_9",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed42/threshold_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:38",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "4b606cbd9ab06474c865717be5aab98476e588c31f17824568670002b4f509ce",
+      "audit_sha256": "9a9ebe41b6edc83b642b8ba77ddba3367606e3628ff339a334a2677535b1bd16"
+    },
+    {
+      "seed": 43,
+      "arm": "native",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 10,
+      "job_id": "22260479_10",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:05",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "568ad4bf9dcb2c2cecd1d6263041b405973e2028d4728cda799313a7737bf883",
+      "audit_sha256": "d6e1f3ff1af2d1bb491458f99fb0a4db7dcd5f20cd882428283bc3d5f700a9ce"
+    },
+    {
+      "seed": 43,
+      "arm": "native_repeat",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 11,
+      "job_id": "22260479_11",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:13",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "8b2fb6eef9c3bd33a3d5bf34569ae7ed3f046dc389246cdd8411541e0a8e6aba",
+      "audit_sha256": "50a74340af9804b82bd02906d00146e7fb2dedda197f24d8c87b28ba37c49e4c"
+    },
+    {
+      "seed": 43,
+      "arm": "disabled",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 12,
+      "job_id": "22260479_12",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:13:03",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "fb811bf5cd1a414b5eefcf9ea0f85a2882a620553b119988b1f29dc699f5c26c",
+      "audit_sha256": "ccffc7b5fc0f4e96f9a195e692aaccdc1126af15ee8a6288ecfa580a2d81841f"
+    },
+    {
+      "seed": 43,
+      "arm": "disabled_repeat",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 13,
+      "job_id": "22260479_13",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:13:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "46daad4ea9d9a231441d0d82040137dfd2a989c7e62b307fd519d2db629b7bdc",
+      "audit_sha256": "928b69622b158282cfb8e9022b7475860c290dd526ec0575c222a6a355886083"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_uniform",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 14,
+      "job_id": "22260479_14",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/quota_uniform",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:24",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "60e3f48d70ba82629f2a9bef035e199121d443d0fb83e85b88e60608afa0fa9f",
+      "audit_sha256": "b15263a0a802f8fa78bd8ed3c350988927211fb21afab8b0f505ab948f179709"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_error",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 15,
+      "job_id": "22260479_15",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/quota_error",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:15",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "b3e94e1cc4fc4e70194524b1833a3e44f0dd055438f24d534f75b1c7e3516128",
+      "audit_sha256": "a7b9d0eb6e7048ee09a44fff2375e7ba3f5015ba32a988f3d63837b4f84fb774"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_attention",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 16,
+      "job_id": "22260479_16",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/quota_attention",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:01",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "f629fa80cfe56d4d0c56338cef0bc64a910b1cb20ffb3331d954bf71b4649534",
+      "audit_sha256": "f07c3d7afa1f0704e8b3a4f2d3f096f6f39d70b604003f2805264df730284aea"
+    },
+    {
+      "seed": 43,
+      "arm": "quota_shifted",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 17,
+      "job_id": "22260479_17",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/quota_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:37",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "116bdb68a5bda5beaa22c45946e9de4b319b327ba3853ffebf9f24fb07be5ee8",
+      "audit_sha256": "deb6bbdeaa4bede8c01411dbf2b99f20471f75bd337d8eeec664e2a7bec1d85e"
+    },
+    {
+      "seed": 43,
+      "arm": "threshold_aligned",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 18,
+      "job_id": "22260479_18",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/threshold_aligned",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:15",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "6548b02b092518ab5f007b09d108c970ae909ab3bbf9b1cd96dc0133dadc38c0",
+      "audit_sha256": "e7a4ebe90cab71ee8f81bbf6c2f260848f998539a224628a11d5ce98c82680fc"
+    },
+    {
+      "seed": 43,
+      "arm": "threshold_shifted",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 19,
+      "job_id": "22260479_19",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed43/threshold_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:24",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "65376096a8cd5c7bbbd917ac7c0b0f477134d88ce73bed6a9b8b4f863baadfa8",
+      "audit_sha256": "beded43fab6a3a7691804b7d2a382caf8e5d5d78922d22163df9e78e5b80ef9c"
+    },
+    {
+      "seed": 44,
+      "arm": "native",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 20,
+      "job_id": "22260479_20",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:54",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "92f38e40ce2ce96f65cc033b1c9c39c14f8c8f5c960af8b0086dbf4bbc7344d7",
+      "audit_sha256": "b1b273dbc25ad8401f009189964ce0f4fbfc9c05a0d09b19ad9a65f87c78b395"
+    },
+    {
+      "seed": 44,
+      "arm": "native_repeat",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 21,
+      "job_id": "22260479_21",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:18",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "de84bfaac81b5690153143030ebe05e0e53583ab1f6529d83c63b7deb174d569",
+      "audit_sha256": "8c712d6af26dcb1d0ddcc3faa371ccb00c3a034eb55f63d82bb780e1d73b750e"
+    },
+    {
+      "seed": 44,
+      "arm": "disabled",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 22,
+      "job_id": "22260479_22",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:13:58",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "34de3571ad67c1fdb4c51a4a5516ce1b43ad4b8b7c10219b7307312f57940b76",
+      "audit_sha256": "d82ed0096665370f180816245744b06af26793eeafcc47f77b7c0c0c700d2cbf"
+    },
+    {
+      "seed": 44,
+      "arm": "disabled_repeat",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 23,
+      "job_id": "22260479_23",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:10:43",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "34a89897e05c43869ca8bfb24f61d27445fd9758ecc6163a257d503b203aa058",
+      "audit_sha256": "96f316fe2222039f96cfeeffd9d87c66d669b73a25595b9ad37b8ed82bfebc87"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_uniform",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 24,
+      "job_id": "22260479_24",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/quota_uniform",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:23",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "93fff42b816e5249a535fd086ba39b0ce890580403418eb67e2e784d8bf1c6f5",
+      "audit_sha256": "9d01237d28f3b25c494c7e719484dc76eb1406055ee38efd66d8effdafd37101"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_error",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 25,
+      "job_id": "22260479_25",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/quota_error",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:24",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "0010c6376d3e67420369f06ae6feb76d3fef282c56320035127f7fc25e7f0ba3",
+      "audit_sha256": "8a943f671580feb5534dff91e05591aeced6bf9ee182ff2c3c90fe20b668731a"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_attention",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 26,
+      "job_id": "22260479_26",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/quota_attention",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:09",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "9bb46d4e126e4349827f845418edfc1da9889fb989d8becad3f60ea165c75ab0",
+      "audit_sha256": "36e6424cd40fbbc762fe473baea98dc4f86c488fcb1236498a1c43061bf33189"
+    },
+    {
+      "seed": 44,
+      "arm": "quota_shifted",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 27,
+      "job_id": "22260479_27",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/quota_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:11:22",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "8a5a1428c16d0e213790cb9c5f75e80aac05204891cee817d59808dc23a2007c",
+      "audit_sha256": "016b1910f35fa5f01a2cd37a8918f6daefee4ed8f2e5052159da2c954c54111a"
+    },
+    {
+      "seed": 44,
+      "arm": "threshold_aligned",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 28,
+      "job_id": "22260479_28",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/threshold_aligned",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:14:18",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "e2656f5a32620227e1b97ec20b4211741b40c9038b8aa050aaa31bb0f1753878",
+      "audit_sha256": "2011bb5a71165fca6d8eacd8513d14b108b3c392af650c9bb04cfea1eb728be3"
+    },
+    {
+      "seed": 44,
+      "arm": "threshold_shifted",
+      "block": "growth_t04",
+      "design_block": null,
+      "task_index": 29,
+      "job_id": "22260479_29",
+      "directory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1/full/seed44/threshold_shifted",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:13",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 15,
+      "metric_sha256": "870344c0ef0f0c0c7871fb03d84e52581c1c42ac12b52b65a7f92ef6740531cb",
+      "audit_sha256": "9f04926d4f13c317689a6dc81c9e6e44b5de7862486410288b436adb3ae2d9b4"
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "l1_only",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 0,
+      "job_id": "22260747_0",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s42/l1_only",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:52",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "8094fcc2791fc3bcce9c30bae126dd08e2274e15288246651e2831a3bd3c51cc",
+      "audit_sha256": "30f16964f50e1bcb7b3af42a801a32bd13b32d11e42d06523e0c5c441b75b861"
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "l1_only_repeat",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 1,
+      "job_id": "22260747_1",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s42/l1_only_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:52",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "e3c787d4a980664f9047de8fdaa00151f901d1b111d952372986f6e8f5799105",
+      "audit_sha256": "cf28d680a768a5499ffff442d5a08e29e6e61b4bd7963df087938106c716d7ff"
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "density_only",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 2,
+      "job_id": "22260747_2",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s42/density_only",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:19:34",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "2c874a5ab1b28f77607762a923a962d253e9fca5845884c96b5d834749e12c6a",
+      "audit_sha256": "8a334932e5fc97ce2db103cb8fc6812619503864de2c4bf10b3c4695376f88c9"
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "density_only_repeat",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 3,
+      "job_id": "22260747_3",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s42/density_only_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:18:03",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "d5b1da8c68910ab6c3fcdec59e8a5d514395e49e573ada9c70f31e5be7df6dd3",
+      "audit_sha256": "59d3111ebf0fb566c9907ac4ccba355f6bc4eb9bf1a87d821b0da082daafa8b8"
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "l1_feature",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 4,
+      "job_id": "22260747_4",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s42/l1_feature",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "01:50:42",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "density_feature",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 5,
+      "job_id": "22260747_5",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s42/density_feature",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "01:50:42",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "reconstruction_s43",
+      "arm": "native",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 6,
+      "job_id": "22260747_6",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s43/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:52",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "c8ca3d1493530b5c09deee9ba69e89bf143c9ea2e877de069da8c1c4ef8f4a29",
+      "audit_sha256": "b6c0fe9bbd85a986c487745da6114a64b3c7134ef60c9a357510e7a66992f749"
+    },
+    {
+      "case": "reconstruction_s43",
+      "arm": "native_repeat",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 7,
+      "job_id": "22260747_7",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s43/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:13:55",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "8d784c02c70a05b3d5381e0650feeec9f78c5ab6b33ed548e0a43c1b54b2bf26",
+      "audit_sha256": "0b06f593eb51a52335679050f4249fdf9910270096d5b63de43bb29e7f4b9eac"
+    },
+    {
+      "case": "reconstruction_s43",
+      "arm": "disabled",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 8,
+      "job_id": "22260747_8",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s43/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:46",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "831f793560b50dcc9e05b8e3984a431bbe7b7c8f207819d2f16537170e5efae6",
+      "audit_sha256": "d08b5a855b1a2db1374a9626fadf1c8e692de22d9c4956fde10d57bb08f488f7"
+    },
+    {
+      "case": "reconstruction_s43",
+      "arm": "disabled_repeat",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 9,
+      "job_id": "22260747_9",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s43/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:15:41",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "999aa7cf4afbc14bedb95be0ade9cb08880822f4973a4f9bb8df68aae2f05adc",
+      "audit_sha256": "1385bf5ae834d16ccb6dbde0de48ef1318e74c7cbb944928e53f7ed0013ee15d"
+    },
+    {
+      "case": "reconstruction_s43",
+      "arm": "feature_b1e5",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 10,
+      "job_id": "22260747_10",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s43/feature_b1e5",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "01:19:51",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "reconstruction_s44",
+      "arm": "native",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 11,
+      "job_id": "22260747_11",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s44/native",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:57",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "ec8c6e0d1eb5afac9f7cbad2e88854f7a6eb3315be0de821d353950f40310df0",
+      "audit_sha256": "6b1673848babcd7249ceac2b9d54c659e0576ee2fc5b63bc475e784fb72fc642"
+    },
+    {
+      "case": "reconstruction_s44",
+      "arm": "native_repeat",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 12,
+      "job_id": "22260747_12",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s44/native_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:42",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "14a6505bf98cd7d5c8d3e170634744425a55d9522512bf1cb22baf1c95007a87",
+      "audit_sha256": "f09ee759b3d5f4d3bdc4283b98dd558430d93a2acbc02329c641494e1ed5fa4d"
+    },
+    {
+      "case": "reconstruction_s44",
+      "arm": "disabled",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 13,
+      "job_id": "22260747_13",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s44/disabled",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:13:07",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "8503996ac97ea5a9d2abdc4f85d1252a891eed82ca3e662cd08bd63fb2449950",
+      "audit_sha256": "c4876f510ae43f682ebf84f748a5337af4e28fab69a38121b1a8fd745cea38cf"
+    },
+    {
+      "case": "reconstruction_s44",
+      "arm": "disabled_repeat",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 14,
+      "job_id": "22260747_14",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s44/disabled_repeat",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exitcode": "0:0",
+        "elapsed": "00:12:46",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "verified_complete",
+      "audit_exists": true,
+      "metrics_exist": true,
+      "final_step": 29999,
+      "scored_views": 5,
+      "metric_sha256": "bbf9c51aa108f4f27b14d608ab7f71412c0ba6e2ef827e134ea35c42584a3ee4",
+      "audit_sha256": "5c5188fb5a06085622a7f5d9ac9245be1930dae25d60ffd9d1ad8caec2dd9b2e"
+    },
+    {
+      "case": "reconstruction_s44",
+      "arm": "feature_b1e5",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 15,
+      "job_id": "22260747_15",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/reconstruction_s44/feature_b1e5",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "00:22:50",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "l1_only",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 16,
+      "job_id": "22260747_16",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s42/l1_only",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "l1_only_repeat",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 17,
+      "job_id": "22260747_17",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s42/l1_only_repeat",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "density_only",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 18,
+      "job_id": "22260747_18",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s42/density_only",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "density_only_repeat",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 19,
+      "job_id": "22260747_19",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s42/density_only_repeat",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "l1_feature",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 20,
+      "job_id": "22260747_20",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s42/l1_feature",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "density_feature",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_interactions",
+      "design_block": "missing_pairs",
+      "task_index": 21,
+      "job_id": "22260747_21",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s42/density_feature",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s43",
+      "arm": "native",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 22,
+      "job_id": "22260747_22",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s43/native",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s43",
+      "arm": "native_repeat",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 23,
+      "job_id": "22260747_23",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s43/native_repeat",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s43",
+      "arm": "disabled",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 24,
+      "job_id": "22260747_24",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s43/disabled",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s43",
+      "arm": "disabled_repeat",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 25,
+      "job_id": "22260747_25",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s43/disabled_repeat",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s43",
+      "arm": "feature_b1e5",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 43,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 26,
+      "job_id": "22260747_26",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s43/feature_b1e5",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s44",
+      "arm": "native",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 27,
+      "job_id": "22260747_27",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s44/native",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s44",
+      "arm": "native_repeat",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 28,
+      "job_id": "22260747_28",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s44/native_repeat",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s44",
+      "arm": "disabled",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 29,
+      "job_id": "22260747_29",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s44/disabled",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s44",
+      "arm": "disabled_repeat",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 30,
+      "job_id": "22260747_30",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s44/disabled_repeat",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s44",
+      "arm": "feature_b1e5",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 44,
+      "block": "feature_interactions",
+      "design_block": "feature_replication",
+      "task_index": 31,
+      "job_id": "22260747_31",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_interactions_replication_v1/cases/heldout_s44/feature_b1e5",
+      "scheduler": {
+        "state": "PENDING",
+        "exitcode": "0:0",
+        "elapsed": "00:00:00",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "reconstruction_s42",
+      "arm": "feature_graph_zero",
+      "protocol": "reconstruction",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_graph_zero",
+      "design_block": "missing_pairs",
+      "task_index": 0,
+      "job_id": "22260391_0",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/cases/reconstruction_s42/feature_graph_zero",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "02:15:35",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    },
+    {
+      "case": "heldout_s42",
+      "arm": "feature_graph_zero",
+      "protocol": "heldout",
+      "budget": 100,
+      "seed": 42,
+      "block": "feature_graph_zero",
+      "design_block": "missing_pairs",
+      "task_index": 1,
+      "job_id": "22260391_1",
+      "directory": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_feature_graph_zero_control_v1/cases/heldout_s42/feature_graph_zero",
+      "scheduler": {
+        "state": "RUNNING",
+        "exitcode": "0:0",
+        "elapsed": "02:15:35",
+        "account": "ml_at_uva"
+      },
+      "endpoint_status": "not_complete",
+      "audit_exists": false,
+      "metrics_exist": false
+    }
+  ],
+  "final_collector": {
+    "job_id": "22260827",
+    "state": "PENDING",
+    "exitcode": "0:0",
+    "elapsed": "00:00:00",
+    "account": "ml_at_uva"
+  },
+  "combined_results_exist": false,
+  "reporting_test_scored": false,
+  "training_submitted": false,
+  "audit_script_sha256": "3f91863a2792a90085b5be8f477e69a0524ff6c9febed513e7b33c9221cee01b",
+  "interpretation": "Execution and integrity snapshot; no new method-quality or significance claim."
+}

@@ -1,0 +1,56 @@
+{
+  "split": "validation",
+  "num_images": 5,
+  "per_image": [
+    {
+      "image_stem": "image_000020",
+      "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+      "psnr": 16.4578800201416,
+      "ssim": 0.309198796749115,
+      "lpips": 0.49129462242126465,
+      "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+      "prediction_sha256": "ace096cb9ec9813fccd37fa7fb422c91f66fbc56268b183a30e528a6d3956009"
+    },
+    {
+      "image_stem": "image_000050",
+      "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+      "psnr": 14.63522720336914,
+      "ssim": 0.2989971339702606,
+      "lpips": 0.5509430766105652,
+      "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+      "prediction_sha256": "8ac8564f98c24bf7929bda0ba09735bd0448df64ff55a123ad43e6d86b8f6636"
+    },
+    {
+      "image_stem": "image_000055",
+      "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+      "psnr": 15.305954933166504,
+      "ssim": 0.5642284750938416,
+      "lpips": 0.6112129092216492,
+      "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+      "prediction_sha256": "635465b228601f55003b03365d941852430b005eb0c13ee13e2cf6129f9126de"
+    },
+    {
+      "image_stem": "image_000061",
+      "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+      "psnr": 14.21330738067627,
+      "ssim": 0.35809633135795593,
+      "lpips": 0.6264036297798157,
+      "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+      "prediction_sha256": "ec8778fbe5ecf7f44bd6a48b5dc2653e753f9a51ef675e5d10bc29053b6a333d"
+    },
+    {
+      "image_stem": "image_000076",
+      "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+      "psnr": 14.417169570922852,
+      "ssim": 0.2778603732585907,
+      "lpips": 0.49828386306762695,
+      "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+      "prediction_sha256": "d26775d6bc5fef0589460927b971b6796a38d27bedd307f03ae57a2094fd70dd"
+    }
+  ],
+  "aggregate": {
+    "psnr": 15.005907821655274,
+    "ssim": 0.36167622208595274,
+    "lpips": 0.5556276202201843
+  }
+}

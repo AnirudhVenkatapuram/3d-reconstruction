@@ -1,0 +1,50 @@
+{
+  "jobs": {
+    "canary": "22077558",
+    "full": "22077559"
+  },
+  "attempts": [
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--constraint=a6000|a40",
+        "--gres=gpu:1",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--time=00:15:00",
+        "--job-name=fsgr_pose_canary",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/canary_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/canary_%j.err",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/source/scripts/canary.sh"
+      ],
+      "stdout": "22077558\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--constraint=a6000|a40",
+        "--gres=gpu:1",
+        "--cpus-per-task=4",
+        "--mem=64G",
+        "--time=00:15:00",
+        "--job-name=fsgr_pose_full",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/full_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/full_%j.err",
+        "--dependency=afterok:22077558",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/source/scripts/full.sh"
+      ],
+      "stdout": "22077559\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}

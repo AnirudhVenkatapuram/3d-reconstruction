@@ -1,0 +1,3017 @@
+{
+  "contrasts": [
+    {
+      "C00_mean": 0.46675405502319334,
+      "C00_tail": 0.7342146635055542,
+      "C11_mean": 0.4433813134829203,
+      "C11_minus_C00": -0.023372741540273023,
+      "C11_tail": 0.7518048683802286,
+      "interaction_vs_aligned": null,
+      "policy": "permuted",
+      "seed": 42
+    },
+    {
+      "C00_mean": 0.43510495821634926,
+      "C00_tail": 0.7186722159385681,
+      "C11_mean": 0.46619431177775067,
+      "C11_minus_C00": 0.03108935356140141,
+      "C11_tail": 0.7052726745605469,
+      "interaction_vs_aligned": null,
+      "policy": "uniform",
+      "seed": 42
+    },
+    {
+      "C00_mean": 0.4276018857955933,
+      "C00_tail": 0.7071821093559265,
+      "C11_mean": 0.44642888704935707,
+      "C11_minus_C00": 0.018827001253763798,
+      "C11_tail": 0.7314594785372416,
+      "interaction_vs_aligned": null,
+      "policy": "error_only",
+      "seed": 42
+    },
+    {
+      "C00_mean": 0.3999663472175598,
+      "C00_tail": 0.6993566751480103,
+      "C11_mean": 0.41783618927001953,
+      "C11_minus_C00": 0.017869842052459728,
+      "C11_tail": 0.7429038286209106,
+      "interaction_vs_aligned": 0.0,
+      "policy": "aligned",
+      "seed": 43
+    },
+    {
+      "C00_mean": 0.39760756492614746,
+      "C00_tail": 0.639882485071818,
+      "C11_mean": 0.40369070768356324,
+      "C11_minus_C00": 0.006083142757415783,
+      "C11_tail": 0.7365220387776693,
+      "interaction_vs_aligned": -0.011786699295043945,
+      "policy": "permuted",
+      "seed": 43
+    },
+    {
+      "C00_mean": 0.43949340979258217,
+      "C00_tail": 0.7707669734954834,
+      "C11_mean": 0.3580578009287516,
+      "C11_minus_C00": -0.08143560886383056,
+      "C11_tail": 0.6759040355682373,
+      "interaction_vs_aligned": -0.09930545091629028,
+      "policy": "uniform",
+      "seed": 43
+    },
+    {
+      "C00_mean": 0.39843691190083824,
+      "C00_tail": 0.6907080213228861,
+      "C11_mean": 0.4404992898305257,
+      "C11_minus_C00": 0.04206237792968748,
+      "C11_tail": 0.7475778659184774,
+      "interaction_vs_aligned": 0.02419253587722775,
+      "policy": "error_only",
+      "seed": 43
+    }
+  ],
+  "job_id": "22913909",
+  "job_id_array": "22913908",
+  "limitations": [
+    "t04 is one campus capture",
+    "two seeds are descriptive only",
+    "per-view scores are correlated",
+    "parity gate failure for sparse near-zero-gradient scales is disclosed",
+    "threshold controls preserve mean effective threshold; permuted also preserves its histogram",
+    "no claim about VGGT internal attention architecture"
+  ],
+  "rows": [
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "59918",
+        "ExitCode": "0:0",
+        "JobID": "22913908_0",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "926602a102444190a37709cae7d15b9364664f2d0c26b4520b76ed1b688c5562",
+      "elapsed_seconds": "59918",
+      "index": 0,
+      "metrics": {
+        "dreamsim_mean": 0.431950302918752,
+        "gaussian_count": 498668,
+        "lpips": 0.6538561224937439,
+        "psnr": 13.778331184387207,
+        "ssim": 0.43957512776056923,
+        "worst_20_percent_dreamsim": 0.7587201793988546
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.6210657954216003,
+            "lpips": 0.7323161959648132,
+            "psnr": 10.629620552062988,
+            "ssim": 0.18931004405021667
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.20407378673553467,
+            "lpips": 0.6282758712768555,
+            "psnr": 14.475305557250977,
+            "ssim": 0.5217214226722717
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.7176819443702698,
+            "lpips": 0.7416031956672668,
+            "psnr": 12.218225479125977,
+            "ssim": 0.46136370301246643
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.46948277950286865,
+            "lpips": 0.6048085689544678,
+            "psnr": 14.448389053344727,
+            "ssim": 0.6280621290206909
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5613253712654114,
+            "lpips": 0.8987781405448914,
+            "psnr": 9.609845161437988,
+            "ssim": 0.2247946858406067
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7940528392791748,
+            "lpips": 0.7907822132110596,
+            "psnr": 12.512457847595215,
+            "ssim": 0.48016056418418884
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.2793703079223633,
+            "lpips": 0.43341678380966187,
+            "psnr": 14.237823486328125,
+            "ssim": 0.35279160737991333
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.09973371028900146,
+            "lpips": 0.43801939487457275,
+            "psnr": 15.85205364227295,
+            "ssim": 0.6419493556022644
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.3302745819091797,
+            "lpips": 0.572016716003418,
+            "psnr": 12.753949165344238,
+            "ssim": 0.2715281546115875
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7644257545471191,
+            "lpips": 0.8913862705230713,
+            "psnr": 9.394619941711426,
+            "ssim": 0.44726577401161194
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.2043517827987671,
+            "lpips": 0.45446717739105225,
+            "psnr": 18.695316314697266,
+            "ssim": 0.6458162069320679
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5968652367591858,
+            "lpips": 0.8968378305435181,
+            "psnr": 10.058436393737793,
+            "ssim": 0.18685349822044373
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.08675849437713623,
+            "lpips": 0.4457618296146393,
+            "psnr": 20.720563888549805,
+            "ssim": 0.6893864870071411
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6973012685775757,
+            "lpips": 0.7846519351005554,
+            "psnr": 11.748106002807617,
+            "ssim": 0.31670713424682617
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.05249089002609253,
+            "lpips": 0.4947197139263153,
+            "psnr": 19.320255279541016,
+            "ssim": 0.5359161496162415
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "aligned",
+      "seed": 42,
+      "sidecar_sha256": "98ed9b5b577ff39562b2bc7b488325e84aadff098b930e84f632e17d7c479b33",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C00_aligned"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "59757",
+        "ExitCode": "0:0",
+        "JobID": "22913908_1",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "c17b86832c5040091de4c935cd9e12cb2eb43d20e82575828571dfbe58256f81",
+      "elapsed_seconds": "59757",
+      "index": 1,
+      "metrics": {
+        "dreamsim_mean": 0.46675405502319334,
+        "gaussian_count": 497939,
+        "lpips": 0.6681650837262472,
+        "psnr": 13.349917475382487,
+        "ssim": 0.43954567511876425,
+        "worst_20_percent_dreamsim": 0.7342146635055542
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5582541227340698,
+            "lpips": 0.7191399931907654,
+            "psnr": 11.133933067321777,
+            "ssim": 0.1719665825366974
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.2677093744277954,
+            "lpips": 0.6594361066818237,
+            "psnr": 14.270276069641113,
+            "ssim": 0.5049203038215637
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.6574255228042603,
+            "lpips": 0.7276995778083801,
+            "psnr": 13.326619148254395,
+            "ssim": 0.47341281175613403
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.45583605766296387,
+            "lpips": 0.6015766263008118,
+            "psnr": 13.642715454101562,
+            "ssim": 0.5997561812400818
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.6029995679855347,
+            "lpips": 0.8994051814079285,
+            "psnr": 10.099557876586914,
+            "ssim": 0.2706507444381714
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7682362198829651,
+            "lpips": 0.7851362228393555,
+            "psnr": 11.638065338134766,
+            "ssim": 0.47817885875701904
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.3478032946586609,
+            "lpips": 0.44460660219192505,
+            "psnr": 14.546846389770508,
+            "ssim": 0.36484986543655396
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.12514662742614746,
+            "lpips": 0.4496890902519226,
+            "psnr": 15.411847114562988,
+            "ssim": 0.6288943290710449
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.35007309913635254,
+            "lpips": 0.5877747535705566,
+            "psnr": 12.587838172912598,
+            "ssim": 0.27059420943260193
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7465395331382751,
+            "lpips": 0.8567511439323425,
+            "psnr": 8.38192367553711,
+            "ssim": 0.49797871708869934
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.5973675847053528,
+            "lpips": 0.6138654947280884,
+            "psnr": 14.081024169921875,
+            "ssim": 0.5952353477478027
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5439404249191284,
+            "lpips": 0.8593299984931946,
+            "psnr": 10.9278564453125,
+            "ssim": 0.20502126216888428
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.22860074043273926,
+            "lpips": 0.5237051248550415,
+            "psnr": 19.27805519104004,
+            "ssim": 0.6666526198387146
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6878682374954224,
+            "lpips": 0.8035861253738403,
+            "psnr": 11.963570594787598,
+            "ssim": 0.3307506740093231
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.06351041793823242,
+            "lpips": 0.4907742142677307,
+            "psnr": 18.958633422851562,
+            "ssim": 0.5343226194381714
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "permuted",
+      "seed": 42,
+      "sidecar_sha256": "1ea03d853695dd9573031c961c90d0c993d0d65fd9389c47bf077bf3deecf147",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C00_permuted"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "61215",
+        "ExitCode": "0:0",
+        "JobID": "22913908_2",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "c59045b6e14b8f34ec590047caae999f9270fe83701a908646b7fb747bdd43b7",
+      "elapsed_seconds": "61215",
+      "index": 2,
+      "metrics": {
+        "dreamsim_mean": 0.43510495821634926,
+        "gaussian_count": 500603,
+        "lpips": 0.6651981671651205,
+        "psnr": 13.787090428670247,
+        "ssim": 0.4391216943661372,
+        "worst_20_percent_dreamsim": 0.7186722159385681
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.574341356754303,
+            "lpips": 0.7294931411743164,
+            "psnr": 10.858473777770996,
+            "ssim": 0.1576104611158371
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.4297991394996643,
+            "lpips": 0.6768178343772888,
+            "psnr": 14.586946487426758,
+            "ssim": 0.526961624622345
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.5865620970726013,
+            "lpips": 0.7432613372802734,
+            "psnr": 12.291921615600586,
+            "ssim": 0.47158336639404297
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.4575951099395752,
+            "lpips": 0.6701346635818481,
+            "psnr": 12.794842720031738,
+            "ssim": 0.5909717082977295
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5241451263427734,
+            "lpips": 0.8686588406562805,
+            "psnr": 10.085990905761719,
+            "ssim": 0.25043758749961853
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7565291523933411,
+            "lpips": 0.842185378074646,
+            "psnr": 10.822723388671875,
+            "ssim": 0.4514038860797882
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.32384395599365234,
+            "lpips": 0.44838494062423706,
+            "psnr": 15.7274808883667,
+            "ssim": 0.38739699125289917
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.110415518283844,
+            "lpips": 0.4335317611694336,
+            "psnr": 15.610844612121582,
+            "ssim": 0.6337534189224243
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.2840055227279663,
+            "lpips": 0.5805555582046509,
+            "psnr": 12.608077049255371,
+            "ssim": 0.2747797667980194
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7189668416976929,
+            "lpips": 0.8614122867584229,
+            "psnr": 11.909440994262695,
+            "ssim": 0.4842638075351715
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.2843691110610962,
+            "lpips": 0.49561235308647156,
+            "psnr": 17.907161712646484,
+            "ssim": 0.6389419436454773
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.6100488305091858,
+            "lpips": 0.8875551819801331,
+            "psnr": 10.775538444519043,
+            "ssim": 0.20408153533935547
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.13734650611877441,
+            "lpips": 0.48882654309272766,
+            "psnr": 20.44368553161621,
+            "ssim": 0.6874443292617798
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6805206537246704,
+            "lpips": 0.7736469507217407,
+            "psnr": 11.731674194335938,
+            "ssim": 0.3006408214569092
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.04808545112609863,
+            "lpips": 0.47789573669433594,
+            "psnr": 18.651554107666016,
+            "ssim": 0.5265541672706604
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "uniform",
+      "seed": 42,
+      "sidecar_sha256": "93604a3a78badc3fafa18797ba8b50356dce9706123e420d6864e81522e9b78e",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C00_uniform"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "60764",
+        "ExitCode": "0:0",
+        "JobID": "22913908_3",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "cca67543874b1f1167ab602b9e78ccba6f61eca72246e4dcd1a07552f81133f2",
+      "elapsed_seconds": "60764",
+      "index": 3,
+      "metrics": {
+        "dreamsim_mean": 0.4276018857955933,
+        "gaussian_count": 498318,
+        "lpips": 0.6625800510247548,
+        "psnr": 13.51616973876953,
+        "ssim": 0.44113184909025827,
+        "worst_20_percent_dreamsim": 0.7071821093559265
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5822936296463013,
+            "lpips": 0.7358338832855225,
+            "psnr": 10.713476181030273,
+            "ssim": 0.17023304104804993
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.19192814826965332,
+            "lpips": 0.6395182609558105,
+            "psnr": 14.398746490478516,
+            "ssim": 0.5138121247291565
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.49463438987731934,
+            "lpips": 0.7196171283721924,
+            "psnr": 13.349006652832031,
+            "ssim": 0.46701639890670776
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.4458744525909424,
+            "lpips": 0.6322229504585266,
+            "psnr": 13.763776779174805,
+            "ssim": 0.5960472226142883
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5872775316238403,
+            "lpips": 0.9072387218475342,
+            "psnr": 9.81657886505127,
+            "ssim": 0.24440866708755493
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7117560505867004,
+            "lpips": 0.8089234232902527,
+            "psnr": 10.867589950561523,
+            "ssim": 0.45217061042785645
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.3402780294418335,
+            "lpips": 0.441601425409317,
+            "psnr": 14.620559692382812,
+            "ssim": 0.3720575273036957
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.11461758613586426,
+            "lpips": 0.45933395624160767,
+            "psnr": 15.658720970153809,
+            "ssim": 0.6391422152519226
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.35481131076812744,
+            "lpips": 0.591855525970459,
+            "psnr": 12.62551498413086,
+            "ssim": 0.2704835832118988
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.6891887784004211,
+            "lpips": 0.7919663190841675,
+            "psnr": 10.3280029296875,
+            "ssim": 0.49944600462913513
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.18956273794174194,
+            "lpips": 0.4435369372367859,
+            "psnr": 17.788660049438477,
+            "ssim": 0.6362096071243286
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.6219030618667603,
+            "lpips": 0.8869749307632446,
+            "psnr": 10.645750045776367,
+            "ssim": 0.2144039422273636
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.30737370252609253,
+            "lpips": 0.582070529460907,
+            "psnr": 17.45143699645996,
+            "ssim": 0.6490475535392761
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.720601499080658,
+            "lpips": 0.8045035004615784,
+            "psnr": 11.764551162719727,
+            "ssim": 0.3536132872104645
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.06192737817764282,
+            "lpips": 0.49350327253341675,
+            "psnr": 18.95017433166504,
+            "ssim": 0.5388859510421753
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "error_only",
+      "seed": 42,
+      "sidecar_sha256": "07b3c14731123a7acda4db9b6be69399b9aaa2100a07c8c4bc602ae22e49ebe2",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C00_error_only"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "27",
+        "ExitCode": "1:0",
+        "JobID": "22913908_4",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 4,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_aligned",
+      "policy": "aligned",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C11_aligned",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "60181",
+        "ExitCode": "0:0",
+        "JobID": "22913908_5",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "96028ef4930b988ed49a22d75788250c605c65d76bfe930f571d2bdd3dbc0554",
+      "elapsed_seconds": "60181",
+      "index": 5,
+      "metrics": {
+        "dreamsim_mean": 0.4433813134829203,
+        "gaussian_count": 514290,
+        "lpips": 0.6607028841972351,
+        "psnr": 13.474104309082032,
+        "ssim": 0.43974190453688305,
+        "worst_20_percent_dreamsim": 0.7518048683802286
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5419158935546875,
+            "lpips": 0.7372604012489319,
+            "psnr": 10.511301040649414,
+            "ssim": 0.18248610198497772
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.2527494430541992,
+            "lpips": 0.6394302845001221,
+            "psnr": 14.633659362792969,
+            "ssim": 0.5092313885688782
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.47438156604766846,
+            "lpips": 0.616811990737915,
+            "psnr": 13.93533992767334,
+            "ssim": 0.4461146593093872
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.43941712379455566,
+            "lpips": 0.6145888566970825,
+            "psnr": 14.562189102172852,
+            "ssim": 0.6235288977622986
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5183404684066772,
+            "lpips": 0.8809879422187805,
+            "psnr": 10.586851119995117,
+            "ssim": 0.258504182100296
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7968993186950684,
+            "lpips": 0.806239128112793,
+            "psnr": 11.116554260253906,
+            "ssim": 0.48068487644195557
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.26825565099716187,
+            "lpips": 0.4285389482975006,
+            "psnr": 14.72650146484375,
+            "ssim": 0.35973185300827026
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.08931273221969604,
+            "lpips": 0.43677207827568054,
+            "psnr": 15.399590492248535,
+            "ssim": 0.6349080801010132
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.2947275638580322,
+            "lpips": 0.5838719606399536,
+            "psnr": 12.79645824432373,
+            "ssim": 0.2735368311405182
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7445516586303711,
+            "lpips": 0.8943586349487305,
+            "psnr": 7.6639814376831055,
+            "ssim": 0.4321938753128052
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.5084201097488403,
+            "lpips": 0.578081488609314,
+            "psnr": 14.699366569519043,
+            "ssim": 0.6135410666465759
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.6449273228645325,
+            "lpips": 0.8965800404548645,
+            "psnr": 11.15612506866455,
+            "ssim": 0.21766221523284912
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.2959860563278198,
+            "lpips": 0.532190203666687,
+            "psnr": 19.09170913696289,
+            "ssim": 0.6698849201202393
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.7139636278152466,
+            "lpips": 0.7788912057876587,
+            "psnr": 12.072395324707031,
+            "ssim": 0.36007803678512573
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.06687116622924805,
+            "lpips": 0.4859400987625122,
+            "psnr": 19.159542083740234,
+            "ssim": 0.5340415835380554
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "permuted",
+      "seed": 42,
+      "sidecar_sha256": "148c2e337387feb982895fe43be213f231d6fae71003d14256309c803f049a86",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C11_permuted"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "58871",
+        "ExitCode": "0:0",
+        "JobID": "22913908_6",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "ffbbd1adb63d881ce71135afe3f11ae537076ead16479f03ed1829d7bb058a20",
+      "elapsed_seconds": "58871",
+      "index": 6,
+      "metrics": {
+        "dreamsim_mean": 0.46619431177775067,
+        "gaussian_count": 503117,
+        "lpips": 0.685807736714681,
+        "psnr": 13.068965975443522,
+        "ssim": 0.43954363465309143,
+        "worst_20_percent_dreamsim": 0.7052726745605469
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5614380836486816,
+            "lpips": 0.7416422367095947,
+            "psnr": 10.646262168884277,
+            "ssim": 0.18202777206897736
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.2640453577041626,
+            "lpips": 0.6376930475234985,
+            "psnr": 15.145103454589844,
+            "ssim": 0.5237207412719727
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.6422925591468811,
+            "lpips": 0.8041759133338928,
+            "psnr": 10.30555534362793,
+            "ssim": 0.4745187759399414
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.5182019472122192,
+            "lpips": 0.6706427931785583,
+            "psnr": 12.468243598937988,
+            "ssim": 0.6241675615310669
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.6172943115234375,
+            "lpips": 0.9372811317443848,
+            "psnr": 10.70569896697998,
+            "ssim": 0.27002424001693726
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7140551805496216,
+            "lpips": 0.8162473440170288,
+            "psnr": 11.575589179992676,
+            "ssim": 0.44564443826675415
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.27582716941833496,
+            "lpips": 0.43949657678604126,
+            "psnr": 14.61139965057373,
+            "ssim": 0.3696986734867096
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.11171698570251465,
+            "lpips": 0.4447294771671295,
+            "psnr": 15.427205085754395,
+            "ssim": 0.6290178298950195
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.35893499851226807,
+            "lpips": 0.5846748352050781,
+            "psnr": 12.975419998168945,
+            "ssim": 0.26903724670410156
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7167781591415405,
+            "lpips": 0.8592346906661987,
+            "psnr": 8.749312400817871,
+            "ssim": 0.4868628978729248
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.624226450920105,
+            "lpips": 0.6808220148086548,
+            "psnr": 12.03006362915039,
+            "ssim": 0.5729876160621643
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5837756395339966,
+            "lpips": 0.875175952911377,
+            "psnr": 11.074422836303711,
+            "ssim": 0.19672395288944244
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.26095372438430786,
+            "lpips": 0.5355696082115173,
+            "psnr": 18.918455123901367,
+            "ssim": 0.6666462421417236
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6849846839904785,
+            "lpips": 0.7715027928352356,
+            "psnr": 11.994853973388672,
+            "ssim": 0.3391124904155731
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.05838942527770996,
+            "lpips": 0.48822763562202454,
+            "psnr": 19.406904220581055,
+            "ssim": 0.5429640412330627
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "uniform",
+      "seed": 42,
+      "sidecar_sha256": "b522d939a14c31376f20241a5fe4e6b6d8d5c739c4b21fa97c2cd717160c93c5",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C11_uniform"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "59320",
+        "ExitCode": "0:0",
+        "JobID": "22913908_7",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "b5b2ad7dae34f0f1c64d0a5307df5c2e3e86a1c4ea15d2db69980389b3b02cad",
+      "elapsed_seconds": "59320",
+      "index": 7,
+      "metrics": {
+        "dreamsim_mean": 0.44642888704935707,
+        "gaussian_count": 512242,
+        "lpips": 0.6614813228448232,
+        "psnr": 13.862108484903972,
+        "ssim": 0.4455565959215164,
+        "worst_20_percent_dreamsim": 0.7314594785372416
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5621575117111206,
+            "lpips": 0.721434473991394,
+            "psnr": 11.06187915802002,
+            "ssim": 0.16266191005706787
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.30930274724960327,
+            "lpips": 0.6397398710250854,
+            "psnr": 15.287653923034668,
+            "ssim": 0.5249415636062622
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.43218833208084106,
+            "lpips": 0.6237064599990845,
+            "psnr": 14.86635684967041,
+            "ssim": 0.4755668044090271
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.42740529775619507,
+            "lpips": 0.5991166830062866,
+            "psnr": 14.392023086547852,
+            "ssim": 0.6548141837120056
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.662241518497467,
+            "lpips": 0.9508949518203735,
+            "psnr": 10.645500183105469,
+            "ssim": 0.2640097737312317
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.8120313286781311,
+            "lpips": 0.871308445930481,
+            "psnr": 11.48725414276123,
+            "ssim": 0.4688253402709961
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.2941640615463257,
+            "lpips": 0.44036972522735596,
+            "psnr": 14.51030158996582,
+            "ssim": 0.36465445160865784
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.17013704776763916,
+            "lpips": 0.4519793689250946,
+            "psnr": 15.871148109436035,
+            "ssim": 0.6355920433998108
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.3464778661727905,
+            "lpips": 0.581281840801239,
+            "psnr": 12.799334526062012,
+            "ssim": 0.2754021883010864
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7201055884361267,
+            "lpips": 0.8392428159713745,
+            "psnr": 9.03544807434082,
+            "ssim": 0.45840564370155334
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.5587930679321289,
+            "lpips": 0.5801079273223877,
+            "psnr": 15.827096939086914,
+            "ssim": 0.6251676678657532
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.6186360120773315,
+            "lpips": 0.9141330122947693,
+            "psnr": 10.007872581481934,
+            "ssim": 0.22064317762851715
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.07209384441375732,
+            "lpips": 0.4328661561012268,
+            "psnr": 21.496780395507812,
+            "ssim": 0.6998913884162903
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6394946575164795,
+            "lpips": 0.7845838069915771,
+            "psnr": 11.259781837463379,
+            "ssim": 0.31313785910606384
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.07120442390441895,
+            "lpips": 0.4914543032646179,
+            "psnr": 19.383195877075195,
+            "ssim": 0.5396349430084229
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "error_only",
+      "seed": 42,
+      "sidecar_sha256": "3f713e6256db8c315e94de59c0f5144687433992d99b93d05f192264346bab11",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s42_C11_error_only"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "59550",
+        "ExitCode": "0:0",
+        "JobID": "22913908_8",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "9b6ec91585d9279e890f8b9e0dd8bbf5f6f5188f7b7d63e5c2b63b8b2b07d89e",
+      "elapsed_seconds": "59550",
+      "index": 8,
+      "metrics": {
+        "dreamsim_mean": 0.3999663472175598,
+        "gaussian_count": 489459,
+        "lpips": 0.648578139146169,
+        "psnr": 13.708461634318034,
+        "ssim": 0.45191385348637897,
+        "worst_20_percent_dreamsim": 0.6993566751480103
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.6097645163536072,
+            "lpips": 0.7316198945045471,
+            "psnr": 10.100407600402832,
+            "ssim": 0.17388437688350677
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.19190311431884766,
+            "lpips": 0.6301968097686768,
+            "psnr": 14.098249435424805,
+            "ssim": 0.5141947865486145
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.42761462926864624,
+            "lpips": 0.6220320463180542,
+            "psnr": 15.978585243225098,
+            "ssim": 0.4996325671672821
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.45939385890960693,
+            "lpips": 0.638947606086731,
+            "psnr": 14.463333129882812,
+            "ssim": 0.5998753905296326
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.48297083377838135,
+            "lpips": 0.8995167016983032,
+            "psnr": 9.306581497192383,
+            "ssim": 0.24059274792671204
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7405828833580017,
+            "lpips": 0.7601488828659058,
+            "psnr": 12.201741218566895,
+            "ssim": 0.4835435748100281
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.30019938945770264,
+            "lpips": 0.4436194598674774,
+            "psnr": 14.259352684020996,
+            "ssim": 0.3586942255496979
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.07791674137115479,
+            "lpips": 0.4191064238548279,
+            "psnr": 15.912558555603027,
+            "ssim": 0.6439831256866455
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.2487049102783203,
+            "lpips": 0.5700098872184753,
+            "psnr": 13.080151557922363,
+            "ssim": 0.27343013882637024
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7079206705093384,
+            "lpips": 0.8402762413024902,
+            "psnr": 9.694478988647461,
+            "ssim": 0.5378140211105347
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.5530144572257996,
+            "lpips": 0.5887210965156555,
+            "psnr": 13.483795166015625,
+            "ssim": 0.6184360980987549
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.4363555908203125,
+            "lpips": 0.814987063407898,
+            "psnr": 11.120447158813477,
+            "ssim": 0.20648418366909027
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.07010352611541748,
+            "lpips": 0.43128731846809387,
+            "psnr": 20.95039176940918,
+            "ssim": 0.7007486820220947
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6495664715766907,
+            "lpips": 0.8570600152015686,
+            "psnr": 11.915050506591797,
+            "ssim": 0.38801053166389465
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.043483614921569824,
+            "lpips": 0.48114264011383057,
+            "psnr": 19.061800003051758,
+            "ssim": 0.5393833518028259
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "aligned",
+      "seed": 43,
+      "sidecar_sha256": "7bceec37adb10f68856aef021fb63733fb9eec0bdec4a6070f231ff58b046f0b",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C00_aligned"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "62245",
+        "ExitCode": "0:0",
+        "JobID": "22913908_9",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "bf5cdecd07294aa90dcfda38dbba1fd72560b3015cdd83a2bd6817af54aa56cd",
+      "elapsed_seconds": "62245",
+      "index": 9,
+      "metrics": {
+        "dreamsim_mean": 0.39760756492614746,
+        "gaussian_count": 490505,
+        "lpips": 0.6471554855505626,
+        "psnr": 13.761893526713054,
+        "ssim": 0.4450114339590073,
+        "worst_20_percent_dreamsim": 0.639882485071818
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5721511244773865,
+            "lpips": 0.7233219146728516,
+            "psnr": 10.732316017150879,
+            "ssim": 0.181192547082901
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.22958910465240479,
+            "lpips": 0.6141323447227478,
+            "psnr": 14.57376766204834,
+            "ssim": 0.5235976576805115
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.5560539364814758,
+            "lpips": 0.6361678838729858,
+            "psnr": 15.221083641052246,
+            "ssim": 0.48279088735580444
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.5050687789916992,
+            "lpips": 0.6586951613426208,
+            "psnr": 14.28077507019043,
+            "ssim": 0.6140658855438232
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5727086067199707,
+            "lpips": 0.8918207883834839,
+            "psnr": 8.606240272521973,
+            "ssim": 0.25243833661079407
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.6146190762519836,
+            "lpips": 0.8207928538322449,
+            "psnr": 10.454996109008789,
+            "ssim": 0.42615485191345215
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.2848247289657593,
+            "lpips": 0.4503810703754425,
+            "psnr": 14.736590385437012,
+            "ssim": 0.3674837350845337
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.09340149164199829,
+            "lpips": 0.4472986161708832,
+            "psnr": 15.413690567016602,
+            "ssim": 0.636186420917511
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.27461326122283936,
+            "lpips": 0.5781228542327881,
+            "psnr": 13.052329063415527,
+            "ssim": 0.27652645111083984
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.6558903455734253,
+            "lpips": 0.8535569906234741,
+            "psnr": 8.623108863830566,
+            "ssim": 0.5115193128585815
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.28979432582855225,
+            "lpips": 0.4887036681175232,
+            "psnr": 17.086910247802734,
+            "ssim": 0.6344873309135437
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5343017578125,
+            "lpips": 0.8443111181259155,
+            "psnr": 11.062335014343262,
+            "ssim": 0.20370762050151825
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.07588636875152588,
+            "lpips": 0.4368870258331299,
+            "psnr": 21.425537109375,
+            "ssim": 0.7047134637832642
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6491380333900452,
+            "lpips": 0.7725130915641785,
+            "psnr": 11.873143196105957,
+            "ssim": 0.32570376992225647
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.05607253313064575,
+            "lpips": 0.49062690138816833,
+            "psnr": 19.285579681396484,
+            "ssim": 0.5346032381057739
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "permuted",
+      "seed": 43,
+      "sidecar_sha256": "e4d05911ce1032ed2ca02652cb289b6c1169b41f1e3eef1079fe761bda9533dd",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C00_permuted"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "58843",
+        "ExitCode": "0:0",
+        "JobID": "22913908_10",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "043207a6e7d3c4bd108ee27cb9f4917958953427305bc3c147360d207b1c6412",
+      "elapsed_seconds": "58843",
+      "index": 10,
+      "metrics": {
+        "dreamsim_mean": 0.43949340979258217,
+        "gaussian_count": 486854,
+        "lpips": 0.6463751514752706,
+        "psnr": 13.999609820048015,
+        "ssim": 0.4479847480853399,
+        "worst_20_percent_dreamsim": 0.7707669734954834
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5997470617294312,
+            "lpips": 0.7214008569717407,
+            "psnr": 10.110228538513184,
+            "ssim": 0.17020753026008606
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.24195849895477295,
+            "lpips": 0.6195499897003174,
+            "psnr": 14.467264175415039,
+            "ssim": 0.5164444446563721
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.4606591463088989,
+            "lpips": 0.6082476377487183,
+            "psnr": 15.315763473510742,
+            "ssim": 0.4795531630516052
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.5105606913566589,
+            "lpips": 0.6016599535942078,
+            "psnr": 15.176292419433594,
+            "ssim": 0.6333693265914917
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.6446222066879272,
+            "lpips": 0.920830249786377,
+            "psnr": 9.930967330932617,
+            "ssim": 0.2535766065120697
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.8445168137550354,
+            "lpips": 0.7692163586616516,
+            "psnr": 12.726583480834961,
+            "ssim": 0.5016644597053528
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.2629234194755554,
+            "lpips": 0.4470308721065521,
+            "psnr": 14.612236022949219,
+            "ssim": 0.36406514048576355
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.10460495948791504,
+            "lpips": 0.453233540058136,
+            "psnr": 15.050278663635254,
+            "ssim": 0.628122091293335
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.29099857807159424,
+            "lpips": 0.5854749083518982,
+            "psnr": 12.978382110595703,
+            "ssim": 0.26160475611686707
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7161567211151123,
+            "lpips": 0.8187243342399597,
+            "psnr": 11.142979621887207,
+            "ssim": 0.4932761788368225
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.43585890531539917,
+            "lpips": 0.5335326194763184,
+            "psnr": 14.945222854614258,
+            "ssim": 0.6166946291923523
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5869443416595459,
+            "lpips": 0.849376916885376,
+            "psnr": 10.92496109008789,
+            "ssim": 0.2007700353860855
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.07703936100006104,
+            "lpips": 0.43557479977607727,
+            "psnr": 21.014951705932617,
+            "ssim": 0.7008896470069885
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.7516273856163025,
+            "lpips": 0.8351660966873169,
+            "psnr": 12.535882949829102,
+            "ssim": 0.3640630841255188
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.0641830563545227,
+            "lpips": 0.4966081380844116,
+            "psnr": 19.062152862548828,
+            "ssim": 0.5354701280593872
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "uniform",
+      "seed": 43,
+      "sidecar_sha256": "1324cade90bb5cfbadfbe08b9970684e1223713980742dec1d2f71c7fb82296f",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C00_uniform"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "61228",
+        "ExitCode": "0:0",
+        "JobID": "22913908_11",
+        "State": "COMPLETED"
+      },
+      "arm": "C00",
+      "checkpoint_sha256": "61355db58ec169f7ad09b7fe36b5e26acc5bcf9d11c1411fab6f9815d32de51e",
+      "elapsed_seconds": "61228",
+      "index": 11,
+      "metrics": {
+        "dreamsim_mean": 0.39843691190083824,
+        "gaussian_count": 487910,
+        "lpips": 0.6298239449659984,
+        "psnr": 14.168802134195964,
+        "ssim": 0.4449668775002162,
+        "worst_20_percent_dreamsim": 0.6907080213228861
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.6108800172805786,
+            "lpips": 0.724984347820282,
+            "psnr": 10.602473258972168,
+            "ssim": 0.16734682023525238
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.2027815580368042,
+            "lpips": 0.6298462748527527,
+            "psnr": 14.851395606994629,
+            "ssim": 0.5178985595703125
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.5265321135520935,
+            "lpips": 0.6223360896110535,
+            "psnr": 14.503387451171875,
+            "ssim": 0.46601906418800354
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.41996169090270996,
+            "lpips": 0.5753606557846069,
+            "psnr": 15.361224174499512,
+            "ssim": 0.6415636539459229
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.41350436210632324,
+            "lpips": 0.8190184831619263,
+            "psnr": 10.792787551879883,
+            "ssim": 0.2678607106208801
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.638778567314148,
+            "lpips": 0.7635210752487183,
+            "psnr": 11.163911819458008,
+            "ssim": 0.46533939242362976
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.2880936861038208,
+            "lpips": 0.4493057131767273,
+            "psnr": 14.95711612701416,
+            "ssim": 0.3716192841529846
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.08083105087280273,
+            "lpips": 0.43550145626068115,
+            "psnr": 14.938215255737305,
+            "ssim": 0.6267114877700806
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.5101394653320312,
+            "lpips": 0.5953272581100464,
+            "psnr": 12.874085426330566,
+            "ssim": 0.24293750524520874
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7397097945213318,
+            "lpips": 0.8197360038757324,
+            "psnr": 9.742500305175781,
+            "ssim": 0.48163041472435
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.19438087940216064,
+            "lpips": 0.432892382144928,
+            "psnr": 19.140140533447266,
+            "ssim": 0.6555379629135132
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5264062285423279,
+            "lpips": 0.8463536500930786,
+            "psnr": 11.23984432220459,
+            "ssim": 0.20209163427352905
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.07973682880401611,
+            "lpips": 0.4564360976219177,
+            "psnr": 21.360628128051758,
+            "ssim": 0.6973139047622681
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6936357021331787,
+            "lpips": 0.7834365963935852,
+            "psnr": 11.995677947998047,
+            "ssim": 0.3330767750740051
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.05118173360824585,
+            "lpips": 0.4933030903339386,
+            "psnr": 19.008644104003906,
+            "ssim": 0.537555992603302
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "error_only",
+      "seed": 43,
+      "sidecar_sha256": "62f73529f5c85816580d453bba6d10b1f711100c37117bba6b1d2081b24fde05",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C00_error_only"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "61951",
+        "ExitCode": "0:0",
+        "JobID": "22913908_12",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "de9e4c1b3a0b33e0a5add030154f4cf3f44c325860fff75ea3be549bc2ab5d50",
+      "elapsed_seconds": "61951",
+      "index": 12,
+      "metrics": {
+        "dreamsim_mean": 0.41783618927001953,
+        "gaussian_count": 485771,
+        "lpips": 0.6549922724564871,
+        "psnr": 13.443471209208171,
+        "ssim": 0.44388607839743294,
+        "worst_20_percent_dreamsim": 0.7429038286209106
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5966172814369202,
+            "lpips": 0.7275784015655518,
+            "psnr": 10.43485164642334,
+            "ssim": 0.17640607059001923
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.23461437225341797,
+            "lpips": 0.6359850168228149,
+            "psnr": 14.585124969482422,
+            "ssim": 0.5070914030075073
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.46256810426712036,
+            "lpips": 0.6424750089645386,
+            "psnr": 14.703523635864258,
+            "ssim": 0.4702586829662323
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.4784151315689087,
+            "lpips": 0.5748732089996338,
+            "psnr": 14.662899017333984,
+            "ssim": 0.6364850997924805
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.42045217752456665,
+            "lpips": 0.8404520750045776,
+            "psnr": 10.668164253234863,
+            "ssim": 0.2508928179740906
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.8490245342254639,
+            "lpips": 0.8778870701789856,
+            "psnr": 10.992918968200684,
+            "ssim": 0.46471184492111206
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.24037599563598633,
+            "lpips": 0.4465762674808502,
+            "psnr": 14.630226135253906,
+            "ssim": 0.36310136318206787
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.10217666625976562,
+            "lpips": 0.43585652112960815,
+            "psnr": 14.894271850585938,
+            "ssim": 0.6255584359169006
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.3679002523422241,
+            "lpips": 0.594443678855896,
+            "psnr": 12.501686096191406,
+            "ssim": 0.2817208170890808
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.6859670877456665,
+            "lpips": 0.8621469736099243,
+            "psnr": 10.080914497375488,
+            "ssim": 0.5302107334136963
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.29558539390563965,
+            "lpips": 0.4916245937347412,
+            "psnr": 16.48358917236328,
+            "ssim": 0.6395946145057678
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.48602449893951416,
+            "lpips": 0.839042067527771,
+            "psnr": 11.176504135131836,
+            "ssim": 0.20072081685066223
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.30446863174438477,
+            "lpips": 0.569876492023468,
+            "psnr": 15.828765869140625,
+            "ssim": 0.6542356610298157
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6937198638916016,
+            "lpips": 0.7845733165740967,
+            "psnr": 11.848679542541504,
+            "ssim": 0.3268562853336334
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.04963284730911255,
+            "lpips": 0.5014933943748474,
+            "psnr": 18.159948348999023,
+            "ssim": 0.5304465293884277
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "aligned",
+      "seed": 43,
+      "sidecar_sha256": "0eb9a58339a09b159cd86b1bffae17d0c4fd1b8f2ff90569251455605a7703db",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C11_aligned"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "60979",
+        "ExitCode": "0:0",
+        "JobID": "22913908_13",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "4553bbb112e1ab19afec51f034fa0a3beaf94075d4953a9240be27955eaa372c",
+      "elapsed_seconds": "60979",
+      "index": 13,
+      "metrics": {
+        "dreamsim_mean": 0.40369070768356324,
+        "gaussian_count": 493165,
+        "lpips": 0.6376290897528331,
+        "psnr": 14.090503819783528,
+        "ssim": 0.45029653509457906,
+        "worst_20_percent_dreamsim": 0.7365220387776693
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.590404212474823,
+            "lpips": 0.7298504114151001,
+            "psnr": 9.836217880249023,
+            "ssim": 0.18135906755924225
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.22832190990447998,
+            "lpips": 0.6209216117858887,
+            "psnr": 14.747149467468262,
+            "ssim": 0.5150640606880188
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.45096486806869507,
+            "lpips": 0.598503589630127,
+            "psnr": 15.614876747131348,
+            "ssim": 0.48570379614830017
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.48028135299682617,
+            "lpips": 0.5694851279258728,
+            "psnr": 14.36636734008789,
+            "ssim": 0.6449155211448669
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.37705403566360474,
+            "lpips": 0.8240396976470947,
+            "psnr": 10.592698097229004,
+            "ssim": 0.23156873881816864
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.7517380118370056,
+            "lpips": 0.7677096724510193,
+            "psnr": 11.474846839904785,
+            "ssim": 0.4708269536495209
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.2590266466140747,
+            "lpips": 0.4418180286884308,
+            "psnr": 15.117027282714844,
+            "ssim": 0.37643590569496155
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.10185796022415161,
+            "lpips": 0.43532270193099976,
+            "psnr": 15.063925743103027,
+            "ssim": 0.6295493245124817
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.41077548265457153,
+            "lpips": 0.6094427108764648,
+            "psnr": 12.415560722351074,
+            "ssim": 0.24685923755168915
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.7218400239944458,
+            "lpips": 0.8726785182952881,
+            "psnr": 10.13587760925293,
+            "ssim": 0.5149543881416321
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.2302376627922058,
+            "lpips": 0.4615660309791565,
+            "psnr": 18.00782012939453,
+            "ssim": 0.636160671710968
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5778102874755859,
+            "lpips": 0.8573059439659119,
+            "psnr": 11.52717399597168,
+            "ssim": 0.2122233659029007
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.08599823713302612,
+            "lpips": 0.45110443234443665,
+            "psnr": 21.42843246459961,
+            "ssim": 0.7055054903030396
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.7359880805015564,
+            "lpips": 0.8432095646858215,
+            "psnr": 11.652814865112305,
+            "ssim": 0.36256206035614014
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.053061842918395996,
+            "lpips": 0.4814783036708832,
+            "psnr": 19.376768112182617,
+            "ssim": 0.5407594442367554
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "permuted",
+      "seed": 43,
+      "sidecar_sha256": "b5071efd054413b029d00e042898c4683175e6c14b3ab1becde725afb21da6ee",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C11_permuted"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "61952",
+        "ExitCode": "0:0",
+        "JobID": "22913908_14",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "cd49cb1f950519b3bc01a51c75dc2331c591e2c248979d30287b427985df132a",
+      "elapsed_seconds": "61952",
+      "index": 14,
+      "metrics": {
+        "dreamsim_mean": 0.3580578009287516,
+        "gaussian_count": 486599,
+        "lpips": 0.6254001220067342,
+        "psnr": 14.155580457051595,
+        "ssim": 0.45019342402617135,
+        "worst_20_percent_dreamsim": 0.6759040355682373
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5701019763946533,
+            "lpips": 0.7206270694732666,
+            "psnr": 10.374448776245117,
+            "ssim": 0.17612674832344055
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.17266899347305298,
+            "lpips": 0.6286674737930298,
+            "psnr": 14.676033973693848,
+            "ssim": 0.5155248045921326
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.42181289196014404,
+            "lpips": 0.6183735728263855,
+            "psnr": 14.331083297729492,
+            "ssim": 0.47282692790031433
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.4641423225402832,
+            "lpips": 0.6491499543190002,
+            "psnr": 12.02452564239502,
+            "ssim": 0.6060667634010315
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5336592197418213,
+            "lpips": 0.8965932130813599,
+            "psnr": 9.645289421081543,
+            "ssim": 0.24508103728294373
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.19822746515274048,
+            "lpips": 0.6005743741989136,
+            "psnr": 15.779519081115723,
+            "ssim": 0.5221115946769714
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.27914273738861084,
+            "lpips": 0.43888166546821594,
+            "psnr": 15.011587142944336,
+            "ssim": 0.3728025257587433
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.10868936777114868,
+            "lpips": 0.4232439398765564,
+            "psnr": 15.236119270324707,
+            "ssim": 0.6367203593254089
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.33780521154403687,
+            "lpips": 0.5842965245246887,
+            "psnr": 12.857272148132324,
+            "ssim": 0.2650061547756195
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.757125973701477,
+            "lpips": 0.8306961059570312,
+            "psnr": 11.30270004272461,
+            "ssim": 0.5299437642097473
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.23390567302703857,
+            "lpips": 0.4475250542163849,
+            "psnr": 18.20718002319336,
+            "ssim": 0.6450578570365906
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.44529563188552856,
+            "lpips": 0.81916344165802,
+            "psnr": 11.171426773071289,
+            "ssim": 0.20323432981967926
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.0818973183631897,
+            "lpips": 0.4287302494049072,
+            "psnr": 20.6815242767334,
+            "ssim": 0.7015712261199951
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.7004841566085815,
+            "lpips": 0.794859766960144,
+            "psnr": 11.762066841125488,
+            "ssim": 0.31955987215042114
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.06590807437896729,
+            "lpips": 0.49961942434310913,
+            "psnr": 19.272930145263672,
+            "ssim": 0.5412673950195312
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "uniform",
+      "seed": 43,
+      "sidecar_sha256": "18ab58886c2f548048898e31162526f6a4d3911794f9f2c4fe793ccd91f01de6",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C11_uniform"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "59824",
+        "ExitCode": "0:0",
+        "JobID": "22913908_15",
+        "State": "COMPLETED"
+      },
+      "arm": "C11",
+      "checkpoint_sha256": "fb40be63d6925f1241ecf28a42e4deb0668900005ddd33b910429eb2a5b491da",
+      "elapsed_seconds": "59824",
+      "index": 15,
+      "metrics": {
+        "dreamsim_mean": 0.4404992898305257,
+        "gaussian_count": 492395,
+        "lpips": 0.6601606011390686,
+        "psnr": 13.50111255645752,
+        "ssim": 0.4389838616053263,
+        "worst_20_percent_dreamsim": 0.7475778659184774
+      },
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only",
+      "per_view": [
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/000_gt.png",
+          "id": "image_000006",
+          "metrics": {
+            "dreamsim": 0.5593451857566833,
+            "lpips": 0.7176803350448608,
+            "psnr": 10.601226806640625,
+            "ssim": 0.1644962877035141
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/000_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/001_gt.png",
+          "id": "image_000043",
+          "metrics": {
+            "dreamsim": 0.19385629892349243,
+            "lpips": 0.6331998109817505,
+            "psnr": 14.285491943359375,
+            "ssim": 0.4982425570487976
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/001_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/002_gt.png",
+          "id": "image_000045",
+          "metrics": {
+            "dreamsim": 0.610518217086792,
+            "lpips": 0.6811569333076477,
+            "psnr": 13.1710844039917,
+            "ssim": 0.486080139875412
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/002_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/003_gt.png",
+          "id": "image_000078",
+          "metrics": {
+            "dreamsim": 0.4720756411552429,
+            "lpips": 0.654964029788971,
+            "psnr": 14.172479629516602,
+            "ssim": 0.5982391834259033
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/003_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/004_gt.png",
+          "id": "image_000087",
+          "metrics": {
+            "dreamsim": 0.5609618425369263,
+            "lpips": 0.8953461050987244,
+            "psnr": 10.325153350830078,
+            "ssim": 0.24947352707386017
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/004_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/005_gt.png",
+          "id": "image_000089",
+          "metrics": {
+            "dreamsim": 0.8001499176025391,
+            "lpips": 0.7968991994857788,
+            "psnr": 11.17271614074707,
+            "ssim": 0.4905979037284851
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/005_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/006_gt.png",
+          "id": "image_000156",
+          "metrics": {
+            "dreamsim": 0.3313515782356262,
+            "lpips": 0.4362924098968506,
+            "psnr": 14.709354400634766,
+            "ssim": 0.37008559703826904
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/006_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/007_gt.png",
+          "id": "image_000159",
+          "metrics": {
+            "dreamsim": 0.08805477619171143,
+            "lpips": 0.46012479066848755,
+            "psnr": 15.039887428283691,
+            "ssim": 0.6275102496147156
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/007_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/008_gt.png",
+          "id": "image_000170",
+          "metrics": {
+            "dreamsim": 0.2731724977493286,
+            "lpips": 0.6004417538642883,
+            "psnr": 12.969613075256348,
+            "ssim": 0.27509987354278564
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/008_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/009_gt.png",
+          "id": "image_000184",
+          "metrics": {
+            "dreamsim": 0.750239372253418,
+            "lpips": 0.8459900617599487,
+            "psnr": 10.073214530944824,
+            "ssim": 0.47057732939720154
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/009_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/010_gt.png",
+          "id": "image_000190",
+          "metrics": {
+            "dreamsim": 0.572871744632721,
+            "lpips": 0.5967111587524414,
+            "psnr": 13.627099990844727,
+            "ssim": 0.6149789690971375
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/010_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/011_gt.png",
+          "id": "image_000221",
+          "metrics": {
+            "dreamsim": 0.5343326926231384,
+            "lpips": 0.8541011810302734,
+            "psnr": 11.002453804016113,
+            "ssim": 0.20382758975028992
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/011_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/012_gt.png",
+          "id": "image_000222",
+          "metrics": {
+            "dreamsim": 0.10813605785369873,
+            "lpips": 0.4686877727508545,
+            "psnr": 20.299829483032227,
+            "ssim": 0.6890555024147034
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/012_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/013_gt.png",
+          "id": "image_000244",
+          "metrics": {
+            "dreamsim": 0.6923443078994751,
+            "lpips": 0.7776623368263245,
+            "psnr": 11.949087142944336,
+            "ssim": 0.31187936663627625
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/013_pred.png"
+        },
+        {
+          "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/014_gt.png",
+          "id": "image_000296",
+          "metrics": {
+            "dreamsim": 0.060079216957092285,
+            "lpips": 0.4831511378288269,
+            "psnr": 19.117996215820312,
+            "ssim": 0.534613847732544
+          },
+          "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only/evaluation/014_pred.png"
+        }
+      ],
+      "policy": "error_only",
+      "seed": 43,
+      "sidecar_sha256": "37f70b00e9bc3a436a5379b27f20e12a1463a93a167b68ba9fb4f2e8f725c69b",
+      "status": "PASS_VALIDATED_OUTPUT",
+      "task_id": "attention_t04_s43_C11_error_only"
+    }
+  ],
+  "source_matrix_sha256": "461c6b19af5f625db4dde8e256e78e28c8998101c484ee5cea0e27d6b7caa083",
+  "status": "INCOMPLETE_OR_FAILED",
+  "supersedes_failed_submission": "22788243 (all tasks failed before worker startup)"
+}

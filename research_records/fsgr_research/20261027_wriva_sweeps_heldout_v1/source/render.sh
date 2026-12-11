@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+module load gcc/11.4.0
+module load cuda/12.8.0
+export PATH=/home/qzf7nj/.conda/envs/ns2/bin:"${PATH}"
+export PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export TORCH_CUDA_ARCH_LIST=8.6
+export TORCH_EXTENSIONS_DIR=/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261017_corrected_cuda128/torch_extensions
+export PYTHONPATH=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_heldout_v1/source/python
+/home/qzf7nj/.conda/envs/ns2/bin/python -u /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_heldout_v1/source/scripts/render_evidence_sweeps.py --study-run /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2 --output /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_heldout_v1/renderings --arms stock saliency_rank feature_contrast

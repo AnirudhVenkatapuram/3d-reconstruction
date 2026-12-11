@@ -1,0 +1,144 @@
+{
+  "inspection_date": "2026-10-19",
+  "annotator": "drafting assistant visual inspection",
+  "status": "exploratory; not blinded human annotation or validated tag frequencies",
+  "selection": "one deliberately selected same-stem diagnostic example; not prevalence sampling",
+  "composite_layout": "ground truth left, prediction right",
+  "observations": [
+    {
+      "method": "WRIVA + NeRF",
+      "protocol": "nested_100_renderer_holdout_target_assisted_calibration",
+      "image_stem": "image_000095",
+      "frame_index": 4,
+      "primary_tag": "blur",
+      "secondary_tags": [
+        "dynamic_ghost",
+        "foreground_hard"
+      ],
+      "observation": "Diffuse facade/foliage detail; dark smeared pedestrian structure overlaps the vehicle; strongly softened foreground.",
+      "metrics": {
+        "psnr": 13.622265815734863,
+        "ssim": 0.30703988671302795,
+        "lpips": 0.7448010444641113,
+        "dreamsim": 0.5326011180877686
+      },
+      "metric_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+      "metric_source_sha256": "a9c6bee393982768bb1f668874079eb5af7cd478e831322a16b302b8eac24025",
+      "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/nerfstudio_models/step-000029999.ckpt",
+      "composite": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288/eval_img_0004.png",
+      "composite_sha256": "65842947eae41762422d63b2925a7a78ca74e78679b1d75edcce593162d182c2"
+    },
+    {
+      "method": "WRIVA + 3DGS",
+      "protocol": "nested_100_renderer_holdout_target_assisted_calibration",
+      "image_stem": "image_000095",
+      "frame_index": 4,
+      "primary_tag": "floaters",
+      "secondary_tags": [
+        "dynamic_ghost",
+        "foreground_hard"
+      ],
+      "observation": "Large bright intrusions and elongated colored foreground streaks obscure the car/person region; facade detail survives locally.",
+      "metrics": {
+        "psnr": 9.949085235595703,
+        "ssim": 0.31948333978652954,
+        "lpips": 0.6518866419792175,
+        "dreamsim": 0.6089926362037659
+      },
+      "metric_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+      "metric_source_sha256": "8b13cbf244636b207b670ed4c833c7335d10c9686599f9d338f4a9bcea28f9a4",
+      "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/nerfstudio_models/step-000029999.ckpt",
+      "composite": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288/eval_img_0004.png",
+      "composite_sha256": "f6bcef032ee05f97f7bb486ca124ea1981f2226e3754868cc267dd09f616c4f5"
+    },
+    {
+      "method": "COLMAP + NeRF",
+      "protocol": "nested_100_renderer_holdout_target_assisted_calibration",
+      "image_stem": "image_000095",
+      "frame_index": 4,
+      "primary_tag": "blur",
+      "secondary_tags": [
+        "dynamic_ghost"
+      ],
+      "observation": "Softened vehicle and foreground; pedestrian displaced to the right of its reference location; facade retains more structure.",
+      "metrics": {
+        "psnr": 11.567121505737305,
+        "ssim": 0.28993141651153564,
+        "lpips": 0.7319580316543579,
+        "dreamsim": 0.42919766902923584
+      },
+      "metric_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+      "metric_source_sha256": "1c98006403d322515dedce761fcae0ee7ae661f87fc31f0f234f1b2e9ef6754a",
+      "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+      "composite": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365/eval_img_0004.png",
+      "composite_sha256": "4342d1a42911a8547d4e807d5db5e5815787a7ecaa889e0eba4db26b2f54c296"
+    },
+    {
+      "method": "COLMAP + 3DGS",
+      "protocol": "nested_100_renderer_holdout_target_assisted_calibration",
+      "image_stem": "image_000095",
+      "frame_index": 4,
+      "primary_tag": "dynamic_ghost",
+      "secondary_tags": [
+        "floaters"
+      ],
+      "observation": "Vehicle/facade relatively recognizable; person displaced to the right; fragmented ground and foliage structure.",
+      "metrics": {
+        "psnr": 10.982955932617188,
+        "ssim": 0.2625434100627899,
+        "lpips": 0.585963785648346,
+        "dreamsim": 0.2719895839691162
+      },
+      "metric_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+      "metric_source_sha256": "ba126234e12b259aaa2116e7610c5791ecd26d9cefd244ba5159964031760439",
+      "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+      "composite": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365/eval_img_0004.png",
+      "composite_sha256": "22d8a757a32d0d58b8a5df2d700972802e423c9264b9618317ffb1b639f2846c"
+    },
+    {
+      "method": "VGGT + NeRF",
+      "protocol": "nested_100_renderer_holdout_target_assisted_calibration",
+      "image_stem": "image_000095",
+      "frame_index": 4,
+      "primary_tag": "blur",
+      "secondary_tags": [
+        "dynamic_ghost"
+      ],
+      "observation": "Diffuse vehicle/foliage and ground; reference-position person absent, with displaced pale structure to the right.",
+      "metrics": {
+        "psnr": 14.63093376159668,
+        "ssim": 0.3182789981365204,
+        "lpips": 0.6980535984039307,
+        "dreamsim": 0.5035250186920166
+      },
+      "metric_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+      "metric_source_sha256": "60dbe7f00305c62fd0f4b05945f5898f7083690c5a29f7c70f0c8a90cbbd675b",
+      "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/nerfstudio_models/step-000029999.ckpt",
+      "composite": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369/eval_img_0004.png",
+      "composite_sha256": "0234cf104f284e05e5e4eceb9deff73db70273a99410bbfff315f3f5a1b1e356"
+    },
+    {
+      "method": "VGGT + 3DGS",
+      "protocol": "nested_100_renderer_holdout_target_assisted_calibration",
+      "image_stem": "image_000095",
+      "frame_index": 4,
+      "primary_tag": "floaters",
+      "secondary_tags": [
+        "dynamic_ghost",
+        "foreground_hard"
+      ],
+      "observation": "Recognizable vehicle/facade plus a large misplaced vehicle-like region at lower right and fragmented ground detail; person displaced.",
+      "metrics": {
+        "psnr": 11.971382141113281,
+        "ssim": 0.315562903881073,
+        "lpips": 0.5953027009963989,
+        "dreamsim": 0.3106566071510315
+      },
+      "metric_source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+      "metric_source_sha256": "4e1782a843952e72741c37b54f31dee8a686b6dc2a097d851ae6451f950c017d",
+      "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/nerfstudio_models/step-000029999.ckpt",
+      "composite": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369/eval_img_0004.png",
+      "composite_sha256": "a8a94adbfb686ace6fba24cb5992e2f6c37a104923a7d0901e1c83ec454935b0"
+    }
+  ]
+}

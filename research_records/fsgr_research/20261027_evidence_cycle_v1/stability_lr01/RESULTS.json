@@ -1,0 +1,81 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 10.86575154773891,
+      "aggregate": {
+        "psnr": 23.371654891967772,
+        "ssim": 0.7259176850318909,
+        "lpips": 0.3337464272975922,
+        "dreamsim": 0.06414660215377807,
+        "dreamsim_std": 0.04823318852338576,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "residual": {
+      "status": "complete",
+      "training_seconds": 397.6245463080704,
+      "aggregate": {
+        "psnr": 23.371716690063476,
+        "ssim": 0.7259243726730347,
+        "lpips": 0.33360831141471864,
+        "dreamsim": 0.06407425403594971,
+        "dreamsim_std": 0.04818979091479817,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "residual": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "vs_frozen": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [
+          {
+            "image": "image_000061",
+            "change": 0.0021543502807617188
+          }
+        ],
+        "pass_gate": false
+      },
+      "advance_to_replication": false
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "residual": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/human_review/index.html"
+}

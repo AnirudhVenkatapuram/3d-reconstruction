@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fsgr"
+version = "0.1.0"
+description = "Feature-Steered Gaussian Refinement (FSGR) -- a Nerfstudio plugin and standalone gsplat trainer guided by VGGT saliency / attention / perceptual features."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "qzf7nj" }]
+license = { text = "MIT" }
+dependencies = [
+    "numpy",
+    "torch",
+    "Pillow",
+    "PyYAML",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+# Heavy runtime deps that we do NOT pin in tests so CPU-only pytest still works:
+nerfstudio = [
+    "nerfstudio>=1.1.0",
+    "gsplat>=1.0.0",
+]
+test = [
+    "pytest",
+]
+
+# Nerfstudio discovers plugins via this entry point group.
+[project.entry-points."nerfstudio.method_configs"]
+fsgr = "fsgr.method_config:fsgr_method"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fsgr*"]
+exclude = ["tests*", "scripts*", "configs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"

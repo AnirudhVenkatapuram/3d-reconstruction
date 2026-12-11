@@ -1,0 +1,546 @@
+{
+  "pack": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl",
+  "variants": {
+    "A0_splatfacto": {
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.561041831970215,
+        "psnr_std": 2.8099231199863066,
+        "ssim": 0.7547071278095245,
+        "ssim_std": 0.0877476410656627,
+        "lpips": 0.29347760379314425,
+        "lpips_std": 0.134273955479212,
+        "dreamsim": 0.1020889163017273,
+        "dreamsim_std": 0.11013534298956479,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "unknown"
+      },
+      "step": 29999,
+      "num_images": 10,
+      "scalar_events": {
+        "Train Loss Dict/main_loss": {
+          "count": 3000,
+          "first": [
+            0,
+            0.280197411775589
+          ],
+          "last": [
+            29990,
+            0.0765354335308075
+          ]
+        },
+        "Train Loss Dict/scale_reg": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Metrics Dict/gaussian_count": {
+          "count": 3000,
+          "first": [
+            0,
+            50000.0
+          ],
+          "last": [
+            29990,
+            2940729.0
+          ]
+        }
+      },
+      "checkpoint": {
+        "gaussians": 2940729,
+        "vggt_tensor_count": 0,
+        "max_scale": 5.05914831161499,
+        "scale_over_0_5": 726
+      }
+    },
+    "A1_sal_l1": {
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/fsgr_train_incl_A1_sal_l1_19732566_with_dreamsim_open_clip_vitb32.json",
+      "aggregate": {
+        "psnr": 23.238696098327637,
+        "psnr_std": 3.0526371650147004,
+        "ssim": 0.7118318855762482,
+        "ssim_std": 0.15021085318078253,
+        "lpips": 0.36238717585802077,
+        "lpips_std": 0.23932157773400262,
+        "dreamsim": 0.13003256916999817,
+        "dreamsim_std": 0.15694022124222934,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "unknown"
+      },
+      "step": 29999,
+      "num_images": 10,
+      "scalar_events": {
+        "Train Loss Dict/main_loss": {
+          "count": 3000,
+          "first": [
+            0,
+            0.35978856682777405
+          ],
+          "last": [
+            29990,
+            0.0911625325679779
+          ]
+        },
+        "Train Loss Dict/perceptual_vggt": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Loss Dict/scale_reg": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Metrics Dict/gaussian_count": {
+          "count": 3000,
+          "first": [
+            0,
+            50000.0
+          ],
+          "last": [
+            29990,
+            2719600.0
+          ]
+        }
+      },
+      "checkpoint": {
+        "gaussians": 2719600,
+        "vggt_tensor_count": 0,
+        "max_scale": 7.0871782302856445,
+        "scale_over_0_5": 603
+      }
+    },
+    "A2_densify": {
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/fsgr_train_incl_A2_densify_19732570_with_dreamsim_open_clip_vitb32.json",
+      "aggregate": {
+        "psnr": 23.732247638702393,
+        "psnr_std": 4.456605952677184,
+        "ssim": 0.7228711605072021,
+        "ssim_std": 0.1647004624404869,
+        "lpips": 0.36236166059970853,
+        "lpips_std": 0.24679304691087087,
+        "dreamsim": 0.16146702766418458,
+        "dreamsim_std": 0.18524682517188093,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "unknown"
+      },
+      "step": 29999,
+      "num_images": 10,
+      "scalar_events": {
+        "Train Loss Dict/main_loss": {
+          "count": 3000,
+          "first": [
+            0,
+            0.280197411775589
+          ],
+          "last": [
+            29990,
+            0.05194063112139702
+          ]
+        },
+        "Train Loss Dict/perceptual_vggt": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Loss Dict/scale_reg": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Metrics Dict/gaussian_count": {
+          "count": 3000,
+          "first": [
+            0,
+            50000.0
+          ],
+          "last": [
+            29990,
+            3420046.0
+          ]
+        }
+      },
+      "checkpoint": {
+        "gaussians": 3420046,
+        "vggt_tensor_count": 0,
+        "max_scale": 25.829740524291992,
+        "scale_over_0_5": 638
+      }
+    },
+    "A3_perceptual": {
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/fsgr_train_incl_A3_perceptual_19732574_with_dreamsim_open_clip_vitb32.json",
+      "aggregate": {
+        "psnr": 23.649179649353027,
+        "psnr_std": 3.460137124192532,
+        "ssim": 0.7338203191757202,
+        "ssim_std": 0.13006757660681573,
+        "lpips": 0.327914834022522,
+        "lpips_std": 0.19099790559902613,
+        "dreamsim": 0.12187220454216004,
+        "dreamsim_std": 0.13928317527840964,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "unknown"
+      },
+      "step": 29999,
+      "num_images": 10,
+      "scalar_events": {
+        "Train Loss Dict/main_loss": {
+          "count": 3000,
+          "first": [
+            0,
+            0.280197411775589
+          ],
+          "last": [
+            29990,
+            0.06140482425689697
+          ]
+        },
+        "Train Loss Dict/perceptual_vggt": {
+          "count": 3000,
+          "first": [
+            0,
+            0.5489030480384827
+          ],
+          "last": [
+            29990,
+            0.02027740888297558
+          ]
+        },
+        "Train Loss Dict/scale_reg": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Metrics Dict/gaussian_count": {
+          "count": 3000,
+          "first": [
+            0,
+            50000.0
+          ],
+          "last": [
+            29990,
+            3092940.0
+          ]
+        }
+      },
+      "checkpoint": {
+        "gaussians": 3092940,
+        "vggt_tensor_count": 1797,
+        "max_scale": 20.0942440032959,
+        "scale_over_0_5": 692
+      }
+    },
+    "A4_full": {
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/fsgr_train_incl_A4_full_19732578_with_dreamsim_open_clip_vitb32.json",
+      "aggregate": {
+        "psnr": 23.882065200805663,
+        "psnr_std": 4.098244108966896,
+        "ssim": 0.6722504585981369,
+        "ssim_std": 0.19822938328855655,
+        "lpips": 0.4293809249997139,
+        "lpips_std": 0.2836382432563401,
+        "dreamsim": 0.20081866383552552,
+        "dreamsim_std": 0.21740099174451352,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "unknown"
+      },
+      "step": 29999,
+      "num_images": 10,
+      "scalar_events": {
+        "Train Loss Dict/main_loss": {
+          "count": 3000,
+          "first": [
+            0,
+            0.35978856682777405
+          ],
+          "last": [
+            29990,
+            0.08329171687364578
+          ]
+        },
+        "Train Loss Dict/perceptual_vggt": {
+          "count": 3000,
+          "first": [
+            0,
+            0.5489030480384827
+          ],
+          "last": [
+            29990,
+            0.014885008335113525
+          ]
+        },
+        "Train Loss Dict/scale_reg": {
+          "count": 3000,
+          "first": [
+            0,
+            0.0
+          ],
+          "last": [
+            29990,
+            0.0
+          ]
+        },
+        "Train Metrics Dict/gaussian_count": {
+          "count": 3000,
+          "first": [
+            0,
+            50000.0
+          ],
+          "last": [
+            29990,
+            3439824.0
+          ]
+        }
+      },
+      "checkpoint": {
+        "gaussians": 3439824,
+        "vggt_tensor_count": 1797,
+        "max_scale": 13.413785934448242,
+        "scale_over_0_5": 526
+      }
+    }
+  },
+  "probes": {
+    "perceptual": {
+      "wrapper_tokens_require_grad": false,
+      "wrapper_loss_requires_grad": false,
+      "direct_frozen_model_input_gradient_norm": 0.25326013565063477
+    },
+    "beta_gradient_max_difference": 0.0,
+    "saliency": {
+      "render_wh": [
+        1008,
+        756
+      ],
+      "cache_wh": [
+        518,
+        518
+      ],
+      "render_pixels": [
+        [
+          100.0,
+          100.0
+        ],
+        [
+          504.0,
+          378.0
+        ],
+        [
+          800.0,
+          600.0
+        ],
+        [
+          1007.0,
+          755.0
+        ]
+      ],
+      "actual_samples": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "expected_samples": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "approx_guided_area_fraction": 0.35210905349794236
+    }
+  },
+  "sweeps": {
+    "fsgr_train_incl_sweep_beta_0.05_19732582_with_dreamsim_open_clip_vitb32.json": {
+      "psnr": 23.59893798828125,
+      "psnr_std": 4.383662798550923,
+      "ssim": 0.6859841078519822,
+      "ssim_std": 0.19654360771692403,
+      "lpips": 0.40558380633592606,
+      "lpips_std": 0.2821359022704438,
+      "dreamsim": 0.2084454834461212,
+      "dreamsim_std": 0.24715376666000663,
+      "dreamsim_type": "open_clip_vitb32",
+      "dreamsim_version": "unknown"
+    },
+    "fsgr_train_incl_sweep_beta_0.2_19732586_with_dreamsim_open_clip_vitb32.json": {
+      "psnr": 24.01616840362549,
+      "psnr_std": 3.257917516391478,
+      "ssim": 0.697958356142044,
+      "ssim_std": 0.1614088763923708,
+      "lpips": 0.3910184517502785,
+      "lpips_std": 0.24901487679932482,
+      "dreamsim": 0.15917662382125855,
+      "dreamsim_std": 0.1964391049958619,
+      "dreamsim_type": "open_clip_vitb32",
+      "dreamsim_version": "unknown"
+    },
+    "fsgr_train_incl_sweep_dens_1_19732590_with_dreamsim_open_clip_vitb32.json": {
+      "psnr": 22.61102237701416,
+      "psnr_std": 3.371959799224141,
+      "ssim": 0.6831670999526978,
+      "ssim_std": 0.18617207842666395,
+      "lpips": 0.40665001422166824,
+      "lpips_std": 0.2761328361995726,
+      "dreamsim": 0.20970786213874817,
+      "dreamsim_std": 0.20478893662271205,
+      "dreamsim_type": "open_clip_vitb32",
+      "dreamsim_version": "unknown"
+    },
+    "fsgr_train_incl_sweep_dens_4_19732594_with_dreamsim_open_clip_vitb32.json": {
+      "psnr": 23.151393127441406,
+      "psnr_std": 4.381110584454747,
+      "ssim": 0.6300764590501785,
+      "ssim_std": 0.20771552989871053,
+      "lpips": 0.4924682930111885,
+      "lpips_std": 0.2887538351086404,
+      "dreamsim": 0.25580804944038393,
+      "dreamsim_std": 0.25837427908193905,
+      "dreamsim_type": "open_clip_vitb32",
+      "dreamsim_version": "unknown"
+    },
+    "fsgr_train_incl_sweep_sal_0.5_19732598_with_dreamsim_open_clip_vitb32.json": {
+      "psnr": 23.98667049407959,
+      "psnr_std": 3.6940130170411254,
+      "ssim": 0.7197265595197677,
+      "ssim_std": 0.17034401924333709,
+      "lpips": 0.3640687234699726,
+      "lpips_std": 0.2604835723840313,
+      "dreamsim": 0.1633780062198639,
+      "dreamsim_std": 0.21288092666224284,
+      "dreamsim_type": "open_clip_vitb32",
+      "dreamsim_version": "unknown"
+    },
+    "fsgr_train_incl_sweep_sal_2_19732602_with_dreamsim_open_clip_vitb32.json": {
+      "psnr": 23.644978523254395,
+      "psnr_std": 4.19560282257422,
+      "ssim": 0.6482331305742264,
+      "ssim_std": 0.20745747670825435,
+      "lpips": 0.4568595543503761,
+      "lpips_std": 0.2853208032808749,
+      "dreamsim": 0.19778431653976442,
+      "dreamsim_std": 0.19982640149273906,
+      "dreamsim_type": "open_clip_vitb32",
+      "dreamsim_version": "unknown"
+    }
+  },
+  "cache": {
+    "entries": 100,
+    "mean_saliency": 0.6815182191133499,
+    "min_image_mean": 0.5826684236526489,
+    "max_image_mean": 0.7540225386619568
+  },
+  "config_differences": {
+    "method_name": [
+      "splatfacto",
+      "fsgr"
+    ],
+    "output_dir": [
+      [
+        "/",
+        "scratch",
+        "qzf7nj",
+        "wriva",
+        "wriva_work_exports",
+        "t02_v01_s00_input_nested_100_train_incl",
+        "gs_nested_tit"
+      ],
+      [
+        "/",
+        "scratch",
+        "qzf7nj",
+        "wriva",
+        "wriva_work_exports",
+        "t02_v01_s00_input_nested_100_train_incl",
+        "fsgr_p2_tit_A4_full"
+      ]
+    ],
+    "pipeline.model.alpha": [
+      null,
+      "1.0"
+    ],
+    "pipeline.model.beta": [
+      null,
+      "0.1"
+    ],
+    "pipeline.model.densify_saliency_lambda": [
+      null,
+      "2.0"
+    ],
+    "pipeline.model.enable_perceptual_loss": [
+      null,
+      "true"
+    ],
+    "pipeline.model.feature_cache_dir": [
+      null,
+      "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/fsgr_cache"
+    ],
+    "pipeline.model.perceptual_every_n_steps": [
+      null,
+      "1"
+    ],
+    "pipeline.model.perceptual_render_size": [
+      null,
+      "518"
+    ],
+    "pipeline.model.perceptual_token_layer": [
+      null,
+      "-1"
+    ],
+    "pipeline.model.saliency_l1_lambda": [
+      null,
+      "1.0"
+    ],
+    "pipeline.model.saliency_weighted_l1": [
+      null,
+      "true"
+    ],
+    "pipeline.model.vggt_checkpoint": [
+      null,
+      "facebook/VGGT-1B"
+    ],
+    "pipeline.model.vggt_path": [
+      null,
+      "/scratch/qzf7nj/vggt"
+    ],
+    "timestamp": [
+      "2026-09-12_172136",
+      "2026-09-12_200907"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "identical_validation_views": true,
+    "identical_reporting_views": true,
+    "identical_cameras_for_all_frames": true,
+    "heldout_train_excludes_validation": true,
+    "heldout_train_excludes_reporting": true,
+    "reconstruction_train_contains_every_frame": true,
+    "identical_selection_pixels": true
+  },
+  "scope": "t02 corrected WRIVA reconstruction vs heldout; reporting views membership checked, reporting scores not loaded",
+  "transforms_sha256": {
+    "reconstruction": "78ce4efd7ba43c19da9c6d9ffc101c87318cd4b62d144b01033771dd1e944e9a",
+    "heldout": "80d610d47b9200206e348cbdb3ad809a7d6f07273988078bfc1dc3d62ee02f8c"
+  }
+}

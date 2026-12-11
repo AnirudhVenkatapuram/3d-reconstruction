@@ -1,0 +1,2359 @@
+AbsGS: Recovering Fine Details for 3D Gaussian Splatting
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+arXiv is now an independent nonprofit!
+Learn more
+×
+Back to arXiv
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Abstract.
+1
+Introduction
+2
+Related Works
+Neural Implicit 3D Representation
+3
+Method
+3.1
+Preliminary
+3.2
+Gradient Collision
+Proof
+3.3
+Homodirectional Gradient
+4
+Experiments
+4.1
+Setup
+Datasets.
+Baselines.
+Implementation Details.
+4.2
+Performance Evaluation
+Quantitative Results.
+Qualitative Results.
+Ablation Studies.
+4.3
+Analysis
+Why not solve the over-reconstruction problem by simply lowering the threshold
+τ
+p
+\tau_{p}
+?
+Why does addressing over reconstruction require a large amount of memory for 3D-GS while AbsGS does not?
+5
+Conclusion
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2404.10484v1 [cs.CV] 16 Apr 2024
+AbsGS: Recovering Fine Details for 3D Gaussian Splatting
+Thanks:
+∗
+Both authors contributed equally to this research.
+Zongxin Ye
+∗
+Affiliation:
+National University of Defense Technology
+,
+Changsha
+,
+China
+email:
+yezongxin21@nudt.edu.cn
+,
+Wenyu Li
+∗
+Affiliation:
+National University of Defense Technology
+,
+Changsha
+,
+China
+email:
+wenyu18@nudt.edu.cn
+,
+Sidun Liu
+Affiliation:
+National University of Defense Technology
+,
+Changsha
+,
+China
+email:
+liusidun@nudt.edu.cn
+,
+Peng Qiao
+Affiliation:
+National University of Defense Technology
+,
+Changsha
+,
+China
+email:
+pengqiao@nudt.edu.cn
+and
+Yong Dou
+Affiliation:
+National University of Defense Technology
+,
+Changsha
+,
+China
+email:
+yongdou@nudt.edu.cn
+Figure 1.
+We reveal that the original adaptive density control strategy in 3D Gaussian Splatting (3D-GS) has the flaw of gradient collision which results in degradation, and propose homodirectional gradient as the guidance for densification.
+(a) Our method recovers fine details and achieves higher quality novel view synthesis results. SSIM, PSNR, LPIPS are inset.
+(b) Our proposed method yields more reasonable distribution of Gaussion points with comparable number of Gaussians and memory consumption with 3D-GS.
+(c) By adopting our method, the large Gaussians in over-reconstructed regions that lead to blur are eliminated.
+Abstract.
+3D Gaussian Splatting (3D-GS) technique couples 3D Gaussian primitives with differentiable rasterization to achieve high-quality novel view synthesis results while providing advanced real-time rendering performance. However, due to the flaw of its adaptive density control strategy in 3D-GS, it frequently suffers from over-reconstruction issue in intricate scenes containing high-frequency details, leading to blurry rendered images. The underlying reason for the flaw has still been under-explored. In this work, we present a comprehensive analysis of the cause of aforementioned artifacts, namely gradient collision, which prevents large Gaussians in over-reconstructed regions from splitting. To address this issue, we propose the novel homodirectional view-space positional gradient as the criterion for densification. Our strategy efficiently identifies large Gaussians in over-reconstructed regions, and recovers fine details by splitting. We evaluate our proposed method on various challenging datasets. The experimental results indicate that our approach achieves the best rendering quality with reduced or similar memory consumption. Our method is easy to implement and can be incorporated into a wide variety of most recent Gaussian Splatting-based methods. We will open source our codes upon formal publication. Our project page is available at:
+https://ty424.github.io/AbsGS.github.io/
+Keywords:
+Novel View Synthesis, 3D Gaussian Splatting, Point-based Radiance Field, 3D reconstruction
+1.
+Introduction
+High quality novel view synthesis from multiple unordered images is a long-standing problem for 3D vision researchers.
+Recent advances on neural rendering have revolutionized this task by learning a neural implicit representation instead of explicit point clouds or meshes.
+One of the most effective approach with in this paradigm has been reconstructing a set of 3D Gaussian primitives of the scene
+(
+Kerbl et al., 2023
+)
+.
+Coupled with splat-based rasterization, 3D Gaussian Splatting (3D-GS)
+(
+Kerbl et al., 2023
+)
+produces compelling real-time rendering results with unprecedented fidelity.
+The remarkable performance of 3D-GS is closely tied to the adaptive density control strategy.
+Initialized solely from a set of sparse point clouds derived from Structure from Motion (SfM), 3D-GS gradually populate empty areas by split/cloning existing Gaussians, ultimately covering whole scenes with compact and precise representation.
+There have been many interests on extending 3D-GS to other applications, e.g., dynamic modeling
+(
+Wu et al., 2023
+;
+Duan et al., 2024
+;
+Yu et al., 2023
+;
+Sun et al., 2024
+)
+, single-view or text-to-view generation
+(
+Xu et al., 2024
+;
+Zou et al., 2023
+;
+Tang et al., 2024
+;
+Zhou et al., 2024
+)
+, mesh extraction
+(
+Guédon and Lepetit, 2023
+;
+Huang et al., 2024
+;
+Turkulainen et al., 2024
+)
+, SLAM
+(
+Yan et al., 2023
+;
+Deng et al., 2024
+;
+Hu et al., 2024
+)
+and so on.
+Figure 2.
+Overview of our method.
+(a) The splat-based rendering technique project Gaussian
+G
+i
+G_{i}
+with mean position
+μ
+i
+3
+​
+d
+\mu_{i}^{3d}
+to 2D coordinate
+μ
+i
+\mu_{i}
+in pixel-space. The number of covered pixels by Gaussian
+G
+i
+G_{i}
+is
+m
+m
+.
+(b) By backpropagating, the view-space gradient
+g
+i
+g_{i}
+of Gaussian
+G
+i
+G_{i}
+under viewpoint
+k
+k
+is caculated as the sum of all view-space gradients of pixels that are covered by
+G
+i
+G_{i}
+. Since the gradients
+∂
+L
+j
+∂
+μ
+i
+\frac{\partial L_{j}}{\partial\mu_{i}}
+have different directions, the overall sum
+g
+i
+g_{i}
+will have a small scale, which do not satisfy the gradient threshold for densification.
+(c) Motivated by above analysis, we redesign densitifaction scheme by taking the absolute value of each component
+|
+∂
+L
+j
+∂
+μ
+i
+,
+x
+|
+\lvert\frac{\partial L_{j}}{\partial\mu_{i,x}}\rvert
+and
+|
+∂
+L
+j
+∂
+μ
+i
+,
+y
+|
+\lvert\frac{\partial L_{j}}{\partial\mu_{i,y}}\rvert
+before summing. This enables to identify large Gaussians in over-reconstructed regions for split.
+However, applying 3D Gaussian Splatting to complex scenes encounters the issue of over-reconstruction, where regions containing high frequency details are covered by only a small number of large Gaussians. Consequently, the rendering results become blurry and cannot accurately reflect the appearance and geometry of the scene as validated in Fig.
+1
+.
+The cause of over-reconstruction is that the adaptive density control strategy cannot effectively identify large Gaussians in over-reconstructed areas and split them to represent details.
+The deficiency of the strategy has not been well explored.
+In this paper, we find that the deficiency of the original strategy lies in its failure to consider the negative impact of pixel-wise sub-gradient directions on the identification of large Gaussians in over-reconstructed areas.
+Specifically, original 3D-GS proposes to use the view-space positional gradient to determine whether if a large Gaussian requires split.
+We observe that for each Gaussian primitive the pixel-wise sub-gradients of the view-space positional gradient may have different directions.
+Therefore, the sub-gradients cancel each other out during the process of summation, namely
+gradient collision
+.
+Especially for large Gaussians covering many pixels, maintaining consistent gradient directions for each pixel becomes exceptionally challenging which results in a small-scale view-space positional gradient.
+Consequently, the magnitude of view-space positional gradient fails to surpass the densification threshold, thereby hindering the split of over-reconstructed Gaussians.
+Based on the above analysis, we propose homodirectional view-space positional gradient as criteria for densification.
+Homodirectional view-space positional gradient is designed as the sum of the absolute values of pixel-wise sub-gradients covered by a Gaussian primitive, based on the rationale that the representation quality is solely dependent on the magnitude of the gradient, irrespective of its direction.
+The absolute operation can mitigate the influence of gradient direction while retaining the influence of gradient magnitude.
+The homodirectional view-space positional gradient therefore avoids the gradient collision and facilitates the split of large Gaussians in over-reconstructed regions that were unrecognized by original strategy. An overview of our method (dubbed as AbsGS) is shown in Fig.
+2
+.
+We evaluate AbsGS on previously published real-world datasets.
+The experiment results show that our method consistently yields high quality novel view synthesis and exhibits better results on PSNR, SSIM, and LPIPS.
+At the same time, our method keeps similar or less memory consumption compared with 3D-GS.
+From the visualization of Gaussian ellipsoids, we observe that our method eliminates over-reconstruction areas and recovers fine details while 3D-GS fails and leads to blur, as illustrated in Fig.
+1
+. In summary, our contributions are as follows:
+•
+First, we analyze the deficiency of the original strategy that results in over-reconstruction is caused by gradient collision.
+•
+Second, a straightforward yet effective strategy is proposed to utilize homodirectional view-space positional gradient as guidance for densification throughout training.
+•
+Third, our proposed method can effectively eliminate large Gaussians in over-reconstructed regions, and achieves better novel view synthesis quality with similar or less memory consumption.
+2.
+Related Works
+Neural Implicit 3D Representation
+In contrast to widely adopted classic explicit 3D representaiton, e.g., point cloud, voxels and mesh, more recent learning-based neural implicit representations do not require complex regularization, attract more attention and achieve more accurate rendering results.
+As a revolutionary pioneer, Neural Radiance Fields (NeRF)
+(
+Mildenhall et al., 2021
+)
+couples differentiable ray-marching with continuous radiance field to enable end-to-end optimization from images.
+NeRF has been broadly receiving massive interest towards more photo-realistic novel view synthesis
+(
+Barron et al., 2023
+;
+Barron et al., 2021a
+;
+Barron et al., 2021b
+)
+and its follow-up methods have been providing impressive results to other applications, e.g, dynamic modeling
+(
+Park et al., 2021b
+;
+Park et al., 2021a
+;
+Gao et al., 2022
+)
+, surface reconstruction
+(
+Wang et al., 2021
+;
+Wang et al., 2023
+;
+Yariv et al., 2021
+;
+Xiao et al., 2023
+)
+, 3D asset generation
+(
+Jain et al., 2022
+;
+Wang et al., 2022
+;
+Poole et al., 2022
+)
+.
+However, with expensive volumetric ray-marching which densely sample point locations along the camera rays, NeRF is inefficient for training at the beginning of design. Though notable NeRF-variants
+(
+Müller et al., 2022
+;
+Fridovich-Keil et al., 2022
+;
+Reiser et al., 2021
+;
+Chen et al., 2022
+)
+have been proposed to alleviate the training/inference computation burden by introducing spatial datastructures to store neural features instead of large MLPs, the plenty of sampling and queries can not be avoided due to the inherit requirement of volumetric rendering.
+Instead, point based representations with learnable attributes support more efficient forward rasterization for real-time rendering.
+More recently, 3D Gaussian Splatting (3D-GS)
+(
+Kerbl et al., 2023
+)
+, revisit fast point-based rendering engine with learnable Gaussian primitives. Starting from initial sparse point clouds from Structure from Motion (SfM)
+(
+Schonberger and Frahm, 2016
+;
+Ullman, 1979
+;
+Özyeşil et al., 2017
+)
+, the optimization procedure moves the Gaussians to correct positions, creates new Gaussians to cover empty space, removes invalid Gaussians and finally produces a set of Gasussions to precisely represent underlying scenes.
+As an unstructured and discrete representation that supports forward rasterzation, it fundamentally avoid the shortcomings of expensive sampling and queries and provide real-time rendering performance, along with high quality for novel-view synthesis.
+Nowadays there have been many subsequent extensions of 3D Gaussian splatting, e.g, surface reconstruction
+(
+Guédon and Lepetit, 2023
+;
+Chen et al., 2023
+;
+Huang et al., 2024
+)
+, generation
+(
+Ouyang et al., 2023
+;
+Tang et al., 2023
+;
+Chung et al., 2023
+;
+Xu et al., 2024
+)
+and dynamic modeling
+(
+Wu et al., 2023
+;
+Li et al., 2023
+)
+.
+3.
+Method
+In this section, we first review the basic background of 3D-GS in Section
+3.1
+; then, we describe the gradient collision phenomenon that prevent large Gaussions in over-reconstructed regions from splitting in Section
+3.2
+; finally, we propose the homodirectional gradient as guidance for splitting and present the details in Section
+3.3
+.
+(a) GT
+(b) Rendered
+(c) L1
+(d) Gradients
+Figure 3.
+We analyze gradient collision for view-space positional gradient, by optimizing single Gaussian to fit a image. We show the x-axis direction of pixel-wise gradient in (d), where red represents positive and green represents negative.
+(a) Ground truth
+(b) Rendered
+(c) Ellipsoids
+(d) Select by 3D-GS
+(e) Select by AbsGS
+Figure 4.
+An example to demonstrate the difference between densification strategy of 3D-GS and AbsGS.
+From (b) and (c), we observe that large-scale Gaussians are used to represent cement ground, which contains fine details and indeed should be represented by many small-scale Gaussians.
+In (d) and (e), we show the Gaussians that satisfy densification criteria of 3D-GS and ours respectively, where identified Gaussians’ colors are set to white. When using
+g
+i
+g_{i}
+as 3D-GS, the large Gaussians that represent cement ground are not identified while our selection strategy based on
+g
+i
+^
+\hat{g_{i}}
+can find those Gaussians.
+3.1.
+Preliminary
+3D Gaussian Splatting (3D-GS)
+(
+Kerbl et al., 2023
+)
+proposes to represent scenes by a set of learnable 3D Gaussians
+G
+0
+,
+G
+1
+,
+…
+,
+G
+N
+G_{0},G_{1},...,G_{N}
+.
+Each 3D Gaussian primitive
+G
+i
+G_{i}
+is explicitly parameterized via center position
+μ
+i
+3
+​
+d
+\mu_{i}^{3d}
+and full 3D covariance matrix
+Σ
+i
+3
+​
+d
+\Sigma_{i}^{3d}
+:
+(1)
+G
+i
+​
+(
+x
+)
+=
+e
+−
+1
+2
+​
+(
+x
+−
+μ
+i
+3
+​
+d
+)
+T
+​
+(
+Σ
+i
+3
+​
+d
+)
+−
+1
+​
+(
+x
+−
+μ
+i
+3
+​
+d
+)
+G_{i}(x)=e^{{-\frac{1}{2}(x-\mu_{i}^{3d})^{T}}(\Sigma_{i}^{3d})^{-1}(x-\mu_{i}^{3d})}
+3D Gaussian primitive also has two additional learnable attributes: opacity
+o
+i
+o_{i}
+and spherical harmonics coefficients
+S
+​
+H
+i
+{SH}_{i}
+to model view dependent color.
+To render an image, the 3D Gaussian primitive
+G
+i
+G_{i}
+is first transformed into the camera coordinate and projected onto image plane, resulting the 2D Gaussian
+G
+i
+2
+​
+d
+G^{2d}_{i}
+with center position
+μ
+i
+\mu_{i}
+and 2D covariance matrix
+Σ
+i
+2
+​
+d
+\Sigma_{i}^{2d}
+:
+(2)
+G
+i
+2
+​
+d
+​
+(
+x
+)
+=
+e
+−
+1
+2
+​
+(
+x
+−
+μ
+i
+)
+T
+​
+(
+Σ
+i
+2
+​
+d
+)
+−
+1
+​
+(
+x
+−
+μ
+i
+)
+G_{i}^{2d}(x)=e^{{-\frac{1}{2}(x-\mu_{i})^{T}}(\Sigma_{i}^{2d})^{-1}(x-\mu_{i})}
+then differentiable alpha blending is employed to integrate colors from front-to-back:
+(3)
+c
+⁡
+(
+x
+)
+=
+∑
+i
+𝒩
+c
+i
+​
+α
+i
+​
+∏
+j
+=
+1
+i
+−
+1
+(
+1
+−
+α
+j
+)
+\displaystyle c(x)=\sum_{i}^{\mathcal{N}}c_{i}\alpha_{i}\prod_{j=1}^{i-1}{(1-\alpha_{j})}
+(4)
+α
+i
+=
+σ
+⁡
+(
+o
+i
+)
+×
+G
+i
+2
+​
+d
+​
+(
+x
+)
+\displaystyle\alpha_{i}=\sigma(o_{i})\times G^{2d}_{i}(x)
+where
+σ
+⁡
+(
+⋅
+)
+\sigma(\cdot)
+is the sigmoid function and
+𝒩
+\mathcal{N}
+is the number of Gaussians that participate in alpha blending.
+3D-GS initializes 3D Gaussians with the free sparse point clouds produced from SfM
+(
+Schonberger and Frahm, 2016
+)
+, and then applies adaptive density control to populate empty areas.
+There are two forms of densitification: split and clone.
+Split operation is designed to split large Gaussians that represent small-scale areas in two, which corresponds to
+over-reconstruction
+.
+Clone operation aims at clone more Gaussians to sufficiently cover
+under-reconstruction
+region
+For each Gaussian
+G
+i
+G_{i}
+, 3D-GS uses the average magnitude of view-space positional gradients to determine whether to apply densification.
+Specifically, for Gaussian
+G
+i
+G_{i}
+which have the pixel-space projection point
+μ
+i
+k
+=
+(
+μ
+i
+,
+x
+k
+,
+μ
+i
+,
+y
+k
+)
+\mu_{i}^{k}=(\mu_{i,x}^{k},\mu_{i,y}^{k})
+under viewpoint
+k
+k
+and corresponding loss
+L
+k
+L^{k}
+, the average view-space positional gradient
+∇
+μ
+i
+L
+\nabla_{\mu_{i}}L
+is calculated every 100 training iterations as follows:
+(5)
+∇
+μ
+i
+L
+=
+∑
+k
+=
+1
+M
+‖
+∂
+L
+k
+∂
+μ
+i
+k
+‖
+M
+=
+∑
+k
+=
+1
+M
+(
+∂
+L
+k
+∂
+μ
+i
+,
+x
+k
+)
+2
++
+(
+∂
+L
+k
+∂
+μ
+i
+,
+y
+k
+)
+2
+M
+\displaystyle\nabla_{\mu_{i}}L=\frac{\sum_{k=1}^{M}||\frac{\partial L^{k}}{\partial\mu_{i}^{k}}||}{M}=\frac{\sum_{k=1}^{M}\sqrt{(\frac{\partial L^{k}}{\partial\mu_{i,x}^{k}})^{2}+(\frac{\partial L^{k}}{\partial\mu_{i,y}^{k}})^{2}}}{M}
+where
+M
+M
+is the total number of viewpoints that Gaussian
+G
+i
+G_{i}
+participates in calculation during 100 iterations.
+Split for
+G
+i
+G_{i}
+is performed when it satisfies:
+(6)
+∇
+μ
+i
+L
+>
+τ
+p
+​
+and
+​
+Σ
+i
+3
+​
+d
+>
+τ
+S
+\displaystyle\nabla_{\mu_{i}}L>\tau_{p}\text{ and }\Sigma_{i}^{3d}>\tau_{S}
+where
+τ
+p
+\tau_{p}
+is the the gradient threshold (default 0.0002) and
+τ
+S
+\tau_{S}
+is the scale threshold (default 0.01).
+3.2.
+Gradient Collision
+3D-GS relies on gradient descent to optimize the scene, so the magnitude of the gradient can reflect the quality of representation. However, the computation of
+∇
+μ
+i
+L
+\nabla_{\mu_{i}}L
+includes gradient directions that are irrelevant to the representation state, weakening the effectiveness of the gradient magnitude. In this section, we analyze the negative impact of gradient directions.
+Specifically, there exists
+gradient collision
+in the calculation of
+∂
+L
+k
+∂
+μ
+i
+,
+x
+k
+\frac{\partial L^{k}}{\partial\mu_{i,x}^{k}}
+and
+∂
+L
+k
+∂
+μ
+i
+,
+y
+k
+\frac{\partial L^{k}}{\partial\mu_{i,y}^{k}}
+, thus affect the role of
+∇
+μ
+i
+L
+\nabla_{\mu_{i}}L
+.
+To simplify the notation, we discard view
+k
+k
+in following notations, and we use
+g
+i
+g_{i}
+,
+g
+i
+,
+x
+g_{i,x}
+and
+g
+i
+,
+y
+g_{i,y}
+to refer
+∂
+L
+∂
+μ
+i
+\frac{\partial L}{\partial\mu_{i}}
+,
+∂
+L
+∂
+μ
+i
+,
+x
+\frac{\partial L}{\partial\mu_{i,x}}
+and
+∂
+L
+∂
+μ
+i
+,
+y
+\frac{\partial L}{\partial\mu_{i,y}}
+respectively.
+Take the x-axis gradient
+g
+i
+,
+x
+g_{i,x}
+as an example.
+We further decompose this gradient into the sum of multiple sub-gradients contributed by each pixel:
+(7)
+g
+i
+,
+x
+=
+∂
+L
+∂
+μ
+i
+,
+x
+\displaystyle g_{i,x}=\frac{\partial L}{\partial\mu_{i,x}}
+=
+∑
+j
+=
+1
+m
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\displaystyle=\sum_{j=1}^{m}\frac{\partial L_{j}}{\partial\mu_{i,x}}
+where
+m
+m
+is the number of pixels covered by
+G
+i
+G_{i}
+,
+L
+j
+L_{j}
+is the loss computed by
+j
+j
+-th pixel.
+Our key observation is that the per-pixel gradients
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}
+may have different directions.
+The proof is as follows.
+Proof
+We simplify the proving goal to demonstrating that the signs of gradients may differ, which is equivalent to proving that the gradient directions are different.
+Per-pixel gradient
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}
+can be calculated as:
+(8)
+∂
+L
+j
+∂
+μ
+i
+,
+x
+=
+∑
+l
+=
+1
+3
+∂
+L
+j
+∂
+c
+l
+j
+×
+∂
+c
+l
+j
+∂
+α
+i
+×
+∂
+α
+i
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}=\sum_{l=1}^{3}\frac{\partial L_{j}}{\partial c_{l}^{j}}\times\frac{\partial c_{l}^{j}}{\partial\alpha_{i}}\times\frac{\partial\alpha_{i}}{\partial\mu_{i,x}}
+The sign of
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}
+is determined by the multiplication of signs of three individual terms.
+For the first term, since
+L
+j
+L_{j}
+is
+ℒ
+1
+\mathcal{L}_{1}
+loss, the sign of first term
+∂
+L
+j
+∂
+c
+l
+j
+\frac{\partial L_{j}}{\partial c_{l}^{j}}
+depends on the comparison result of rendered and real RGB values.
+For the second term
+∂
+c
+l
+j
+∂
+α
+i
+\frac{\partial c_{l}^{j}}{\partial\alpha_{i}}
+, according to Equ.
+3
+, it can be further calculated as follows:
+(9)
+∂
+c
+l
+j
+∂
+α
+i
+=
+∏
+l
+=
+1
+i
+−
+1
+(
+1
+−
+α
+l
+)
+​
+c
+i
++
+∑
+p
+=
+i
++
+1
+N
+c
+p
+​
+∂
+w
+p
+∂
+α
+i
+,
+\displaystyle\frac{\partial c_{l}^{j}}{\partial\alpha_{i}}=\prod_{l=1}^{i-1}{(1-\alpha_{l})}c_{i}+\sum_{p=i+1}^{N}c_{p}\frac{\partial w_{p}}{\partial\alpha_{i}},
+(10)
+∂
+w
+p
+∂
+α
+i
+=
+−
+α
+p
+∏
+l
+=
+1
+,
+l
+≠
+i
+p
+−
+1
+(
+1
+−
+α
+l
+)
+,
+\displaystyle\frac{\partial w_{p}}{\partial\alpha_{i}}=-\alpha_{p}\prod_{l=1,l\neq i}^{p-1}{(1-\alpha_{l})},
+Thus, the two additions to Equ.
+9
+have opposite signs, and the sign of
+∂
+c
+l
+j
+∂
+α
+i
+\frac{\partial c_{l}^{j}}{\partial\alpha_{i}}
+is uncertain. Here
+c
+i
+c_{i}
+and
+c
+p
+c_{p}
+are Gaussian colors,
+c
+l
+j
+c_{l}^{j}
+is the color of the pixel.
+For the third term
+∂
+α
+i
+∂
+μ
+i
+,
+x
+\frac{\partial\alpha_{i}}{\partial\mu_{i,x}}
+, according to Equ.
+4
+, it is calculated as:
+(11)
+∂
+α
+i
+∂
+μ
+i
+,
+x
+=
+σ
+⁡
+(
+o
+i
+)
+×
+∂
+G
+i
+2
+​
+d
+​
+(
+μ
+i
+,
+x
+)
+∂
+x
+=
+σ
+⁡
+(
+o
+i
+)
+×
+(
+μ
+i
+,
+x
+−
+p
+^
+j
+)
+​
+G
+i
+2
+​
+d
+​
+(
+μ
+i
+,
+x
+)
+σ
+1
+2
+\displaystyle\frac{\partial\alpha_{i}}{\partial\mu_{i,x}}=\sigma(o_{i})\times\frac{\partial G_{i}^{2d}(\mu_{i,x})}{\partial x}=\sigma(o_{i})\times\frac{(\mu_{i,x}-\hat{p}_{j})G_{i}^{2d}(\mu_{i,x})}{\sigma_{1}^{2}}
+where
+p
+^
+j
+\hat{p}_{j}
+is the coordinate of
+j
+j
+-th pixel. Therefore, the sign of the third term
+∂
+α
+i
+∂
+μ
+i
+,
+x
+\frac{\partial\alpha_{i}}{\partial\mu_{i,x}}
+is determined by the relative x-axis coordinate difference (
+μ
+i
+,
+x
+−
+p
+^
+j
+\mu_{i,x}-\hat{p}_{j}
+).
+Overall, the sign of first term is determined by to the rendered pixel value, the sign of second term is related all the Gaussians’s that participate in calculation, and the sign of third term is related to the projection point, so these three terms do not always have the same sign, and the per-pixel gradient
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}
+may have different directions for different pixels.
+Table 1.
+Quantitative results on Mip-NeRF 360
+(
+Barron et al., 2021a
+)
+, Tanks & Temples
+(
+Knapitsch et al., 2017
+)
+, and Deep Blending
+(
+Hedman et al., 2018
+)
+.
+All scores of the rest of the baselines are directly sourced from the original 3D-GS paper
+(
+Kerbl et al., 2023
+)
+to make a fair comparison.
+INGP-Base and INGP-Big are Instant-NGP versions with default settings and increased network size respectively.
+The 1st, 2nd, and 3rd-best performances are indicated by red, orange, and yellow highlights respectively.
+Datasets
+Mip-NeRF360
+Tanks & Temples
+Deep Blending
+Methods
+SSIM
+PSNR
+LPIPS
+Mem
+SSIM
+PSNR
+LPIPS
+Mem
+SSIM
+PSNR
+LPIPS
+Mem
+Plenoxels
+0.626
+23.08
+0.463
+2.1GB
+0.719
+21.08
+0.379
+2.3GB
+0.795
+23.06
+0.510
+2.7GB
+INGP-Base
+0.671
+25.30
+0.371
+13MB
+0.723
+21.72
+0.330
+13MB
+0.797
+23.60
+0.423
+13MB
+INGP-Big
+0.699
+25.59
+0.331
+48MB
+0.745
+21.92
+0.305
+48MB
+0.817
+24.96
+0.390
+48MB
+Mip-NeRF360
+0.792
+27.69
+0.237
+8.6MB
+0.759
+22.22
+0.257
+8.6MB
+0.901
+29.40
+0.245
+8.6MB
+3D-GS
+0.815
+27.21
+0.214
+734MB
+0.841
+23.14
+0.183
+411MB
+0.903
+29.41
+0.243
+676MB
+3D-GS*
+0.809
+27.36
+0.220
+760MB
+0.842
+23.64
+0.179
+374MB
+0.897
+29.57
+0.240
+624MB
+AbsGS-0008
+0.815
+27.41
+0.211
+450MB
+0.844
+23.54
+0.1831
+202MB
+0.903
+29.69
+0.241
+380MB
+AbsGS-0004
+0.820
+27.49
+0.191
+728MB
+0.853
+23.73
+0.162
+304MB
+0.902
+29.67
+0.236
+444MB
+We design a simple experiment to verify the above analysis, as illustrated in
+3
+.
+An image is randomly selected from the
+f
+​
+l
+​
+o
+​
+w
+​
+e
+​
+r
+​
+s
+flowers
+scene from Mip-NeRF360
+(
+Barron et al., 2022
+)
+and is reduced to a resolution of 100
+×
+\times
+65 in Fig.
+3
+(a).
+Then we optimize only one Gaussian to fit this image, and the final rendering result is shown in Fig.
+3
+(b).
+The overall L1 loss is large and this Gaussian leads to a typical over-reconstruction issue, in Fig.
+3
+(c).
+we show the x-axis gradient direction
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}
+in Fig.
+3
+(d), where the pixel color means the x-axis direction of the gradient contributed by this pixel, and red is for positive x-axis direction and green for negative x-axis direction.
+The different directions of per-pixel gradient
+∂
+L
+j
+∂
+μ
+i
+,
+x
+\frac{\partial L_{j}}{\partial\mu_{i,x}}
+results the sum
+∇
+μ
+i
+L
+\nabla_{\mu_{i}}L
+may have a small-scale magnitude .
+Especially for large Gaussians that covering many pixels, maintaining consistent gradient directions for each pixel becomes exceptionally challenging.
+Consequently, the gradient magnitude fails to surpass the densification threshold
+τ
+p
+\tau_{p}
+, thereby hindering the split of over-reconstructed Gaussians.
+3.3.
+Homodirectional Gradient
+Based on the above analysis, we design AbsGS, which can accurately reflects the representation state and identify Gaussians in over-reconstructed regions.
+The overall review of our method is shown in Fig.
+2
+.
+AbsGS aims to eliminate gradient collision by erasing the influence of gradient direction while retaining only the influence of gradient magnitude.
+Specifically, AbsGS computes the homodirectional view-space positional gradient
+g
+^
+i
+\hat{g}_{i}
+by taking the absolute value of each component before summing:
+(12)
+g
+^
+i
+=
+(
+g
+^
+i
+,
+x
+,
+g
+^
+i
+,
+y
+)
+\displaystyle\hat{g}_{i}=(\hat{g}_{i,x},\hat{g}_{i,y})
+(13)
+g
+^
+i
+,
+x
+=
+∑
+j
+=
+1
+m
+|
+∂
+L
+j
+∂
+μ
+i
+,
+x
+|
+,
+g
+^
+i
+,
+y
+=
+∑
+j
+=
+1
+m
+|
+∂
+L
+j
+∂
+μ
+i
+,
+y
+|
+\displaystyle\hat{g}_{i,x}=\sum_{j=1}^{m}\lvert\frac{\partial L_{j}}{\partial\mu_{i,x}}\rvert,\ \ \hat{g}_{i,y}=\sum_{j=1}^{m}\lvert\frac{\partial L_{j}}{\partial\mu_{i,y}}\rvert
+The absolute operation constrains the gradient directions of all pixels to be in the same direction along the x and y axes, thereby avoiding gradient collision.
+It uses the magnitudes of the gradient components along the x and y axes to jointly express the state of representation, and finally combines these two components through the
+L
+​
+2
+L2
+norm. This value directly reflects the expression state of all the pixels covered by the Gaussian, thus accurately identifying Gaussians with subpar expression, such as over-reconstructed Gaussians.
+Note that the
+g
+^
+i
+\hat{g}_{i}
+is not used in backpropagation of computation graph, it is an extra variable that only related to densification.
+Fig.
+4
+presents a real example to compare the selected Gaussians that need densification between 3D-GS and ours.
+We first optimize the scene
+t
+​
+r
+​
+e
+​
+e
+​
+h
+​
+i
+​
+l
+​
+l
+treehill
+of Mip-NeRF360 for 7000 iterations using 3D-GS. then we select over-reconstructed Gaussians by original
+g
+i
+g_{i}
+and ours homodirectional
+g
+^
+i
+\hat{g}_{i}
+. The selected Gaussians are highlight with white, as shown in Fig.
+4
+(d) and (e).
+It shows that 3D-GS selects 69,269 Gaussians for densification but it missed most of the large Gaussians in over-reconstructed areas. In contrast, our proposed AbsGS only select 16,488 Gaussians while covering the majority of over-reconstructed areas.
+This experiment effectively demonstrates that our method is better suited as the criteria for densification.
+4.
+Experiments
+4.1.
+Setup
+Datasets.
+Following 3D-GS
+(
+Kerbl et al., 2023
+)
+, we select scenes with highly diverse capture styles, spanning from enclosed indoor environments to expansive outdoor settings without clear boundaries.
+Specifically, we use all 9 unbounded indoor and outdoor scenes presented in Mip-NeRF360
+(
+Barron et al., 2022
+)
+, two scenes from
+(
+Knapitsch et al., 2017
+)
+and two scenes provided by
+(
+Hedman et al., 2018
+)
+, totaling 13 distinct environments.
+Baselines.
+Across all dataset, we benchmark our proposed method against multi-level hash grid based Instant-NGP
+(
+Müller et al., 2022
+)
+, the current state-of-the-art NeRF-based method Mip-NeRF360, and widely-used 3D GS
+(
+Kerbl et al., 2023
+)
+.
+To ensure a fair comparison, all numerical data of these methods presented in tables are directly sourced from the original publication
+(
+Kerbl et al., 2023
+)
+unless otherwise specified.
+In addition, we observe that the scale of some scene details is smaller than the default radius threshold
+τ
+S
+\tau_{S}
+that used to control split operation, and thus 3D-GS is hindered in sufficient split for these regions.
+To further improve enhance the ability of 3D-GS. we reduced the
+τ
+S
+\tau_{S}
+from default 0.01 to 0.001 and retrain 3D-GS, which is denoted as 3D-GS* in following experiments.
+Our method AbsGS is also trained with
+τ
+S
+\tau_{S}
+set as 0.001.
+Since
+τ
+p
+\tau_{p}
+is a hyper-parameter that impact the behavior of AbsGS, we present the results when
+τ
+p
+\tau_{p}
+is set to different values. Specifically, AbsGS-0004 and AbsGS-0008 represent the results when
+τ
+p
+\tau_{p}
+is set to 0.0004 and 0.0008 respectively.
+Figure 5.
+Qualitative comparisons of different methods on scenes from Mip-NeRF360
+(
+Barron et al., 2022
+)
+and Tanks&Temples
+(
+Knapitsch et al., 2017
+)
+datasets.
+The rendering result of 3D Gaussian Splatting is blurry at regions containing high-frequency details. Our AbsGS yields significantly better rendering quality with sharper details.
+Implementation Details.
+Our experiments is measured on a single NVIDIA V100 GPU with 32GB memory.
+Following common practice, we stop the Gaussian densification after 15k iterations and stop training at 30k iterations.
+We report the novel view synthesis metrics PSNR, SSIM, and LPIPS, and we also show the number of Gaussians and the memory used to store the parameters of optimized Gaussians to demonstrate the trade-off between efficiency and memory.
+To highlight the effectiveness of AbsGS in addressing over-reconstruction, homodirectional gradients are only used as guidance for split operation while clone operation follows the original strategy of 3D-GS directly. We select a larger gradient threshold
+τ
+p
+\tau_{p}
+for split operation since AbsGS will increase the magnitude of
+∇
+μ
+i
+L
+\nabla_{\mu_{i}}L
+than that in 3D-GS.
+4.2.
+Performance Evaluation
+Figure 6.
+Comparison of identified Gaussians under different gradient thresholds. (a) The result of training the
+b
+​
+i
+​
+c
+​
+y
+​
+c
+​
+l
+​
+e
+bicycle
+scene for 3000 iterations using 3D-GS with a gradient threshold of 0.0002, showing significant over-reconstruction.
+(b) and (c) respectively show the selection results of 3D-GS and AbsGS with different gradient thresholds at this stage.
+White represents Gaussians that are selected for densification while black represents those that do not. The threshold and the number of selected Gaussians are both annotated.
+Quantitative Results.
+We report the quantitative results in Table.
+1
+.
+Both AbsGS-0004 and AbsGS-0008 outperform other baselines in most cases.
+It’s noteworthy that our method consistently yields better result in terms of SSIM and LPIPS metrics, which capture more reliable human perception differences in images than PSNR metric.
+Additionally, it can be observed from the memory consumption that the effectiveness of AbsGS does not stem from an increased number of Gaussians.
+Compared to original 3D-GS, AbsGS-0008 only maintains roughly half the memory consumption and AbsGS-0004 also consistently maintains lower memory, while the quantitative result of them remain highly competitive.
+Qualitative Results.
+First, we show novel view synthesis results in Fig.
+5
+.
+The results indicate that our method significantly reduces the rendering blurring phenomenon and improves rendering quality across all scenes, such as weeds under the bench and uneven concrete ground.
+Second, to demonstrate the effectiveness of our method in eliminating large Gaussians in over-reconstructed regions, we select
+stump
+scene and visualize the point clouds and ellipsoids along with the number of Gaussians in Fig.
+7
+.
+We can observe that 3D-GS exhibits over-reconstruction in areas with similar colors but rich textures, such as the grassy area, where the point cloud is very sparse and the ellipsoids are excessively large.
+In contrast, our method effectively utilizes smaller Gaussians for representing those areas.
+It is worth mentioning that the number of Gaussians of AbsGS is less than that of 3D-GS, with Abs-0008 even being less than half of 3D-GS. This indicates that our method does not rely on more Gaussians to solve the problem of over-reconstruction.
+Additionally, the scale threshold for Abs-0008* is set to 0.01 as same as 3D-GS, to demonstrate that the effectiveness of our method does not depend on adjusting the hyperparameter.
+We provide more qualitative comparisons in the supplementary material.
+Ablation Studies.
+In this section, we conduct ablation experiments to study the impact of scale threshold
+τ
+S
+\tau_{S}
+and gradient threshold
+τ
+p
+\tau_{p}
+on our method.
+We present quantitative results in in Tab.
+2
+.
+The experimental results demonstrate that lowering any of
+τ
+p
+\tau_{p}
+and
+τ
+S
+\tau_{S}
+improves rendering quality at the cost of memory.
+Additionally, to qualitatively illustrate the impact of
+τ
+S
+\tau_{S}
+on rendering quality, we show rendering result in Fig.
+8
+.
+The visualization demonstrates that a smaller
+τ
+S
+\tau_{S}
+helps to mitigate large Gaussians in over-reconstructed regions.
+The reason is that the scale of some scene details is smaller than
+τ
+S
+\tau_{S}
+; consequently, the Gaussions on those regions that have larger radius than
+τ
+S
+\tau_{S}
+will not split and thus lead to blurry rendering.
+Table 2.
+Quantitative studies for different scale threshold
+τ
+S
+\tau_{S}
+and gradient threshold
+τ
+p
+\tau_{p}
+. The 1st and 2nd performances are indicated by red and orange highlights respectively.
+Datasets
+Mip-NeRF360
+Tanks & Temples
+Deep Blending
+Methods
+SSIM
+PSNR
+LPIPS
+Mem
+SSIM
+PSNR
+LPIPS
+Mem
+SSIM
+PSNR
+LPIPS
+Mem
+τ
+S
+\tau_{S}
+=0.01
+τ
+p
+\tau_{p}
+=0.0008
+0.817
+27.38
+0.212
+374MB
+0.842
+23.64
+0.190
+159MB
+0.902
+29.55
+0.249
+265MB
+τ
+S
+\tau_{S}
+=0.001
+τ
+p
+\tau_{p}
+=0.0008
+0.815
+27.41
+0.211
+450MB
+0.845
+23.54
+0.183
+202MB
+0.903
+29.69
+0.241
+380MB
+τ
+S
+\tau_{S}
+=0.01
+τ
+p
+\tau_{p}
+=0.0004
+0.820
+27.52
+0.202
+637MB
+0.8531
+23.86
+0.173
+314MB
+0.903
+29.45
+0.247
+386MB
+τ
+S
+\tau_{S}
+=0.001
+τ
+p
+\tau_{p}
+=0.0004
+0.821
+27.49
+0.191
+728MB
+0.853
+23.73
+0.162
+304MB
+0.902
+29.67
+0.236
+444MB
+Figure 7.
+The visualization of rendered images, point clouds, and ellipsoids. The scale threshold for both AbsGS-0008* and 3D-GS is 0.01, while the scale threshold for AbsGS-0004 is 0.001.
+(a)
+τ
+S
+\tau_{S}
+=0.001,
+τ
+p
+\tau_{p}
+=0.0004
+(b)
+τ
+S
+\tau_{S}
+=0.01,
+τ
+p
+\tau_{p}
+=0.0004
+Figure 8.
+Comparison of results for AbsGS under different scale thresholds.
+4.3.
+Analysis
+Why not solve the over-reconstruction problem by simply lowering the threshold
+τ
+p
+\tau_{p}
+?
+Since over-reconstruction issue is caused by gradient collision that make it difficult for the gradient of large Gaussions to exceed threshold
+τ
+p
+\tau_{p}
+, a straightforward solution is lowering threshold
+τ
+p
+\tau_{p}
+to identify more large Gaussians in over-reconstructed regions.
+However, we have observed that this solution doesn’t perform well in practice and leads to significant memory consumption.
+Fig.
+9
+(a) shows the LPIPS and memory consumption of 3D-GS at different thresholds
+τ
+p
+\tau_{p}
+in the
+f
+​
+l
+​
+o
+​
+w
+​
+e
+​
+r
+​
+s
+flowers
+scene of Mip-NeRF360.
+The gradually increased memory requirements make the simple solution impractical for real-world applications.
+Additionally, we show rendering result when
+τ
+p
+\tau_{p}
+is set to 0.0001 in Fig.
+9
+(b).
+It’s observed that the over-reconstruction issue is still evident even at the cost of 2.47GB memory.
+Further lowering the threshold below 0.0001 result in out of CUDA memory error when training a single V100 GPU.
+Above analysis reveals that simply lowering gradient threshold
+τ
+p
+\tau_{p}
+is impractical to eliminate over-reconstruction.
+Why does addressing over reconstruction require a large amount of memory for 3D-GS while AbsGS does not?
+As illustrated above, directly reducing the threshold for 3D-GS
+τ
+p
+\tau_{p}
+is highly inefficient and impractical while our method manages to solve over-reconstruction.
+Next, we uncover the reasons behind it by visualizing selected Gaussians for split.
+In Fig.
+6
+(a), we train the
+b
+​
+i
+​
+c
+​
+y
+​
+c
+​
+l
+​
+e
+bicycle
+scene with 3D-GS using default parameters for 3000 steps.
+The rendering image and ellipsoid image reveal that there are numerous over-reconstructed areas in the scene, such as lawn and trees.
+Fig.
+6
+(b) and (c) respectively show the Gaussians selected under different gradient thresholds for 3D-GS and AbsGS, with the number of selected Gaussians inset.
+In the case of 3D-GS with the default threshold of 0.0002, although it selected 77969 Gaussians, it did not effectively encompass over-reconstructed region.
+In contrast, AbsGS can select most of the over-reconstructed region by selecting only 37390 Gaussians at the threshold of 0.001.
+Besides this, lowering the threshold indeed allows for the selection of more over-reconstructed areas for 3D-GS, but the number of selected Gaussians increases rapidly, and the rate of noise in all selected Gaussians is also apparent, resulting in large memory cost.
+In particular, see Fig.
+6
+(b) and Fig.
+6
+(c), it can be observed that when we lower the threshold, 3D-GS selects many Gaussians that do not need split but still can not select large Gaussians in over-reconstructed regions.
+Above analysis demonstrates that the homodirectional gradient used by AbsGS offers a much more accurate reflection of the representation quality, leading to fewer mistakenly selected Gaussians.
+This fundamental distinction proves why AbsGS is more efficient than 3D-GS.
+(a) Impact of
+τ
+p
+\tau_{p}
+(b) rendered image (
+τ
+p
+\tau_{p}
+= 0.0001)
+Figure 9.
+Comparison of results for 3D-GS under different gradient thresholds.
+5.
+Conclusion
+3D-GS has made significant strides in novel view synthesis tasks, but it frequently encounters issues such as blurriness and loss of detail stemming from over-reconstruction.
+This paper delves into the phenomenon of over-reconstruction and identifies gradient collision in 3D-GS’s adaptive density control strategy as a primary cause.
+Specifically, the view-space positional gradient used in this strategy is the sum of sub-gradients of all pixels covered by a Gaussian, and these gradient directions cannot always remain consistent, leading to mutual cancellation.
+To tackle this challenge, our proposed AbsGS utilizes homodirectional view-space positional gradient by taking the absolute values of the x and y components of pixel-wise sub-gradients separately, eliminating the influence of direction.
+Extensive experiments conducted on multiple datasets against 3D-GS demonstrate the significant advantages of our method in eliminating over-reconstruction and restoring fine details. Moreover, our approach boasts lower memory consumption compared to 3D-GS, largely attributable to AbsGS’s more accurate identification of over-reconstruction through the use of homodirectional gradients.
+References
+Barron et al
+.
+(2021a)
+Jonathan T Barron, Ben Mildenhall, Matthew Tancik, Peter Hedman, Ricardo Martin-Brualla, and Pratul P Srinivasan. 2021a.
+Mip-nerf: A multiscale representation for anti-aliasing neural radiance fields. In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+. 5855–5864.
+Barron et al
+.
+(2021b)
+Jonathan T. Barron, Ben Mildenhall, Matthew Tancik, Peter Hedman, Ricardo Martin-Brualla, and Pratul P. Srinivasan. 2021b.
+Mip-NeRF: A Multiscale Representation for Anti-Aliasing Neural Radiance Fields.
+ICCV
+(2021).
+Barron et al
+.
+(2022)
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter Hedman. 2022.
+Mip-nerf 360: Unbounded anti-aliased neural radiance fields. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+. 5470–5479.
+Barron et al
+.
+(2023)
+Jonathan T. Barron, Ben Mildenhall, Dor Verbin, Pratul P. Srinivasan, and Peter Hedman. 2023.
+Zip-NeRF: Anti-Aliased Grid-Based Neural Radiance Fields.
+ICCV
+(2023).
+Chen et al
+.
+(2022)
+Anpei Chen, Zexiang Xu, Andreas Geiger, Jingyi Yu, and Hao Su. 2022.
+TensoRF: Tensorial Radiance Fields. In
+European Conference on Computer Vision (ECCV)
+.
+Chen et al
+.
+(2023)
+Hanlin Chen, Chen Li, and Gim Hee Lee. 2023.
+NeuSG: Neural Implicit Surface Reconstruction with 3D Gaussian Splatting Guidance.
+arXiv preprint arXiv:2312.00846
+(2023).
+Chung et al
+.
+(2023)
+Jaeyoung Chung, Suyoung Lee, Hyeongjin Nam, Jaerin Lee, and Kyoung Mu Lee. 2023.
+Luciddreamer: Domain-free generation of 3d gaussian splatting scenes.
+arXiv preprint arXiv:2311.13384
+(2023).
+Deng et al
+.
+(2024)
+Tianchen Deng, Yaohui Chen, Leyan Zhang, Jianfei Yang, Shenghai Yuan, Danwei Wang, and Weidong Chen. 2024.
+Compact 3d gaussian splatting for dense visual slam.
+arXiv preprint arXiv:2403.11247
+(2024).
+Duan et al
+.
+(2024)
+Yuanxing Duan, Fangyin Wei, Qiyu Dai, Yuhang He, Wenzheng Chen, and Baoquan Chen. 2024.
+4D Gaussian Splatting: Towards Efficient Novel View Synthesis for Dynamic Scenes.
+arXiv preprint arXiv:2402.03307
+(2024).
+Fridovich-Keil et al
+.
+(2022)
+Sara Fridovich-Keil, Alex Yu, Matthew Tancik, Qinhong Chen, Benjamin Recht, and Angjoo Kanazawa. 2022.
+Plenoxels: Radiance fields without neural networks. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+. 5501–5510.
+Gao et al
+.
+(2022)
+Hang Gao, Ruilong Li, Shubham Tulsiani, Bryan Russell, and Angjoo Kanazawa. 2022.
+Monocular dynamic view synthesis: A reality check.
+Advances in Neural Information Processing Systems
+35 (2022), 33768–33780.
+Guédon and Lepetit (2023)
+Antoine Guédon and Vincent Lepetit. 2023.
+Sugar: Surface-aligned gaussian splatting for efficient 3d mesh reconstruction and high-quality mesh rendering.
+arXiv preprint arXiv:2311.12775
+(2023).
+Hedman et al
+.
+(2018)
+Peter Hedman, Julien Philip, True Price, Jan-Michael Frahm, George Drettakis, and Gabriel Brostow. 2018.
+Deep blending for free-viewpoint image-based rendering.
+ACM Transactions on Graphics
+(Dec 2018), 1–15.
+https://doi.org/10.1145/3272127.3275084
+Hu et al
+.
+(2024)
+Jiarui Hu, Xianhao Chen, Boyin Feng, Guanglin Li, Liangjing Yang, Hujun Bao, Guofeng Zhang, and Zhaopeng Cui. 2024.
+CG-SLAM: Efficient Dense RGB-D SLAM in a Consistent Uncertainty-aware 3D Gaussian Field.
+arXiv preprint arXiv:2403.16095
+(2024).
+Huang et al
+.
+(2024)
+Binbin Huang, Zehao Yu, Anpei Chen, Andreas Geiger, and Shenghua Gao. 2024.
+2D Gaussian Splatting for Geometrically Accurate Radiance Fields.
+arXiv preprint arXiv:2403.17888
+(2024).
+Jain et al
+.
+(2022)
+Ajay Jain, Ben Mildenhall, Jonathan T Barron, Pieter Abbeel, and Ben Poole. 2022.
+Zero-shot text-guided object generation with dream fields. In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+. 867–876.
+Kerbl et al
+.
+(2023)
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 2023.
+3D Gaussian Splatting for Real-Time Radiance Field Rendering.
+ACM Transactions on Graphics
+42, 4 (2023).
+Knapitsch et al
+.
+(2017)
+Arno Knapitsch, Jaesik Park, Qian-Yi Zhou, and Vladlen Koltun. 2017.
+Tanks and temples: Benchmarking large-scale scene reconstruction.
+ACM Transactions on Graphics (ToG)
+36, 4 (2017), 1–13.
+Li et al
+.
+(2023)
+Zhan Li, Zhang Chen, Zhong Li, and Yi Xu. 2023.
+Spacetime Gaussian Feature Splatting for Real-Time Dynamic View Synthesis.
+arXiv preprint arXiv:2312.16812
+(2023).
+Mildenhall et al
+.
+(2021)
+Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng. 2021.
+Nerf: Representing scenes as neural radiance fields for view synthesis.
+Commun. ACM
+65, 1 (2021), 99–106.
+Müller et al
+.
+(2022)
+Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller. 2022.
+Instant neural graphics primitives with a multiresolution hash encoding.
+TOG
+41, 4 (2022), 1–15.
+Ouyang et al
+.
+(2023)
+Hao Ouyang, Kathryn Heal, Stephen Lombardi, and Tiancheng Sun. 2023.
+Text2Immersion: Generative Immersive Scene with 3D Gaussians.
+arXiv preprint arXiv:2312.09242
+(2023).
+Özyeşil et al
+.
+(2017)
+Onur Özyeşil, Vladislav Voroninski, Ronen Basri, and Amit Singer. 2017.
+A survey of structure from motion*.
+Acta Numerica
+26 (2017), 305–364.
+Park et al
+.
+(2021a)
+Keunhong Park, Utkarsh Sinha, Jonathan T Barron, Sofien Bouaziz, Dan B Goldman, Steven M Seitz, and Ricardo Martin-Brualla. 2021a.
+Nerfies: Deformable neural radiance fields. In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+. 5865–5874.
+Park et al
+.
+(2021b)
+Keunhong Park, Utkarsh Sinha, Peter Hedman, Jonathan T Barron, Sofien Bouaziz, Dan B Goldman, Ricardo Martin-Brualla, and Steven M Seitz. 2021b.
+Hypernerf: A higher-dimensional representation for topologically varying neural radiance fields.
+arXiv preprint arXiv:2106.13228
+(2021).
+Poole et al
+.
+(2022)
+Ben Poole, Ajay Jain, Jonathan T Barron, and Ben Mildenhall. 2022.
+Dreamfusion: Text-to-3d using 2d diffusion.
+arXiv preprint arXiv:2209.14988
+(2022).
+Reiser et al
+.
+(2021)
+Christian Reiser, Songyou Peng, Yiyi Liao, and Andreas Geiger. 2021.
+Kilonerf: Speeding up neural radiance fields with thousands of tiny mlps. In
+Proceedings of the IEEE/CVF international conference on computer vision
+. 14335–14345.
+Schonberger and Frahm (2016)
+Johannes L Schonberger and Jan-Michael Frahm. 2016.
+Structure-from-motion revisited. In
+Proceedings of the IEEE conference on computer vision and pattern recognition
+. 4104–4113.
+Sun et al
+.
+(2024)
+Jiakai Sun, Han Jiao, Guangyuan Li, Zhanjie Zhang, Lei Zhao, and Wei Xing. 2024.
+3DGStream: On-the-Fly Training of 3D Gaussians for Efficient Streaming of Photo-Realistic Free-Viewpoint Videos.
+arXiv preprint arXiv:2403.01444
+(2024).
+Tang et al
+.
+(2024)
+Jiaxiang Tang, Zhaoxi Chen, Xiaokang Chen, Tengfei Wang, Gang Zeng, and Ziwei Liu. 2024.
+LGM: Large Multi-View Gaussian Model for High-Resolution 3D Content Creation.
+arXiv preprint arXiv:2402.05054
+(2024).
+Tang et al
+.
+(2023)
+Jiaxiang Tang, Jiawei Ren, Hang Zhou, Ziwei Liu, and Gang Zeng. 2023.
+Dreamgaussian: Generative gaussian splatting for efficient 3d content creation.
+arXiv preprint arXiv:2309.16653
+(2023).
+Turkulainen et al
+.
+(2024)
+Matias Turkulainen, Xuqian Ren, Iaroslav Melekhov, Otto Seiskari, Esa Rahtu, and Juho Kannala. 2024.
+DN-Splatter: Depth and Normal Priors for Gaussian Splatting and Meshing.
+arXiv preprint arXiv:2403.17822
+(2024).
+Ullman (1979)
+Shimon Ullman. 1979.
+The interpretation of structure from motion.
+Proceedings of the Royal Society of London. Series B. Biological Sciences
+203, 1153 (1979), 405–426.
+Wang et al
+.
+(2022)
+Can Wang, Menglei Chai, Mingming He, Dongdong Chen, and Jing Liao. 2022.
+Clip-nerf: Text-and-image driven manipulation of neural radiance fields. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+. 3835–3844.
+Wang et al
+.
+(2021)
+Peng Wang, Lingjie Liu, Yuan Liu, Christian Theobalt, Taku Komura, and Wenping Wang. 2021.
+NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction.
+Advances in Neural Information Processing Systems
+34 (2021), 27171–27183.
+Wang et al
+.
+(2023)
+Yiming Wang, Qin Han, Marc Habermann, Kostas Daniilidis, Christian Theobalt, and Lingjie Liu. 2023.
+Neus2: Fast learning of neural implicit surfaces for multi-view reconstruction. In
+ICCV
+. 3295–3306.
+Wu et al
+.
+(2023)
+Guanjun Wu, Taoran Yi, Jiemin Fang, Lingxi Xie, Xiaopeng Zhang, Wei Wei, Wenyu Liu, Qi Tian, and Xinggang Wang. 2023.
+4d gaussian splatting for real-time dynamic scene rendering.
+arXiv preprint arXiv:2310.08528
+(2023).
+Xiao et al
+.
+(2023)
+Yuxi Xiao, Nan Xue, Tianfu Wu, and Gui-Song Xia. 2023.
+Level-S
+2
+fM: Structure From Motion on Neural Level Set of Implicit Surfaces. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+. 17205–17214.
+Xu et al
+.
+(2024)
+Yinghao Xu, Zifan Shi, Wang Yifan, Hansheng Chen, Ceyuan Yang, Sida Peng, Yujun Shen, and Gordon Wetzstein. 2024.
+Grm: Large gaussian reconstruction model for efficient 3d reconstruction and generation.
+arXiv preprint arXiv:2403.14621
+(2024).
+Yan et al
+.
+(2023)
+Chi Yan, Delin Qu, Dong Wang, Dan Xu, Zhigang Wang, Bin Zhao, and Xuelong Li. 2023.
+Gs-slam: Dense visual slam with 3d gaussian splatting.
+arXiv preprint arXiv:2311.11700
+(2023).
+Yariv et al
+.
+(2021)
+Lior Yariv, Jiatao Gu, Yoni Kasten, and Yaron Lipman. 2021.
+Volume rendering of neural implicit surfaces.
+Advances in Neural Information Processing Systems
+34 (2021), 4805–4815.
+Yu et al
+.
+(2023)
+Heng Yu, Joel Julin, Zoltán Á Milacski, Koichiro Niinuma, and László A Jeni. 2023.
+Cogs: Controllable gaussian splatting.
+arXiv preprint arXiv:2312.05664
+(2023).
+Zhou et al
+.
+(2024)
+Xiaoyu Zhou, Xingjian Ran, Yajiao Xiong, Jinlin He, Zhiwei Lin, Yongtao Wang, Deqing Sun, and Ming-Hsuan Yang. 2024.
+GALA3D: Towards Text-to-3D Complex Scene Generation via Layout-guided Generative Gaussian Splatting.
+arXiv preprint arXiv:2402.07207
+(2024).
+Zou et al
+.
+(2023)
+Zi-Xin Zou, Zhipeng Yu, Yuan-Chen Guo, Yangguang Li, Ding Liang, Yan-Pei Cao, and Song-Hai Zhang. 2023.
+Triplane meets gaussian splatting: Fast and generalizable single-view 3d reconstruction with transformers.
+arXiv preprint arXiv:2312.09147
+(2023).
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from
+        our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)
+Major funding support from

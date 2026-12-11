@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-10-19T16:04:20.191068+00:00",
+  "variants": {
+    "native_7_warm": {
+      "checks": {
+        "sampled_camera_sequence_matches": true,
+        "final_step_correct": true,
+        "frozen_parameters_unchanged": true,
+        "active_parameters_changed": true,
+        "means_adam_counter_correct": true,
+        "scales_adam_counter_correct": true,
+        "quats_adam_counter_correct": true,
+        "features_dc_adam_counter_correct": true,
+        "features_rest_adam_counter_correct": true,
+        "opacities_adam_counter_correct": true,
+        "evaluation_complete": true
+      },
+      "complete": true,
+      "validation_dreamsim": 0.06147433519363403,
+      "validation_delta_from_full_native": -0.0008895397186279297,
+      "trainable_parameters": 21303653,
+      "active_parameter_reduction_from_full_native": 8.428571428571429
+    },
+    "native_11_warm": {
+      "checks": {
+        "sampled_camera_sequence_matches": true,
+        "final_step_correct": true,
+        "frozen_parameters_unchanged": true,
+        "active_parameters_changed": true,
+        "means_adam_counter_correct": true,
+        "scales_adam_counter_correct": true,
+        "quats_adam_counter_correct": true,
+        "features_dc_adam_counter_correct": true,
+        "features_rest_adam_counter_correct": true,
+        "opacities_adam_counter_correct": true,
+        "evaluation_complete": true
+      },
+      "complete": true,
+      "validation_dreamsim": 0.06172006130218506,
+      "validation_delta_from_full_native": -0.0006438136100768987,
+      "trainable_parameters": 33477169,
+      "active_parameter_reduction_from_full_native": 5.363636363636363
+    }
+  },
+  "complete": true,
+  "note": "Native capacity oracle only. A qualified subset may justify implementing an efficient diffuse-footprint head, but establishes neither architectural novelty nor a speedup. All original quality thresholds remain fixed.",
+  "capacity_oracle": {
+    "checks": {
+      "native_7_warm": {
+        "finite_scores": true,
+        "within_strongest_full_appearance_control_1pct": true,
+        "retains_95pct_of_control_improvement": true,
+        "at_least_4_of_5_views_improve": true,
+        "no_large_per_view_regression": true,
+        "at_most_quarter_full_native_active_parameters": true
+      },
+      "native_11_warm": {
+        "finite_scores": true,
+        "within_strongest_full_appearance_control_1pct": true,
+        "retains_95pct_of_control_improvement": true,
+        "at_least_4_of_5_views_improve": false,
+        "no_large_per_view_regression": true,
+        "at_most_quarter_full_native_active_parameters": true
+      }
+    },
+    "quality_references": {
+      "full_native_reference": 0.06236387491226196,
+      "anchored_reference": 0.061692678928375246
+    },
+    "selected_candidate": {
+      "variant": "native_7_warm",
+      "validation_dreamsim": 0.06147433519363403,
+      "trainable_parameters": 21303653
+    }
+  },
+  "go_to_replication": false
+}

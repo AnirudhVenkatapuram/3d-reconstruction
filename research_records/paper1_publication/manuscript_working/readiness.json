@@ -1,0 +1,1129 @@
+{
+  "ready_for_final_release": false,
+  "expected_cells": 216,
+  "represented_cells": 216,
+  "complete_scored_cells": 216,
+  "documented_calibration_failures": 0,
+  "unresolved_cells": 0,
+  "status_counts": {
+    "complete": 216
+  },
+  "blockers": [
+    "Human author names and affiliations are incomplete",
+    "Canonical human-verification ratings are absent"
+  ],
+  "missing_cells": [],
+  "raw_metric_checks": [
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6be6e7610d6280458d966c83bcbce347c14cdbd2ad576b495e7198c79462eaca",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "62573358bf2367929d82a2252032eff2fc44796c33935b1185cc981a23a78ad8",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c071d4d340fa9277d377b4b05411273362cef459f1e7513890741f11eb6e1e1d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "45455441c6695dad2ae72e631f26fc602080b524e7b062b6eaa8a895bbeff5ab",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "844ab0ff3fd22a35351cc0fa260929f4fa8bbb2f96679815ff698c4ebed06b2b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "bee1999b7e5029197c167f7eb3d95a8dcaad141197cead7042b7d235b6345076",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "b8e7f2c3eba7b62a439f9d75b268be79d2ddb38158d674fed93271be91bff6b5",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f3d0eda8278aa38408708a2bbb04dc148ca57381bbb34b70349328b55c08d14a",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c420f15416f4ce93ef7e19a6458775cbbaef7ba6188f03403ac8e23e42d785ac",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "683459443e19c4125526fefa47c51994da76c6836c34137a938128337d9c18cc",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "198401f2289017478f0b59d3a1849b5c8173816941fa7f3d4a55c32b3c827ee8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "4ff294d3016d9e38006e2eea4285d5077d0a8efb1acaf39223dc841edf0d2395",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "9388e26e319d444e0b69fbf26b524b6e95e5827eb311f2a6accf3f05574d9d22",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "30ed11d953f8634a3603bd1722cb469bef785effcce5bdaa3e065279113adcf0",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "7e27c77e8e874ba6dddad1cbb3816c838c1450e1aea37d98805d5a0928fcc9f3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "7a3f3e3a34a011af3a86de76bf8bca1e6fdce02c8f1dbdce2d81dfe6259a6a76",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "a00cf013ccbaa0be592217a2460a60869cd1246f6ec07d5a0e3ab5856b076534",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "fefb11abe9303faa3e527afd50d700547f204d4a58a224b88b0986e18261175a",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "563982511d33347ded207e9bfa0b10316e364172914edb6577b59b451bd535ec",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "8fb52548e0ae929b985da1a89dcb0a96204f9e690a2227b069c50eb458acc185",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "958aa5ea1e1e374179c0efd7aac8b035b46bfee2eb1bbbe3579c6021ef9b2a68",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8901d127b9e3db3fe8d3512b02bba72b1ff0af18e3be9e57ddc3d2fbe4254c3a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "37023ff5ca3a45ef144669635abee7a29919e28a56f2234bca081b128334b314",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "fa2e7f2206b2c5cd1e83efb27f65a7b83da504d4cf7041433c88cdc48cea7068",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "eab9ac973e11bf091b2c42357a706566c994ec6bad566676f6bf9b9397312675",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "40ffd662339577efc7f69e93477c400518c82598c306719da7a542fbbd49af16",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "1f59e5421cdbdaa3066be7842efd0c33b5f18d2acbde82e901df9ae8f933bd82",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "137659e0cfd2110ea866d81faf252b927e40c2cd7b6d5c72b09719186815575b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "702bca4ca93f5369e2f8feea0e207f3bf3f7596488d081c16c9767f80a54dd52",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cd3fb2eecdac82f726aaa7eeeaf27ccc715cc4a157b5fa6f0afa73896e1b4619",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "089c3c9dc063a90c45e75267f56f79241aa19a22435acdde1d8e721b67f77e05",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "5eb13cd53589606f3a6cc6f076bc1077b018ba99fcdd53bfcd8963650a30a10c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "5cfc20106f1864a1db343251f090fc00f2969e1306e4579c2878b92da4535bb2",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "35d32b0a4d8beb5279664e0be1af2829622117dbdd865be0896ce5b828dbe242",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "34560e0a7fe888f55ba3b3aa91cccde11739bf94148d3c8b0dce3a9b0f21a695",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "ffc96b9cbd8b130ff4882b623e67b1d2237300a113fd989aa4e969612a3b9199",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "14976182762eda6c537747eaf4bdcff35b2f790025fa80d02280283cfbb3c62d",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f9069c3baf4762f923f02d2187c5c9174a6c201cc8685b7ea40f0b722034037c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "12a86910b31a2a5d7b013bfd2853250751406ea5c2b3bcf19089ebf51c858c3f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "f10897e8c96dd6a168ee807225516f8087b470e864eec4715c4c6f768feeb5b1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "1a4ef4f9b5972d57ae00ea8b5fc93bef1d983c6ecff7b85675911d66f2cff11b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "5cd98391920f0bad554b873af454fe3a7b1a186f54674c2afd1289269e10dd69",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "2ec91a98b099f2287fc09d5f9c67c6364cd3cc8b7b9d35509302873e39abdc1c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "ed3175be724659153fa482d48befcdbe5af6cf3f7b155d1dcfa6a5540d82093f",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f8567216a342237ee6f7f13ea02b6697c003749584ff562663fbdd6cd02d4862",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "198bb4a60d640d30cb4b19de23195b0dea0bf4f6be43a4ebb8f45ec83777733a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "b056ae48e29022df7c5c3854f7ecec40c31b50e600ee3808dee96251c77e2e96",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "1bf274ad28bfd42bd1316d28cbaf988250a964b2f62f6a0d88460899a413982e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "a8aa98353947be4f19d9016cc31210d6d9ebdc04faae4f720d0d175ceb8181eb",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "2b6b081b4108ffcd939129b5d4f5c9a9b5806f2cca257477e8931fb838297404",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "19b4cdd32427478d119369f1b12041c1ef890280e8a8cc3447288cf1e5b1bbf4",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e5c7fa5d1b1f7e9fa230edbb3d1666235c3929989e0cf282f3957b5d86c4795b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "4a4662280daec4c03a9afb4a28afe4c48e5bbc48f06a5f61b2cd6b3fa01091e2",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "9a5d06c1fe55caba56aa1517b89130fdb3964b934c8753af478895c2614593dd",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "a280ef2df40fc591f5a5a8134f830a44e1843d8e5fc61cd8c84f72630b989d92",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "a68fdf4984e1847ba4ade4c7d6ad07d73df291bfcea7c1755ab5b6f7bf0667ff",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d6f169beedbcee4cb5b8e259d37b7f4fd6ef1ebb1e81c658dfad93113bef4a5c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e6d5d886f2ae868c33c1ed106a0a97c88e28e31c292343b04b93ecac6c6fe4d3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "934fc2b4baf73e96ab0ab0b2bd3590cbdc05cd7c9827d7630502f2d04b2a64be",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "47b406f34b54298d44b75f1fa26a7036049dca4513dd31fb0ec703ed6e8734e0",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "f5e7c43d460f8176c18498ef1d49ac0299da25e92fb9fa53899c77d95f4b83d6",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "69eafd84d13db9bf6e61403fd6133de386d74967d1f83e9135a09972c396dfc9",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cf14b54e5c32381328576dbc45bd4bc7655a3196bf0b45409fe23a6d0d9cb7f4",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "0035cff288d0867e9912693b9f40b8c25464147c438e96de032333d2b4f31a4d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "4d7860c7f2b1286d68e5acc0ad459f87f5362ef2004b5c12cb438da44cf15634",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "be6a65f1ccfa13207dd0c44bb4849c09c3fd4d7bf8ad9410ad1e5dbf7792365f",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "bf8d15af26201b6aa92dc61ac4c937634f75b355fbc8692ba6ae2f3d6e0fe2df",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "80b88273f63846768f6c7277777baa068fa6cc7184f7ec6c01e99e62d3bcb961",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "06f590ecb37e1ebb9c99be12ee2e7e2051e1db320a27a049ba32426ff2cf7a59",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6c4910ea284e61ef08a3c05b40e60812f0a12e21a85869dc1292450d0e801437",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "a6950af477085fe6b1dd7c3ee71497f4ddc85a157def143a471dd874c37c8693",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f5f4ad07f0b2a8ce8383e53b4d2ceb222079ea4f69939b9f0c57bd6fb18449fa",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "a653cfdd8412b98d846ccc9e734244720a7668320224c4f3d66c0701ead540b9",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "7975edb6ac2083341a2e43e9f9a7706dd099cb230b84fc075f3dd47f5f47a453",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "3674a4321908eac88276f33e08f6f4129f065e949aff0d5190dded62ebebae06",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "1ace6f940fbf2e00a1d39e85a88082b5b662bfe963dabc5cf669f40dc89da709",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "59c8b11efcd709ba62055a50ac5c24dd7968019c37f008f4fca1fafa0ac1c75a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "b4afac37ed900c9954c33e0846903726c8fd9e19e8b3743f810e38fadda45a12",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "06f25c60153097ab89163f8ad058b123a2279a59414565147e4a805d1f98e7f3",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "0e13352fc6ea4395a6228319d28fe84fafe576e0e8430aa6922cbbf68775ec63",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "907ac4bdcca8df0b2d6d3397a23e340a0d46c8b397ced6335e61c289d20c5fc8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "15b367c0fc6fd61327dc84100a9a6a0a01fb78fc8b765ad8848f877b8ff62c3c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "eefbe991460e6ff56ed1adb4e74e51513b71ae3c06f2ad153aefb137186b6406",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "42fdaea900ca7611fbc89621086bbedf385f1eeb327c985c2f529de3c6cd2b7e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "10c319938f0284a9e3cfdd12381a54f785b4ad184061c8c745792ac2092e4a6a",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "389bf31b08913f8977a59ad10e43901ae5d8468921f9460f2e66fbbb02a9d17c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "33cebe3beefd713fc38dc9a2423e753982c7bf015b35894442d66430ca245b4d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "dcbfb6d99aafc84bcced3b4536803b6b80d5f2555b8c060f6a5fb583f9a701ed",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "38b2fff8254f1b1b202bc250072bd57ba86ba33378421ffd16ce0b153c4057c9",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c4722928cf6dfaa8efc94882477a96d64da3840907d5dc2de284319870ac1193",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "7ae9150d44b37f102bc70ae5585b63cc9d3895efd371bc4df9b3661d6081f23f",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "fe0c12c5c5d34179ca79312658ab5245739b9825c92158926e8151f6c383b8ee",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "2db2dd9fe3d2f621f817f91366d478d462f53343c0283775fc51242e45f92f01",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "ff2011c30d81fdb7825bc5eeddd5323795cd39a0409705f65a86436861174d27",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "6db26a388166dc4e7a80100dbed55045c506fc6dfb5d2f7650250ef992b73a72",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d94db641be7b0d8fb7d5ab4b7f344fcdb922107771be7d190635eea1371fa2a8",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "69928f162db88f4d4364d045a717c76f7ae5be2ff4b2e72c32b466ff8c5fce33",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "6cd28f0a515434e7a963b1bc5975e139d4e9daf4761335cd617d86dfce3fed18",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d0370502e05a6e9ff35313d1efc46065595e90928f136e2018720afd9970592f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "00db4d691e0453b16798fb678b140a28764a7793e2015ecfb0bf14dd6aa361aa",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "d0e7a735c1bdbf6f43100f6ad79984ce375a2690f6b96a28a0508e6e728c9dca",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cb71a40c800d4ca8f7337eef07dccf4d31625d122a17f7e6d8f7276935c12db6",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "353ecf872e29fa8c5b473623cb5eae6d3624d65f33132d1ee6acde1877929c1b",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "68f915f58b8185bb530ddd905ddc26b48ef0c1e5fd865d323dc6b0e4d8b9c29c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "bc2dc59c06c5a63c279c4aeb9871efae8cc1ca968b1c301d3320ebd2e572a10b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "9f94229afbc920b7af3b695345216e73511ef8704e7218eacf27c26fad6eeb70",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "267369fe18d60f11b079625574fddac84a97899800a743434ad731d754d5500c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "bb3c45b4055b6a978044c399c946d5c44599f898ddc141e4a00107ed65e6cc36",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6e2af6fd7203fd979344b6d983641d991a0f410bd7200e4785aca0d78c67e3fe",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "d444cbbd5a3ab318fc8048bc6a297a1d390935a01d3363927a5656991df9e960",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c08393942d4a160af8f2ea87a183df5c8ef953a94c46405108de6d1b50f786bd",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6faa036fd51aeef8eb59e044f4e2d20463061e13ab72b8b79ec026e5d6b5629f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "697bfb68a82e863a1da763b2e10df00dfef2113953615b33c6c50b0c1c7fbf9f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "5f7706c3b1d5a84af92bc1ed957e73d2a0a7bc1d9e469ddc637431d36b5fd404",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "b6c2ebea289efbfcdb450907b99c9d0f75b1f58a1ddccef3cb1f5217f6daf937",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "bc3738dca25d04e4970335cc499072852222fb30e36d861388ce4352090df670",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "400f3405546c65da90297620dde2f8b9eda52c32cd3a49b9dad10a8399e480f3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "26b1a91d2aaaa5a05f3960bcf00cfade5ea59a5b6b5cc73ec1516618162b3fa9",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "c6b6273cb52ee7ab74cdd9866d7b5bfd02437ba02ee2c6e43c45a6f04c424077",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "b5326a85f89d0bcbe4dede25285a449854b524edfb53b2b63848a03e19f09f63",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "d0ee32ce980952498d3347687f1d01d3ebdbe0d2c619a579320bd915c1d89366",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f61b02020e598e906c8329c63ac9d36e39dfe40eaf3da96e036e679310d2e32c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "fe86927e82ab8e3ef13afaaf6f62d62ed2e032750da8731df398ccd4f4e6039b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "b74746f6cebc2f677b576481cafa43c408a72484243aef1b64df4f4431dac563",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "cf36ea6c07fd34a092eb65c9822b58f16a7cffbdfcac5867e3759c24c343755a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "a5b0aa1cdc9bb5b29bb0b167c943a17f187d4dc2677accd20dbe83cee3be0790",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "62c5a720871b2d490488e3a6fb75fcb7ceaf3d3af2499510413b9e8683c59cb1",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "4858e6df7d122cc5d426a6b7f68f0aff3958ad6c21136de398b5eadf5ccbb4f1",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "6c01888400c3b05de930defe181fe862eb033cbb6375b1ded370cc98fe3d358b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "f5c27c6f9e73c9ebb9af02d052fa5f96679afdb2612db4b27dec15cc016408ba",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "1fbb0afe835e9d61d12e5d954f2604c4aa625a29f14c2a0fadf091d27bd18403",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "8d86bb26d8f50bd0b99296a5a79f8ddf55494001b83acdbed2349aaaccf80873",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "5241821519e891f9898e1f43f0888fcc017c0c11abdbec2fe1157fcc69b134f8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "68e9ba64e02760c1c13dfa8dd3647f124459db1a35de9198b30140daeada2706",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cef3f20fccad5ac450df14e365e3548dfc181e37765176a54ad3f5523da5e886",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8b5613bbfccfc2a94368b4379a54852a8e76359c66105d4e8fdb4cf2c9a37471",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "509ee52fd4fccf753f4bdf7fc668962c6c3d783fad4b16d8bdcd50e038fcb611",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cfc029fc5d98431d7ce556995bc54b813c8b389946abc4504405c5fe1ba146e7",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e1d84c39d47b0e207f7ee39d6f289836b27ea1bdba58f1003aac1eeeeb6b4ec8",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "2b598016beb5c3a5c54d3d375b54bed828f5a05d93e4841ba8042355a30f341e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "7a66ad9e8f41c2d157a24674cca4f4d0fc3df2b4680eceea0bec7b6c069e7ece",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8cea61132a9c78977447c9e5a73927d6e39dac0fe16b525face132f1f0c63a76",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "75f4f276fb575b02744589f7f71d2fa87684ecff91cf670c525c48f71c33782d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c82ba5bd703aaccbe2efa102f4b63ff06c712823283d8383700273cc14b0bb88",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6e6dd58793a69f782ca827292296d996d28d237183547c74506f817fe513ae9d",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "3ff028b9bf1aa691ba0c458937c66a134507ecac72e773f4dab21d2e096f7258",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cb24674012c866af1a4ee590f570a92d1780d73170b52b151e20bbe2cad1ec91",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "670e9d792c8f3db0246131cbfa9ad7bdd8460427377ed5f9dfa0ea7f076f3ad0",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "38996afab2f9d3534823826f656d601de255f87310b172082bbd88096c338018",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c94bda69f5c8c372bba8713c420889bfeb774f174aa480136fe4443ef4630ef3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "796074c21ef0cf251658e4a762eefe0c372a5928e62ceca11463cdc94ed9bd73",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "986d233e74efcc770dea84dd5d3098b3181f6b20fd03082af483b5faec5a2ed1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "291fd879621a20cb0027da570de9c4780697b9dd86b4ef6f033b0b36c8d2d5e4",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "ddd0a2e79f29931b04a42f2b3f92a97eef05a932c5084fb7249641e99c923e0d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "13e790a56cd084c2c05ae00deccfcf83922c9d34f6041525f6964a4be30610aa",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d28aee988f5f3d6f7fabea143ae88343516d2adabd78eb2447d8d0cd2a746439",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8f6944913358b1faff19daee9a4ee057f40de8c15d557e41f72538c704c4f7c7",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "3b5be7d44f9ac4bb6277c9e4a02285d5a703b84d10b14527125cfc6316708db9",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "9374bf2fae1244ccca96abc45a5c025b85fe98c8dc897892c02f1485b8ffddf0",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e328b76c382d5ea6b30a2d0141a6216c8787f38fb8b17718962afe8a40ee7c8f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "18dc4b4ab9aedbb4e8ec5e0779883753e8404f7fc849c65aca5ae1d9f00fdd77",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "a7bf121f80765cafe605f014448c2811e3fccfe8fa2d21e2c2ba0ca85a28b425",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "be31a0dca9fc20a1bd2d7bad896ea7c87e1bc95367dcc6fb8344581c11fae7d3",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "b237be713f2282119d64dd9988c231672fbb1138138be1328dc005ee7aea22af",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "b917acc6be9125668f278816482e74a09697d055c25d0980ee23737747626c55",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "d1e19e3e8524d5f28ccfc341f82d2c32d98476c3c0a0ae3912f2cc0baf2231c1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "41288fc2c2ae9062c8e963883b6fa9afd3c20162690428d335506f72bdcab178",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "eeb746e94cef51138faf353570699737c948207c52291d43bbfeec730084cd3b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "659fee5efe66167a0798eff47fffea1d3f70be35ea154d276571012c3297f019",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "2754c418cd4901c5ac68d749b555a408f070e151dfae0e3e0b78e03973778c33",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "73d5147216ed39c20157733e6b514ca370a6e0ea68b2ec30a9e005de6e4609d5",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "0744bd7dabaed596ec9c38926ddf0554dd15921b57cc6f82935b1612614160d8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "421add3a7d95bf5aa244f4b14ee45b3bdc958f03e9b0ba2c5136c9fe33a8f630",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "1940c5e341856b7498f3d6013671f5b421fef4b0502e6fbe9979c97b18debdbe",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "069b47796055228b5a78b236684d1e3a83a52d546ac16fc9558ca215c52cf6ee",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "395a112ed8f661646b655e0fa40b6acac1acb17f7919b3874d33b4e141378fb1",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "763f2a9c55d4e7ed79a2e8294ec73f1605742e40a5c4c30d1d03309c53c6e8ce",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "fb7359b010d0443cb92a912f657e483f5f87c7e93cbd08f1455189494779b52e",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "074fbd32d432c809b0ad27a91f91295e02e3a8ebd88190fbb733337af9f18a5a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "3d8cb503a732708a813a0f3495187e33f1453713402c1b60322809174809ed26",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "5538e20e34e1463e86dde16ec00e871079b55c3a72a970ad0518ac5e6c3abc1c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "15706abcbaadf3dff154f3c86ad9ba29ff5faae60e52acdfaaf31f4dc81f792c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "0f8725760b7e6d0950ba53ac0c9b9a665fe20ad7c1d6b93e0f57773f6fee30d8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "44c42cc84edfdeacbe0a57255874dbd9e542d371824056268b96167670d48c61",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "074c5e82936a6657c6ccd433d8d6bd0085135d4bbe64dea3d23ebfcc0e7a0e25",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "95b94502d90e5d211555aa0a8d34c1c8c68a5e41ecaaea3f6fa5c2bca41308f7",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "7b7f355786ba56d9d0ea582e8d52b7c4f1fa42a0dc2a79938ef16be6aa9bff60",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f382d15736ccf75b32e00b960e96ca9dca98130f5388a0592ef028a34b9de6b1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "dfccd1a943edcfc5a0d9855f2ac32c218a3d2b3c68941ba1dde49c9e4d6de41d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "fd7ebcb64da79824807897e87543ab383c3205f4fb30f80f63fa681ee09d34db",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "30e92ec5c02e1cbbfc8396d397c17c43ea7ee652a37bc4020e9759370fdf1cc7",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f92b96b54fd9ecc32fd64cbebe0c08aa003d586a166e60b5c1dbf3d9155ea212",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "00b0533acdc6758a1a6a63e5901c038ca15e86c734dfab1d40655a0d33b2d304",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "cc51b6908dd3948fa4a87f82674a07f990cc77af42211e0fc794335e6fc9e0da",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "46c22308ba3bd623699b55e1bca0ddd82ac4716c65c6f51d65f3535349e45fa7",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "eadf3beeede86296697c1432bd55ff391ddb579fbe1c32531f720ff6504ea02c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "bd1ff871f6df9e940820bc28fd8036b28bdd0d60ffad5da02bb394ac931bf1c9",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "14c174cbdd8b1d43b81d1ef66a38e57e0f4ec3ff868794bfbbcb4a177ba38e32",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "91fa86c45f7e8e8be88e29a63fdfe95d9ed2aeb756ce590b565f2ad91b8acd4b",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "c1a7301b70762f29f37e9c0243afc2e70d066e0e27fb1bcc1d407592d70a282c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "60ab17c9a931de7fa175466ad46e7658510206a66759498e427931a14dacb1bb",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "1dab6c99efed07381a660d9aa30f6b5e65ebf83747f530e5cc106a32de8aebaf",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "3f11e0a0611937681ad7066aa84709b27dc8425d7f48fd43b1406c607b95d48a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "9c27b9b6da2d47ab28b379102c847509d506e7e426b95d47519b1f761c4dea70",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6d1bb770645b73231c4b245f6088dc7ec5bdaacb6fd60398d84e6b83e52ff93b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "5c2fcc4e7ff7eb638b59be5cae25c920271475d4a5f498ffd0c3ef414f01a602",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c23300c4b7f2da5d9382f06a492e23840a1a0912d4f8ba629b0ae96a39a73e44",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "9752fd6ca69424a95d86c48b4e2f8cd3eb637c9ce7b64540b5e8cdcaa4e677d6",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "17c6ec9569a23e3ba36a5da51f98ce1ebc6f0036d360c0c5517d878d066e3feb",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f751d9fbd28b65581cbd30422af071ffa0799db0a31f83ec025fc35a2d24257e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "13c9dd99667a5eb69dca045bce4a8b63fac8157de8d2b38c1c3a978ff92653fb",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "42c483aa094930a056d9749c7a4d94eaab202b777ea8ff8684e026649c2da5c4",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "306e3a7340bea70eda067d8d8cf090e8ad62cc2564b670c5cbe6937a25eb5e1c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "037521d81ce66685a7fd588691c2b1c6a4f9aaac18bb8c5487b95a4b0ca8af16",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "78e2895eb7375bc53eca931b7f65e2556f5c2c511844417238f80f6b79da4bf8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "3f252adac238b6a4d6e489755b115394753a44f8833ce8b6ebcb6531744c58bd",
+      "matches": true
+    }
+  ],
+  "expected_dimensions": {
+    "scene": [
+      "t02",
+      "t04"
+    ],
+    "budget": [
+      100,
+      90,
+      75
+    ],
+    "track": [
+      "reconstruction",
+      "heldout"
+    ],
+    "pose_source": [
+      "wriva",
+      "colmap",
+      "vggt"
+    ],
+    "renderer": [
+      "nerfacto",
+      "splatfacto"
+    ],
+    "seed": [
+      42,
+      43,
+      44
+    ]
+  },
+  "scientific_scope": "Two captures of one site; no independent-site replication",
+  "note": "This mechanical gate tracks the frozen study scope, not an arXiv rule about experiment count. It does not establish scientific validity or imply arXiv acceptance."
+}

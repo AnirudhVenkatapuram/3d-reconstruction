@@ -67,20 +67,18 @@ def load_frozen_vggt(
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # Try HF first; fall back to local path.
+    # A failed hub load must never silently return random frozen features.
     try:
         model = VGGT.from_pretrained(checkpoint)
-    except Exception:
-        logger.info("VGGT.from_pretrained(%s) failed; constructing fresh + loading state_dict", checkpoint)
-        model = VGGT(img_size=img_size, patch_size=patch_size, embed_dim=embed_dim)
+    except Exception as exc:
         ckpt_path = Path(checkpoint)
-        if ckpt_path.is_file():
-            state = torch.load(ckpt_path, map_location="cpu")
-            if isinstance(state, dict) and "model" in state:
-                state = state["model"]
-            missing, unexpected = model.load_state_dict(state, strict=False)
-            if missing or unexpected:
-                logger.warning("VGGT load: %d missing, %d unexpected", len(missing), len(unexpected))
+        if not ckpt_path.is_file():
+            raise RuntimeError(f"Could not load pretrained VGGT weights: {checkpoint}") from exc
+        model = VGGT(img_size=img_size, patch_size=patch_size, embed_dim=embed_dim)
+        state = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+        if isinstance(state, dict) and "model" in state:
+            state = state["model"]
+        model.load_state_dict(state, strict=True)
 
     model.eval()
     for p in model.parameters():
@@ -89,12 +87,17 @@ def load_frozen_vggt(
     return model
 
 
-@torch.no_grad()
 def vggt_aggregate(
     model: torch.nn.Module,
     images: torch.Tensor,
+    *,
+    checkpoint_forward: bool = False,
 ) -> Tuple[List[torch.Tensor], int]:
-    """Run only VGGT's aggregator (no heads) and return ``(tokens_list, patch_start_idx)``.
+    """Run the frozen aggregator while preserving derivatives to input images.
+
+    Callers doing GT precomputation should supply their own ``torch.no_grad``
+    context. Optional activation checkpointing limits render-side memory use
+    without putting the frozen guide into training mode.
 
     Args:
         model: a frozen VGGT module from :func:`load_frozen_vggt`.
@@ -114,7 +117,12 @@ def vggt_aggregate(
     if aggregator is None:
         raise AttributeError("VGGT model has no .aggregator -- is this really a VGGT instance?")
 
-    tokens_list, patch_start_idx = aggregator(images)
+    if checkpoint_forward and torch.is_grad_enabled() and images.requires_grad:
+        from torch.utils.checkpoint import checkpoint
+
+        tokens_list, patch_start_idx = checkpoint(aggregator, images, use_reentrant=False)
+    else:
+        tokens_list, patch_start_idx = aggregator(images)
     return tokens_list, patch_start_idx
 
 

@@ -1,0 +1,937 @@
+D2GS: Depth-and-Density Guided Gaussian Splatting for Stable and Accurate Sparse-View Reconstruction
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1 Introduction
+2 Related Work
+3 Proposed Method
+3.1 Motivation
+3.2 Depth-and-Density Guided Dropout
+3.3 Distance-Aware Fidelity Enhancement
+3.4 Inter-Model Robustness Assessment
+4 Experiments
+5 Conclusion
+References
+A Bures Distance Approximation
+B Implementation Details
+C Discussion of Dropout
+D Limitations
+E Quantitative evaluation
+F LLMs in Paper Writing
+License: CC BY 4.0
+arXiv:2510.08566v1 [cs.CV] 09 Oct 2025
+D2GS: Depth-and-Density Guided Gaussian Splatting for Stable and Accurate Sparse-View Reconstruction
+Meixi Song11footnotemark:
+1
+Affiliation:  Tsinghua University
+Xin Lin11footnotemark:
+1
+Affiliation:  University of California, San Diego
+Dizhe Zhang 22footnotemark:
+2
+33footnotemark:
+3
+Haodong Li
+Affiliation:  University of California, San Diego
+Xiangtai Li
+Affiliation:  Nanyang Technological University
+Bo Du
+Affiliation:  Wuhan University
+Lu Qi33footnotemark:
+3
+Affiliation:  Wuhan University
+Insta360 Research
+Abstract
+Recent advances in 3D Gaussian Splatting (3DGS) enable real-time, high-fidelity novel view synthesis (NVS) with explicit 3D representations.
+However, performance degradation and instability remain significant under sparse-view conditions.
+In this work, we identify two key failure modes under sparse-view conditions: overfitting in regions with excessive Gaussian density near the camera, and underfitting in distant areas with insufficient Gaussian coverage.
+To address these challenges, we propose a unified framework D2GS, comprising two key components: a Depth-and-Density Guided Dropout strategy that suppresses overfitting by adaptively masking redundant Gaussians based on density and depth,
+and a Distance-Aware Fidelity Enhancement module that improves reconstruction quality in under-fitted far-field areas through targeted supervision.
+Moreover, we introduce a new evaluation metric to quantify the stability of learned Gaussian distributions, providing insights into the robustness of the sparse-view 3DGS.
+Extensive experiments on multiple datasets demonstrate that our method significantly improves both visual quality and robustness under sparse view conditions.
+The project page can be found at: https://insta360-research-team.github.io/DDGS-website/.
+††footnotetext: ∗ Equal contribution
+† Project lead
+‡\ddagger Corresponding author
+Figure 1: Comparison of Gaussian primitives and rendered images between dense views (55 views) and sparse views (3 views) settings. Overfitting occurs in the near field (green box), while underfitting appears in the far field (red box). The number of Gaussian primitives in the corresponding field is shown below the images.
+1 Introduction
+Recently, novel view synthesis (NVS) (Kerbl et al., 2023; Lin et al., 2025; Yu et al., 2024; Ye et al., 2024; Lee et al., 2024; Niedermayr et al., 2024; Zhang et al., 2024b; Zhou et al., 2024) and its applications have witnessed significant progress due to advances in 3D Gaussian splatting (3DGS), which provides a favorable trade-off between reconstruction quality and computational efficiency.
+While previous methods perform well under densely-sampled multi-view settings, acquiring such data in real-world scenarios is often impractical.
+This limitation has led to growing interest in the sparse-view reconstruction task (Wang et al., 2023a; Yang et al., 2023; Truong et al., 2023; Zhang et al., 2024a; Bao et al., 2025), where only a few input views are available, posing additional challenges for accurate and consistent novel view synthesis.
+To address this challenge, existing works (Park et al., 2025) suggest that 3DGS models trained on sparse views tend to overfit a limited set of Gaussian primitives.
+Therefore, they typically adopt a dropout strategy during training, uniformly dropping Gaussian primitives to reduce over-reconstruction.
+However, we observe that uniform dropout can inadvertently hurt both well-fitted and under-fitted regions, thereby degrading reconstruction quality in critical areas, as shown in the bottom-right of Figure 1.
+Moreover, the visualizations of Gaussian distributions in dense- and sparse-view settings (55 and 3 input images) reveal two key issues: over-reconstruction in texture-rich and near-camera regions, leading to dense, aliased Gaussians and rendering artifacts; under-reconstruction in distant areas, where sparse Gaussians fail to capture structural details, resulting in blurry reconstructions.
+Based on these observations, we shift our focus to enhancing and evaluating the robustness of 3DGS models under sparse-view settings through both methodological design and evaluation metric.
+The proposed D2GS method aims to dynamically adjust the degree of reconstruction based on depth and density information, while the evaluation metric is used to assess the robustness of 3DGS models in a consistent training setting.
+Specifically, the D2GS mainly consists of two key components: a Depth-and-Density guided Dropout (DD-Drop) mechanism and Distance-Aware Fidelity Enhancement (DAFE), to improve the stability and spatial completeness of scene reconstruction under sparse-view settings.
+DD-Drop assigns each Gaussian a dropout score based on local density and camera distance, indicating regions prone to overfitting.
+High-scoring Gaussians would be dropped with a higher probability to suppress aliasing and improve rendering fidelity.
+In addition, DAFE avoids underfitting by boosting supervision in distant regions using depth priors.
+To further assess the robustness of 3DGS models under sparse-view constraints, we propose a novel evaluation metric, Inter-Model Robustness (IMR), which measures the stability of the learned 3D Gaussian distributions.
+Specifically, IMR quantifies the consistency of independently trained models by comparing their output Gaussian distributions under identical input settings, reflecting robustness to initialization and training noise.
+This distribution-based metric complements traditional image-space metrics such as PSNR and SSIM, providing a more direct evaluation of 3D representation quality.
+We comprehensively evaluate the proposed D2GS framework on the LLFF and Mip-NeRF360 datasets.
+Extensive ablation studies further validate the effectiveness of each proposed module. In summary, the main contributions can be summarized as follows:
+∙\bullet
+We systematically analyze the failure modes of 3DGS in sparse-view settings, revealing consistent patterns of overfitting and underfitting in Gaussian primitives.
+∙\bullet
+Based on these insights, we propose a unified D2GS framework that incorporates two complementary modules: a Depth-and-Density Guided Dropout mechanism to suppress overfitting in redundant and dense regions, and a Distance-Aware Fidelity Enhancement module to enhance reconstruction fidelity in underfitting areas.
+∙\bullet
+To better evaluate the quality of 3D Gaussian representations, we introduce a Gaussian-distribution-based metric to assess robustness and fidelity beyond conventional 2D evaluations.
+Extensive experiments demonstrate that D2GS achieves state-of-the-art novel view synthesis while yielding more robust 3D reconstructions.
+2 Related Work
+Novel View Synthesis. Novel View Synthesis (NVS) aims to generate unseen views of a scene from given images.
+Neural Radiance Fields (NeRF) (Mildenhall et al., 2021) reconstruct scenes as implicit volumetric radiance fields, with many works improving rendering quality (Barron et al., 2021; Barron et al., 2022; Verbin et al., 2022; Chen et al., 2022; Barron et al., 2023) and efficiency (Garbin et al., 2021; Yu et al., 2021; Fridovich-Keil et al., 2022; Müller et al., 2022; Sun et al., 2022; Li et al., 2023; Wang et al., 2023b; Hu et al., 2023).
+Despite impressive visual fidelity, NeRF-based methods suffer from high computational costs and long training times.
+To address these limitations, 3D Gaussian Splatting (3DGS) represents scenes with Gaussian primitives and renders via differentiable splatting, achieving real-time synthesis. Building on this, recent methods further enhance reconstruction in diverse 3D vision tasks (Yu et al., 2024; Ye et al., 2024; Lee et al., 2024; Kheradmand et al., 2024; Shi et al., 2025; Niedermayr et al., 2024; Zhang et al., 2024b; Yue et al., 2025).
+Novel View Synthesis with Sparse Views. NeRF- and 3DGS-based methods have achieved remarkable performance with dense views, but collecting many images is often impractical in real-world scenarios, resulting in significant performance degradation for conventional approaches.
+To mitigate this, previous NeRF variants introduce architectural enhancements such as semantic consistency (Jain et al., 2021; Qi et al., 2022; Qi et al., 2023), depth supervision (Deng et al., 2022; Niemeyer et al., 2022; Yang et al., 2025; Roessle et al., 2022; Qi et al., 2024; Wang et al., 2023a), frequency regularization (Yang et al., 2023), and cross-view consistency (Truong et al., 2023; Qi et al., 2021). With more efficient 3DGS frameworks, recent methods improve scene understanding via pseudo-view generation (Zhang et al., 2024a), address sparse initialization with additional priors (Bao et al., 2025), and mitigate overfitting to training views (Park et al., 2025).
+Figure 2: The overall framework of D2GS consists of a Depth-and-Density Guided Dropout (DD-Drop) module and a Distance-Aware Fidelity Enhancement (DAFE) module.
+The DD-Drop module adaptively removes Gaussian primitives based on depth and density indication through a dual local-global mechanism.
+The DAFE module enhances supervision for far-field regions using distance-aware masks.
+3 Proposed Method
+Figure 2 presents the overall pipeline of the proposed D2GS, which takes sparse-view images as input and generates initial point clouds and camera poses through Structure-from-Motion (SfM).
+During training, two key modules are introduced: Depth-and-Density Guided Dropout, which regularizes near-field Gaussians via depth- and density-aware dropout; and Distance-Aware Fidelity Enhancement, which strengthens far-field supervision using depth-derived masks predicted by a monocular depth estimator.
+In the following subsections, we detail the motivation, design, and function of each component, and introduce a dedicated robustness metric for 3DGS under sparse supervision.
+3.1 Motivation
+Our motivation arises from a comprehensive analysis of key factors affecting the performance and stability of sparse-view 3D Gaussian Splatting (3DGS).
+Figure 1 compares the trained Gaussian primitives under dense- and sparse-view settings. It reveals a significant spatial imbalance: Gaussians are over- and under-fitted in near-and far-field regions.
+Specifically, in near-field regions, models trained with only three views (e.g., DropGaussian) produce a much higher density of Gaussians than the dense-view model.
+In the green box, previous methods generated 11,450 Gaussian primitives, far exceeding the 6,112 Gaussian primitives of the dense view, indicating clear local overfitting.
+After rendering, we observe that local over-reconstruction in the near field can introduce artifacts that propagate globally, which significantly degrade the rendered image quality.
+In contrast, far-field regions suffer from underfitting due to limited visibility in training data and frequent occlusion by densely populated near-field Gaussians.
+In the red box, previous methods generated 3,082 Gaussian primitives, which is noticeably fewer than the 5,224 Gaussian primitives of the dense view, preventing the optimizer from effectively supervising these regions.
+Therefore, the model is unable to capture accurate geometry and texture in distant areas, leading to blurred or discontinuous structures in the rendered outputs.
+3.2 Depth-and-Density Guided Dropout
+As observed, near-field regions with high Gaussian density are more susceptible to overfitting.
+To alleviate this, we propose a spatially adaptive dropout strategy guided by both depth and density. Furthermore, to tackle the problem from both continuous and discrete perspectives, we incorporate two complementary penalty mechanisms operating from local and global viewpoints.
+We first introduce the local dropout mechanism, which evaluates the spatial variation of each Gaussian primitive i=1,2,…,Ni=1,2,\dots,N based on its depth did_{i} (Euclidean distance to the camera) and local density ρi\rho_{i} (estimated via k-nearest neighbors).
+Both did_{i} and ρi\rho_{i} are processed with min–max normalization to obtain the depth score d~i\tilde{d}_{i} and density score ρ~i\tilde{\rho}_{i}, respectively.
+The dropout score SiS_{i} is then computed as a weighted combination of the two:
+Si\displaystyle S_{i}
+=ωd​e​p​t​h​d~i+ωd​e​n​s​i​t​y​ρ~i,\displaystyle=\omega_{depth}\,\tilde{d}_{i}+\omega_{density}\,\tilde{\rho}_{i},
+(1)
+where ωd​e​p​t​h\omega_{depth} and ωd​e​n​s​i​t​y\omega_{density} are weighting coefficients that satisfy ωdepth+ωdensity=1\omega_{\text{depth}}+\omega_{\text{density}}=1.
+This continuous scoring function captures fine-grained local spatial variation, but local information alone is insufficient to characterize overfitting patterns across the entire scene.
+The global mechanism is motivated by a depth-induced imbalance: regions at different depth ranges receive markedly different visibility, leading to significantly different overfitting behaviors at a global level.
+To model this pattern, we further divide the point cloud into three depth-based layers: near, middle, and far. The division is determined by the first and second tertiles of the depth distribution, denoted as thresholds DnearD_{\text{near}} and DmiddleD_{\text{middle}}. Here, our method aims to introduce depth prior information without strongly relying on such partitioning. Each layer is assigned a different attenuation factor, where λmiddle\lambda_{\text{middle}} and λfar\lambda_{\text{far}} satisfy 0<λfar<λmiddle<10<\lambda_{\text{far}}<\lambda_{\text{middle}}<1, and the near layer uses no attenuation.
+This combination of locally continuous and globally discrete mechanisms facilitates fine-grained local tuning while preserving global structural coherence, ultimately leading to efficient control over the overall spatial distribution.
+This combined design controls the probability of per-Gaussian dropout in a soft and progressive manner, and the corresponding formulation is given by:
+Pi={Si,di≤Dn​e​a​r,λm​i​d​d​l​e​Si,Dn​e​a​r<di≤Dm​i​d​d​l​e,λf​a​r​Si,di>Dm​i​d​d​l​e,\displaystyle P_{i}=\begin{cases}\,S_{i},&d_{i}\leq D_{near},\\
+\,\lambda_{middle}\,S_{i},&D_{near}<d_{i}\leq D_{middle},\\
+\,\lambda_{far}\,S_{i},&d_{i}>D_{middle},\end{cases}
+(2)
+where PiP_{i} indicates dropout rate of it​hi^{th} Gaussian primitive. Based on experimental experience, we set λfar=0.3\lambda_{\text{far}}=0.3 and λmiddle=0.7\lambda_{\text{middle}}=0.7 in practice.
+As the training progresses, the number of Gaussian primitives increases through continuous optimization and refinement. To maintain effective regularization, we gradually increase the dropout ratio over training iterations using a time-dependent global rate r⁡(t)r(t), which progressively increases the fraction of Gaussians discarded in later training stages:
+r⁡(t)=rmin+(rmax−rmin)​min⁡(t,T)T,\displaystyle r(t)=r_{\min}+\bigl(r_{\max}-r_{\min}\bigr)\,\frac{\min(t,T)}{T},
+(3)
+where tt denotes the current training step, rmaxr_{\max} and rminr_{\min} are the minimum and maximum dropout rates, and TT is the total number of training steps.
+3.3 Distance-Aware Fidelity Enhancement
+To address underfitting in distant regions with missing details, we introduce a Distance-Aware Fidelity Enhancement (DAFE) module that reinforces dedicated supervision in these areas.
+Specifically, we first employ a monocular depth estimation model to generate depth maps for each input image.
+These maps are then processed using a depth-thresholding strategy to construct a binary mask that separates the image into near and far regions.
+The binary distant-region mask Mdis∈{0,1}H×WM_{\text{dis}}\in\{0,1\}^{H\times W} is constructed as follows:
+Mdis​(x,y)={1,if ​D​(x,y)>τ​Dm​a​x,0,otherwise,\displaystyle M_{\text{dis}}(x,y)=\begin{cases}1,&\text{if }D(x,y)>\tau\,D_{max},\\
+0,&\text{otherwise},\end{cases}
+(4)
+where D⁡(x,y)D(x,y) is the estimated depth value at pixel (x,y)(x,y), Dm​a​xD_{max} is the maximum depth value, and τ\tau is the predefined depth threshold.
+We then leverage the distant-region mask Mdis​(x,y)M_{\text{dis}}(x,y) to modulate the training objective, with the aim of amplifying the supervision signal in under-fitted far-field regions.
+Specifically, the mask is applied to both the ground-truth image and the rendered output to isolate distant content. A dedicated distance-enhanced loss is computed by measuring their difference in these masked regions:
+LDAFE=1∑Mdis​∑x,yMdis​(x,y)⋅‖I^​(x,y)−I⁡(x,y)‖1,\displaystyle L_{\text{DAFE}}=\frac{1}{\sum M_{\text{dis}}}\sum_{x,y}M_{\text{dis}}(x,y)\cdot\left\|\hat{I}(x,y)-I(x,y)\right\|_{1},
+(5)
+where I^\hat{I} and II denote the rendered and ground-truth images respectively. By incorporating LDAFEL_{\text{DAFE}}, the model is guided to allocate greater attention to distant regions during training, which in turn encourages the generation of a denser set of Gaussian primitives in these areas.
+The improved coverage of Gaussians facilitates more accurate reconstruction of fine-grained details, thereby enhancing the visual quality of novel views in far-field regions.
+Following 3D Gaussian splatting, the color reconstruction loss consists of an L1 loss and a D-SSIM loss.
+Accordingly, the overall training objective is formulated as:
+Ltotal=L1​(I^,I)+λSSIM​LD-SSIM​(I^,I)+λDAFE​LDAFE​(I^,I),\displaystyle L_{\text{total}}=L_{1}(\hat{I},I)+\lambda_{\text{SSIM}}\,L_{\text{D-SSIM}}(\hat{I},I)+\lambda_{\text{DAFE}}L_{\text{DAFE}}(\hat{I},I),
+(6)
+where λSSIM\lambda_{\text{SSIM}} and λDAFE\lambda_{\text{DAFE}} are weighting coefficients that balance the contributions of the D-SSIM and the DAFE loss.
+3.4 Inter-Model Robustness Assessment
+As shown in Figure 3 (left), repeated training using the same algorithm and configuration can produce results with considerable variance, leading to large discrepancies in rendering quality. This highlights the importance of quantifying the divergence among independently trained models under identical settings to assess model robustness.
+Figure 3: Left: The instability phenomenon of the previous method. PSNR fluctuates significantly across different training rounds, and the quality of the rendered images is highly inconsistent. Right: Calculation procedure of the IMR. The Gaussian point clouds are abstracted as Gaussian mixture distributions, and the 2-Wasserstein Distance and Optimal Transport are used.
+To this end, we propose Inter-Model Robustness (IMR), a novel metric specifically designed for 3DGS, grounded in the theory of 2-Wasserstein Distance (Vaserstein, 1969) and Optimal Transport (OT) (Kantorovich, 1960) over Gaussian point clouds, as illustrated in Figure 3 (right).
+Let G1,G2,…,Gn{G}_{1},{G}_{2},\ldots,{G}_{n} denote nn independently trained 3DGS models, where each model Gi{G}_{i} consists of KiK_{i} Gaussian primitives:
+Gi={(mi,j,si,j,qi,j,αi,j,fi,j)}j=1Ki,\displaystyle{G}_{i}=\{({m}_{i,j},{s}_{i,j},{q}_{i,j},\alpha_{i,j},{f}_{i,j})\}_{j=1}^{K_{i}},
+(7)
+where mi,j∈R3{m}_{i,j}\in{R}^{3} is the center, si,j∈R3{s}_{i,j}\in{R}^{3} is the scaling factor, qi,j∈R4{q}_{i,j}\in{R}^{4} is the rotation, αi,j∈R\alpha_{i,j}\in{R} is the opacity for rendering ,and fi,j∈RL{f}_{i,j}\in{R}^{L} is an LL-dimensional color feature.
+Each Gaussian influences a 3D point xx in 3D space following the 3D Gaussian distribution:
+Gi,j​(x)=1(2​π)32​|Σi,j|12​exp⁡(−12​(x−mi,j)T​Σi,j−1​(x−mi,j)),\displaystyle G_{i,j}({x})=\frac{1}{(2\pi)^{\frac{3}{2}}|{\Sigma}_{i,j}|^{\frac{1}{2}}}\exp(-\frac{1}{2}({x}-{m}_{i,j})^{T}{\Sigma}_{i,j}^{-1}({x}-{m}_{i,j})),
+(8)
+where the covariance matrix Σi,j{\Sigma}_{i,j} is computed from the scale si,j{s}_{i,j} and rotation qi,j{q}_{i,j}.
+To enable robustness analysis, each model is abstracted as a Gaussian mixture distribution:
+Gi=∑j=1Kiwi,j⋅N⁡(mi,j,Σi,j),wi,j=αi,j∑k=1Kiαi,k.\displaystyle G_{i}=\sum_{j=1}^{K_{i}}w_{i,j}\cdot N(m_{i,j},\Sigma_{i,j}),\quad w_{i,j}=\frac{\alpha_{i,j}}{\sum_{k=1}^{K_{i}}\alpha_{i,k}}.
+(9)
+Here, opacity αi,j\alpha_{i,j} serves as a proxy for the importance of each Gaussian in the final rendering, enabling a principled weighting of geometric features during comparison.
+For two Gaussian point clouds, it is difficult to directly pair tens of thousands of Gaussian primitives one by one. Therefore, to quantify the difference between two such Gaussian mixtures, we employ the 2-Wasserstein distance and OT theory to establish a soft matching.
+For two Gaussian distributions μ1=N⁡(m1,Σ1)\mu_{1}={N}({m}_{1},{\Sigma}_{1}) and μ2=N⁡(m2,Σ2)\mu_{2}={N}({m}_{2},{\Sigma}_{2}), the Wasserstein distance admits a closed-form via the Bures metric (Bures, 1969; Dowson & Landau, 1982):
+W22​(μ1,μ2)=‖m1−m2‖2+tr​(Σ1+Σ2−2​(Σ212​Σ1​Σ212)12).\displaystyle W_{2}^{2}(\mu_{1},\mu_{2})=\|m_{1}-m_{2}\|^{2}+\text{tr}(\Sigma_{1}+\Sigma_{2}-2(\Sigma_{2}^{\frac{1}{2}}\Sigma_{1}\Sigma_{2}^{\frac{1}{2}})^{\frac{1}{2}}).
+(10)
+This expression captures both the positional distance and the shape difference between two ellipsoidal Gaussians.
+To avoid expensive matrix square roots and improve numerical stability, we approximate the Bures shape term via a first-order Taylor expansion, resulting in following expression:
+W~22​(μ1,μ2)=‖m1−m2‖2+14​tr⁡((Σ1−Σ2)​Σ2−1​(Σ1−Σ2)).\displaystyle\tilde{W}_{2}^{2}(\mu_{1},\mu_{2})=\|m_{1}-m_{2}\|^{2}+\frac{1}{4}\,\operatorname{tr}\!\bigl((\Sigma_{1}-\Sigma_{2})\Sigma_{2}^{-1}(\Sigma_{1}-\Sigma_{2})\bigr).
+(11)
+The detailed mathematical derivation is presented in the Appendix A. Let G1{G}_{1} and G2{G}_{2} denote two 3DGS models. The corresponding mixture Wasserstein distance is then formulated as an OT problem over the Gaussian components (Rubner et al., 2000):
+MW22(G1,G2)=minγ≥0∑i=1K1∑j=1K2γi​jW~22(μ1,i,μ2,j),s.t.∑jγi​j=w1,i,∑iγi​j=w2,j.\displaystyle\mathrm{MW}_{2}^{2}(G_{1},G_{2})=\min_{\gamma\geq 0}\sum_{i=1}^{K_{1}}\sum_{j=1}^{K_{2}}\gamma_{ij}\tilde{W}_{2}^{2}(\mu_{1,i},\mu_{2,j}),\quad\text{s.t.}\sum_{j}\gamma_{ij}=w_{1,i},\quad\sum_{i}\gamma_{ij}=w_{2,j}.
+(12)
+This formulation performs soft structure-aware alignment established by the optimal transport plan γ∈RK1×K2\gamma\in{R}^{K_{1}\times K_{2}}, eliminating the need for explicit correspondence.
+To compute the distance at scale, we introduce entropic regularization and solve the relaxed problem using the Sinkhorn algorithm (Sinkhorn & Knopp, 1967; Cuturi, 2013):
+MW2,ε2​(G1,G2)=min⁡∑i,jγ⁡γi​j​Ci​j+ε​∑i,jγi​j​log⁡γi​j,\displaystyle\mathrm{MW}_{2,\varepsilon}^{2}(G_{1},G_{2})=\min_{\gamma}\sum_{i,j}\gamma_{ij}C_{ij}+\varepsilon\sum_{i,j}\gamma_{ij}\log\gamma_{ij},
+(13)
+where Ci​j=W~22​(N⁡(m1,i,Σ1,i),N⁡(m2,j,Σ2,j))C_{ij}={\tilde{W}}_{2}^{2}(N(m_{1,i},\Sigma_{1,i}),N(m_{2,j},\Sigma_{2,j})) is the cost matrix, and ε>0\varepsilon>0 is the regularization strength.
+With the introduction of entropic regularization to the original discrete optimal transport objective, the mixture Wasserstein distance between 3DGS models admits a unique and well-defined optimal solution (Delon & Desolneux, 2020).
+Direct computation of transport between tens of thousands of Gaussians is computationally infeasible.
+To further improve tractability, we adopt a depth-stratified importance sampling strategy to select approximately 10,000 Gaussians primitives.
+Given that far-field Gaussians are more prone to noise and instability due to underfitting, they are oversampled accordingly.
+Let Si​j=MW22​(Gi,Gj)S_{ij}=\text{MW}_{2}^{2}({G}_{i},{G}_{j}) denote the pairwise distances between NN independently trained models.
+To specifically penalize model pairs with large divergence, we use a weighted formulation that amplifies the impact of inconsistent models.
+Finally, we define the Inter-model Robustness (IMR) metric as:
+IMR=l​n​(∑1≤i<j≤NSi​j2∑1≤i<j≤NSi​j)\displaystyle\text{IMR}=ln(\frac{\sum_{1\leq i<j\leq N}S_{ij}^{2}}{\sum_{1\leq i<j\leq N}S_{ij}})
+(14)
+Figure 4: Qualitative Comparison on LLFF dataset (Mildenhall et al., 2019). Comparisons were conducted with 3DGS, CoR-GS, DropGaussian. Our method effectively avoids the artifacts and maintains accurate reconstructions.
+Methods
+LLFF (3-view 1/8 Resolution)
+LLFF (3-view 1/4 Resolution)
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS (↓\downarrow)
+AVGE(↓\downarrow)
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS (↓\downarrow)
+AVGE(↓\downarrow)
+NeRF-based
+Mip-NeRF (Barron et al., 2021)
+16.11
+0.401
+0.460
+0.206
+15.22
+0.351
+0.540
+0.236
+DietNeRF (Jain et al., 2021)
+14.94
+0.370
+0.496
+0.233
+13.86
+0.305
+0.578
+0.271
+RegNeRF (Niemeyer et al., 2022)
+19.08
+0.587
+0.336
+0.139
+18.66
+0.535
+0.411
+0.156
+FreeNeRF (Yang et al., 2023)
+19.63
+0.612
+0.308
+0.128
+19.13
+0.562
+0.384
+0.146
+SparseNeRF (Wang et al., 2023a)
+19.86
+0.624
+0.328
+0.128
+19.07
+0.564
+0.392
+0.147
+3DGS-based
+3DGS (Kerbl et al., 2023)
+19.22
+0.649
+0.229
+0.118
+16.94
+0.488
+0.402
+0.180
+DNGaussian (Li et al., 2024)
+19.12
+0.591
+0.294
+0.132
+18.47
+0.578
+0.330
+0.145
+FSGS (Zhu et al., 2024)
+20.43
+0.682
+0.248
+0.108
+19.71
+0.642
+0.283
+0.122
+CoR-GS (Zhang et al., 2024a)
+20.45
+0.712
+0.196
+0.092
+19.96
+0.696
+0.250
+0.119
+LoopSparseGS (Bao et al., 2025)
+20.85
+0.717
+0.205
+0.096
+20.19
+0.680
+0.274
+0.114
+DropGaussian (Park et al., 2025)
+20.76
+0.713
+0.200
+0.097
+20.01
+0.690
+0.258
+0.113
+D2GS (Ours)
+21.35
+0.746
+0.179
+0.087
+20.56
+0.695
+0.254
+0.107
+Table 1:  Performance comparisons of sparse-view synthesis on LLFF dataset. The best, second-best, and third-best entries are marked in red, orange, and yellow, respectively.
+4 Experiments
+We conduct experiments on LLFF (Mildenhall et al., 2019) and Mip-NeRF360 (Barron et al., 2022), following the same data splits and downsampling as prior work.
+Our implementation is built on DropGaussian, with 10k training iterations per dataset.
+The evaluation process uses PSNR, SSIM, LPIPS, and AVGE (the geometric mean of MSE=10−PSNR10\text{MSE}=10^{-\tfrac{\text{PSNR}}{10}}, 1−SSIM\sqrt{1-\text{SSIM}}, LPIPS), along with our proposed IMR for robustness.
+All experiments run on a single H20 GPU. More Implementation Details are presented in the Appendix B.
+Methods
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+AVGS(↓\downarrow)
+3DGS
+18.52
+0.523
+0.415
+0.159
+FSGS
+18.80
+0.531
+0.418
+0.156
+CoR-GS
+19.52
+0.558
+0.418
+0.146
+DropGaussian
+19.74
+0.577
+0.364
+0.136
+D2GS (Ours)
+20.09
+0.587
+0.356
+0.130
+Table 2: Performance comparisons of sparse-view synthesis on MipNeRF360 dataset. The best, second-best, and third-best entries are marked in red, orange, and yellow, respectively.
+Quantitative evaluation. We compare D2GS with some NeRF-based methods (Mip-NeRF, DietNeRF, RegNeRF, FreeNeRF, SparseNeRF) and 3DGS-based methods (3DGS, DNGaussian, FSGS, CoR-GS, LoopSparseGS, DropGaussian) on LLFF and MipNeRF360.
+As shown in Tables 1 and 2, D2GS consistently achieves the best results.
+On LLFF (1/8 res.), D2GS surpasses FSGS, CoR-GS, and LoopSparseGS by 0.92/0.9/0.5 dB PSNR with notable SSIM/LPIPS/AVGS gains, and outperforms DropGaussian by 0.59/0.55 dB at 1/8 and 1/4 res.
+On MipNeRF360, it also improves over CoR-GS and DropGaussian by 0.57 dB and 0.35 dB PSNR, respectively, confirming its superior reconstruction quality.
+These gains largely stem from the proposed DD-Drop and DAFE modules, which jointly suppress overfitting in near-field regions while enhancing distant details.
+More results are presented in the Appendix E.
+Methods
+IMR(↓\downarrow)
+LLFF (3-view)
+LLFF (6-view)
+3DGS
+3.162
+3.234
+CoR-GS
+3.136
+3.270
+DropGaussian
+3.205
+3.143
+D2GS (Ours)
+3.039
+3.109
+Table 3: IMR comparison on LLFF Dataset with 3-view and 6-view Settings. All results are tested on ten independent training models.
+To assess the robustness of the trained 3D Gaussian primitives, we report the metric IMR, measuring the dispersion across independently trained models.
+The number of Gaussian primitives in the scenes of LLFF ranges from 20k to 310k.
+Table 3 shows that our method achieves the lowest IMR in both sparse settings: 3.039 (3-view) and 3.109 (6-view), respectively.
+This indicates more stable and consistent Gaussian reconstructions across runs.
+Qualitative evaluation. Figure 4 shows qualitative results on LLFF,
+comparing 3DGS, CoR-GS, DropGaussian, D2GS, and GT.
+As highlighted by the red boxes, D2GS yields sharper details and fewer artifacts, preserving more high-frequency structures than DropGaussian with a random dropout strategy.
+This visual comparison highlights the superiority of D2GS in reconstructing fine-grained geometry under sparse views. These improvements come mainly from the targeted suppression of redundant Gaussians by DD-Drop module and the enhancement of distant structures.
+Ablation study on the proposed components. We conduct ablation experiments to validate the effectiveness of each proposed modules on LLFF, as summarized in Table 4.
+Starting from the baseline without any proposed component, we progressively add the density score, depth score, and depth-based layering for DD-Drop, each of which steadily improves PSNR, SSIM, LPIPS, and IMR.
+Finally, incorporating the DAFE module further enhances reconstruction quality, leading to the best overall performance.
+These results confirm that all components contribute complementary benefits, with the full model achieving the highest visual fidelity.
+Ablation study on DD-Drop. The upper left part of Table 5 shows different weights ωd​e​p​t​h\omega_{depth} and ωd​e​n​s​i​t​y\omega_{density} to balance the influence of normalized depth and density scores in the dropout process.
+The best performance is achieved when ωd​e​p​t​h=0.5\omega_{depth}=0.5 and ωd​e​n​s​i​t​y=0.5\omega_{density}=0.5, suggesting that both depth and density contribute positively, and overly increasing the weight of either factor results in a performance drop.
+The lower left part of Table 5 presents results under different combinations of minimum and maximum dropout thresholds rminr_{\min} and rmaxr_{\max}, which control the dynamic range of the time-dependent dropout rate r⁡(t)r(t).
+We observe that setting rmin=0.05r_{\min}=0.05 and rmax=0.3r_{\max}=0.3 achieves the best performance, indicating that maintaining a mild dropout rate in the early training stages helps to preserve the geometry of the essential scene, while gradually increasing the dropout rate to a moderate level encourages effective regularization during the later stages.
+Density Score
+Depth Score
+Depth-based Layering
+DAFE
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+IMR(↓\downarrow)
+19.22
+0.649
+0.229
+3.162
+✓
+✓
+21.02
+0.732
+0.191
+3.119
+✓
+✓
+20.92
+0.728
+0.200
+3.155
+✓
+✓
+21.10
+0.735
+0.187
+3.111
+✓
+✓
+✓
+21.17
+0.740
+0.181
+3.088
+✓
+✓
+✓
+✓
+21.35
+0.746
+0.179
+3.039
+Table 4: Ablation Study on proposed components. The ✓indicates adding the module.
+rminr_{\min}
+rmaxr_{\max}
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+τ\tau (%)
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+0.05
+0.3
+21.16
+0.740
+0.181
+5
+21.25
+0.744
+0.180
+0.1
+0.3
+21.11
+0.740
+0.181
+10
+21.26
+0.743
+0.180
+0.05
+0.5
+21.06
+0.738
+0.187
+15
+21.20
+0.741
+0.181
+ωd​e​p​t​h\omega_{depth}
+ωd​e​n​s​i​t​y\omega_{density}
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+λDAFE\lambda_{\text{DAFE}}
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+0.2
+0.8
+21.07
+0.737
+0.183
+0.5
+21.27
+0.743
+0.180
+0.5
+0.5
+21.16
+0.740
+0.181
+1.0
+21.30
+0.744
+0.179
+0.8
+0.2
+21.04
+0.734
+0.190
+1.5
+21.25
+0.743
+0.182
+Table 5: Ablation study on different parameters in our model. In DD-Drop module, rminr_{\min} and rmaxr_{\max} denote the minimum and maximum dropout rates, while ωd​e​p​t​h\omega_{depth} and ωd​e​n​s​i​t​y\omega_{density} are used in computing the dropout score. In DAFE module, τ\tau denotes the depth threshold controlling the proportion of far regions retained, and λDAFE\lambda_{\text{DAFE}} denotes the weight of the DAFE loss.
+Ablation study on DAFE.
+We further conduct ablations on the components of the proposed DAFE loss. As shown in the upper right part of Table 5, we compare different values for the depth-based masking ratio, where selecting the top 5% of the farthest depth values yields the best performance, indicating that enforcing depth fidelity in distant regions is particularly beneficial under sparse-view settings. In the lower right part of Table 5 investigates the impact of the weighting hyperparameter in the DAFE loss. A moderate value (e.g., 1.0) provides the best trade-off across all metrics.
+Methods
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS(↓\downarrow)
+MiDaS
+21.21
+0.740
+0.182
+DPT
+21.27
+0.743
+0.181
+DepthAnything V2
+21.35
+0.746
+0.179
+Table 6: Ablation Study on different monocular depth estimators: MiDas (Ranftl et al., 2022) with VIT-small backbone, DPT (Ranftl et al., 2021) with VIT-Hybrid backbone, and DepthAnything V2 (Yang et al., 2024).
+Table 6 compares different depth estimation models on DAFE supervision.
+DepthAnything V2 is used by default. While different depth estimator has an impact on the performance, our method demonstrates consistent improvements across all models, indicating that DAFE is compatible with a variety of depth priors and can effectively enhance rendering quality under sparse-view settings.
+5 Conclusion
+In this work, we present a novel D2GS for enhancing sparse-view 3D reconstruction. We introduce a depth-and-density guided dropout that selectively removes over-fitted Gaussians in texture-dense, near-camera regions.
+To complement this, the proposed Distance-Aware Fidelity Enhancement loss leverages depth priors to reinforce geometric consistency—particularly in distant regions prone to underfitting.
+Beyond accuracy, we also assess robustness with an inter-model robustness metric, showing more stable Gaussian distributions across runs. Extensive experiments on standard benchmarks confirm consistent gains in both quantitative metrics and visual fidelity over strong baselines.
+References
+Bao et al. (2025)
+Zhenyu Bao, Guibiao Liao, Kaichen Zhou, Kanglin Liu, Qing Li, and Guoping Qiu.
+Loopsparsegs: Loop based sparse-view friendly gaussian splatting.
+IEEE TIP, 2025.
+Barron et al. (2021)
+Jonathan T Barron, Ben Mildenhall, Matthew Tancik, Peter Hedman, Ricardo Martin-Brualla, and Pratul P Srinivasan.
+Mip-nerf: A multiscale representation for anti-aliasing neural radiance fields.
+In ICCV, 2021.
+Barron et al. (2022)
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter Hedman.
+Mip-nerf 360: Unbounded anti-aliased neural radiance fields.
+In CVPR, 2022.
+Barron et al. (2023)
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter Hedman.
+Zip-nerf: Anti-aliased grid-based neural radiance fields.
+In ICCV, 2023.
+Bures (1969)
+Donald Bures.
+An extension of kakutani’s theorem on infinite product measures to the tensor product of semifinite w*-algebras.
+Transactions of the American Mathematical Society, 1969.
+Chen et al. (2022)
+Tianlong Chen, Peihao Wang, Zhiwen Fan, and Zhangyang Wang.
+Aug-nerf: Training stronger neural radiance fields with triple-level physically-grounded augmentations.
+In CVPR, 2022.
+Cuturi (2013)
+Marco Cuturi.
+Sinkhorn distances: Lightspeed computation of optimal transport.
+NeurIPS, 2013.
+Delon & Desolneux (2020)
+Julie Delon and Agnes Desolneux.
+A wasserstein-type distance in the space of gaussian mixture models.
+SIAM Journal on Imaging Sciences, 2020.
+Deng et al. (2022)
+Kangle Deng, Andrew Liu, Jun-Yan Zhu, and Deva Ramanan.
+Depth-supervised nerf: Fewer views and faster training for free.
+In CVPR, 2022.
+Dowson & Landau (1982)
+D. C. Dowson and B. V. Landau.
+The fréchet distance between multivariate normal distributions.
+Journal of Multivariate Analysis, 1982.
+Fridovich-Keil et al. (2022)
+Sara Fridovich-Keil, Alex Yu, Matthew Tancik, Qinhong Chen, Benjamin Recht, and Angjoo Kanazawa.
+Plenoxels: Radiance fields without neural networks.
+In CVPR, 2022.
+Garbin et al. (2021)
+Stephan J Garbin, Marek Kowalski, Matthew Johnson, Jamie Shotton, and Julien Valentin.
+Fastnerf: High-fidelity neural rendering at 200fps.
+In ICCV, 2021.
+Hu et al. (2023)
+Wenbo Hu, Yuling Wang, Lin Ma, Bangbang Yang, Lin Gao, Xiao Liu, and Yuewen Ma.
+Tri-miprf: Tri-mip representation for efficient anti-aliasing neural radiance fields.
+In ICCV, 2023.
+Jain et al. (2021)
+Ajay Jain, Matthew Tancik, and Pieter Abbeel.
+Putting nerf on a diet: Semantically consistent few-shot view synthesis.
+In ICCV, 2021.
+Kantorovich (1960)
+Leonid V Kantorovich.
+Mathematical methods of organizing and planning production.
+Management science, 1960.
+Kerbl et al. (2023)
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis.
+3d gaussian splatting for real-time radiance field rendering.
+TOG, 2023.
+Kheradmand et al. (2024)
+Shakiba Kheradmand, Daniel Rebain, Gopal Sharma, Weiwei Sun, Yang-Che Tseng, Hossam Isack, Abhishek Kar, Andrea Tagliasacchi, and Kwang Moo Yi.
+3d gaussian splatting as markov chain monte carlo.
+NeurIPS, 2024.
+Lee et al. (2024)
+Joo Chan Lee, Daniel Rho, Xiangyu Sun, Jong Hwan Ko, and Eunbyung Park.
+Compact 3d gaussian representation for radiance field.
+In CVPR, 2024.
+Li et al. (2024)
+Jiahe Li, Jiawei Zhang, Xiao Bai, Jin Zheng, Xin Ning, Jun Zhou, and Lin Gu.
+Dngaussian: Optimizing sparse-view 3d gaussian radiance fields with global-local depth normalization.
+In CVPR, 2024.
+Li et al. (2023)
+Sicheng Li, Hao Li, Yue Wang, Yiyi Liao, and Lu Yu.
+Steernerf: Accelerating nerf rendering via smooth viewpoint trajectory.
+In CVPR, 2023.
+Lin et al. (2025)
+Xin Lin, Shi Luo, Xiaojun Shan, Xiaoyu Zhou, Chao Ren, Lu Qi, Ming-Hsuan Yang, and Nuno Vasconcelos.
+Hqgs: High-quality novel view synthesis with gaussian splatting in degraded scenes.
+In ICLR, 2025.
+Mildenhall et al. (2019)
+Ben Mildenhall, Pratul P Srinivasan, Rodrigo Ortiz-Cayon, Nima Khademi Kalantari, Ravi Ramamoorthi, Ren Ng, and Abhishek Kar.
+Local light field fusion: Practical view synthesis with prescriptive sampling guidelines.
+ToG, 2019.
+Mildenhall et al. (2021)
+Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng.
+Nerf: Representing scenes as neural radiance fields for view synthesis.
+Communications of the ACM, 2021.
+Müller et al. (2022)
+Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller.
+Instant neural graphics primitives with a multiresolution hash encoding.
+TOG, 2022.
+Niedermayr et al. (2024)
+Simon Niedermayr, Josef Stumpfegger, and Rüdiger Westermann.
+Compressed 3d gaussian splatting for accelerated novel view synthesis.
+In CVPR, 2024.
+Niemeyer et al. (2022)
+Michael Niemeyer, Jonathan T Barron, Ben Mildenhall, Mehdi SM Sajjadi, Andreas Geiger, and Noha Radwan.
+Regnerf: Regularizing neural radiance fields for view synthesis from sparse inputs.
+In CVPR, 2022.
+Park et al. (2025)
+Hyunwoo Park, Gun Ryu, and Wonjun Kim.
+Dropgaussian: Structural regularization for sparse-view gaussian splatting.
+In CVPR, 2025.
+Qi et al. (2021)
+Lu Qi, Jason Kuen, Jiuxiang Gu, Zhe Lin, Yi Wang, Yukang Chen, Yanwei Li, and Jiaya Jia.
+Multi-scale aligned distillation for low-resolution detection.
+In CVPR, 2021.
+Qi et al. (2022)
+Lu Qi, Jason Kuen, Yi Wang, Jiuxiang Gu, Hengshuang Zhao, Philip Torr, Zhe Lin, and Jiaya Jia.
+Open world entity segmentation.
+In TPAMI, 2022.
+Qi et al. (2023)
+Lu Qi, Jason Kuen, Weidong Guo, Tiancheng Shen, Jiuxiang Gu, Jiaya Jia, Zhe Lin, and Ming-Hsuan Yang.
+High-quality entity segmentation.
+In ICCV, 2023.
+Qi et al. (2024)
+Lu Qi, Lehan Yang, Weidong Guo, Yu Xu, Bo Du, Varun Jampani, and Ming-Hsuan Yang.
+Unigs: Unified representation for image generation and segmentation.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024.
+Ranftl et al. (2021)
+René Ranftl, Alexey Bochkovskiy, and Vladlen Koltun.
+Vision transformers for dense prediction.
+ICCV, 2021.
+Ranftl et al. (2022)
+René Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, and Vladlen Koltun.
+Towards robust monocular depth estimation: Mixing datasets for zero-shot cross-dataset transfer.
+IEEE TPAMI, 2022.
+Roessle et al. (2022)
+Barbara Roessle, Jonathan T Barron, Ben Mildenhall, Pratul P Srinivasan, and Matthias Nießner.
+Dense depth priors for neural radiance fields from sparse input views.
+In CVPR, 2022.
+Rubner et al. (2000)
+Yossi Rubner, Carlo Tomasi, and Leonidas J Guibas.
+The earth mover’s distance as a metric for image retrieval.
+IJCV, 2000.
+Shi et al. (2025)
+Qingyu Shi, Lu Qi, Jianzong Wu, Jinbin Bai, Jingbo Wang, Yunhai Tong, and Xiangtai Li.
+Dreamrelation: Bridging customization and relation generation.
+In CVPR, 2025.
+Sinkhorn & Knopp (1967)
+Richard Sinkhorn and Paul Knopp.
+Concerning nonnegative matrices and doubly stochastic matrices.
+Pacific Journal of Mathematics, 1967.
+Sun et al. (2022)
+Cheng Sun, Min Sun, and Hwann-Tzong Chen.
+Direct voxel grid optimization: Super-fast convergence for radiance fields reconstruction.
+In CVPR, 2022.
+Truong et al. (2023)
+Prune Truong, Marie-Julie Rakotosaona, Fabian Manhardt, and Federico Tombari.
+Sparf: Neural radiance fields from sparse and noisy poses.
+In CVPR, 2023.
+Vaserstein (1969)
+Leonid Nisonovich Vaserstein.
+Markov processes over denumerable products of spaces, describing large systems of automata.
+Problemy Peredachi Informatsii, 1969.
+Verbin et al. (2022)
+Dor Verbin, Peter Hedman, Ben Mildenhall, Todd Zickler, Jonathan T Barron, and Pratul P Srinivasan.
+Ref-nerf: Structured view-dependent appearance for neural radiance fields.
+In CVPR, 2022.
+Wang et al. (2023a)
+Guangcong Wang, Zhaoxi Chen, Chen Change Loy, and Ziwei Liu.
+Sparsenerf: Distilling depth ranking for few-shot novel view synthesis.
+In ICCV, 2023a.
+Wang et al. (2023b)
+Peng Wang, Yuan Liu, Zhaoxi Chen, Lingjie Liu, Ziwei Liu, Taku Komura, Christian Theobalt, and Wenping Wang.
+F2-nerf: Fast neural radiance field training with free camera trajectories.
+In CVPR, 2023b.
+Yang et al. (2023)
+Jiawei Yang, Marco Pavone, and Yue Wang.
+Freenerf: Improving few-shot neural rendering with free frequency regularization.
+In CVPR, 2023.
+Yang et al. (2025)
+Lehan Yang, Lu Qi, Xiangtai Li, Sheng Li, Varun Jampani, and Ming-Hsuan Yang.
+Unified dense prediction of video diffusion.
+In CVPR, 2025.
+Yang et al. (2024)
+Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, and Hengshuang Zhao.
+Depth anything v2.
+In arXiv, 2024.
+Ye et al. (2024)
+Zongxin Ye, Wenyu Li, Sidun Liu, Peng Qiao, and Yong Dou.
+Absgs: Recovering fine details in 3d gaussian splatting.
+In ACM MM, 2024.
+Yu et al. (2021)
+Alex Yu, Ruilong Li, Matthew Tancik, Hao Li, Ren Ng, and Angjoo Kanazawa.
+Plenoctrees for real-time rendering of neural radiance fields.
+In ICCV, 2021.
+Yu et al. (2024)
+Zehao Yu, Anpei Chen, Binbin Huang, Torsten Sattler, and Andreas Geiger.
+Mip-splatting: Alias-free 3d gaussian splatting.
+In CVPR, 2024.
+Yue et al. (2025)
+Jingtong Yue, Zhiwei Lin, Xin Lin, Xiaoyu Zhou, Xiangtai Li, Lu Qi, Yongtao Wang, and Ming-Hsuan Yang.
+Roburcdet: Enhancing robustness of radar-camera fusion in bird’s eye view for 3d object detection.
+In ICLR, 2025.
+Zhang et al. (2024a)
+Jiawei Zhang, Jiahe Li, Xiaohan Yu, Lei Huang, Lin Gu, Jin Zheng, and Xiao Bai.
+Cor-gs: sparse-view 3d gaussian splatting via co-regularization.
+In ECCV, 2024a.
+Zhang et al. (2024b)
+Zheng Zhang, Wenbo Hu, Yixing Lao, Tong He, and Hengshuang Zhao.
+Pixel-gs: Density control with pixel-aware gradient for 3d gaussian splatting.
+In ECCV, 2024b.
+Zhou et al. (2024)
+Junwei Zhou, Xueting Li, Lu Qi, and Ming-Hsuan Yang.
+Layout-your-3d: Controllable and precise 3d generation with 2d blueprint.
+In ICLR, 2024.
+Zhu et al. (2024)
+Zehao Zhu, Zhiwen Fan, Yifan Jiang, and Zhangyang Wang.
+Fsgs: Real-time few-shot view synthesis using gaussian splatting.
+In ECCV, 2024.
+Appendix A Bures Distance Approximation
+Let G1,G2,…,Gn{G}_{1},{G}_{2},\ldots,{G}_{n} denote nn independently trained 3DGS models, where each model Gi{G}_{i} consists of KiK_{i} Gaussian primitives:
+Gi={(mi,j,si,j,qi,j,αi,j,fi,j)}j=1Ki,\displaystyle{G}_{i}=\{({m}_{i,j},{s}_{i,j},{q}_{i,j},\alpha_{i,j},{f}_{i,j})\}_{j=1}^{K_{i}},
+(15)
+where mi,j∈R3{m}_{i,j}\in{R}^{3} is the center, si,j∈R3{s}_{i,j}\in{R}^{3} is the scaling factor, qi,j∈R4{q}_{i,j}\in{R}^{4} is the rotation, αi,j∈R\alpha_{i,j}\in{R} is the opacity for rendering ,and fi,j∈RL{f}_{i,j}\in{R}^{L} is an LL-dimensional color feature.
+Each Gaussian influences a 3D point xx in 3D space following the 3D Gaussian distribution:
+Gi,j​(x)=1(2​π)32​|Σi,j|12​exp⁡(−12​(x−mi,j)T​Σi,j−1​(x−mi,j)),\displaystyle G_{i,j}({x})=\frac{1}{(2\pi)^{\frac{3}{2}}|{\Sigma}_{i,j}|^{\frac{1}{2}}}\exp(-\frac{1}{2}({x}-{m}_{i,j})^{T}{\Sigma}_{i,j}^{-1}({x}-{m}_{i,j})),
+(16)
+where the covariance matrix Σi,j{\Sigma}_{i,j} is computed from the scale si,j{s}_{i,j} and rotation qi,j{q}_{i,j}.
+To enable robustness analysis, each model is abstracted as a Gaussian mixture distribution:
+Gi=∑j=1Kiwi,j⋅N⁡(mi,j,Σi,j),wi,j=αi,j∑k=1Kiαi,k.\displaystyle G_{i}=\sum_{j=1}^{K_{i}}w_{i,j}\cdot N(m_{i,j},\Sigma_{i,j}),\quad w_{i,j}=\frac{\alpha_{i,j}}{\sum_{k=1}^{K_{i}}\alpha_{i,k}}.
+(17)
+Here, opacity αi,j\alpha_{i,j} serves as a proxy for the importance of each Gaussian in the final rendering, enabling a principled weighting of geometric features during comparison.
+To quantify the difference between two such Gaussian mixtures, we employ 2-Wasserstein distance.
+For two Gaussian distributions μ1=N⁡(m1,Σ1)\mu_{1}={N}({m}_{1},{\Sigma}_{1}) and μ2=N⁡(m2,Σ2)\mu_{2}={N}({m}_{2},{\Sigma}_{2}), the Wasserstein distance admits a closed-form via the Bures metric:
+W22​(μ1,μ2)=‖m1−m2‖2+tr​(Σ1+Σ2−2​(Σ212​Σ1​Σ212)12).\displaystyle W_{2}^{2}(\mu_{1},\mu_{2})=\|m_{1}-m_{2}\|^{2}+\text{tr}(\Sigma_{1}+\Sigma_{2}-2(\Sigma_{2}^{\frac{1}{2}}\Sigma_{1}\Sigma_{2}^{\frac{1}{2}})^{\frac{1}{2}}).
+(18)
+This expression captures both the positional distance and the shape difference between two ellipsoidal Gaussians.
+To avoid the computational cost and potential numerical instability associated with computing matrix square roots in the Bures distance, we adopt a first-order Taylor approximation for the shape-related term.
+Specifically, we focus on approximating the trace expression in the closed-form formula for the squared 2-Wasserstein distance. Define the shape term as:
+Φ⁡(Σ1,Σ2)=tr⁡(Σ1+Σ2−2​(Σ21/2​Σ1​Σ21/2)1/2).\displaystyle\Phi({\Sigma}_{1},{\Sigma}_{2})=\operatorname{tr}\left({\Sigma}_{1}+{\Sigma}_{2}-2\left({\Sigma}_{2}^{1/2}{\Sigma}_{1}{\Sigma}_{2}^{1/2}\right)^{1/2}\right).
+(19)
+To simplify this expression, we perform a change of basis by whitening Σ2{\Sigma}_{2}, such that the resulting expression is centered around the identity matrix.
+This transforms the matrix product into a form suitable for series expansion:
+Σ2−1/2Σ1Σ2−1/2=I+Λ,where Λ=Σ2−1/2ΔΣ2−1/2,and Δ=Σ1−Σ2.\displaystyle{\Sigma}_{2}^{-1/2}{\Sigma}_{1}{\Sigma}_{2}^{-1/2}=I+{\Lambda},\quad\text{where }{\Lambda}={\Sigma}_{2}^{-1/2}{\Delta}{\Sigma}_{2}^{-1/2},\quad\text{and }{\Delta}={\Sigma}_{1}-{\Sigma}_{2}.
+(20)
+By construction, Λ{\Lambda} is a symmetric matrix quantifying the normalized deviation between Σ1{\Sigma}_{1} and Σ2{\Sigma}_{2}, and its Frobenius norm scales with the norm of Δ{\Delta}:
+Note that ‖Λ‖F=𝒪⁡(‖Δ‖F)\|{\Lambda}\|_{F}=\mathcal{O}(\|{\Delta}\|_{F}).
+We now expand the matrix square root using a Taylor series about the identity:
+(I+Λ)1/2=I+12​Λ−18​Λ2+𝒪⁡(‖Λ‖F3),\displaystyle(I+{\Lambda})^{1/2}=I+\tfrac{1}{2}{\Lambda}-\tfrac{1}{8}{\Lambda}^{2}+\mathcal{O}(\|{\Lambda}\|_{F}^{3}),
+(21)
+Substituting this back, we obtain the following approximation:
+(Σ21/2​Σ1​Σ21/2)1/2=Σ21/2​(I+Λ)1/2​Σ21/2=Σ2+12​Δ−18​Δ​Σ2−1​Δ+𝒪⁡(‖Δ‖F3),\displaystyle\begin{aligned} \left({\Sigma}_{2}^{1/2}{\Sigma}_{1}{\Sigma}_{2}^{1/2}\right)^{1/2}&={\Sigma}_{2}^{1/2}(I+{\Lambda})^{1/2}{\Sigma}_{2}^{1/2}\\
+&={\Sigma}_{2}+\tfrac{1}{2}{\Delta}-\tfrac{1}{8}{\Delta}{\Sigma}_{2}^{-1}{\Delta}+\mathcal{O}(\|{\Delta}\|_{F}^{3}),\end{aligned}
+(22)
+where the approximation holds up to third-order terms in |Δ|F|{\Delta}|_{F}.
+We now substitute the expansion into the definition of the sharp term Φ\Phi:
+Φ=tr⁡(Σ1+Σ2−2​Σ2−Δ+14​Δ​Σ2−1​Δ+𝒪⁡(‖Δ‖F3))=14​tr⁡(Δ​Σ2−1​Δ)+𝒪⁡(‖Δ‖F3)\displaystyle\begin{aligned} \Phi&=\operatorname{tr}\left({\Sigma}_{1}+{\Sigma}_{2}-2{\Sigma}_{2}-{\Delta}+\tfrac{1}{4}{\Delta}{\Sigma}_{2}^{-1}{\Delta}+\mathcal{O}(\|{\Delta}\|_{F}^{3})\right)\\
+&=\tfrac{1}{4}\operatorname{tr}\left({\Delta}{\Sigma}_{2}^{-1}{\Delta}\right)+\mathcal{O}(\|{\Delta}\|_{F}^{3})\end{aligned}
+(23)
+Finally, combining the approximated shape term with the mean term from the original 2-Wasserstein distance, we arrive at the following closed-form approximation:
+W~22​(μ1,μ2)=‖m1−m2‖2+14​tr⁡((Σ1−Σ2)​Σ2−1​(Σ1−Σ2))\displaystyle\tilde{W}_{2}^{2}(\mu_{1},\mu_{2})=\|m_{1}-m_{2}\|^{2}+\frac{1}{4}\,\operatorname{tr}\!\bigl((\Sigma_{1}-\Sigma_{2})\Sigma_{2}^{-1}(\Sigma_{1}-\Sigma_{2})\bigr)
+(24)
+which avoids expensive matrix square roots while preserving second-order accuracy in Δ{\Delta}. This approximation significantly improves efficiency in large-scale scenarios with a huge amount of large-scale 3D Gaussian primitives.
+Appendix B Implementation Details
+Method
+Training Time (s)
+FSGS
+425
+CoR-GS
+223
+DropGaussian
+56
+D2GS (Ours)
+82
+Table 7: Training time comparison on LLFF Dataset (Mildenhall et al., 2019) with 3-view.
+Following the setup in prior works (Kerbl et al., 2023; Zhu et al., 2024; Park et al., 2025), we begin our pipeline with unstructured multi-view images, which are calibrated using a Structure-from-Motion (SfM).
+In particular, we employ COLMAP to generate an initial point cloud via dense stereo matching using the “patch-match-stereo” algorithm, followed by stereo fusion to produce a unified point cloud.
+Next, we initialize the spherical harmonic (SH) coefficients to degree 0.
+The 3D Gaussian positions are initialized using the fused point cloud, and we set the opacity to 0.1. Other attributes, such as scale and rotation are initially set to zero.
+During training, we initialize the spherical harmonics (SH) at degree 0 to provide a coarse approximation of scene lighting. The SH degree is then incrementally increased by 1 every 1,000 iterations, up to a maximum of degree 3. This progressive refinement allows the lighting representation to capture more detailed effects as training proceeds. The learning rates for different parameters are set as follows: 0.00016 for Gaussian position, 0.0025 for SH coefficients, 0.05 for opacity, 0.005 for scale, and 0.001 for rotation. To maintain stable opacity evolution, we reset the opacity values of all Gaussians to 0.01 every 3,000 iterations.
+Depth information is obtained per iteration, while density information is recalculated every 500 iterations, with kk set to 6 in the k-nearest neighbors algorithm.
+The depth information is defined relative to a randomly selected training camera, consistent with the original 3DGS training setup.
+As shown in Table 7, the inclusion of these computations increases the training time, but this increase is relatively small and controllable.
+Appendix C Discussion of Dropout
+In DropGaussian, an ablation study compares random dropout with selective dropout strategies (e.g., based on gradient or distance), and concludes that random schemes perform better.
+However, we consider that this observation is not a fundamental limitation of selective dropout itself, but rather a consequence of the hard dropout strategy used in their experiments.
+Specifically, the selective methods in DropGaussian aggressively remove the “top-k” primitives with the highest scores (e.g., most distant), which introduces several issues:
+∙\bullet
+Persistent suppression of specific regions (Discussed in DropGaussian): Since the same subset of Gaussians is repeatedly identified as high-score targets, these regions are systematically removed throughout training, causing spatial bias and under-coverage.
+∙\bullet
+Over-suppression in detail-rich areas: In textured or structurally complex regions, high-density Gaussians naturally accumulate. Hard selection blindly eliminates these, inadvertently erasing important details and shifting the model from overfitting to underfitting.
+In contrast, our Depth-and-Density Guided Dropout (DD-Drop) introduces a soft, probabilistic selection mechanism. Instead of deterministically removing the most over-represented Gaussians, we compute a depth- and density-based dropout score for each primitive and sample dropout actions according to this score distribution. This probabilistic characteristic avoids repeatedly discarding the same Gaussians, encourages diversity in regularization, and better preserves important scene structures. Moreover, our dropout probability is further modulated by a global depth-based layering strategy, which adaptively attenuates dropout strength in middle- and far-field regions to prevent excessive loss of sparsely visible geometry.
+This design distinction highlights that the key to effective selective dropout lies not just in what signals are used (e.g., depth or distance), but how they are applied. By combining structured guidance with probabilistic flexibility, DD-Drop avoids the pitfalls of rigid selection and achieves superior performance (as shown in Table 1 to 3 in the main paper), reconciling the strengths of selective and random dropout schemes.
+Appendix D Limitations
+Despite the strong performance of our D2GS framework in mitigating overfitting and underfitting under sparse-view settings, there remain promising directions for further improvement. For instance, while our Depth-and-Density Guided Dropout effectively regularizes the spatial distribution of Gaussians, it relies on hand-crafted depth thresholds and fixed weight coefficients, which may not fully capture complex scene-specific priors. Additionally, our robustness metric IMR focuses on inter-model consistency but does not yet consider perceptual stability under dynamic view synthesis. Exploring adaptive dropout schedules, learnable supervision masks, and temporally-aware robustness metrics presents fruitful avenues for extending our work.
+Appendix E Quantitative evaluation
+Methods
+LLFF (6-view)
+MipNeRF360 (24-view)
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS (↓\downarrow)
+AVGS(↓\downarrow)
+PSNR(↑\uparrow)
+SSIM(↑\uparrow)
+LPIPS (↓\downarrow)
+AVGE(↓\downarrow)
+3DGS (Kerbl et al., 2023)
+23.80
+0.814
+0.125
+0.061
+22.80
+0.708
+0.276
+0.092
+FSGS (Zhu et al., 2024)
+24.09
+0.823
+0.145
+0.062
+23.70
+0.745
+0.230
+0.079
+CoR-GS (Zhang et al., 2024a)
+24.49
+0.837
+0.115
+0.055
+23.39
+0.727
+0.271
+0.087
+DropGaussian (Park et al., 2025)
+24.43
+0.829
+0.127
+0.057
+23.75
+0.756
+0.227
+0.078
+D2GS (Ours)
+24.84
+0.834
+0.122
+0.055
+24.13
+0.763
+0.221
+0.075
+Table 8:  Performance comparisons of sparse-view synthesis on LLFF dataset (Mildenhall et al., 2019) with 6-view and MipNeRF360 dataset (Barron et al., 2022) with 24-view.
+Quantitative evaluation. Due to the unconditional dropout strategy used in DropGaussian, its training exhibits significant instability—especially under settings with more input views. As a result, we found it difficult to reproduce the results reported in their paper, and thus, we report the results obtained from our training. Table 1 reports the quantitative comparisons on the LLFF dataset (6-view) and MipNeRF360 dataset (24-view), evaluated using PSNR, SSIM, LPIPS, and AVGS metrics. Among all methods, our proposed D2GS consistently achieves the best or highly competitive performance across both datasets and all evaluation metrics.
+On the LLFF dataset, D2GS attains the highest PSNR of 24.84 and the lowest AVGS of 0.055, indicating superior image fidelity and robust 3D reconstruction stability. It also achieves a strong SSIM of 0.834 and a low LPIPS of 0.122, reflecting better structural and perceptual consistency compared to baselines. Similarly, on the MipNeRF360 dataset, D2GS again outperforms other methods with the best PSNR (24.13), SSIM (0.763), LPIPS (0.221), and AVGS (0.075). Notably, DropGaussian, while competitive, suffers from performance instability due to its unconditional dropout policy, especially under higher input-view scenarios like 24-view. Therefore, we report its results based on our own reproducible implementation.
+These results demonstrate the effectiveness and robustness of D2GS under sparse-view constraints across diverse scenes and datasets.
+Qualitative evaluation.
+Figure 5 and Figure 6 illustrates qualitative comparisons on the LLFF and MipNeRF360 dataset among 3DGS, CoR-GS, DropGaussian, D2GS. Our method consistently delivers strong performance with more input views, highlighting its robust generalization capability. As emphasized by the red boxes, D2GS demonstrates sharper details and significantly reduced artifacts, retaining more high-frequency structural information.
+Figure 5: Qualitative Comparison on LLFF dataset (Mildenhall et al., 2019) with 6-view. Comparisons were conducted with 3DGS, CoR-GS, DropGaussian. Our method effectively avoids the artifacts and maintains accurate reconstructions.
+Figure 6: Qualitative Comparison on MipNeRF360 dataset (Barron et al., 2022) with 12-view. Comparisons were conducted with 3DGS, CoR-GS, DropGaussian. Our method effectively avoids the artifacts and maintains accurate reconstructions.
+Appendix F LLMs in Paper Writing
+Large language models (LLMs, e.g., GPT-4, GPT-5) were used only for refining grammar and sentence structure, with the sole purpose of enhancing readability, clarity, and fluency. They did not contribute to the research ideas, methods, results, or interpretations. All scientific and technical content of this work was conceived, conducted, and written entirely by human authors.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

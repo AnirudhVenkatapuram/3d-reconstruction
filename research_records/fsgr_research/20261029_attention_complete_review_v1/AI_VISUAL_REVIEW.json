@@ -1,0 +1,44 @@
+{
+  "reviewer": "AI assistant",
+  "human_verified": false,
+  "selection": "All four seed/view pairs where attention-error has lower crop DreamSim but higher whole DreamSim than disabled; selected after metric scoring, not independent evidence.",
+  "same_view_tradeoffs": [
+    {
+      "seed": 42,
+      "stem": "image_000076",
+      "whole_delta": 0.013186275959014893,
+      "crop_delta": -0.06494379043579102
+    },
+    {
+      "seed": 43,
+      "stem": "image_000061",
+      "whole_delta": 0.03681117296218872,
+      "crop_delta": -0.07104313373565674
+    },
+    {
+      "seed": 44,
+      "stem": "image_000020",
+      "whole_delta": 0.038922131061553955,
+      "crop_delta": -0.014819085597991943
+    },
+    {
+      "seed": 44,
+      "stem": "image_000050",
+      "whole_delta": 0.05329263210296631,
+      "crop_delta": -0.01987355947494507
+    }
+  ],
+  "visual_notes": {
+    "t02_s42_image_000076": "Facade and doorway remain recognizable across methods. Lettering is distorted in all predictions; the crop improvement is subtle and does not establish better legibility. Plants/foreground remain smeared.",
+    "t02_s43_image_000061": "Attention-error has a less obstructed central doorway than disabled. Whole-image foreground and sky still show severe shards and incorrect appearance. This is the clearest qualitative local/global example among the four same-view metric tradeoffs.",
+    "t02_s44_image_000020": "All methods preserve facade organization. Small differences in window frames/bicycle silhouettes are visible, but no decisive readability improvement is apparent at contact-panel resolution.",
+    "t02_s44_image_000050": "Window frames remain blurred and partly doubled across methods. Attention-error has slightly more coherent divisions in places, with substantial residual distortion; it does not restore the missing person."
+  },
+  "additional_inspected": [
+    "t02_s43_image_000055",
+    "t02_s44_image_000061",
+    "t04_s42_image_000006"
+  ],
+  "t04_note": "Severe foreground and sky shards occur across methods in006; attention variants do not visibly resolve the scene.",
+  "scope": "Unblinded exploratory image review; no human readability/task performance or 3D accuracy measurement"
+}

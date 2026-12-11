@@ -1,0 +1,34 @@
+{
+  "status": "OFFICIAL_ASSET_GAP",
+  "paper": "https://arxiv.org/abs/2611.02767",
+  "scope": "Official GeoCritic inference on existing validation renders; later refinement requires separately frozen compatibility and resource specification.",
+  "categories": [
+    "Floater",
+    "Needle Stretch",
+    "Structure Missing",
+    "Transparent Haze",
+    "Ghosting",
+    "Over-smooth",
+    "High-frequency Blur",
+    "Specular Collapse"
+  ],
+  "official_code": null,
+  "official_checkpoint": null,
+  "preprocessing": "Pending official inference pipeline; do not invent normalization/depth preprocessing.",
+  "views_by_scene": {
+    "t02": 5,
+    "t04": 15
+  },
+  "regions": 27,
+  "evaluation": [
+    "Preserve full-resolution per-class maps and saliency outputs for all 20 views.",
+    "Review all 27 pre-existing regions, including preserved-detail controls; allow multiple classes per region.",
+    "Existing symptom descriptions are AI observations, not validated class ground truth; do not report classification accuracy against them.",
+    "No target/reference RGB or region annotations as model input. No fitting to validation or test views.",
+    "Freeze implementation, weights, preprocessing, thresholds, resources and scoring before inference. No threshold sweeps or selective examples.",
+    "Refinement requires scene/checkpoint mapping, primitive edits, optimizer compatibility and scientific gates before GPU release."
+  ],
+  "exposure": "Existing exposed discovery validation views; not fresh-scene confirmation. Renderer training85%; all-view supplied SfM is target-assisted calibration.",
+  "gpu_jobs_submitted": false,
+  "next_action": "Locate official implementation and trained GeoCritic checkpoint, verify provenance/license and freeze runnable inference spec."
+}

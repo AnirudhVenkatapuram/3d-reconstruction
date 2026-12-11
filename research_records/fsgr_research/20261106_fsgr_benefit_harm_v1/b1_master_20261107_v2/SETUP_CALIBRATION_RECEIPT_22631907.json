@@ -1,0 +1,22 @@
+{
+  "phase": "B1",
+  "job_id": "22631907",
+  "status": "PASS_SYNTHETIC_CPU_ONLY",
+  "suites": [
+    {
+      "name": "setup_identity",
+      "status": "PASS_SYNTHETIC_CPU",
+      "elapsed_seconds": 57.54940058849752
+    },
+    {
+      "name": "calibration_provider",
+      "status": "PASS_SYNTHETIC_CPU",
+      "elapsed_seconds": 12.978903035633266
+    }
+  ],
+  "result": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_setup_calibration_cpu_audit_20261107_v2/AUDIT_22631907/RESULT.json",
+  "result_sha256": "5ab7ea1bec3e53dc9aa9a9d87852ad324888032bd2c0e66d8c4f9470b4360d8d",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22631907|b1_setup_suites|COMPLETED|0:0|00:01:14|billing=2,cpu=1,mem=8G,node=1\n",
+  "gpu_hours": 0,
+  "scope": "Synthetic CPU fixtures only; fake Trainer.setup method invocation in setup suite, no actual research model/dataset, GPU, scientific fit or release."
+}

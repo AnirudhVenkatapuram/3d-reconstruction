@@ -1,0 +1,8 @@
+{
+  "files": {
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/fresh_eval.py": "d01e75beeae277174c78eabb4879d5da2bfa8c91c360a7de85e4fc5d54435756",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261121_t02_t04_refinement_v1/fresh_eval.slurm": "e365087400b24f1bd50ce87410e92a45006cda459d0e8825eb8978e2e016c6f2"
+  },
+  "reason": "Initial smoke used a new trainer in the same Python process. Add fresh-process checkpoint evaluation without repeating training; preserve original scores.",
+  "budget": "First6 tasks completed with610allocated GPU seconds total. Add6x5min max0.5GPUh; full24GPUh plus these remains below26GPUh."
+}

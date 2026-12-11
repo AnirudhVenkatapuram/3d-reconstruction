@@ -1,0 +1,12 @@
+{
+  "reviewer": "AI assistant",
+  "human_verified": false,
+  "selection": "Unblinded examples selected after metric review to inspect observed failures; all36cases/180predictions remain in the viewer",
+  "panels": {
+    "dropout_s43_image_000055": "Aligned attention+dropout produces a large veil that hides nearly the entire entrance. Shifted attention retains a recognizable facade despite severe foreground obstruction. The zero control also retains more facade structure than the aligned combination.",
+    "dropout_s44_image_000061": "All arms retain severe ground/sky shards. The shifted control reduces the bright right-side obstruction relative to aligned attention-only, but none approaches the clean reference or restores a clean foreground.",
+    "consistency_s44_image_000055": "The zero repeat and consistency-only retain a more recognizable entrance than the first zero control. Attention+consistency introduces additional wide streaks and facade blur. This illustrates both repeat variability and failure of the combined method.",
+    "consistency_s43_image_000061": "Consistency-only reduces a bright facade obstruction seen in the first zero control; attention+consistency retains a recognizable entrance but substantial noise and streaks persist. This local example does not overturn the poorer across-view combined mean."
+  },
+  "scope": "Qualitative image evidence, not human importance/readability or measured 3D geometry"
+}

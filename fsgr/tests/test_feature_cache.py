@@ -53,6 +53,23 @@ def test_missing_stem_raises(tmp_path: Path) -> None:
     cache = FeatureCache(tmp_path / "c")
     with pytest.raises(KeyError):
         cache.load("nope")
+    with pytest.raises(KeyError):
+        cache.load_saliency("nope")
+
+
+def test_saliency_only_read_preserves_loss_and_rgb_gradient(tmp_path):
+    from fsgr.losses import saliency_weighted_l1
+    cache = FeatureCache(tmp_path / "cache")
+    cache.save("a", _make_guide(), image_h=28, image_w=28, patch_size=14)
+    full = cache.load("a").saliency
+    light = cache.load_saliency("a")
+    torch.testing.assert_close(light, full, atol=0, rtol=0)
+    image = torch.rand(17, 19, 3, requires_grad=True)
+    target = torch.rand_like(image)
+    losses = [saliency_weighted_l1(image, target, sal, weight_lambda=.5) for sal in (full, light)]
+    gradients = [torch.autograd.grad(loss, image)[0] for loss in losses]
+    torch.testing.assert_close(losses[0], losses[1], atol=0, rtol=0)
+    torch.testing.assert_close(gradients[0], gradients[1], atol=0, rtol=0)
 
 
 def test_extra_payload(tmp_path: Path) -> None:

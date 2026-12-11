@@ -1,0 +1,68 @@
+[
+  {
+    "command": [
+      "scontrol",
+      "update",
+      "JobId=21570928",
+      "MinMemoryNode=32768",
+      "TimeLimit=00:30:00"
+    ],
+    "returncode": 1,
+    "stderr": "Job is no longer pending execution for job 21570928\n"
+  },
+  {
+    "command": [
+      "scontrol",
+      "update",
+      "JobId=21570929",
+      "MinMemoryNode=32768",
+      "TimeLimit=00:45:00"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "scontrol",
+      "update",
+      "JobId=21570930",
+      "MinMemoryNode=32768",
+      "TimeLimit=00:45:00"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "scontrol",
+      "update",
+      "JobId=21570931",
+      "MinMemoryNode=32768",
+      "TimeLimit=00:45:00"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "scontrol",
+      "update",
+      "JobId=21570932",
+      "MinMemoryNode=32768",
+      "TimeLimit=00:45:00"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "scontrol",
+      "update",
+      "JobId=21570933",
+      "MinMemoryNode=32768",
+      "TimeLimit=00:45:00"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "job_id": "22167488",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=2",
+    "--mem=16G",
+    "--time=00:15:00",
+    "--job-name=fsgr_shift_prepare",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_preparation_v1/prepare_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_preparation_v1/prepare_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_preparation_v1/prepare.sh"
+  ]
+}

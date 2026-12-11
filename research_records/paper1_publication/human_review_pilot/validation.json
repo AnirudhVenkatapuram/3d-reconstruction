@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-19",
+  "panels": 6,
+  "predictions": 36,
+  "panel_dimensions": [
+    4122,
+    1782
+  ],
+  "source_pairs_byte_identical": true,
+  "checkpoint_hashes_recorded": true,
+  "empty_templates_verified": true,
+  "blinded_page_has_no_method_names": true,
+  "firefox_smoke_check": {
+    "version": "140.8.0esr",
+    "six_sections": true,
+    "36_rating_rows": true,
+    "tag_and_severity_changes": true,
+    "local_storage_survives_refresh": true,
+    "json_export": true,
+    "csv_export": true
+  },
+  "visual_inspection": [
+    "heldout_image_000095_panel",
+    "browser_layout"
+  ],
+  "note": "Browser smoke check used a temporary profile; no human annotations were created."
+}

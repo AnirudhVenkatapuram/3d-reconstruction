@@ -1,0 +1,168 @@
+{
+  "accounting": "JobID|State|ExitCode|Elapsed|AllocTRES\n22651369_0|COMPLETED|0:0|00:00:42|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_1|COMPLETED|0:0|00:00:43|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_2|COMPLETED|0:0|00:00:40|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_3|COMPLETED|0:0|00:00:40|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_4|COMPLETED|0:0|00:00:44|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_5|COMPLETED|0:0|00:00:43|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_6|COMPLETED|0:0|00:00:42|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_7|COMPLETED|0:0|00:00:42|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_8|COMPLETED|0:0|00:00:47|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_9|COMPLETED|0:0|00:00:47|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_10|COMPLETED|0:0|00:00:43|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n22651369_11|COMPLETED|0:0|00:00:43|billing=187,cpu=4,gres/gpu=1,mem=48G,node=1\n",
+  "job_id": "22651488",
+  "limitations": [
+    "Actual independent prefix restore is not verified",
+    "B4 causal experiments remain gated",
+    "camera and points are target-assisted; resize origin remains uncertain"
+  ],
+  "rows": [
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/deep_blending_playroom_s42/training/deep_blending_playroom_s42/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "a48d416fe1a4bd1aac7c133723b7483ba55b97e4fd04d87c9d0224aff03ffaa3",
+      "index": 0,
+      "scene": "deep_blending_playroom",
+      "seed": 42,
+      "sidecar_sha256": "f4d798037f89cbe0688fdf3631e82e985310be05a3e407e49e707a87bd7b8464",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/deep_blending_playroom_s43/training/deep_blending_playroom_s43/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "c106002c6c08103cb01e0b45085eb6bc35eb51f0e7601ecdd10ded2a0330948a",
+      "index": 1,
+      "scene": "deep_blending_playroom",
+      "seed": 43,
+      "sidecar_sha256": "ec0277a4431a6cee6444f6168588388b65c5b1c56b793f960371ddde3d53e997",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/mip360_bicycle_s42/training/mip360_bicycle_s42/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "504ac326e3e0561acb15437fe788c2b090acc51ca1ee02771025cfc9e080eee3",
+      "index": 2,
+      "scene": "mip360_bicycle",
+      "seed": 42,
+      "sidecar_sha256": "92f84cab7bea37430e9db282e1d0489a6d6e2b19ff99a3560e3c0d7bef281589",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/mip360_bicycle_s43/training/mip360_bicycle_s43/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "470e51203a472daadf91a4d982323f0254b85b0d688090a42cb37ca97831eac7",
+      "index": 3,
+      "scene": "mip360_bicycle",
+      "seed": 43,
+      "sidecar_sha256": "6b9ac9dd20ccc0a2ec6986cfbde4a6f34e3b5f0989a2a7906fff3273a338f502",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/mip360_garden_s42/training/mip360_garden_s42/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "42f02de54118b8c9d1abc9b25b5218dda844877831d6d01b45b19aa3b580cd56",
+      "index": 4,
+      "scene": "mip360_garden",
+      "seed": 42,
+      "sidecar_sha256": "2f90c28363a44e012abaa44cb74afdfce2f4bce46655acf7848b15683a979101",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/mip360_garden_s43/training/mip360_garden_s43/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "eaf7548d3c064a52a1eb13c6fbb661b91688f25f5a3799ab71b0ddf299470e3b",
+      "index": 5,
+      "scene": "mip360_garden",
+      "seed": 43,
+      "sidecar_sha256": "7cc550501270e3d9efdf3629fff3a5e75bd71e2ca694267b5ac0e56e5c20d2b9",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/mip360_room_s42/training/mip360_room_s42/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "56e0d717cf157a54cddf7d0626a3220aec6b61a400911d78ad6bec34c9cdbe24",
+      "index": 6,
+      "scene": "mip360_room",
+      "seed": 42,
+      "sidecar_sha256": "cab627bb978dddf2853481dd45b0f26aa62e55eae32401a892b8b5641fa0400c",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/mip360_room_s43/training/mip360_room_s43/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "2c6a4d375d85f2729b67bbff72803e30a6b4aa994de6a3be5dd06edf61990924",
+      "index": 7,
+      "scene": "mip360_room",
+      "seed": 43,
+      "sidecar_sha256": "d407640f666162db6ce8c47d499b14bb0d1a547415b18eeb22f0a3b3c388e029",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/tanks_temples_train_s42/training/tanks_temples_train_s42/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "d82de9af9f1d0d1eef812d10da2890c298c02c361ad6dc9937428c9310afeafc",
+      "index": 8,
+      "scene": "tanks_temples_train",
+      "seed": 42,
+      "sidecar_sha256": "8742b653096cffdbb9612b583ccd7ec91d98363b063a3d1a5b5919b047662e95",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/tanks_temples_train_s43/training/tanks_temples_train_s43/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "c91dcd7de0a74b207fa79018ef0076c87193c2f4064ee0b46ecfa661f1298994",
+      "index": 9,
+      "scene": "tanks_temples_train",
+      "seed": 43,
+      "sidecar_sha256": "d514c7a0f274d0336b81541b157a6ab8ef9a715bec5e832f29cc9da87f27f25d",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/tanks_temples_truck_s42/training/tanks_temples_truck_s42/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "610b71eb3a68a7759fa051082b1a7303421d11e2a8e4c9938000edd1442617b9",
+      "index": 10,
+      "scene": "tanks_temples_truck",
+      "seed": 42,
+      "sidecar_sha256": "2d347c080c6e75d9bba13ec53ba97e77fdd5ce7115bd9e3bec92e287534721cb",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    },
+    {
+      "adc": {
+        "count_nonzero": 0,
+        "grad2d_nonzero": 0
+      },
+      "checkpoint": "/scratch/qzf7nj/wriva/fsgr_research/20261107_b4_native_prefix_execution_v1/tanks_temples_truck_s43/training/tanks_temples_truck_s43/splatfacto/fixed/nerfstudio_models/step-000001000.ckpt",
+      "checkpoint_sha256": "1bcc0c10869e75267232ac6d67ddde3bc144503bc601536ea509502f83721f7f",
+      "index": 11,
+      "scene": "tanks_temples_truck",
+      "seed": 43,
+      "sidecar_sha256": "6177daeb7e8df30e43bd60c1b1c1d1b9121408c9f516162ecd0bdf0eeccb5759",
+      "status": "PASS_PREFIX_OUTPUT_RESTORE_NOT_YET_TESTED"
+    }
+  ],
+  "status": "ALL_PREFIX_OUTPUTS_PRESENT_RESTORE_UNVERIFIED"
+}

@@ -1,0 +1,123 @@
+{
+  "jobs": {
+    "audit": "21571462",
+    "dense_photo": "21571463",
+    "full_native_reference": "21582723",
+    "anchored_reference": "21584457",
+    "resumed_8": "21584454",
+    "footprint_2": "21585388",
+    "footprint_4": "21585389",
+    "footprint_8": "21585390",
+    "native_restart_8": "21585391",
+    "summary": "21585392"
+  },
+  "attempts": [
+    {
+      "key": "footprint_2",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=footprint_2",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_footprint_2",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21585388\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "footprint_4",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=footprint_4",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_footprint_4",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21585389\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "footprint_8",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=footprint_8",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_footprint_8",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21585390\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "native_restart_8",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=native_restart_8",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_native_restart_8",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21585391\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "summary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/logs/%x_%j.err",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:10:00",
+        "--dependency=afterany:21585388:21585389:21585390:21585391",
+        "--job-name=bounded_summary",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/source/scripts/collect_bounded_pilot.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint"
+      ],
+      "stdout": "21585392\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ],
+  "reused_artifacts": {
+    "branches": [
+      "audit",
+      "dense_photo",
+      "full_native_reference",
+      "anchored_reference",
+      "resumed_8"
+    ],
+    "from": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research",
+    "reason": "Completed immutable checkpoint/control branches with original source and Slurm provenance. Native references retain optimizer history; new footprint and restart controls intentionally reset active Adam."
+  }
+}

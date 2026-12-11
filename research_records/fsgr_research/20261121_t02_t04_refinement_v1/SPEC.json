@@ -1,0 +1,183 @@
+{
+  "status": "FROZEN_COMPONENT_SMOKE_ONLY",
+  "created_utc": "2026-11-22T00:26:48.810822+00:00",
+  "user_authorization": "Test paper modifications on t02/t04 at existing85% heldout training; continue",
+  "rows": [
+    {
+      "index": 0,
+      "capture": "t02",
+      "seed": 42,
+      "component": "abs_native",
+      "source_core_row": 0,
+      "task_id": "t02_s42_abs_native"
+    },
+    {
+      "index": 1,
+      "capture": "t02",
+      "seed": 42,
+      "component": "signed",
+      "source_core_row": 0,
+      "task_id": "t02_s42_signed"
+    },
+    {
+      "index": 2,
+      "capture": "t02",
+      "seed": 42,
+      "component": "clone_opacity",
+      "source_core_row": 0,
+      "task_id": "t02_s42_clone_opacity"
+    },
+    {
+      "index": 3,
+      "capture": "t02",
+      "seed": 43,
+      "component": "abs_native",
+      "source_core_row": 12,
+      "task_id": "t02_s43_abs_native"
+    },
+    {
+      "index": 4,
+      "capture": "t02",
+      "seed": 43,
+      "component": "signed",
+      "source_core_row": 12,
+      "task_id": "t02_s43_signed"
+    },
+    {
+      "index": 5,
+      "capture": "t02",
+      "seed": 43,
+      "component": "clone_opacity",
+      "source_core_row": 12,
+      "task_id": "t02_s43_clone_opacity"
+    },
+    {
+      "index": 6,
+      "capture": "t04",
+      "seed": 42,
+      "component": "abs_native",
+      "source_core_row": 22,
+      "task_id": "t04_s42_abs_native"
+    },
+    {
+      "index": 7,
+      "capture": "t04",
+      "seed": 42,
+      "component": "signed",
+      "source_core_row": 22,
+      "task_id": "t04_s42_signed"
+    },
+    {
+      "index": 8,
+      "capture": "t04",
+      "seed": 42,
+      "component": "clone_opacity",
+      "source_core_row": 22,
+      "task_id": "t04_s42_clone_opacity"
+    },
+    {
+      "index": 9,
+      "capture": "t04",
+      "seed": 43,
+      "component": "abs_native",
+      "source_core_row": 34,
+      "task_id": "t04_s43_abs_native"
+    },
+    {
+      "index": 10,
+      "capture": "t04",
+      "seed": 43,
+      "component": "signed",
+      "source_core_row": 34,
+      "task_id": "t04_s43_signed"
+    },
+    {
+      "index": 11,
+      "capture": "t04",
+      "seed": 43,
+      "component": "clone_opacity",
+      "source_core_row": 34,
+      "task_id": "t04_s43_clone_opacity"
+    }
+  ],
+  "output_root": "/scratch/qzf7nj/wriva/fsgr_research/20261121_t02_t04_refinement_v1",
+  "training_splits": {
+    "t02": {
+      "train": 85,
+      "validation": 5,
+      "test": 10
+    },
+    "t04": {
+      "train": 255,
+      "validation": 15,
+      "test": 30
+    }
+  },
+  "endpoint": 29999,
+  "start": 1001,
+  "common_prefix": "Frozen historical native absgrad step1000; effects concern continuation, not from-scratch full paper reproduction",
+  "arms": {
+    "abs_native": {
+      "absgrad": true,
+      "threshold": 0.0008
+    },
+    "signed": {
+      "absgrad": false,
+      "threshold": 0.0002,
+      "interpretation": "Joint statistic+documented threshold policy contrast; not isolated abs operator at equal threshold"
+    },
+    "clone_opacity": {
+      "absgrad": true,
+      "threshold": 0.0008,
+      "change": "Clone center-opacity compensation only; split unchanged; not full Revised Densification"
+    }
+  },
+  "smoke_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+  ],
+  "budget": {
+    "smoke_tasks": 6,
+    "smoke_minutes_per_task": 20,
+    "smoke_gpu_hours_max": 2,
+    "full_tasks": 12,
+    "full_hours_per_task": 2,
+    "full_gpu_hours_max": 24,
+    "total_allocated_gpu_hours_max": 26,
+    "recoveries": "Count against26h; no extra allocation implied"
+  },
+  "hardware": "NVIDIA RTX A6000",
+  "account": "ml_at_uva",
+  "array_throttle": null,
+  "source_and_inputs": "LOCK.json",
+  "evaluation": {
+    "split": "validation only; exposed discovery panel",
+    "primary": "Full-view mean DreamSim open_clip_vitb32",
+    "secondary": [
+      "worst20% DreamSim",
+      "PSNR",
+      "SSIM",
+      "LPIPS",
+      "population",
+      "allocated GPU cost"
+    ],
+    "local": "Fixed3x3 disjoint tiles on every validation image; reference-aligned crops, no outcome-selected region or threshold",
+    "test_views": "Not rendered or used for remedy selection",
+    "failure_labels": "No new blinded human labels yet. Legacy worst views do not automatically label current validation images. Local scores alone do not establish blur/geometry repair."
+  },
+  "resource_guard": 5000000,
+  "release_gate": [
+    "CPU component invariants",
+    "All6 actual trainer smoke complete with checkpoint then independent evaluation",
+    "Restore state and first RGB verified",
+    "Clone correction actually invoked with at least1 cloned primitive in both captures",
+    "First-step parameter/gradient parity for abs_native vs clone_opacity; independent-run gate max_abs1e-4 retained, no tolerance waiver",
+    "Finite parameter/optimizer binding checks",
+    "Exact source/input lock verification"
+  ],
+  "stopping": "No quality-based stopping, selection, extra seeds or extra percentages. If correctness fails, preserve outputs and diagnose before release. Two captures at one site are discovery, not independent confirmation."
+}

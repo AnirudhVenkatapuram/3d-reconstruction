@@ -1,0 +1,141 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 86.84979279804975,
+      "initial_gaussians": 850328,
+      "final_gaussians": 850328,
+      "aggregate": {
+        "psnr": 21.30295600891113,
+        "ssim": 0.6688714385032654,
+        "lpips": 0.44261597394943236,
+        "dreamsim": 0.2145766019821167,
+        "dreamsim_std": 0.22873400324772694,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "fsgr_disabled": {
+      "status": "complete",
+      "training_seconds": 87.16556470375508,
+      "initial_gaussians": 850328,
+      "final_gaussians": 850328,
+      "aggregate": {
+        "psnr": 21.30968475341797,
+        "ssim": 0.6689308643341064,
+        "lpips": 0.4425745666027069,
+        "dreamsim": 0.21406104564666747,
+        "dreamsim_std": 0.228756238667277,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_rank": {
+      "status": "complete",
+      "training_seconds": 95.96170073654503,
+      "initial_gaussians": 850328,
+      "final_gaussians": 850328,
+      "aggregate": {
+        "psnr": 21.28157958984375,
+        "ssim": 0.6687942266464233,
+        "lpips": 0.4423127412796021,
+        "dreamsim": 0.21572788953781127,
+        "dreamsim_std": 0.2293431744227961,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "fsgr_disabled": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.6,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [
+          {
+            "image": "image_000055",
+            "change": 0.03581506013870239
+          }
+        ],
+        "pass_gate": false
+      },
+      "advance_to_replication": false
+    },
+    "saliency_rank": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.8,
+        "large_regressions": [
+          {
+            "image": "image_000055",
+            "change": 0.04522502422332764
+          }
+        ],
+        "pass_gate": false
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [],
+        "pass_gate": false
+      }
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "fsgr_disabled": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_rank": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_recovery_v1/human_review/index.html"
+}

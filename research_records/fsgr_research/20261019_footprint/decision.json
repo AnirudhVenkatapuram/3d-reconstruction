@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-10-19T15:23:32.342430+00:00",
+  "best_on_validation": {
+    "variant": "anchored_reference",
+    "val_dreamsim": 0.061692678928375246,
+    "test_dreamsim": 0.04931366443634033,
+    "test_psnr": 24.796730041503906,
+    "test_lpips": 0.24982932955026627,
+    "parameters": 170429224,
+    "seconds": 36.44567290041596,
+    "peak_cuda_bytes": 5134976512
+  },
+  "go_to_replication": false,
+  "reason": "Finite footprint pilot. Select the smallest qualified model using validation quality, per-view regressions and capacity; no automatic replication or novelty claim. Native restart/export/Jacobian integrity is audited separately.",
+  "go_to_architecture_investigation": false,
+  "selected_candidate": null,
+  "quality_reference": null,
+  "checks": {}
+}

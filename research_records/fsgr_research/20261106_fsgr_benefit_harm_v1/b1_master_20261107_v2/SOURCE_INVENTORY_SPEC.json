@@ -1,0 +1,11 @@
+{
+  "phase": "B1",
+  "kind": "CPU-only observed FSGR file and Python package inventory",
+  "script": "source_inventory.py",
+  "script_sha256": "24d5f34c19b337a482a45fc2b17c1bf8727c28094ab82f19b52d1403115ab59f",
+  "output": "SOURCE_INVENTORY.json",
+  "account": "ml_at_uva",
+  "partition": "standard",
+  "resources": "1 CPU, 4GB, 20 minutes, no GPU",
+  "scope": "Git tracked and nonignored untracked FSGR files, observed package metadata; not a release lock"
+}

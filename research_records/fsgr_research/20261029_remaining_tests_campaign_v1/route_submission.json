@@ -1,0 +1,18 @@
+{
+  "job_id": "22173710",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=4G",
+    "--time=00:10:00",
+    "--job-name=fsgr_remaining_route_report",
+    "--dependency=afterany:22173250:22173329:22173213:22173289",
+    "--kill-on-invalid-dep=yes",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_remaining_tests_campaign_v1/route_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_remaining_tests_campaign_v1/route_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_remaining_tests_campaign_v1/route.sh"
+  ]
+}

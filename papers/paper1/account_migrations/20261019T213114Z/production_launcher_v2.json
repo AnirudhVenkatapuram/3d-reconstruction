@@ -1,0 +1,32 @@
+{
+  "launcher_job_id": "21606895",
+  "dependency": "afterok:21606885",
+  "smoke_job_id": "21606516",
+  "verifier_job_id": "21606885",
+  "status": "queued; 216-cell arrays submit only after successful native two-renderer verification",
+  "launcher_script": "/scratch/qzf7nj/wriva/paper1_v2/launch_production_after_verified_smoke.slurm",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account",
+    "torrey-group",
+    "--partition",
+    "standard,interactive",
+    "--cpus-per-task",
+    "1",
+    "--mem",
+    "2G",
+    "--time",
+    "00:15:00",
+    "--dependency",
+    "afterok:21606885",
+    "--job-name",
+    "p1v2_launch_verified",
+    "--output",
+    "/scratch/qzf7nj/wriva/paper1_v2/logs/launch_%j.out",
+    "--error",
+    "/scratch/qzf7nj/wriva/paper1_v2/logs/launch_%j.err",
+    "/scratch/qzf7nj/wriva/paper1_v2/launch_production_after_verified_smoke.slurm"
+  ],
+  "production_manifest": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2.json"
+}

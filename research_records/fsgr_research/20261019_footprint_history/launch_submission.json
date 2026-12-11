@@ -1,0 +1,30 @@
+{
+  "job": "21589439",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterok:21589166",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=footprint_history_launch",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history/launch_slurm.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history/launch_slurm.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history/launch_after_tests.py"
+  ],
+  "stderr": "",
+  "launcher_sha256": "2a3342b629fa56dcbdb326af6e2c981344cd3e3867441ea6dd3f682244686cf3",
+  "submitter_sha256": "ebc4e9006772785c8178d907e54595be5adf07b4b502fbd85eef8686f1dccd15",
+  "local_execution": {
+    "reason": "Tests passed; execute the same pinned submission-only launcher locally instead of waiting for another CPU allocation. Pending launcher was canceled to avoid duplicate submissions.",
+    "command": [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history/launch_after_tests.py"
+    ],
+    "returncode": 0,
+    "tests_sacct": "COMPLETED|0:0\n"
+  }
+}

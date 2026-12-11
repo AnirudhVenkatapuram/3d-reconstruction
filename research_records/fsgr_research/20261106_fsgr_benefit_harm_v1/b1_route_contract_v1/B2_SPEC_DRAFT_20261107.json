@@ -1,0 +1,77 @@
+{
+  "phase": "B2",
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "date_utc": "2026-11-07T14:17:55.187013+00:00",
+  "objective": "controlled route discovery on t02 and t04 validation",
+  "source_candidate": {
+    "route_contract.py": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c",
+    "route_adapter.py": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335",
+    "teacher_data_guard.py": "87c843ed4fe2e91d804fc95e9d27c648d3a842eaf5f3c4b1bfe3566c8d5044e0",
+    "check_synthetic.py": "1e9e6b0a308a7763cae1ff702e69cc9039e5a963204c0764372a4a4c58318b25",
+    "check_teacher_guard.py": "b44c9b6c7b99b672c2609b3270d058fb6b2ebdc826e0aefc46bd081d520cadd0",
+    "check_composed_guard.py": "4be2a85905ed76548a708142fab24a3324bcd3df15cda5ddae88ad313197a5bc",
+    "TEACHER_GUARD_ORIGIN.json": "03f8d77d0d9f3a0390604a3bb2e8203f6a2467aba4b0e5ba09e328630be6ec63"
+  },
+  "tasks": {
+    "planned_ledger": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/PLANNED_TASKS_v1.json",
+    "count": 48,
+    "capture": [
+      "t02",
+      "t04"
+    ],
+    "seed": [
+      42,
+      43
+    ],
+    "repeat": [
+      0,
+      1
+    ],
+    "arms": [
+      "N",
+      "Z",
+      "C00",
+      "C10",
+      "C01",
+      "C11"
+    ],
+    "map": "off"
+  },
+  "initialization": "fully restored common native step-1000 state; step-1001 through step-29999",
+  "loss": {
+    "photometric": "native stock L1 and SSIM",
+    "feature": "VGGT matched_gt final token cosine plus MSE",
+    "beta_candidate": 1e-05,
+    "feature_period_steps": 1,
+    "saliency_weighted_rgb": false,
+    "dropout": false
+  },
+  "required_gates": [
+    "source and input snapshot including executable/backend/environment hashes",
+    "current t02/t04 state restoration and optimizer/scheduler/scaler/RNG/camera digests",
+    "training-only teacher context with checkpoint/transform hashes and nonzero gradient",
+    "B2 actual teacher/trainer/GPU correctness against all planned arms; prove no hidden parameter/optimizer/RNG mutation",
+    "native versus wrapper and live-graph sham comparison",
+    "actual rasterizer absgrad semantics, shape, visibility mask, scaler and callback parity",
+    "timed representative live-feature path including feature captures and preparation; budget check before any scientific array",
+    "capture split and target exposure locks; no reporting-test metrics in discovery"
+  ],
+  "resource": {
+    "full_fit_limit_gpu_hours": 1,
+    "phase_limit_gpu_hours": 52,
+    "correctness_gpu_hour_limit": 4,
+    "per_fit_limit_includes_scoring": true
+  },
+  "unresolved": [
+    "candidate adapter is not integrated into actual trainer or release gate",
+    "source hash pins only three newly authored candidate files, not full runtime",
+    "B2 teacher initialization and cached/matched GT context remain unverified",
+    "historical live-feature process wall time 11.7\u201312.7h is larger than proposed 1h; not measured for this candidate",
+    "model loss may include scale or camera regularization; extra contributions must not alter projected stats unnoticed",
+    "CUDA numerical tolerance and visibility mask must be frozen in B1",
+    "matched_gt feature branch requires token-bearing guide gate; attention-only cache is insufficient and historical token-extraction weight identity is unverified",
+    "historic prefix first_forward losses is a whole-dictionary digest, not separately hashed photo loss"
+  ],
+  "release": "NONE",
+  "date_utc_updated": "2026-11-07T14:33:30.872227+00:00"
+}

@@ -1,0 +1,1 @@
+Owner: master. Date: 2026-11-13. Plan revised; missing-row infrastructure recovery staged. Same-process diagnostic, complete recovery-aware audit and claim freeze remain pending. B4 not released. Original sources and partial output preserved.

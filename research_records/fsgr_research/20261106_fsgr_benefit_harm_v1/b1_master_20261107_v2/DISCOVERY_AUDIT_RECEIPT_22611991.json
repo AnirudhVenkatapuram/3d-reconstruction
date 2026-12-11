@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-11-07T16:22:35.542883+00:00",
+  "phase": "B1",
+  "job_id": "22611991",
+  "status": "PASS",
+  "scene_summary": {
+    "t02": {
+      "status": "PASS",
+      "train_rgb_count": 85,
+      "token_cache_count": 85,
+      "issues": []
+    },
+    "t04": {
+      "status": "PASS",
+      "train_rgb_count": 255,
+      "token_cache_count": 255,
+      "issues": []
+    }
+  },
+  "teacher_match": true,
+  "result": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_discovery_data_audit_20261107_v2/RESULT_22611991.json",
+  "result_sha256": "63a8106859352b3b780ad670c7ff61928eae3cb7780c5aebe3609e55053fc54e",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22611991|b1-discovery-data-v2|COMPLETED|0:0|00:00:51|billing=2,cpu=1,mem=4G,node=1\n",
+  "limitations": [
+    "metadata identity only; no actual live trainer, loader, checkpoint restore, camera queue or teacher invocation",
+    "recorded attention contexts and current checkpoint bytes do not prove historic token-extractor weight identity",
+    "test image IDs and transform metadata audited; no test image content or quality outcomes inspected",
+    "prefix checkpoint and sidecar recorded hashes not freshly rehashed by this task; separate receipt 22608646 exists",
+    "camera calibration and historical target-image exposure require separate disclosure",
+    "v2 recovery permits only exact per-capture canonical image symlink targets; prior failure remains retained",
+    "Test file and lock changed during execution; see DISCOVERY_V2_LOCK_CHANGE.md. Audit script and spec reportedly unchanged."
+  ],
+  "gpu_hours": 0
+}

@@ -1,0 +1,159 @@
+{
+  "jobs": {
+    "audit": "21571462",
+    "dense_photo": "21571463",
+    "full_native_reference": "21582723",
+    "opacity_only": "21584452",
+    "shape_only": "21584453",
+    "opacity_shape": "21584454",
+    "geometry_only": "21584455",
+    "color_only": "21584456",
+    "anchored_all": "21584457",
+    "summary": "21584458"
+  },
+  "attempts": [
+    {
+      "key": "opacity_only",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=opacity_only",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_opacity_only",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21584452\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "shape_only",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=shape_only",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_shape_only",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21584453\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "opacity_shape",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=opacity_shape",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_opacity_shape",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21584454\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "geometry_only",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=geometry_only",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_geometry_only",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21584455\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "color_only",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=color_only",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_color_only",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21584456\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "anchored_all",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=anchored_all",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_anchored_all",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21584457\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "summary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/logs/%x_%j.err",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:10:00",
+        "--dependency=afterany:21584452:21584453:21584454:21584455:21584456:21584457",
+        "--job-name=bounded_summary",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/source/scripts/collect_bounded_pilot.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training"
+      ],
+      "stdout": "21584458\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ],
+  "reused_artifacts": {
+    "branches": [
+      "audit",
+      "dense_photo",
+      "full_native_reference"
+    ],
+    "from": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls",
+    "reason": "Reuse completed baseline controls; identical checkpoint, camera ordering, 600 updates, fixed background, seed42."
+  }
+}

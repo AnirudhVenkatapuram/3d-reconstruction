@@ -1,0 +1,38 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "purpose": "pre-science correctness only; no quality decision, no full-fit mode",
+  "limits": {
+    "max_probe_jobs": 8,
+    "total_gpu_hours_including_preparation": 4,
+    "global_gpu_concurrency": 2,
+    "actual_device": "NVIDIA RTX A6000",
+    "account": "ml_at_uva",
+    "partition": "gpu",
+    "population_resource_abort": 5000000
+  },
+  "candidate_common_state": {
+    "capture": "t02",
+    "seed": 42,
+    "prefix_step": 1000,
+    "first_intervention_step": 1001,
+    "note": "provisional; t04 restore coverage and exact runtime/horizon still unresolved"
+  },
+  "required_invariants": [
+    "complete native/wrapper restored state, RGB and native photometric loss",
+    "same-state F/R total and continuous gradients; photo-only vs combined actual projected absgrad",
+    "same extra backward for S/F/R/FA; S zero applied feature gradient, live teacher and nonzero F gradient",
+    "feature teacher frozen, fitting-only image identity/context, RNG and optimizer/scaler/state preservation",
+    "aligned and shifted training-image maps match histogram before weighting, correct placement and actual selection changes",
+    "callback step ordering, scaler growth/overflow, no unsafe gradient-statistic or graph side effects",
+    "actual A6000, source/input hashes, task and Slurm accounting, cap"
+  ],
+  "unresolved_before_freeze": [
+    "assign finite test cases to at most eight jobs and exact per-job allowed step horizons",
+    "check t04 prefix/teacher coverage and first RGB/loss without conflating independent scenes",
+    "pin complete source, environment, inputs, exposure, correctness runner and output paths",
+    "integrate 5M guard and donor tape scoped for each task",
+    "define recoverability/termination after scaler changes or overflow",
+    "verify resource and timing feasibility and gate/collector implementation"
+  ],
+  "release_rule": "master U1 PASS and frozen child spec required before correctness jobs; separate written correctness pass required before scientific array"
+}

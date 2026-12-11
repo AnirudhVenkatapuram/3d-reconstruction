@@ -1,0 +1,87 @@
+{
+  "views": [
+    {
+      "stem": "image_000001",
+      "renderer_parity_max": 3.5762786865234375e-07,
+      "photo_loss": 0.050532206892967224,
+      "original_weighted_feature_loss": 0.02059878222644329,
+      "gt_feature_floor": 0.11432959884405136,
+      "photo_norm": 0.0016972805606201291,
+      "feature_norm": 0.12204091995954514,
+      "cosine": 0.00024039906566031277,
+      "feature_scale": 0.0034768676850944757,
+      "routed_norm": 0.0004243201401550323
+    },
+    {
+      "stem": "image_000017",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.09940296411514282,
+      "original_weighted_feature_loss": 0.027220843359827995,
+      "gt_feature_floor": 0.08006267249584198,
+      "photo_norm": 0.002051999792456627,
+      "feature_norm": 0.17219120264053345,
+      "cosine": 0.004423466045409441,
+      "feature_scale": 0.0029792459681630135,
+      "routed_norm": 0.0005129999481141567
+    },
+    {
+      "stem": "image_000034",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.07060405611991882,
+      "original_weighted_feature_loss": 0.020601708441972733,
+      "gt_feature_floor": 0.20960673689842224,
+      "photo_norm": 0.002514449879527092,
+      "feature_norm": 0.19609425961971283,
+      "cosine": 0.00010304614988854155,
+      "feature_scale": 0.003205664921551943,
+      "routed_norm": 0.0006286125280894339
+    },
+    {
+      "stem": "image_000051",
+      "renderer_parity_max": 1.7881393432617188e-07,
+      "photo_loss": 0.06402896344661713,
+      "original_weighted_feature_loss": 0.025596002116799355,
+      "gt_feature_floor": 0.1117016151547432,
+      "photo_norm": 0.0020629127975553274,
+      "feature_norm": 0.08189518004655838,
+      "cosine": -0.0029615757521241903,
+      "feature_scale": 0.006297445856034756,
+      "routed_norm": 0.0005157281993888319
+    },
+    {
+      "stem": "image_000068",
+      "renderer_parity_max": 1.7881393432617188e-07,
+      "photo_loss": 0.04854840785264969,
+      "original_weighted_feature_loss": 0.02080758474767208,
+      "gt_feature_floor": 0.1556684523820877,
+      "photo_norm": 0.0019403173355385661,
+      "feature_norm": 0.11138928681612015,
+      "cosine": -0.0013732736697420478,
+      "feature_scale": 0.00435481546446681,
+      "routed_norm": 0.00048507933388464153
+    },
+    {
+      "stem": "image_000085",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.0671200305223465,
+      "original_weighted_feature_loss": 0.015728652477264404,
+      "gt_feature_floor": 0.09839823096990585,
+      "photo_norm": 0.001655151485465467,
+      "feature_norm": 0.05959030240774155,
+      "cosine": 0.000897435296792537,
+      "feature_scale": 0.006943879183381796,
+      "routed_norm": 0.00041378787136636674
+    }
+  ],
+  "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/fsgr_corrected_20261017_corrected_cuda128/A0_splatfacto/reconstruction/splatfacto/corrected/nerfstudio_models/step-000029999.ckpt",
+  "gaussians": 3043379,
+  "geometry_hashes": {
+    "means": "23f4db8245f04fed3cc3325fe48e71eaf8769df18a51509d90205c3ceb6becb9",
+    "quats": "3469ac45dbb9b66a3f7d30b8647535d1efd140c48e507bc9990054712ab7be0d",
+    "scales": "52564bf37642d45bed5e2c46da64a8c84feaf012750fc531e50d6c741a765e88",
+    "opacities": "559162daff6ebdf0787deec5061c48090034286d2ad175bcfc80be3a4e00c281",
+    "background": "cfebbb73e4a5cdb5862bdb03f83557d105531877fdc503f6f9d1d5f1e71ba50b"
+  },
+  "cuda_peak_bytes": 12075481600,
+  "claim": "Diagnostic and allocation scores only; no positive method result yet"
+}

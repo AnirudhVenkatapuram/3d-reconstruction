@@ -1,0 +1,60 @@
+{
+  "split": "reconstruction_validation",
+  "num_images": 5,
+  "per_image": [
+    {
+      "image_stem": "image_000020",
+      "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+      "psnr": 21.879117965698242,
+      "ssim": 0.6271001696586609,
+      "lpips": 0.34964627027511597,
+      "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+      "prediction_sha256": "65bcbe30a3acf69b17483a470cf12d4777e29155388f6dfa3756f4fd3752740b"
+    },
+    {
+      "image_stem": "image_000050",
+      "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+      "psnr": 22.165447235107422,
+      "ssim": 0.7039142847061157,
+      "lpips": 0.289669007062912,
+      "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+      "prediction_sha256": "b683c5ed5be5607468f67f88fed7e33403608937547088557c2ef10eee402459"
+    },
+    {
+      "image_stem": "image_000055",
+      "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+      "psnr": 13.573197364807129,
+      "ssim": 0.6540127396583557,
+      "lpips": 0.5870271325111389,
+      "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+      "prediction_sha256": "c681f283bf1e24761afedf2f7f6f912fd0b8a75617ffcde96d39e589a2b6e3ca"
+    },
+    {
+      "image_stem": "image_000061",
+      "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+      "psnr": 11.352418899536133,
+      "ssim": 0.5243372917175293,
+      "lpips": 0.76850825548172,
+      "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+      "prediction_sha256": "ae7511da44133806dde5297c3f0dde6b67c9d92806b5a3ac463f241085452eca"
+    },
+    {
+      "image_stem": "image_000076",
+      "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+      "psnr": 18.97856330871582,
+      "ssim": 0.5530363321304321,
+      "lpips": 0.35110020637512207,
+      "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+      "prediction_sha256": "98ee3647bddb542c02a4d2b0e71729e6937523ad7a145dbe68c3045e46992c01"
+    }
+  ],
+  "aggregate": {
+    "psnr": 17.58974895477295,
+    "ssim": 0.6124801635742188,
+    "lpips": 0.4691901743412018
+  },
+  "calibration_adjusted": true,
+  "gaussian_geometry_changed": false,
+  "train_validation_overlap": 5,
+  "train_reporting_overlap": 10
+}

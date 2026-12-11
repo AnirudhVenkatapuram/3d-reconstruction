@@ -1,0 +1,1 @@
+Open index.html. First mark important regions on the five validation references; then rate anonymous predictions. Export JSON and save it under responses/. Browser storage alone does not update these files. All60 prediction slots are initially unrated. Prior exposure is recorded; these ratings are exploratory. Do not use private_key.json until ratings are exported.

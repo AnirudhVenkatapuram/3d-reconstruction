@@ -1,0 +1,11 @@
+{
+  "job_id": "21505144",
+  "command": [
+    "scontrol",
+    "update",
+    "JobId=21505144",
+    "MinMemoryNode=32768",
+    "TimeLimit=00:20:00"
+  ],
+  "reason": "Use 32 GB and a short backfill window for preflight; the prior preflight peak host RSS was 11 GB. Training resource requests stay unchanged."
+}

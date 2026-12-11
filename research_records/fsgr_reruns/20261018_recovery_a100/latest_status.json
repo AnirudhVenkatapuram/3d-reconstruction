@@ -1,0 +1,31 @@
+{
+  "checked_utc": "2026-10-18T14:05:31.238502+00:00",
+  "jobs": {
+    "score_completed": "21534239",
+    "preflight": "21534240",
+    "train:A3_perceptual": "21534241",
+    "evaluate:A3_perceptual": "21534242",
+    "train:A4_full": "21534243",
+    "evaluate:A4_full": "21534244",
+    "summary": "21534245"
+  },
+  "account": "ml_at_uva",
+  "complete_metric_sets": 4,
+  "metric_consistency": {
+    "mean_difference": 0.0,
+    "max_per_view_difference": 0.0,
+    "reference": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+    "repaired_python": "/scratch/qzf7nj/conda/envs/fsgr_dreamsim_recovery/bin/python"
+  },
+  "accounting": [
+    "JobID|State|ExitCode|Elapsed",
+    "21534239|COMPLETED|0:0|00:01:30",
+    "21534239.batch|COMPLETED|0:0|00:01:30",
+    "21534240|PENDING|0:0|00:00:00",
+    "21534241|PENDING|0:0|00:00:00",
+    "21534242|PENDING|0:0|00:00:00",
+    "21534243|PENDING|0:0|00:00:00",
+    "21534244|PENDING|0:0|00:00:00",
+    "21534245|PENDING|0:0|00:00:00"
+  ]
+}

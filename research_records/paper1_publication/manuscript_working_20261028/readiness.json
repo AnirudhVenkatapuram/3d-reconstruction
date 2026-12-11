@@ -1,0 +1,2429 @@
+{
+  "ready_for_final_release": false,
+  "expected_cells": 216,
+  "represented_cells": 216,
+  "complete_scored_cells": 216,
+  "documented_calibration_failures": 0,
+  "unresolved_cells": 0,
+  "status_counts": {
+    "complete": 216
+  },
+  "blockers": [
+    "Mixed training GPU models remain; the separately versioned A6000 harmonization is pending",
+    "Human author names and affiliations are incomplete",
+    "Canonical human-verification ratings are absent"
+  ],
+  "missing_cells": [],
+  "raw_metric_checks": [
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6be6e7610d6280458d966c83bcbce347c14cdbd2ad576b495e7198c79462eaca",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "62573358bf2367929d82a2252032eff2fc44796c33935b1185cc981a23a78ad8",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c071d4d340fa9277d377b4b05411273362cef459f1e7513890741f11eb6e1e1d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "45455441c6695dad2ae72e631f26fc602080b524e7b062b6eaa8a895bbeff5ab",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "844ab0ff3fd22a35351cc0fa260929f4fa8bbb2f96679815ff698c4ebed06b2b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "bee1999b7e5029197c167f7eb3d95a8dcaad141197cead7042b7d235b6345076",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "b8e7f2c3eba7b62a439f9d75b268be79d2ddb38158d674fed93271be91bff6b5",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f3d0eda8278aa38408708a2bbb04dc148ca57381bbb34b70349328b55c08d14a",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c420f15416f4ce93ef7e19a6458775cbbaef7ba6188f03403ac8e23e42d785ac",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "683459443e19c4125526fefa47c51994da76c6836c34137a938128337d9c18cc",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "198401f2289017478f0b59d3a1849b5c8173816941fa7f3d4a55c32b3c827ee8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "4ff294d3016d9e38006e2eea4285d5077d0a8efb1acaf39223dc841edf0d2395",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "9388e26e319d444e0b69fbf26b524b6e95e5827eb311f2a6accf3f05574d9d22",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "30ed11d953f8634a3603bd1722cb469bef785effcce5bdaa3e065279113adcf0",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "7e27c77e8e874ba6dddad1cbb3816c838c1450e1aea37d98805d5a0928fcc9f3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "7a3f3e3a34a011af3a86de76bf8bca1e6fdce02c8f1dbdce2d81dfe6259a6a76",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "a00cf013ccbaa0be592217a2460a60869cd1246f6ec07d5a0e3ab5856b076534",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "fefb11abe9303faa3e527afd50d700547f204d4a58a224b88b0986e18261175a",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "563982511d33347ded207e9bfa0b10316e364172914edb6577b59b451bd535ec",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "8fb52548e0ae929b985da1a89dcb0a96204f9e690a2227b069c50eb458acc185",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "958aa5ea1e1e374179c0efd7aac8b035b46bfee2eb1bbbe3579c6021ef9b2a68",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8901d127b9e3db3fe8d3512b02bba72b1ff0af18e3be9e57ddc3d2fbe4254c3a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "37023ff5ca3a45ef144669635abee7a29919e28a56f2234bca081b128334b314",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "fa2e7f2206b2c5cd1e83efb27f65a7b83da504d4cf7041433c88cdc48cea7068",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "eab9ac973e11bf091b2c42357a706566c994ec6bad566676f6bf9b9397312675",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "40ffd662339577efc7f69e93477c400518c82598c306719da7a542fbbd49af16",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "1f59e5421cdbdaa3066be7842efd0c33b5f18d2acbde82e901df9ae8f933bd82",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "137659e0cfd2110ea866d81faf252b927e40c2cd7b6d5c72b09719186815575b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "702bca4ca93f5369e2f8feea0e207f3bf3f7596488d081c16c9767f80a54dd52",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cd3fb2eecdac82f726aaa7eeeaf27ccc715cc4a157b5fa6f0afa73896e1b4619",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "089c3c9dc063a90c45e75267f56f79241aa19a22435acdde1d8e721b67f77e05",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "5eb13cd53589606f3a6cc6f076bc1077b018ba99fcdd53bfcd8963650a30a10c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "5cfc20106f1864a1db343251f090fc00f2969e1306e4579c2878b92da4535bb2",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "35d32b0a4d8beb5279664e0be1af2829622117dbdd865be0896ce5b828dbe242",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "34560e0a7fe888f55ba3b3aa91cccde11739bf94148d3c8b0dce3a9b0f21a695",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "ffc96b9cbd8b130ff4882b623e67b1d2237300a113fd989aa4e969612a3b9199",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "14976182762eda6c537747eaf4bdcff35b2f790025fa80d02280283cfbb3c62d",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f9069c3baf4762f923f02d2187c5c9174a6c201cc8685b7ea40f0b722034037c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "12a86910b31a2a5d7b013bfd2853250751406ea5c2b3bcf19089ebf51c858c3f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "f10897e8c96dd6a168ee807225516f8087b470e864eec4715c4c6f768feeb5b1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "1a4ef4f9b5972d57ae00ea8b5fc93bef1d983c6ecff7b85675911d66f2cff11b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "5cd98391920f0bad554b873af454fe3a7b1a186f54674c2afd1289269e10dd69",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "2ec91a98b099f2287fc09d5f9c67c6364cd3cc8b7b9d35509302873e39abdc1c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "ed3175be724659153fa482d48befcdbe5af6cf3f7b155d1dcfa6a5540d82093f",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f8567216a342237ee6f7f13ea02b6697c003749584ff562663fbdd6cd02d4862",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "198bb4a60d640d30cb4b19de23195b0dea0bf4f6be43a4ebb8f45ec83777733a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "b056ae48e29022df7c5c3854f7ecec40c31b50e600ee3808dee96251c77e2e96",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "1bf274ad28bfd42bd1316d28cbaf988250a964b2f62f6a0d88460899a413982e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "a8aa98353947be4f19d9016cc31210d6d9ebdc04faae4f720d0d175ceb8181eb",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "2b6b081b4108ffcd939129b5d4f5c9a9b5806f2cca257477e8931fb838297404",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "19b4cdd32427478d119369f1b12041c1ef890280e8a8cc3447288cf1e5b1bbf4",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e5c7fa5d1b1f7e9fa230edbb3d1666235c3929989e0cf282f3957b5d86c4795b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "4a4662280daec4c03a9afb4a28afe4c48e5bbc48f06a5f61b2cd6b3fa01091e2",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "9a5d06c1fe55caba56aa1517b89130fdb3964b934c8753af478895c2614593dd",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "a280ef2df40fc591f5a5a8134f830a44e1843d8e5fc61cd8c84f72630b989d92",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "a68fdf4984e1847ba4ade4c7d6ad07d73df291bfcea7c1755ab5b6f7bf0667ff",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d6f169beedbcee4cb5b8e259d37b7f4fd6ef1ebb1e81c658dfad93113bef4a5c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e6d5d886f2ae868c33c1ed106a0a97c88e28e31c292343b04b93ecac6c6fe4d3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "934fc2b4baf73e96ab0ab0b2bd3590cbdc05cd7c9827d7630502f2d04b2a64be",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "47b406f34b54298d44b75f1fa26a7036049dca4513dd31fb0ec703ed6e8734e0",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "f5e7c43d460f8176c18498ef1d49ac0299da25e92fb9fa53899c77d95f4b83d6",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "69eafd84d13db9bf6e61403fd6133de386d74967d1f83e9135a09972c396dfc9",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cf14b54e5c32381328576dbc45bd4bc7655a3196bf0b45409fe23a6d0d9cb7f4",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "0035cff288d0867e9912693b9f40b8c25464147c438e96de032333d2b4f31a4d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "4d7860c7f2b1286d68e5acc0ad459f87f5362ef2004b5c12cb438da44cf15634",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "be6a65f1ccfa13207dd0c44bb4849c09c3fd4d7bf8ad9410ad1e5dbf7792365f",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "bf8d15af26201b6aa92dc61ac4c937634f75b355fbc8692ba6ae2f3d6e0fe2df",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "80b88273f63846768f6c7277777baa068fa6cc7184f7ec6c01e99e62d3bcb961",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "06f590ecb37e1ebb9c99be12ee2e7e2051e1db320a27a049ba32426ff2cf7a59",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6c4910ea284e61ef08a3c05b40e60812f0a12e21a85869dc1292450d0e801437",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "a6950af477085fe6b1dd7c3ee71497f4ddc85a157def143a471dd874c37c8693",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_90_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f5f4ad07f0b2a8ce8383e53b4d2ceb222079ea4f69939b9f0c57bd6fb18449fa",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "a653cfdd8412b98d846ccc9e734244720a7668320224c4f3d66c0701ead540b9",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "7975edb6ac2083341a2e43e9f9a7706dd099cb230b84fc075f3dd47f5f47a453",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "3674a4321908eac88276f33e08f6f4129f065e949aff0d5190dded62ebebae06",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "1ace6f940fbf2e00a1d39e85a88082b5b662bfe963dabc5cf669f40dc89da709",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "59c8b11efcd709ba62055a50ac5c24dd7968019c37f008f4fca1fafa0ac1c75a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "b4afac37ed900c9954c33e0846903726c8fd9e19e8b3743f810e38fadda45a12",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "06f25c60153097ab89163f8ad058b123a2279a59414565147e4a805d1f98e7f3",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "0e13352fc6ea4395a6228319d28fe84fafe576e0e8430aa6922cbbf68775ec63",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "907ac4bdcca8df0b2d6d3397a23e340a0d46c8b397ced6335e61c289d20c5fc8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "15b367c0fc6fd61327dc84100a9a6a0a01fb78fc8b765ad8848f877b8ff62c3c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "eefbe991460e6ff56ed1adb4e74e51513b71ae3c06f2ad153aefb137186b6406",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "42fdaea900ca7611fbc89621086bbedf385f1eeb327c985c2f529de3c6cd2b7e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "10c319938f0284a9e3cfdd12381a54f785b4ad184061c8c745792ac2092e4a6a",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "389bf31b08913f8977a59ad10e43901ae5d8468921f9460f2e66fbbb02a9d17c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "33cebe3beefd713fc38dc9a2423e753982c7bf015b35894442d66430ca245b4d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "dcbfb6d99aafc84bcced3b4536803b6b80d5f2555b8c060f6a5fb583f9a701ed",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "38b2fff8254f1b1b202bc250072bd57ba86ba33378421ffd16ce0b153c4057c9",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c4722928cf6dfaa8efc94882477a96d64da3840907d5dc2de284319870ac1193",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "7ae9150d44b37f102bc70ae5585b63cc9d3895efd371bc4df9b3661d6081f23f",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "fe0c12c5c5d34179ca79312658ab5245739b9825c92158926e8151f6c383b8ee",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "2db2dd9fe3d2f621f817f91366d478d462f53343c0283775fc51242e45f92f01",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "ff2011c30d81fdb7825bc5eeddd5323795cd39a0409705f65a86436861174d27",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "6db26a388166dc4e7a80100dbed55045c506fc6dfb5d2f7650250ef992b73a72",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d94db641be7b0d8fb7d5ab4b7f344fcdb922107771be7d190635eea1371fa2a8",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "69928f162db88f4d4364d045a717c76f7ae5be2ff4b2e72c32b466ff8c5fce33",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "6cd28f0a515434e7a963b1bc5975e139d4e9daf4761335cd617d86dfce3fed18",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d0370502e05a6e9ff35313d1efc46065595e90928f136e2018720afd9970592f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "00db4d691e0453b16798fb678b140a28764a7793e2015ecfb0bf14dd6aa361aa",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "d0e7a735c1bdbf6f43100f6ad79984ce375a2690f6b96a28a0508e6e728c9dca",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cb71a40c800d4ca8f7337eef07dccf4d31625d122a17f7e6d8f7276935c12db6",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "353ecf872e29fa8c5b473623cb5eae6d3624d65f33132d1ee6acde1877929c1b",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "68f915f58b8185bb530ddd905ddc26b48ef0c1e5fd865d323dc6b0e4d8b9c29c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "bc2dc59c06c5a63c279c4aeb9871efae8cc1ca968b1c301d3320ebd2e572a10b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "9f94229afbc920b7af3b695345216e73511ef8704e7218eacf27c26fad6eeb70",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "267369fe18d60f11b079625574fddac84a97899800a743434ad731d754d5500c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_75_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "bb3c45b4055b6a978044c399c946d5c44599f898ddc141e4a00107ed65e6cc36",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6e2af6fd7203fd979344b6d983641d991a0f410bd7200e4785aca0d78c67e3fe",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "d444cbbd5a3ab318fc8048bc6a297a1d390935a01d3363927a5656991df9e960",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c08393942d4a160af8f2ea87a183df5c8ef953a94c46405108de6d1b50f786bd",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6faa036fd51aeef8eb59e044f4e2d20463061e13ab72b8b79ec026e5d6b5629f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "697bfb68a82e863a1da763b2e10df00dfef2113953615b33c6c50b0c1c7fbf9f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "5f7706c3b1d5a84af92bc1ed957e73d2a0a7bc1d9e469ddc637431d36b5fd404",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "b6c2ebea289efbfcdb450907b99c9d0f75b1f58a1ddccef3cb1f5217f6daf937",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "bc3738dca25d04e4970335cc499072852222fb30e36d861388ce4352090df670",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "400f3405546c65da90297620dde2f8b9eda52c32cd3a49b9dad10a8399e480f3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "26b1a91d2aaaa5a05f3960bcf00cfade5ea59a5b6b5cc73ec1516618162b3fa9",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "c6b6273cb52ee7ab74cdd9866d7b5bfd02437ba02ee2c6e43c45a6f04c424077",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "b5326a85f89d0bcbe4dede25285a449854b524edfb53b2b63848a03e19f09f63",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "d0ee32ce980952498d3347687f1d01d3ebdbe0d2c619a579320bd915c1d89366",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f61b02020e598e906c8329c63ac9d36e39dfe40eaf3da96e036e679310d2e32c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "fe86927e82ab8e3ef13afaaf6f62d62ed2e032750da8731df398ccd4f4e6039b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "b74746f6cebc2f677b576481cafa43c408a72484243aef1b64df4f4431dac563",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "cf36ea6c07fd34a092eb65c9822b58f16a7cffbdfcac5867e3759c24c343755a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "a5b0aa1cdc9bb5b29bb0b167c943a17f187d4dc2677accd20dbe83cee3be0790",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "62c5a720871b2d490488e3a6fb75fcb7ceaf3d3af2499510413b9e8683c59cb1",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "4858e6df7d122cc5d426a6b7f68f0aff3958ad6c21136de398b5eadf5ccbb4f1",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "6c01888400c3b05de930defe181fe862eb033cbb6375b1ded370cc98fe3d358b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "f5c27c6f9e73c9ebb9af02d052fa5f96679afdb2612db4b27dec15cc016408ba",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "1fbb0afe835e9d61d12e5d954f2604c4aa625a29f14c2a0fadf091d27bd18403",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "8d86bb26d8f50bd0b99296a5a79f8ddf55494001b83acdbed2349aaaccf80873",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "5241821519e891f9898e1f43f0888fcc017c0c11abdbec2fe1157fcc69b134f8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "68e9ba64e02760c1c13dfa8dd3647f124459db1a35de9198b30140daeada2706",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cef3f20fccad5ac450df14e365e3548dfc181e37765176a54ad3f5523da5e886",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8b5613bbfccfc2a94368b4379a54852a8e76359c66105d4e8fdb4cf2c9a37471",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "509ee52fd4fccf753f4bdf7fc668962c6c3d783fad4b16d8bdcd50e038fcb611",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_100_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cfc029fc5d98431d7ce556995bc54b813c8b389946abc4504405c5fe1ba146e7",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e1d84c39d47b0e207f7ee39d6f289836b27ea1bdba58f1003aac1eeeeb6b4ec8",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "2b598016beb5c3a5c54d3d375b54bed828f5a05d93e4841ba8042355a30f341e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "7a66ad9e8f41c2d157a24674cca4f4d0fc3df2b4680eceea0bec7b6c069e7ece",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8cea61132a9c78977447c9e5a73927d6e39dac0fe16b525face132f1f0c63a76",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "75f4f276fb575b02744589f7f71d2fa87684ecff91cf670c525c48f71c33782d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_100_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c82ba5bd703aaccbe2efa102f4b63ff06c712823283d8383700273cc14b0bb88",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6e6dd58793a69f782ca827292296d996d28d237183547c74506f817fe513ae9d",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "3ff028b9bf1aa691ba0c458937c66a134507ecac72e773f4dab21d2e096f7258",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "cb24674012c866af1a4ee590f570a92d1780d73170b52b151e20bbe2cad1ec91",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "670e9d792c8f3db0246131cbfa9ad7bdd8460427377ed5f9dfa0ea7f076f3ad0",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "38996afab2f9d3534823826f656d601de255f87310b172082bbd88096c338018",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c94bda69f5c8c372bba8713c420889bfeb774f174aa480136fe4443ef4630ef3",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "796074c21ef0cf251658e4a762eefe0c372a5928e62ceca11463cdc94ed9bd73",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "986d233e74efcc770dea84dd5d3098b3181f6b20fd03082af483b5faec5a2ed1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "291fd879621a20cb0027da570de9c4780697b9dd86b4ef6f033b0b36c8d2d5e4",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "ddd0a2e79f29931b04a42f2b3f92a97eef05a932c5084fb7249641e99c923e0d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "13e790a56cd084c2c05ae00deccfcf83922c9d34f6041525f6964a4be30610aa",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "d28aee988f5f3d6f7fabea143ae88343516d2adabd78eb2447d8d0cd2a746439",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "8f6944913358b1faff19daee9a4ee057f40de8c15d557e41f72538c704c4f7c7",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "3b5be7d44f9ac4bb6277c9e4a02285d5a703b84d10b14527125cfc6316708db9",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "9374bf2fae1244ccca96abc45a5c025b85fe98c8dc897892c02f1485b8ffddf0",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "e328b76c382d5ea6b30a2d0141a6216c8787f38fb8b17718962afe8a40ee7c8f",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "18dc4b4ab9aedbb4e8ec5e0779883753e8404f7fc849c65aca5ae1d9f00fdd77",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "a7bf121f80765cafe605f014448c2811e3fccfe8fa2d21e2c2ba0ca85a28b425",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "be31a0dca9fc20a1bd2d7bad896ea7c87e1bc95367dcc6fb8344581c11fae7d3",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "b237be713f2282119d64dd9988c231672fbb1138138be1328dc005ee7aea22af",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "b917acc6be9125668f278816482e74a09697d055c25d0980ee23737747626c55",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "d1e19e3e8524d5f28ccfc341f82d2c32d98476c3c0a0ae3912f2cc0baf2231c1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "41288fc2c2ae9062c8e963883b6fa9afd3c20162690428d335506f72bdcab178",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "eeb746e94cef51138faf353570699737c948207c52291d43bbfeec730084cd3b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "659fee5efe66167a0798eff47fffea1d3f70be35ea154d276571012c3297f019",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "2754c418cd4901c5ac68d749b555a408f070e151dfae0e3e0b78e03973778c33",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "73d5147216ed39c20157733e6b514ca370a6e0ea68b2ec30a9e005de6e4609d5",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "0744bd7dabaed596ec9c38926ddf0554dd15921b57cc6f82935b1612614160d8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "421add3a7d95bf5aa244f4b14ee45b3bdc958f03e9b0ba2c5136c9fe33a8f630",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_90_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "1940c5e341856b7498f3d6013671f5b421fef4b0502e6fbe9979c97b18debdbe",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "069b47796055228b5a78b236684d1e3a83a52d546ac16fc9558ca215c52cf6ee",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "395a112ed8f661646b655e0fa40b6acac1acb17f7919b3874d33b4e141378fb1",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "763f2a9c55d4e7ed79a2e8294ec73f1605742e40a5c4c30d1d03309c53c6e8ce",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "fb7359b010d0443cb92a912f657e483f5f87c7e93cbd08f1455189494779b52e",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "074fbd32d432c809b0ad27a91f91295e02e3a8ebd88190fbb733337af9f18a5a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_90_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "3d8cb503a732708a813a0f3495187e33f1453713402c1b60322809174809ed26",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "5538e20e34e1463e86dde16ec00e871079b55c3a72a970ad0518ac5e6c3abc1c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "15706abcbaadf3dff154f3c86ad9ba29ff5faae60e52acdfaaf31f4dc81f792c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "0f8725760b7e6d0950ba53ac0c9b9a665fe20ad7c1d6b93e0f57773f6fee30d8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "44c42cc84edfdeacbe0a57255874dbd9e542d371824056268b96167670d48c61",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "074c5e82936a6657c6ccd433d8d6bd0085135d4bbe64dea3d23ebfcc0e7a0e25",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "95b94502d90e5d211555aa0a8d34c1c8c68a5e41ecaaea3f6fa5c2bca41308f7",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "7b7f355786ba56d9d0ea582e8d52b7c4f1fa42a0dc2a79938ef16be6aa9bff60",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "f382d15736ccf75b32e00b960e96ca9dca98130f5388a0592ef028a34b9de6b1",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "dfccd1a943edcfc5a0d9855f2ac32c218a3d2b3c68941ba1dde49c9e4d6de41d",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "fd7ebcb64da79824807897e87543ab383c3205f4fb30f80f63fa681ee09d34db",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "30e92ec5c02e1cbbfc8396d397c17c43ea7ee652a37bc4020e9759370fdf1cc7",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_reconstruction_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f92b96b54fd9ecc32fd64cbebe0c08aa003d586a166e60b5c1dbf3d9155ea212",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "00b0533acdc6758a1a6a63e5901c038ca15e86c734dfab1d40655a0d33b2d304",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "cc51b6908dd3948fa4a87f82674a07f990cc77af42211e0fc794335e6fc9e0da",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "46c22308ba3bd623699b55e1bca0ddd82ac4716c65c6f51d65f3535349e45fa7",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "eadf3beeede86296697c1432bd55ff391ddb579fbe1c32531f720ff6504ea02c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "bd1ff871f6df9e940820bc28fd8036b28bdd0d60ffad5da02bb394ac931bf1c9",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_reconstruction_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "14c174cbdd8b1d43b81d1ef66a38e57e0f4ec3ff868794bfbbcb4a177ba38e32",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "91fa86c45f7e8e8be88e29a63fdfe95d9ed2aeb756ce590b565f2ad91b8acd4b",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "c1a7301b70762f29f37e9c0243afc2e70d066e0e27fb1bcc1d407592d70a282c",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "60ab17c9a931de7fa175466ad46e7658510206a66759498e427931a14dacb1bb",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "1dab6c99efed07381a660d9aa30f6b5e65ebf83747f530e5cc106a32de8aebaf",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "3f11e0a0611937681ad7066aa84709b27dc8425d7f48fd43b1406c607b95d48a",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_wriva_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "9c27b9b6da2d47ab28b379102c847509d506e7e426b95d47519b1f761c4dea70",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "6d1bb770645b73231c4b245f6088dc7ec5bdaacb6fd60398d84e6b83e52ff93b",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "5c2fcc4e7ff7eb638b59be5cae25c920271475d4a5f498ffd0c3ef414f01a602",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "c23300c4b7f2da5d9382f06a492e23840a1a0912d4f8ba629b0ae96a39a73e44",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "9752fd6ca69424a95d86c48b4e2f8cd3eb637c9ce7b64540b5e8cdcaa4e677d6",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "17c6ec9569a23e3ba36a5da51f98ce1ebc6f0036d360c0c5517d878d066e3feb",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/training/20261027_t04_colmap_empty_val_v1/t04_75_heldout_colmap_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "f751d9fbd28b65581cbd30422af071ffa0799db0a31f83ec025fc35a2d24257e",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "13c9dd99667a5eb69dca045bce4a8b63fac8157de8d2b38c1c3a978ff92653fb",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "42c483aa094930a056d9749c7a4d94eaab202b777ea8ff8684e026649c2da5c4",
+      "matches": true
+    },
+    {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "306e3a7340bea70eda067d8d8cf090e8ad62cc2564b670c5cbe6937a25eb5e1c",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed42/evaluation/metrics_dreamsim.json",
+      "sha256": "037521d81ce66685a7fd588691c2b1c6a4f9aaac18bb8c5487b95a4b0ca8af16",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed43/evaluation/metrics_dreamsim.json",
+      "sha256": "78e2895eb7375bc53eca931b7f65e2556f5c2c511844417238f80f6b79da4bf8",
+      "matches": true
+    },
+    {
+      "path": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t04_75_heldout_vggt_splatfacto_seed44/evaluation/metrics_dreamsim.json",
+      "sha256": "3f252adac238b6a4d6e489755b115394753a44f8833ce8b6ebcb6531744c58bd",
+      "matches": true
+    }
+  ],
+  "training_hardware": [
+    {
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "environment_sha256": "9464d59f8706499cd47e954279a1ea567df3b29e1073d6e487f920ecc4a7c847"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "environment_sha256": "d3087f17660ebd04b71458ef9c30495165d899b97fdf7bf0ee9c5b871980b798"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "d2773ee5c74f01cc093e689fc3940498d395d34b437207156d5536e6335090ed"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "cb3f2eca34253c23427bdf4d814cfe7081555b1b7ba38e6f3a2989f7a97e7db8"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "24c708dfc98d1dec79f3df3612c32cdab8b8db62e547ddc5717c3cb20a5c5506"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "f6bd5dc1c0cce7ef187fc3f2ea33876e000394933f395379c3c0812ff1131120"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "98615e58c35de639356dfbad62db6570a3e9c6747650b57e744ee8dad0591a9c"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "452ea157415b371e430ab82a17bd26ece87f77ecbd672875ab547c8c2c8befa1"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "d962a01ce56d213fae8b844166fe8e8a5dd4b89e6f273e070844adf8abc98312"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "6f5824d71d261bb1e847344f3ce26195869a490365e0c2b30ad3c1592a9e2021"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "1698be1a9bc7829967ed5cbb23229fa3bd9336fef8c6414ded236b0a025b3c4d"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "87e315c88ab32b942e6acd92aad5a58de0dfaa4a5f8867a6ef64d8914975b20c"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "9bec2a274b547924cf838b97f2b410afee89904f188e4d8cdf0e13291da3ab10"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "6b941dbb3c2fe38fc1774978b53007c0b143b951ab73dbcdf3700036193eea95"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "83f59133768bb6b1bbef02c56e93d2b9f527cb6cee1cf8a1640dbf43e2541033"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "ddc92221ef042084407baf9f8060eacdf7881983152a7f57811874950f3a29fe"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "c858fb36c9fbe698a267b74dc43af225d5c700e8975dfdd06c284527a0569931"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "e2eef558f6a2f7c57718984c0f927ce46e7d2a5899fca4835b88fa9f4cb21637"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b25f14ec9c2804dfd3e7350f0177d70543987eb26ab00f9569fcd03663caaa39"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "5a4cb7b1ba3e6bd665060b5007187e647c884a1ffefad5d7b8d3be9cb78ca533"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "028c5d6e708296fb5d7e626afd0f9972a2d64680e8ab77b70dfc62a724c25224"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "1fe67b9350b395315fddbeee885803213847a0e4b3be3b5dd12a997cb775075e"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "a5e5faf1618f4069def1c695703d26aac5504e0ec50b3675dec76b6ad2470e6a"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "ab2b292618d917e98900f796d95e6669b95afc474106e6debeb435b8f016977b"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b0580950c7dc5675119ff35f2aae944cd371fd25443103db09412776b6d5c84b"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "e7deaec70e6b68b951409c57dc9fc9da7a7f75eb43ef848ba0ffcdccffceb0e5"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "91b8680c5a9dce9b5a5b182a33fb9d2637348dd255169074481cc3e809a8c3b9"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "ce2097f63bb4052e4c7a3b9b19fcd167950cf767015b0c1f36c88ecfb1ccc9f7"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "3636381c1b23d6d08df8d477673ac9d09097f0915dba68d80f5c0a0a14965617"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "2ad6abf18c06b869898e8d797b949ebcc7917c0f12d266f13e5027cf63be4700"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "c530c3d15a01638a0325085530c853fcec3f530ae0b4b3d8e76ad43c0cf3248e"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "dd3318c12b16565c7aa3d4e5d76eed8bbd83b70ce232266897e1a3eb1f854df3"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "01e3c60fce36183aa236c0b2cadfae13cd62ef941e5b97974e2a4e11206b3b78"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "8c36fceed93e6f08a899d81790e6b56c4073346f15dbfd34b61d58fe27dee1be"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "07edf86e8f10cd0dd5e54820b77584947f91138a72750620ed71ffe6f26a54ee"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "6d578bafda46637d7c27865a103ee8e2ff273990706ea5eded3f5b2ea95f5ac4"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "03f1d69122eb9923e7e6ce204d7cae13a9087b8a7cb37ca1042a0fea235a8f76"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "4673d30a1a80dbcd74db57cb9dcd355530e00851124c234a287bd07b76dfb252"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "d6f88db7703c2e36033b0f1c749a6df9e60935355a57a73d81fb7cbdf1b6a40b"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "58d84c9aeea7dd7fa2c80aa6e268d0a739c02d35b31dea6fec96c1241ffc2c22"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "51d8a19780474de45c2d3217171fb917ab098f3880cbec8cec15f8e1cd1f92e6"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "6b1ef6087e4754bd8faa04db3d503f583afe720a3fbaa1802ed9702d59a425b5"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "edc88db2e50ba74cd1126438efe1a54934fb3cdce75d5bb6d3db463ab83e9882"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "354141f2225f9530f50dd5188105908840a0b17bda20c71321d91f5026fa9a77"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "cdeb8fd1e97cf2f007ec63b55fed1ee726c80d799447de67dbfa2ce315381250"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "b9465c3d3296621653df6ca312a97130d0dffa29b37c01ca720cc57e52cdfa3f"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "4c089581eff8d21184591467f5bbd3d4b7f722df4b465b32177c406e19fec5ca"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "4e4f047f15645569619807f441716ed52411a675ca5382e4ce25ae99e704482a"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b3dc35ba21cdb459f1a9db03f63916534b78169fb4528d1dd38906fb2fee9ad3"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "5b4ea3aee9af10ca18e99c75873c9f29c0c14ae2c128f8885f37fc9198f37342"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b899a438655a96324ac4d803e00351e92d1427e8cf82f761b3ab6c725cb85b9d"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "f9301879a7d5a49cd9ab94d93be5266c50995e367d916598498d10ae4d3b9d04"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "9d541b17c4df029da0f6e218709c572cbdf7c23848a8674b4741aa1b675b1267"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "e529ffafd0be43ac512d94e13a2ea1b1e5a6e099a769a9d0de6b5ddf2cf3f016"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "9989693dd45c96df54c33e6b809c795581605f13f2b8b2731f61e5ef9cc57b54"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "ee354ead3ca5a32816f5c336cfea213221dde476d1c77ebd72d542ce769b6179"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "fffa2328b2e8e3ce555dd6bc09748a30d9ab1a0ffc2717750dd7582675010f55"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "3e5de2b085a5181caac6badfa8fc478eeeb3f0f454e4c936a71d9c571ca7451b"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "d4e927164b2c6e63025a2ea8069e294b32f152ac27d338a3a2e63d090d63d586"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "2bb84e54204983cd52282b878f0dc1d410a24fed35bdfd855d7b7f0cf1ad6e01"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "44163271112d41c6159d7a09927c068041693ac2f6f2412055c0a4f2002e4f47"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "450fcf06ad2e1d72e306b896b3f545fdffc330f48a1245f3960841eaf406580d"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "439e9b590c2064d454abbc4608d37b07f0acc604fd681c0d6b3bb1a020921c47"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "d76b1bf4cb111e1f84a8ab2560b3d86338e20fc66269ea6fe30ba727c80b2c10"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "aa5782a2fd9c26f643c0c7cf2ef739f536b6d4cadc412a83cbedf0ab13801151"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "4dc19cc86c4e1b7a6f3d1d4d152517965cf522c8d60b4b36110baeba89770cd8"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "e42d74956b868db789adc0e2f90ce1904bd788c35f6e6a208bd9156e1c0288ba"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "9f064b183938f49763c1a4a295c3c60e4fed685e2c5c4b0d84f85c1262a28208"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "32c052e124e73416987094555c61a4cd1e5aa6c6db60a691290687f4668b3895"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "7d5b9f56d3efda114cc0d9560627e5d2ab692b23b896a671271e2438bcd308e8"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "612b2ab4e266ae3d874a79ef4a4acfe774c2ec7f5251b4cc87fc4d9ce43eb55b"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "d1a3c8e3133b4175dfd434923c620aef78530eb483b7082d0947cbc73236e2d4"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "043b5dfdb33aa1418b0bc9ef355707f5da5235235f484fa4d856c47aa25a7280"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "76cca59c90e520b32f581a84d13621dd9d2597d5c801362b8b192d1da92ad7f8"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "17828cfe7880cee9cb0bfbdce8a247827b5aa979df19f3ff1743b8f407a63e04"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "20eaa706f01d0af7f7302b744d3f26eacd57c133d6798b52dd7321f3066e9613"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "308abc00d1cb44705f5c6797ffb5b3ec60e485ee9ac4642deea01e4e77992aec"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "e3f2672289a6828def1d43bdb3b58b83efea53c18d8b2f1f05a388032dfd0242"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "de9927cc19a100ea35d760d0c79b59ae45abb78811c531bd641258ceb23b6520"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "67c0f0e3107b9a57cff00b56b2c64fa78eeceb02fc9945fa89944ea4ab01b232"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "808f9c0265721428c15fa703a31f608d23829d684073fd3aa2b1ffb988cd08c3"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "4fb122c2fedf61e248d61f82b6f1857cb06cde03b9a6078899abb683c66b93d7"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "7e62200829a2b764a7320d02906fb142ee3bc47967548ab8b9dabc9f702dedf2"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "60ce1ea840ca91439f7ab5749a0f345c822caec6b1c5bbb547f40247f1ad257f"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a2fe685945456d56d9de5142d367f89541d22c4e435c97e0baca9ed0b2782cae"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "50a8b02b74f5542ff61ec878e54ec93786e92f09aa2e58d636c09e86e7f227f7"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "32f204dd2c43b1dc993a1820f679404a24b77c8b7f8919055e6a8e1adac8258f"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "db82cc15b379befc972dc1f50593573bf0bed8f242b09e7e5080a049f1a82a36"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "63d346a8b9c290f2e0f845efdf0149cb5062ab0c9a57ef1562803dd777c3d354"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "ccf5df9ac8f1a31fadacc395d5f948f865c47896addc627b718a5195a983a537"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "53d54b0f3b59698b9bd30bee035bed6d78736be62babb6e18ada75b3b6ea7855"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "75028477b9277dc73901b2590d5016290f8c9139636980e578e346de284fd652"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "c59e6e43c8c68da1e3c8a4e71eda9ef761f56b25b3dd1df41c7b5bb79527878e"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "26f602cde46cfebcc73b971d7b9a1cc274e26985c635ac97fc296052409655f3"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "0758723640182ee58a65ea3dea6799383f25a5764640905d8979fe77ab965f7e"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "8d9be9d6f356a66652f9e3d8d862a197948296d624a0bf494dea7da95d642d75"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "13fde87a1af39829434fab5657b5b958c09fe25067562fa43878a43e1c81b524"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "26b3f95199db4d4a0064e947e5bf04341245c2868078eec6b813dc98b8e57dcd"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a02b5fe5df3c1dbaad1d8610661d997223a911e63a5c0c23640b7ec437d03002"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "4d4e7c73ebe6ee4d34e68abbbbe56ff074b0398c24741bc17c79ae963514a87f"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "78ad5db1825206c9fca9c321bfbaca2885092f9e778589f20709ae718102de37"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "aeda79eed59e0da2529c4409c3dd3af29c3e65cf5bbd58e53d89a2d81a087de7"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "c42f7c6ca933bdb6650cc854f87db6f71f745dfc10d9537dee01a3ca496980cf"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "8ffdd7d9a202e8ce8067900ee39d297bb4e247ea9590ab6c3874512f4dfefba7"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "8198466ee00165239878dfe6dce0df7654c9a1cd924b03ec80a41c4a691be1a2"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "519e9a68346a6b4783a57c38686517e09a0dcda522c95966880ada4d89094b1f"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "33af3dc3c7b9813efbf1b4c927bce3d4c728e2a41834d127d0e07fcb9d9c424b"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "aba34e26b55ecbe6d79d6d5956ebcbcd26125271a832de02118ce15e58bac6b0"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "7416a33f087466ebb25406f29565fc38466111a810296b6980b3c31cf67d28ce"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "bb3fc93552a12e6e42b2dadd8d26af920d19d0be589d60149f7e7c95d633efb2"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "4c916f24b349b1a8a15eeefed1bcb0042c8ba68344d5837dda932050b9fcf311"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "4584d209a360f6ca52a43eb44924556b6c38b4a7394cdc59a4f85c5e011e60e5"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "9f071e6af94f9bfa457a5069dc311eae7d848bddfe562f0e2e923b0614cd2739"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "51deb45f9f0f0f1d3abf83833d98e55e74f467aecdcdf8ca3b5fee61b3201d1b"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "4f139532a7d4b25f53cca0012a7fc46c6c11106a847221d7d7357d7e01bc2613"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "c384b0a7da0c33894168a8253b632efc09c5434bb33b320ce83f85410ef1f7a0"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "fce5acd286e0a68340d43697a3572067ac79bcfcd3667f3992f386fdfdc586cf"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "052109c49afdbdc63b3b8a2fc863ae3ac10ea32b0017cc40bc324a06c8ce6f3d"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "de867a498e3f559c28e0d8e9b550a3be71987a352805b52cddfff8514c7a5db6"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "eb011c64f91fd7d3db8878d2cf96c29b68be1590950849a3dbb1db1c91e8eb9c"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "78a729fb550abdcce9ce29ecdc727409fcc208c4ee0f5bda2756aca195bea30c"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "ede8b4f97e0f131e0e63f37e1ea296b4a517c99d40f2cc2b21bd3ae40605fb3c"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "348bab590195d0a765a50a05c960f8bfa1ccabbfaa247296d21321b5da8710a0"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "562c75eda3920ee002329339e51c28ad4c679ba5200a330dacbbd1baea136efd"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "c24232562ca864be3a468b1094e97bccd7a9cac0c5b5cc75f3fc5bc8c30ba32c"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "44936d13bd0609aaa9d022a97ade427137c05f8825b55a33059874e81db54ca5"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "bc0c957994f01c778617155da16b47e7daee043a56a46593c1b17ac99f177e0e"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "e88f0592aa0ce29624b459ac4a32d63af2c20b98a0aebcca567927826290546f"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "858fbc3608948c4601053dbdfbf6ab8e2b25368a8eb9e76ee8279caa6d525b12"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "6d4962bac3f7a474298eb6c01c7d7ce52bc78c0dfce4ca48b63380c2ba32d46d"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "0d585631fd79b428174abc0a4cca8b6e224cf6b8a67a2a490db46d491e784bd2"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "48b91e6a97e43f059eadde57f597db3ebf6a86c0685a24e3da6ca9c0ae367dcf"
+    },
+    {
+      "cell_id": "t04_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "bfb8db396a8fedf6f52da092ebc6084d887c8964cba3e19a28bfe70ad241b0b5"
+    },
+    {
+      "cell_id": "t04_100_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "853f7dfbe3d7f587d85850ba9103e95049e02b7914f1bf4fa2982e1d9416b8bc"
+    },
+    {
+      "cell_id": "t04_100_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "1f91f1b6d1c4049616d6f1c9626893d1ac9182e4374c0d6a6d33beb67f1ce941"
+    },
+    {
+      "cell_id": "t04_100_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "9761b59f6505397604439812c4b2fd983567661e38fedd0ddec887565d51be0a"
+    },
+    {
+      "cell_id": "t04_100_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "35f342d0e70f010115e46724bc91b6360a726f22a1e7977a19b8dbcbe9f0cad3"
+    },
+    {
+      "cell_id": "t04_100_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "879de60f56aa9041820a731e2334af29aa5263714c7e4b19f52dc26b4cae13c9"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "20a87b744759b01a0397f9504ee4aa1bf75f650d6d23aa62e46574167a1ab911"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "0a5b9091cf00327319f050371ee02e98008ac2f3491283164d04c367bceb138f"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "03de548a5a4152870a33973795a412324c22460d920cf3c4740e2b4ce8046392"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "a496d50e6f8c5d75c05bf454bdfc713f7672a9e803bb4307cdf985ec248e98af"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "29d65aae7047fdacfcdeb2f1b77b91138dc74cb7eafdfeee037886b3e612882c"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "f4c0310671bb6719dd92fddc94a8eecd945a31e096f955d6e87bf2da778d3e14"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b262f8bdaa5e82c9bc9df8047fc0b9d53a4b386d49393dd166e0468e2808c576"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a0859fbc386958c6bc801ddc8b07554a06cdce01a5c54eaadbd29f93787cfc83"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "78798b7e0691257ddd91b92c5e990812e948365fed1c6597da7f1d330372df18"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "9f99b1f9db4af130805bb1d8eea9e0cba0e9607b2be75eb23098e83a74c35ccd"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "60f21815cf645cce60576037af443e2c83f90ebc1048d17575100441f7dedb6a"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "c874392441d2446085235fd9e2007488bc6793f9abd5e49e1b536cac5285286e"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "1b0fbf79798213abfdf02b88405e65899427c50a2f9bf682e8fba23c0161cd31"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "86209ec17c1580f8e11522b847a28ea4e856db5272344b8f5a8a297afa8b6f59"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "d34c73d32aaa18f9af61c04ca86e35fc1dace6ae79a729eb534c9154c43de43d"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "4604060a5a9f8857af1ba6c584773563497a3106f85b3c2c472e21ba9de0b7f7"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "f71a25df036a228fbd1e67102924ad63921d21d783f4f36580858c8f08126e6d"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "c1f42745bbe3b498bd5fb716778e7b64e771abeb665551f7da67347819db79ae"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "1f5beaa10326dfba168d3ffaeff29ae842855623514d51a3e82d7fbc0138f2b3"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a57eab42c38c832bbebf1309c2de39168422f63933185c006f0cb6bb76af5a43"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a9afc0c08fad33b8af50816d9d0f0b8b855c3ef3e445527f329bc0e45d621e35"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "1e4e98307a268a2a84ee2e3cb0059e940a94c9e9ed485ba2f3726dcfb985f6c3"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "76a7f9b650694d326265393c774fced16878e516c998b0c04956926f5039b603"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "09debe5a7390ab3e1bc0499737a38b94dc567dc180f23df546e3e0316569e7a2"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "7cda6efb847db29fc23b00e69701653413df003c96cf33bc90d46670278ae6cd"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "da248f649f8fb1b21d60fab02a0a9f747f1409663ce9469982d488f3137ca965"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b7675c53601718974d569c851219549688fe4e64a73849049bc20846afd8bce4"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "c5642c0fc0fce35334ebcec70feaacc73fbe6c1664e5efbe79eb91d74b4a54ec"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "c694a7612d765846aa04ca9b9c4ae58e02c5e2b9cabe715f67a4fbbbf3424968"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "d9b0e03bcb195a6011dfe7634a0fbce9d5ab03b66bf067886c8b96001b4e8094"
+    },
+    {
+      "cell_id": "t04_90_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "2d39cb7cdc4ad90c2651bfa626e4f5d124cf22cac7a4c33a85b073beb862d316"
+    },
+    {
+      "cell_id": "t04_90_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "8502028206fade35e631cd89d2c7bf63631da02b472bc9867e6d7e685d1eea4a"
+    },
+    {
+      "cell_id": "t04_90_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "846dc0cdee5c2a12dd21991c19079679058268785909e92d9c9521572e0950c3"
+    },
+    {
+      "cell_id": "t04_90_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "87771bc0058fa306d39d8da6ebe30c1ded7e21360ca9d36d8b4e5da5bc95912e"
+    },
+    {
+      "cell_id": "t04_90_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "6a58cf742fcb5e2805180fac038622c80fd57f12d99ac01e5e7f6ce1d58b6f6a"
+    },
+    {
+      "cell_id": "t04_90_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a96b95774f7dde74468ac9af5ca0008d6d26b854656fa57a5791235ce3c48d27"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "bb7bcb39e4aa8e744faddb7c340df1abe3f4976fcc7c0ef32a71c8b1e2cd4769"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "a39e9a1e321382c98995f68c98c12e7e8d1dbbcda29013626ccd70a2c6206feb"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "3ce2eba3d5d39aa7964418c34ecaf678f127c4ef4e5fca468cac4bb750af3ca6"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "7a7db96491e6e601d64e5521ac47750319adb68d024c3265f05090f88baaee04"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "c385cbc40f241bc7c33701d6378e03a0194967780e6347f000b95a48ffc55227"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "59d4e42e9e6acabecac07a02e41ae40cd8b985f08f8a25bee8af3abf28b54a7f"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "7f5d517fbab40e3852f7c816beba0e05a6a627f5b2b4909d92a095cb3dff1c64"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "1fba268f59315aaef20f335bc81e7685d253ae57bb9e9a5640e55caff09a5d91"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "dcfc3d571e5a3ddbe76b037feda158c6e96ed4873c9fbdaba1fbd809a4778ecd"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "b8dcc171ac8d816a115150a0a34f01d7bf33650c0c3bf038ff98185624d64d3e"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "89c4b47e3b8992450bc3f5544e1581fdb111a69e092efa59044cdbb1229fb280"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "5a12522035495a8812954b4740f456921d7419a2ec20df5483cece16832c68c3"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "4b3dc04285588dae21245dd59a1b45409a5752402d755f60e623e237085cf224"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "21be0cabaef8c60b0c9284e0154570a583f8b7f70378f5eecb89fa1990daca5a"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "1a1b2670c1d617786eb22fc3d69d4899e298728ce1cc2fb71973cfa00226d527"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "4fea8e24b09034ec2b3e54403168670dd24b867387d5dc21372093bd507948f2"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "7d5d38339f51412c3cc304e6b939f76856ac219f4e423b43470545626ec556b3"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "f00f627b4847d206fc4c4b3fe6bbf5575739bfa8b9e5ad0ac8884765ffeb1839"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "617e81dfebcfbb02ae97604602865380eb3b07f0f77f7dc53b2a76a42dbe00d3"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "ea649219820b8a162840c9ab72736e60b682873e66455945cb359c5247a14d95"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "384bb0e55f69d4714fc9a93a76af56a8bb7c3c1e1d370eafadfe2a7b945d0209"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "96535cc7d5b74f3f487fa9ca11ec6293742e1598a42b99b522c2a2f9f40cbf73"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "b61d7fa396369c66dc0edf1fb2eafc47161eed5db438358f639963ebe0b571a4"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "3a5150298339f768cb80a80fa054b5086ee998ec736e44e38f55b72050b387e6"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "6ec3b2dc967da7cf06bf2b706ec30c3301b43bf390f30d4c580b50081eebc2f3"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "63864b4356a9affbaa78f6df22abdfacd5e3bb5ae0f5c0f83ba73bac47ff250c"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "1da4e6a3672b233129089ab6c1d2aed34a9630ac2e254ceb8c2e3ae788e10e34"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "7f288a977e3f02858041f4d8eba6bc37004f80e6a9b8e85f17b752056de278a4"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "2c9a4ad595ed41575988090b8482667e7ba500913eedaaf04f15be92fd44128a"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "cf718051748edccba656292117b1a1308e770aaa8acf9bf60222dcbc62edba5e"
+    },
+    {
+      "cell_id": "t04_75_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "10cc115fc71d676779da951ab918779c69416a1dce9b2ce13a03859c48ac03f0"
+    },
+    {
+      "cell_id": "t04_75_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "949f7705464a96fb8c9ae23ec24d418559825c5a64800ed672db4dd67040abdc"
+    },
+    {
+      "cell_id": "t04_75_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "596d0fe0b3cb1544978666538ba60b76959a00c034643aae42e05b7c0cf36aad"
+    },
+    {
+      "cell_id": "t04_75_heldout_colmap_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "9f7e4214cb179be1afaaee1ce253f370ffb4ff0e2170c327374006b773263f3d"
+    },
+    {
+      "cell_id": "t04_75_heldout_colmap_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "b080b226a44d827828d332b6310d2ba505ecef9a50957fe3f049e2bca3a94f69"
+    },
+    {
+      "cell_id": "t04_75_heldout_colmap_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "environment_sha256": "58e7a0def0bb6fd4c36d179287211a27f9eb61701fe24cc1499889ae4762e0fd"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "84a7c220db8faa3c2c57710bfe370dcf1ea12720ba64bf160ed8a151d960034b"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "2b1107526d977d212c0babf9995f7dc98f4d630f28e6209a96ecd51276c39600"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "gpu": "NVIDIA RTX A6000",
+      "environment_sha256": "8510c8e7095212f1c89dd27a2a475669d62c2327a3b937cb8d2d84c2356aed2a"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_splatfacto_seed42",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "e84d0b49f3116a8b6738f9859cd837f74778323881716c4708a856917fac455b"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_splatfacto_seed43",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A40",
+      "environment_sha256": "fddecc84eba84cc92532670350600a5afbdc4506adbeea387f542643874c94f5"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_splatfacto_seed44",
+      "renderer": "splatfacto",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "environment_sha256": "2df00fa1bb13e0621c44968bbcfed5bb41e87740186fe8b86c2576cfaecc92b0"
+    }
+  ],
+  "executed_controls_sha256": "33e00460b7e7d409ea0d40b56c0b7af619da01af6912bcb21bfeb17afa45d93d",
+  "expected_dimensions": {
+    "scene": [
+      "t02",
+      "t04"
+    ],
+    "budget": [
+      100,
+      90,
+      75
+    ],
+    "track": [
+      "reconstruction",
+      "heldout"
+    ],
+    "pose_source": [
+      "wriva",
+      "colmap",
+      "vggt"
+    ],
+    "renderer": [
+      "nerfacto",
+      "splatfacto"
+    ],
+    "seed": [
+      42,
+      43,
+      44
+    ]
+  },
+  "scientific_scope": "Two captures of one site; no independent-site replication",
+  "note": "This mechanical gate tracks the frozen study scope, not an arXiv rule about experiment count. It does not establish scientific validity or imply arXiv acceptance."
+}

@@ -1,0 +1,33 @@
+{
+  "completed_utc": "2026-10-28T04:32:06.787444+00:00",
+  "status": "working_package_complete_not_ready_for_submission",
+  "pdf": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/paper1_publication/manuscript_working_20261028/manuscript_working.pdf",
+  "pdf_sha256": "0aef668e6f04544abc6aedf80b0939f58a24bceda8a921c8cbdaf1f8ac95c80d",
+  "source_archive_sha256": "89112d47fa044e16398610544008143e13df3324be1b0e93f1796795a70c5cdc",
+  "pages": 19,
+  "canonical_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/paper1_publication/human_review_canonical_20261028/index.html",
+  "panels": 80,
+  "available_predictions": 364,
+  "unavailable_slots": 116,
+  "human_ratings_received": false,
+  "readiness_blockers": [
+    "Mixed training GPU models remain; the separately versioned A6000 harmonization is pending",
+    "Human author names and affiliations are incomplete",
+    "Canonical human-verification ratings are absent"
+  ],
+  "checks": {
+    "all216metrics_and_hardware_read": true,
+    "executed216control_audit_pass": true,
+    "old_result_manifest_pilot_export_and_pdf_hashes_preserved": true,
+    "source_archive_paths_portable": true,
+    "no_undefined_citations_or_overfull_boxes": true,
+    "visual_inspection": "First page, core-table continuation, hardware/taxonomy page and t02/t04 common-support contacts inspected; agent inspection only."
+  },
+  "modified_source_sha256": {
+    "papers/paper1/manuscript.tex": "b330ea7c48292aef0bbe6318694db715cbf0077a1c5c6a0608726778c2b386e5",
+    "papers/paper1/build_publication.py": "6034035f317d6a630914d5d58345f8e4f18e80ce3e44dd2ab86fafc66924de6c",
+    "papers/paper1/build_canonical_review.py": "fe609c27c105cc62644001a853ee0fc537b52aa20b608a7eafa9a06c62e54c58",
+    "papers/paper1/README.md": "13a8fbcf0b1a91e3cdc64eceec5dc2e577eb1830457249da36241dee31a5284c",
+    "papers/paper1/RESEARCH_STATUS.md": "c2a495872af09c5971e713159f41921051c492fe24d17bcfd8269fbf82ef1528"
+  }
+}

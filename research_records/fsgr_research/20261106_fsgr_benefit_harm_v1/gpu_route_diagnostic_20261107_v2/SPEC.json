@@ -1,0 +1,12 @@
+{
+  "status": "VERSIONED_INFRASTRUCTURE_RECOVERY_ONLY",
+  "reason": "Job 22632696 failed before control checks because ninja was absent from PATH; ns2 contains ninja.",
+  "scope": "Unchanged synthetic real-gsplat route diagnostic; no FSGR trainer, teacher, scientific fit or quality score.",
+  "repair": "Prepend ns2 bin to PATH and copy existing CUDA extension build cache into a separate new directory; source cache preserved.",
+  "copied_extension_sha256": "87ecf5668483a7c9b4151abcd2d529ea496589c2d3728a80e4b8fe19d0c89557",
+  "prior_gpu_seconds": 14,
+  "gpu_count": 1,
+  "time_limit_minutes": 20,
+  "budget": "B2 correctness allowance includes both allocations; 14 seconds already charged. This is the one B2 infrastructure recovery.",
+  "scientific_release": "NONE"
+}

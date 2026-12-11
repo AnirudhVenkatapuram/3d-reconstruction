@@ -1,0 +1,73 @@
+{
+  "status": "PROSPECTIVE_IDENTITIES_FIXED_NOT_INPUT_LOCK",
+  "created_utc": "2026-11-07T16:10:52.034807+00:00",
+  "scenes": {
+    "deep_blending_playroom": {
+      "path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/3dgs/db/playroom",
+      "available": true,
+      "N": 225,
+      "counts": [
+        192,
+        11,
+        22
+      ]
+    },
+    "mip360_bicycle": {
+      "path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/bicycle",
+      "available": true,
+      "N": 194,
+      "counts": [
+        166,
+        9,
+        19
+      ]
+    },
+    "mip360_garden": {
+      "path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/garden",
+      "available": true,
+      "N": 185,
+      "counts": [
+        158,
+        9,
+        18
+      ]
+    },
+    "mip360_room": {
+      "path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/room",
+      "available": true,
+      "N": 311,
+      "counts": [
+        265,
+        15,
+        31
+      ]
+    },
+    "tanks_temples_train": {
+      "path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/3dgs/tandt/train",
+      "available": true,
+      "N": 301,
+      "counts": [
+        256,
+        15,
+        30
+      ]
+    },
+    "tanks_temples_truck": {
+      "path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/3dgs/tandt/truck",
+      "available": true,
+      "N": 251,
+      "counts": [
+        214,
+        12,
+        25
+      ]
+    }
+  },
+  "source_split": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/SPLIT_CANDIDATES.json",
+  "source_sha256": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e",
+  "fixed_copy": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_master_20261107_v2/CONFIRMATION_SPLIT_IDENTITIES.json",
+  "fixed_copy_sha256": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e",
+  "source_inventory_sha256": "f169a5aef890f9af05a6a6067ad05836c1b6c8d219a64b2e76f2c606bff19474",
+  "requirements_before_B4": "Actual loader, mask, teacher context, camera/calibration exposure and full byte checks; source SfM calibration uses held-out targets; unresolved point cloud exposure. This does not release B4.",
+  "no_substitution": "Scene/split identities may not change based on discovery outcomes."
+}

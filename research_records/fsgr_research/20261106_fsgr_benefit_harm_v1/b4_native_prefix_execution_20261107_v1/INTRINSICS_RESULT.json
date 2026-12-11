@@ -1,0 +1,46 @@
+{
+  "status": "PASS_ALL_SIX",
+  "scenes": {
+    "deep_blending_playroom": {
+      "max_intrinsics_abs_error_px": 0.0,
+      "train_cameras_checked": 192,
+      "downscale_factor": 1,
+      "status": "PASS_PROPORTIONAL_SCALING"
+    },
+    "mip360_bicycle": {
+      "max_intrinsics_abs_error_px": 5.61730755634926e-05,
+      "train_cameras_checked": 166,
+      "downscale_factor": 4,
+      "status": "PASS_PROPORTIONAL_SCALING"
+    },
+    "mip360_garden": {
+      "max_intrinsics_abs_error_px": 1.1694924296534737e-05,
+      "train_cameras_checked": 158,
+      "downscale_factor": 4,
+      "status": "PASS_PROPORTIONAL_SCALING"
+    },
+    "mip360_room": {
+      "max_intrinsics_abs_error_px": 4.2298098605897394e-05,
+      "train_cameras_checked": 265,
+      "downscale_factor": 4,
+      "status": "PASS_PROPORTIONAL_SCALING"
+    },
+    "tanks_temples_train": {
+      "max_intrinsics_abs_error_px": 0.0,
+      "train_cameras_checked": 256,
+      "downscale_factor": 1,
+      "status": "PASS_PROPORTIONAL_SCALING"
+    },
+    "tanks_temples_truck": {
+      "max_intrinsics_abs_error_px": 0.0,
+      "train_cameras_checked": 214,
+      "downscale_factor": 1,
+      "status": "PASS_PROPORTIONAL_SCALING"
+    }
+  },
+  "limitations": [
+    "agreement with declared scale convention is not proof of upstream resize/crop provenance",
+    "test inspects cameras, not reprojection accuracy"
+  ],
+  "job_id": "22650756"
+}

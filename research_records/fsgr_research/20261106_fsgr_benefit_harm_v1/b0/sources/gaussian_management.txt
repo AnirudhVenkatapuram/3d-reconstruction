@@ -1,0 +1,7070 @@
+Effective Gaussian Management for High-fidelity Object Reconstruction
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Work
+2.1
+Appearance Reconstruction and Rendering
+2.2
+Surface Reconstruction and Representation
+3
+Preliminaries
+4
+Method
+4.1
+CoRe: Confidence-Based Reconstruction
+4.2
+Densification based on Separate Rendering
+4.3
+Lightweight Gaussian Representation
+5
+Experiments
+5.1
+Settings
+5.2
+Quantitative and Qualitative Comparisons
+5.3
+Ablation Studies
+5.4
+Discussions
+6
+Conclusion
+References
+A
+Overview
+B
+Optimization of Confidence Mechanism
+C
+Implementation Details
+C.1
+Training Details of CoRe
+C.2
+Training Details of Management
+C.3
+Experimental Settings
+D
+Full Evaluation
+License: arXiv.org perpetual non-exclusive license
+arXiv:2509.12742v1 [cs.CV] 16 Sep 2025
+Effective Gaussian Management for High-fidelity Object Reconstruction
+Jiateng Liu
+Hao Gao
+†
+†
+thanks:
+Corresponding author
+Jiu-Cheng Xie
+Chi-Man Pun
+Jian Xiong
+Haolun Li
+Feng Xu
+Abstract
+This paper proposes an effective Gaussian management approach for high-fidelity object reconstruction. Departing from recent Gaussian Splatting (GS) methods that employ indiscriminate attribute assignment, our approach introduces a novel densification strategy that dynamically activates spherical harmonics (SHs) or normals under the supervision of a surface reconstruction module, which effectively mitigates the gradient conflicts caused by dual supervision and achieves superior reconstruction results. To further improve representation efficiency, we develop a lightweight Gaussian representation that adaptively adjusts the SH orders of each Gaussian based on gradient magnitudes and performs task-decoupled pruning to remove Gaussian with minimal impact on a reconstruction task without sacrificing others, which balances the representational capacity with parameter quantity. Notably, our management approach is model-agnostic and can be seamlessly integrated into other frameworks, enhancing performance while reducing model size. Extensive experiments demonstrate that our approach consistently outperforms state-of-the-art approaches in both reconstruction quality and efficiency, achieving superior performance with significantly fewer parameters.
+1
+College of Automation, Nanjing University of Posts and Telecommunications, Nanjing, China
+2
+BNRist and School of Software, Tsinghua University, Beijing, China
+3
+Department of Computer and Information Science, University of Macau, Macau, China
+4
+School of Communications and Information Engineering, Nanjing University of Posts and Telecommunications, Nanjing, China
+{jiatliux, tsgaohao, jiuchengxie}@gmail.com, cmpun@umac.mo, jxiong@njupt.edu.cn, {lhl219319, xufeng2003}@gmail.com
+1
+Introduction
+High-quality reconstruction from a set of RGB images is crucial for a variety of applications, including augmented reality/virtual reality (AR/VR), 3D content production, and edge applications
+(
+Yang et al. 2024b
+)
+.
+Despite achieving significant advances, traditional methods
+(
+Izadi et al. 2011
+;
+Pizzoli, Forster, and Scaramuzza 2014
+)
+still suffer from handling complex scenes.
+In recent years, revolutionary reconstruction methods, especially neural radiance fields (NeRF) and 3D Gaussian splatting (3DGS), have emerged and performed well in the reconstruction task.
+NeRF
+(
+Mildenhall et al. 2021
+)
+represents the scene as a field function and uses multi-layer perceptrons (MLPs) to parameterize it.
+Building on this foundation, NeuS
+(
+Wang et al. 2021
+)
+introduces a density distribution derived from the signed distance function (SDF) to optimize the geometry of the scene.
+Follow-up works
+(
+Zhang et al. 2020
+;
+Müller et al. 2022
+)
+demonstrate improvements in reconstruction quality and training speed.
+However, these methods still incur prohibitively high rendering costs due to the inevitable time-consuming ray-marching
+(
+Singh, Garg, and Mitra 2024
+)
+.
+In contrast, 3DGS remodels the scene using a set of unstructured splats and achieves high-quality, real-time rendering through GPU/CUDA-based rasterization
+(
+Zwicker et al. 2002
+)
+.
+However, its discrete point-based representations and ambiguous geometry properties of splats lead to poor reconstruction of geometry.
+To address this, subsequent works
+(
+Huang et al. 2024
+;
+Guédon and Lepetit 2024
+;
+Dai et al. 2024
+)
+propose flattening splats to better define geometric attributes and introduce various regularization techniques to improve surface fidelity.
+Figure 1:
+Left
+: Our approach achieves comprehensive reconstruction for the Gundam object in the BlenderMVS
+(
+Yao et al. 2020
+)
+dataset.
+Right
+: The 2D plot shows that our approach achieves competitive results in both appearance and geometry compared with SOTA methods. The x-axis represents PSNR, and the y-axis represents SSIM. Circle color represents Chamfer distance (CD, lower is better) for reconstructed surface, and circle area represents the number of parameters (smaller is better). The statistics are collected on DTU
+(
+Aanæs et al. 2016
+)
+dataset.
+However, the above Gaussian splatting (GS) methods still have some limitations.
+(1) Conflicting optimization
+. Existing methods usually introduce appearance and geometry as supervisions at the same time, and each Gaussian is assigned multiple task-specific attributes, such as normals and SHs, to respond to the supervisions. This inevitably leads to conflicting optimization directions for other shared attributes like position, rotation, etc., resulting in insufficient optimization of appearance and geometry.
+(2) Redundant representation
+. This arises not only from the dense quantity of Gaussian, but also from a rigid and uniform color representation.
+Original 3DGS densification and pruning operations yield excessive Gaussians, many having minimal impact on rendering and can be pruned without sacrificing performance. This causes representational redundancy in the above GS methods.
+On the other hand, the capacity required for each Gaussian to model the view-dependent effect varies with local scene complexity, yet these methods generally employ three-degree SHs to each Gaussian, which leads to forced alignment of expressive power and redundancy of color representation.
+To address the limitations, we propose an effective and adaptive Gaussian management approach consisting of a novel densification strategy based on separate rendering and a lightweight Gaussian representation.
+Except for basic clone and split operations, the strategy selectively densifies the Gaussian that activates either normal or SHs to alleviate conflicts in optimizations.
+Meanwhile, we employ a surface reconstruction module, CoRe, to prevent a degenerate solution of the Gaussian that only activates normals. It introduces a confidence mechanism to distill the normal field of SDF into Gaussian to reconstruct faithful geometry while ensuring efficient rendering.
+Furthermore, lightweight Gaussian representation reduces redundancy without sacrificing reconstruction quality. This is achieved through an adaptive color representation that dynamically adjusts the SHs order of each Gaussian based on gradient magnitudes and a task-decoupled pruning that selectively removes Gaussians specific to particular rendering tasks, optimally balancing the representational capacity with parameter quantity.
+The contributions of our work can be summarized as follows.
+•
+A novel densification that incorporates confidence to enable selective attribute activation and thus mitigate gradient conflicts during optimization.
+•
+A lightweight representation method that tackles the redundancy of Gaussian at both individual and global levels with minimal performance sacrifice.
+•
+Compared with the state-of-the-art methods, our approach achieves competitive performance in the reconstruction of both appearance and geometry while demonstrating robust compatibility.
+Figure 2:
+An illustration of our approach.
+(a)
+The surface reconstruction module, CoRe, provide geometry constraints to the Gaussian management, which distill the normal results of SDF into the Gaussian via a confidence mechanism.
+(b)
+Constraints by the GT image and normals, Separate rendering (left and right) and lightweight Gaussian representation (middle) is performed to ultimately achieve effective and adaptive Gaussian representation.
+(c)
+Therefore, using multi-view images, our approach achieves outperformed appearance and geometry reconstruction.
+2
+Related Work
+The reconstruction task focuses both on appearance and geometry, aiming to produce representations that accurately capture objects or unbounded scenes. Early works
+(
+Cazals and Giesen 2006
+;
+Seitz et al. 2006
+)
+focus on exploring image features, using multi-view consistency, and introducing prior knowledge to complete the reconstruction. However, due to ambiguities in the correspondence, the above methods cannot complete the task with high accuracy.
+Recently, neural rendering methods have demonstrated powerful reconstruction capabilities by combining the powerful fitting ability of neural field with a complete theoretical system.
+2.1
+Appearance Reconstruction and Rendering
+Neural fields were pioneered by NeRF
+(
+Mildenhall et al. 2021
+)
+, which employs MLPs to model the radiance field for novel view synthesis.
+Subsequent work
+(
+Barron et al. 2022
+)
+reduces aliasing in unbounded 360 ° scenes through cone integration and distortion regularization, but remains reliant on computationally intensive deep MLPs.
+Instant-NGP
+(
+Müller et al. 2022
+)
+significantly accelerates the training time to seconds using multiresolution hash coding. Despite these efficiency gains, implicit representation limits the application and structural compactness. In contrast, 3D Gaussian Splatting (3DGS)
+(
+Kerbl et al. 2023
+)
+explicitly represents scenes with anisotropic Gaussian, enabling high-quality and real-time rendering with GPU/CUDA-based rasterization, but incurs high redundancy due to the dense Gaussians needed to fit the details of the scene. Scaffold-GS
+(
+Lu et al. 2024
+)
+mitigates this by introducing a structured Gaussian field guided by anchor, using sparse anchors and a compact MLP to generate local Gaussians, reducing redundancy and improving efficiency. Spec-Gaussian
+(
+Yang et al. 2024a
+)
+extends 3DGS with a dual-branch design for diffuse/specular components, enhancing reflective scenes via view-dependent directional modulation. However, these methods lack geometric consideration, impacting scalability and practicality. In contrast, our approach simultaneously achieves high-fidelity geometry reconstruction.
+2.2
+Surface Reconstruction and Representation
+Although radiance field methods have advanced scene reconstruction and novel view synthesis, they rely on heuristic density thresholds for surface extraction
+(
+Dai et al. 2024
+)
+, often introducing noise and artifacts. Consequently, more efficient SDF-based methods gradually replace them, producing higher-fidelity surfaces. NeuS
+(
+Wang et al. 2021
+)
+models surfaces using an SDF-derived density distribution. Subsequent work
+(
+Wang et al. 2023
+;
+Li et al. 2023
+)
+incorporates second-order/higher-order derivatives to improve surface fidelity.
+However, these methods have significant rendering costs. Recent point-based approaches focus on 3DGS
+(
+Guédon and Lepetit 2024
+;
+Yu et al. 2024
+;
+Dai et al. 2024
+)
+. SuGaR
+(
+Guédon and Lepetit 2024
+)
+regularizes splats for surface alignment, enabling efficient extraction. NeuSG
+(
+Chen, Li, and Lee 2023
+)
+and GSDF
+(
+Yu et al. 2024
+)
+integrate splats with SDF for improved results, but their SDF branch compromises efficiency. Gaussian Surfels
+(
+Dai et al. 2024
+)
+flattens splats into unambiguous surfels and uses screened Poisson reconstruction
+(
+Kazhdan and Hoppe 2013
+)
+for meshing instead of direct extraction. Although this approach yields a high-fidelity surface, it loses accuracy in reconstructing the appearance, whereas our approach alleviates the problem by effective management of Gaussian attribute.
+3
+Preliminaries
+Neural Implicit Representations
+NeRF is a pioneering method of neural implicit representation, and NeuS
+(
+Wang et al. 2021
+)
+combines the signed distance function (SDF) with NeRF by converting the SDF value to the alpha
+α
+i
+\alpha_{i}
+of the sample point
+𝐱
+i
+\mathbf{x}_{i}
+.
+α
+i
+=
+max
+⁡
+(
+σ
+⁡
+(
+𝒮
+⁡
+(
+𝐱
+i
+)
+)
+−
+σ
+⁡
+(
+𝒮
+⁡
+(
+𝐱
+i
++
+1
+)
+)
+σ
+⁡
+(
+𝒮
+⁡
+(
+𝐱
+i
+)
+)
+,
+0
+)
+,
+\alpha_{i}=\max(\frac{\sigma(\mathcal{S}(\mathbf{x}_{i}))-\sigma(\mathcal{S}(\mathbf{x}_{i+1}))}{\sigma(\mathcal{S}(\mathbf{x}_{i}))},0),
+(1)
+where
+σ
+\sigma
+and
+𝒮
+\mathcal{S}
+represent the sigmoid function and the SDF implemented by MLPs, respectively.
+For a ray
+𝐫
+\mathbf{r}
+that sampled
+n
+n
+points at intervals of
+δ
+\delta
+on it, the pixel color
+𝐂
+v
+\mathbf{C}_{v}
+can be calculated by the following.
+𝐂
+v
+(
+𝐫
+)
+=
+∑
+i
+=
+1
+n
+𝐜
+i
+α
+i
+𝐓
+i
+,
+𝐓
+i
+=
+exp
+{
+−
+∑
+j
+=
+1
+i
+−
+1
+α
+j
+δ
+j
+}
+,
+\mathbf{C}_{v}(\mathbf{r})=\sum^{n}_{i=1}\mathbf{c}_{i}\,\alpha_{i}\,\mathbf{T}_{i}\ ,\quad\mathbf{T}_{i}=\exp\{-\sum_{j=1}^{i-1}{\alpha_{j}\,\delta_{j}}\},
+(2)
+where
+𝐜
+\mathbf{c}
+means the output of the radiance MLPs
+Θ
+r
+\Theta_{r}
+, and
+α
+\alpha
+and
+𝐓
+\mathbf{T}
+mean alpha and transmittance of the sample points.
+Gaussian Surfels
+.
+The work
+(
+Dai et al. 2024
+)
+flattens the Gaussian splat to clarify its geometric property, allowing high-fidelity surface reconstruction through fast splatting
+(
+Kerbl et al. 2023
+)
+.
+We follow its representation and parameterize the Gaussian
+𝐠
+i
+\mathbf{g}_{i}
+in the scene using center
+𝐩
+i
+\mathbf{p}_{i}
+, rotation
+𝐑
+i
+\mathbf{R}_{i}
+, scaling
+𝐒
+i
+\mathbf{S}_{i}
+, opacity
+𝐨
+i
+\mathbf{o}_{i}
+, and directional colors
+𝐜
+i
+\mathbf{c}_{i}
+represented by spherical harmonic coefficients (SHs),
+i
+i
+is the index of current Gaussian.
+Therefore, the corresponding covariance can be calculated by
+Σ
+=
+𝐑𝐒𝐒𝐑
+T
+\Sigma=\mathbf{R}\mathbf{S}\mathbf{S}\mathbf{R}^{T}
+, and then the color
+𝐂
+g
+\mathbf{C}_{g}
+of the pixel
+𝐮
+\mathbf{u}
+can be rendered by:
+𝐂
+g
+=
+∑
+i
+=
+0
+n
+𝐜
+i
+​
+α
+i
+​
+𝐓
+i
+,
+𝐓
+i
+=
+∏
+j
+=
+0
+i
+−
+1
+(
+1
+−
+α
+j
+)
+,
+\mathbf{C}_{g}=\sum^{n}_{i=0}\mathbf{c}_{i}\alpha_{i}\mathbf{T}_{i},\quad\mathbf{T}_{i}=\prod^{i-1}_{j=0}(1-\alpha_{j}),
+(3)
+α
+i
+=
+𝐨
+i
+\displaystyle\alpha_{i}=\mathbf{o}_{i}
+𝒫
+⁡
+{
+𝐆
+⁡
+(
+𝐮
+,
+𝐩
+i
+,
+Σ
+i
+)
+;
+𝐉
+I
+,
+𝐖
+I
+}
+,
+\displaystyle\mathcal{P}\{\mathbf{G}(\mathbf{u};\mathbf{p}_{i},\Sigma_{i});\mathbf{J}_{I},\mathbf{W}_{I}\},
+(4)
+𝐆
+⁡
+(
+𝐮
+,
+𝐩
+i
+,
+Σ
+i
+)
+=
+\displaystyle\mathbf{G}(\mathbf{u};\mathbf{p}_{i},\Sigma_{i})=
+exp
+⁡
+{
+−
+0.5
+​
+(
+𝐮
+−
+𝐩
+i
+)
+T
+​
+Σ
+i
+−
+1
+​
+(
+𝐮
+−
+𝐩
+i
+)
+}
+,
+\displaystyle\exp\{-0.5(\mathbf{u}-\mathbf{p}_{i})^{T}\Sigma_{i}^{-1}(\mathbf{u}-\mathbf{p}_{i})\},
+where
+𝐉
+I
+\mathbf{J}_{I}
+and
+𝐖
+I
+\mathbf{W}_{I}
+are the affine approximation of the projective transformation and the viewing transformation matrix for the RGB image
+𝐈
+\mathbf{I}
+, respectively.
+𝒫
+\mathcal{P}
+means projection function proposed in
+(
+Zwicker et al. 2002
+)
+.
+Eq. (
+3
+) can also be used to render depth
+𝐃
+g
+\mathbf{D}_{g}
+or normal
+𝐍
+g
+\mathbf{N}_{g}
+.
+The work further proposes a geometry supervision
+ℒ
+g
+​
+e
+​
+o
+\mathcal{L}_{geo}
+to ensure spatial consistency and absorb existing normal results.
+ℒ
+g
+​
+e
+​
+o
+=
+\displaystyle\mathcal{L}_{geo}=
+(
+λ
+n
+​
+ℒ
+n
++
+λ
+s
+​
+ℒ
+s
+)
+⊙
+𝐌
+,
+\displaystyle(\lambda_{n}\mathcal{L}_{n}+\lambda_{s}\mathcal{L}_{s})\odot\mathbf{M},
+(5)
+ℒ
+n
+=
+ℒ
+c
+​
+o
+​
+s
+(
+𝐍
+g
+,
+\displaystyle\mathcal{L}_{n}=\mathcal{L}_{cos}(\mathbf{N}_{g},
+OPEN
+𝐍
+)
+,
+ℒ
+s
+=
+ℒ
+c
+​
+o
+​
+s
+​
+(
+𝐍
+g
+,
+ℱ
+⁡
+(
+𝐃
+g
+)
+)
+,
+\displaystyle\mathbf{N}),\quad\mathcal{L}_{s}=\mathcal{L}_{cos}(\mathbf{N}_{g},\mathcal{F}(\mathbf{D}_{g})),
+where
+ℱ
+\mathcal{F}
+represents the function that transforms depth to normal map,
+⊙
+\odot
+denotes element-wise multiplication.
+𝐍
+\mathbf{N}
+is normal supervision obtained from a pre-trained normal estimator and we update it in Eq. (
+8
+). The Ground Truth (GT) mask
+𝐌
+\mathbf{M}
+is used for better optimization.
+4
+Method
+Given a set of RGB images of the target object captured by calibrated cameras, our goal is to reconstruct the appearance and geometry of the object.
+Specifically, we first introduce the surface reconstruction module, CoRe, which jointly optimizes SDF
+ℬ
+v
+\mathcal{B}_{v}
+and Gaussian
+ℬ
+g
+\mathcal{B}_{g}
+. The confidence mechanism is proposed to distill the normal field of
+ℬ
+v
+\mathcal{B}_{v}
+to
+ℬ
+g
+\mathcal{B}_{g}
+(Sec.
+4.1
+, Fig.
+2
+(a)).
+Subsequently, we use the normal map from CoRe as the ground truth of geometry and adopt the architecture of
+ℬ
+g
+\mathcal{B}_{g}
+that without confidence to perform effective and adaptive Gaussian management (Fig.
+2
+(b)), which consists of a novel densification strategy based on separate rendering (Sec.
+4.2
+), and a lightweight Gaussian representation (Sec.
+4.3
+). Therefore, we can effectively reconstruct the appearance and geometry of the object with fewer parameters (Fig.
+2
+(c)).
+4.1
+CoRe: Confidence-Based Reconstruction
+Although Gaussian Surfels
+(
+Dai et al. 2024
+)
+has shown amazing capability in reconstruction of appearance and geometry,
+it fails under highly coupled radiance conditions due to its discrete representation, as illustrated in Fig.
+3
+(right).
+Inspired by
+(
+Yu et al. 2024
+)
+and
+(
+Wu et al. 2025
+)
+, we provide Gaussian
+ℬ
+g
+\mathcal{B}_{g}
+with an additional signed distance field (SDF)
+ℬ
+v
+\mathcal{B}_{v}
+and integrate them through the confidence mechanism to produce a dual branch structure.
+Figure 3:
+Effect of SDF supervision
+. Gaussian surfels incorrectly regards specular as geometric changes, resulting in degraded geometry. However, our SDF-supervised approach effectively resolves this issue.
+Implementation of Confidence Mechanism.
+Confidence of each branch is based on the quality of reconstruction. For
+ℬ
+g
+\mathcal{B}_{g}
+, each Gaussian is assigned an additional attribute
+𝐟
+g
+∈
+ℝ
+1
+\mathbf{f}^{g}\in\mathbb{R}^{1}
+, which represents the level of significance of the current Gaussian during the training process. This attribute is then integrated into the differentiable rasterization
+(
+Kerbl et al. 2023
+)
+to generate the rendered confidence map
+𝐅
+g
+\mathbf{F}_{g}
+using Eq. (
+3
+).
+In Branch
+ℬ
+v
+\mathcal{B}_{v}
+, we embed an additional confidence MLPs
+Θ
+c
+\Theta_{c}
+at the same level as the radiance MLPs
+Θ
+r
+\Theta_{r}
+.
+Θ
+c
+\Theta_{c}
+has only half the parameters of the latter and accepts the same input. Thus, it outputs the confidence
+𝐟
+v
+\mathbf{f}^{v}
+of the sample points, and then the pixel confidence
+𝐅
+v
+\mathbf{F}_{v}
+is accumulated using Eq. (
+2
+).
+𝐅
+g
+=
+∑
+i
+=
+1
+n
+𝐟
+i
+g
+​
+α
+i
+​
+𝐓
+i
+,
+𝐅
+v
+​
+(
+r
+)
+=
+∑
+i
+=
+1
+n
+𝐟
+i
+v
+​
+α
+i
+​
+𝐓
+i
+,
+\mathbf{F}_{g}=\sum^{n}_{i=1}\mathbf{f}^{g}_{i}\alpha_{i}\mathbf{T}_{i},\quad\mathbf{F}_{v}(r)=\sum^{n}_{i=1}\mathbf{f}^{v}_{i}\alpha_{i}\mathbf{T}_{i},
+(6)
+The attribute
+𝐟
+g
+\mathbf{f}^{g}
+and the output of the confidence MLPs
+𝐟
+v
+\mathbf{f}^{v}
+are motivated by a sigmoid function to constrain them in the
+(
+0
+,
+1
+)
+(0,1)
+range.
+Then we use
+𝐅
+g
+\mathbf{F}_{g}
+to weight
+ℒ
+g
+​
+e
+​
+o
+\mathcal{L}_{geo}
+in Eq. (
+5
+), suppressing the over-intervention of appearance supervision in geometry reconstruction. The final geometry loss
+ℒ
+g
+​
+e
+​
+o
+a
+\mathcal{L}_{geo}^{a}
+is defined as:
+ℒ
+g
+​
+e
+​
+o
+a
+=
+ℒ
+g
+​
+e
+​
+o
+\displaystyle\mathcal{L}_{geo}^{a}=\mathcal{L}_{geo}
++
+(
+λ
+n
+ℒ
+n
++
+λ
+s
+ℒ
+s
+a
+)
+⊙
+𝐅
+g
+,
+\displaystyle+(\lambda_{n}\mathcal{L}_{n}+\lambda_{s}\mathcal{L}_{s}^{a})\odot\mathbf{F}_{g},
+(7)
+ℒ
+s
+a
+=
+\displaystyle\mathcal{L}_{s}^{a}=
+ℒ
+c
+​
+o
+​
+s
+​
+(
+𝐍
+,
+ℱ
+⁡
+(
+𝐃
+g
+)
+)
+,
+\displaystyle\mathcal{L}_{cos}(\mathbf{N},\mathcal{F}(\mathbf{D}_{g})),
+For the supervised normal
+𝐍
+\mathbf{N}
+mentioned above, we adopt the prior
+𝐍
+c
+\mathbf{N}_{c}
+used in
+(
+Dai et al. 2024
+)
+and the rendered normal map
+𝐍
+v
+\mathbf{N}_{v}
+of branch
+ℬ
+v
+\mathcal{B}_{v}
+according to the training iteration to achieve efficient convergence and fine-tuning, respectively.
+𝐍
+=
+{
+𝐍
+c
+if
+​
+𝐢𝐭𝐞𝐫𝐚𝐭𝐢𝐨𝐧
+≤
+𝒯
+i
+𝐅
+v
+⊙
+𝐍
+v
+else
+,
+\mathbf{N}=\begin{cases}\mathbf{N}_{c}&\text{if }\mathbf{iteration}\leq\mathcal{T}_{i}\\
+\mathbf{F}_{v}\odot\mathbf{N}_{v}&\text{\quad\quad else}\\
+\end{cases},
+(8)
+Optimization of Confidence mechanism.
+We use reconstruction quality as training criterion to replace direct optimization of confidence-related parameters to avoid ambiguity.
+The attribute
+𝐟
+g
+\mathbf{f}_{g}
+is optimized to allow the rendered map
+𝐅
+g
+\mathbf{F}_{g}
+to pay attention to pixels with low appearance loss and high geometry loss. Furthermore, the confidence MLP
+Θ
+c
+\Theta_{c}
+is optimized based on the reconstruction quality and the Shannon entropy
+(
+Kim, Seo, and Han 2022
+)
+of the rays. See Appendix Sec. 2 for more details.
+4.2
+Densification based on Separate Rendering
+In the section, we introduce a novel and effective densification strategy based on separate rendering.
+The gradient conflict occurring at the level of individual Gaussian motivates us to explore solution from the perspective of Gaussian primitives. Furthermore, the divergent requirement of the Gaussian quantity arising from different supervisions directs us to focus on the densification, which is the key operation to manage the Gaussian.
+Therefore, we propose a novel densification method and adapt its associated rendering process.
+Figure 4:
+An illustration of Gaussian Separate Operation.
+For common Gaussian, we first calculate the inner product of the two gradients. Basic clone and split operation are performed when it is positive, otherwise we perform separate operation. These three different operations are performed based on the magnitudes of the gradient and finally obtain three sets of Gaussian.
+Separate Rendering.
+We update the attributes of each Gaussian and divide them into basic attributes
+{
+𝐩
+,
+𝐫
+,
+𝐒
+,
+𝐨
+}
+\{\mathbf{p},\mathbf{r},\mathbf{S},\mathbf{o}\}
+and task-specific
+{
+𝐜
+,
+𝐧
+}
+\{\mathbf{c},\mathbf{n}\}
+.
+Building on this, Gaussian is allowed to select the task-specific attributes and participate in different rendering processes.
+Thus, there are three reasonable sets of surfels:
+common set
+𝒢
+m
+=
+{
+𝐠
+i
+|
+𝒜
+⁡
+(
+𝐠
+i
+)
+=
+(
+𝐩
+,
+𝐫
+,
+𝐒
+,
+𝐨
+,
+𝐧
+,
+𝐜
+)
+}
+\mathcal{G}^{m}=\{\mathbf{g}_{i}|\mathcal{A}(\mathbf{g}_{i})=(\mathbf{p},\mathbf{r},\mathbf{S},\mathbf{o},\mathbf{n},\mathbf{c})\}
+,
+color active set
+𝒢
+c
+=
+{
+𝐠
+i
+|
+𝒜
+⁡
+(
+𝐠
+i
+)
+=
+(
+𝐩
+,
+𝐫
+,
+𝐒
+,
+𝐨
+,
+𝐜
+)
+}
+\mathcal{G}^{c}=\{\mathbf{g}_{i}|\mathcal{A}(\mathbf{g}_{i})=(\mathbf{p},\mathbf{r},\mathbf{S},\mathbf{o},\mathbf{c})\}
+,
+and normal active set
+𝒢
+n
+=
+{
+𝐠
+i
+|
+𝒜
+⁡
+(
+𝐠
+i
+)
+=
+(
+𝐩
+,
+𝐫
+,
+𝐒
+,
+𝐨
+,
+𝐧
+)
+}
+\mathcal{G}^{n}=\{\mathbf{g}_{i}|\mathcal{A}(\mathbf{g}_{i})=(\mathbf{p},\mathbf{r},\mathbf{S},\mathbf{o},\mathbf{n})\}
+.
+Here,
+𝒜
+⁡
+(
+𝐠
+)
+\mathcal{A}(\mathbf{g})
+means the attributes of
+𝐠
+\mathbf{g}
+.
+In the rendering process, we follow the rendering equation used in Gaussian surfels
+(
+Dai et al. 2024
+)
+and add an indicator function
+𝕀
+\mathbb{I}
+to it, which ensures that each Gaussian participates in the proper rendering process. Therefore, the rendered color map
+𝐂
+g
+a
+\mathbf{C}_{g}^{a}
+, depth map
+𝐃
+g
+a
+\mathbf{D}_{g}^{a}
+, and normal map
+𝐍
+g
+a
+\mathbf{N}_{g}^{a}
+can be obtained by the following:
+𝐂
+g
+a
+=
+∑
+i
+=
+0
+n
+(
+𝐜
+i
+​
+α
+i
+​
+𝐓
+i
+)
+⋅
+𝕀
+𝐠
+i
+∈
+(
+𝒢
+m
+,
+𝒢
+c
+)
+,
+\mathbf{C}_{g}^{a}=\sum_{i=0}^{n}(\mathbf{c}_{i}\alpha_{i}\mathbf{T}_{i})\cdot\mathbb{I}_{\mathbf{g}_{i}\in(\mathcal{G}^{m},\mathcal{G}^{c})},
+(9)
+𝐃
+g
+a
+\displaystyle\mathbf{D}_{g}^{a}
+=
+1
+1
+−
+𝐓
+n
++
+1
+​
+∑
+i
+=
+0
+n
+(
+𝐝
+i
+​
+α
+i
+​
+𝐓
+i
+)
+⋅
+𝕀
+𝐠
+i
+∈
+(
+𝒢
+m
+,
+𝒢
+c
+)
+,
+\displaystyle=\frac{1}{1-\mathbf{T}_{n+1}}\sum_{i=0}^{n}(\mathbf{d}_{i}\alpha_{i}\mathbf{T}_{i})\cdot\mathbb{I}_{\mathbf{g}_{i}\in(\mathcal{G}^{m},\mathcal{G}^{c})},
+(10)
+𝐍
+g
+a
+\displaystyle\mathbf{N}_{g}^{a}
+=
+1
+1
+−
+𝐓
+n
++
+1
+​
+∑
+i
+=
+0
+n
+(
+𝐧
+i
+​
+α
+i
+​
+𝐓
+i
+)
+⋅
+𝕀
+𝐠
+i
+∈
+(
+𝒢
+m
+,
+𝒢
+n
+)
+,
+\displaystyle=\frac{1}{1-\mathbf{T}_{n+1}}\sum_{i=0}^{n}(\mathbf{n}_{i}\alpha_{i}\mathbf{T}_{i})\cdot\mathbb{I}_{\mathbf{g}_{i}\in(\mathcal{G}^{m},\mathcal{G}^{n})},
+This enables Gaussian to maintain appearance accuracy while benefiting from geometry prior through geometric loss defined in Eq. (
+7
+).
+Gaussian Separate Operation.
+The following delineates the derivation of these three sets: the common set
+𝒢
+m
+\mathcal{G}_{m}
+serves as the foundation for assigning Gaussian to the active color set
+𝒢
+c
+\mathcal{G}_{c}
+and the active normal set
+𝒢
+n
+\mathcal{G}_{n}
+through attribute-specific transformations based on the inner product and the magnitude of gradients.
+Specifically, we record the gradients of each common Gaussian generated by dual supervision (radiance loss
+ℒ
+r
+​
+a
+​
+d
+\mathcal{L}_{rad}
+and geometry loss
+ℒ
+g
+​
+e
+​
+o
+\mathcal{L}_{geo}
+in the appendix Eq. (7)) during optimization.
+Then, the conflict problem is modeled as the negative inner product of the dual gradients.
+A Gaussian with negative product is separated into two new Gaussians, with attributes adjusted according to the average magnitude of each gradient. The remaining Gaussians continue to perform the regular split and clone operation.
+The specific operation steps are shown in Fig.
+4
+.
+4.3
+Lightweight Gaussian Representation
+In this section, we introduce the lightweight Gaussian representation to address dual redundancy in GS methods: excessive quantity of Gaussian
+(global)
+and fixed-order SHs inefficiency
+(individual)
+.
+The representation integrates two complementary techniques: adaptive color representation for individual redundancy and task-decoupled pruning for global redundancy.
+Adaptive Color Representation
+Unlike the works
+(
+Fan et al. 2024
+;
+Liu et al. 2024
+)
+that apply SHs distillation, the key innovation of the representation is that we give each Gaussian the freedom to decide and increase its degree step-by-step to achieve the final result during the optimization process.
+Specifically, SHs of each Gaussian are initialized at 0 order, which means that there are 3 coefficients to represent the directional color. Then, the partial derivative of the radiance loss
+ℒ
+r
+​
+a
+​
+d
+\mathcal{L}_{rad}
+defined in the appendix Eq. (7) with respect to the SHs of each Gaussian is accumulated in a certain iteration
+𝒯
+h
+\mathcal{T}_{h}
+and used to decide whether to increase its order.
+𝐊
+=
+∑
+j
+=
+0
+𝒯
+h
+‖
+∂
+ℒ
+r
+​
+a
+​
+d
+∂
+𝐒𝐇𝐬
+‖
+2
+=
+∑
+j
+=
+0
+𝒯
+h
+∑
+i
+=
+1
+k
+(
+∂
+ℒ
+rad
+∂
+𝐡
+i
+)
+2
+,
+\mathbf{K}=\sum_{j=0}^{\mathcal{T}_{h}}\left\|\frac{\partial\mathcal{L}_{rad}}{\partial\mathbf{SHs}}\right\|_{2}=\sum_{j=0}^{\mathcal{T}_{h}}\sqrt{\sum_{i=1}^{k}\left(\frac{\partial\mathcal{L}_{\text{rad}}}{\partial\mathbf{h}_{i}}\right)^{2}},
+(11)
+where
+𝐤
+\mathbf{k}
+means the number of coefficients
+𝐡
+\mathbf{h}
+.
+The values of
+𝐤
+\mathbf{k}
+corresponding to orders 0 to 3 are 3, 12, 27, and 48 respectively.
+In particular, we accumulate only the partial derivatives of the coefficients associated with the current SH order, ensuring that
+𝐊
+\mathbf{K}
+accurately reflects the fitness between the current order and the requirements of the scene.
+Finally, we increase the order of SHs whose
+𝐊
+\mathbf{K}
+is larger than a certain threshold
+τ
+d
+\tau_{d}
+to improve their expressive power.
+Note that the increase in the SHs order does not lead to a linear increase in the number of coefficients. Thus, we set different thresholds to give different priorities. Specifically,
+τ
+d
+=
+0.0001
+\tau_{d}=0.0001
+is used to increase the SH order from 0 to 2, while
+τ
+d
+=
+0.0002
+\tau_{d}=0.0002
+is applied for the transition from the second to the third order.
+This representation dynamically links parameter requirements with scene complexity, avoiding redundant calculations in smooth areas while enhancing high-frequency details reconstruction.
+Task-decoupled Pruning.
+The scene is represented by a Gaussian set
+𝒢
+=
+(
+𝒢
+m
+,
+𝒢
+c
+,
+𝒢
+n
+)
+\mathcal{G}=(\mathcal{G}^{m},\mathcal{G}^{c},\mathcal{G}^{n})
+after the separate operation.
+In addition to pruning the essentially transparent Gaussian, we further perform the contribution pruning operation for more efficient rendering. Similarly to methods
+(
+Hanson et al. 2025
+;
+Fan et al. 2024
+)
+, for all pixels
+𝐔
+\mathbf{U}
+in which a Gaussian
+𝐠
+i
+\mathbf{g}_{i}
+participates, the contribution is obtained by accumulating its weights. The specific implementation is as follows.
+𝐰
+i
+=
+1
+‖
+𝐔
+‖
+​
+∑
+𝐮
+∈
+𝐔
+α
+i
+u
+​
+𝐓
+i
+u
+,
+\mathbf{w}_{i}=\frac{1}{\left\|\mathbf{U}\right\|}\sum_{\mathbf{u}\in\mathbf{U}}\alpha_{i}^{u}\mathbf{T}_{i}^{u},
+(12)
+where
+α
+i
+u
+\alpha_{i}^{u}
+and
+𝐓
+i
+u
+\mathbf{T}_{i}^{u}
+mean alpha and transmittance of Gaussian
+𝐠
+i
+\mathbf{g}_{i}
+when rendering the pixel
+𝐮
+\mathbf{u}
+.
+𝐰
+i
+\mathbf{w}_{i}
+means the contribution of
+𝐠
+i
+\mathbf{g}_{i}
+on a single image and we take the average of all images as the final result to prune the Gaussian.
+However, misalignment of task-specific attributes degrades its performance. A Gaussian with a single task-specific attribute leads to an ambiguous prune operation.
+Therefore, we sort Gaussian by the contribution of appearance
+(
+𝒢
+c
+)
+(\mathcal{G}_{c})
+and geometry
+(
+𝒢
+n
+)
+(\mathcal{G}_{n})
+, then prune the last
+τ
+c
+%
+\tau_{c}\%
+Gaussians after a certain iteration, respectively.
+Compared with coupled prune operation in previous works
+(
+Dai et al. 2024
+;
+Fan et al. 2024
+)
+, we can only prune the Gaussian involved in the appearance reconstruction without affecting the geometry results and vice versa.
+5
+Experiments
+We perform a thorough evaluation of our approach.
+First, the reconstruction results are evaluated. Then, the effectiveness and compatibility of key components is subsequently analyzed through comprehensive ablation studies.
+5.1
+Settings
+Baseline.
+We select the current SOTA methods as the baseline, including SuGaR
+(
+Guédon and Lepetit 2024
+)
+, SURFELS
+(
+Dai et al. 2024
+)
+, GSDF
+(
+Yu et al. 2024
+)
+, and ProbeSDF
+(
+Toussaint, Thomas, and Franco 2025
+)
+.
+SuGaR and SURFELS are GS-based methods, while GSDF and ProbeSDF are methods that use hybrid representation.
+GSDF hybridizes 3DGS with SDF, and ProbeSDF integrates voxel with radiance fields.
+The baseline comprehensively considers the SOTA methods in diverse representations.
+All comparisons use the original author’s reported results, implementation, and hyperparameters.
+Datasets and Metrics.
+Experiments are conducted on BlenderMVS (BMVS)
+(
+Yao et al. 2020
+)
+and DTU
+(
+Aanæs et al. 2016
+)
+public benchmark dataset to comprehensively evaluate our method.
+We follow the settings of SURFELS
+(
+Dai et al. 2024
+)
+to select 15 and 18 scenes respectively, and use
+7
+8
+\frac{7}{8}
+of the images for training and all the images for evaluation on the DTU dataset.
+Evaluation metrics include the Peak Signal-to-Noise Ratio (PSNR),
+structural similarity (SSIM), Chamfer distance (CD) of the surface, and the size of the model.
+These metrics are comprehensive and include appearance, geometry, and efficiency.
+Figure 5:
+Effect of the Confidence Mechanism.
+It effectively prevents the under-reconstruction results of the SDF from being distilled into the Gaussian.
+5.2
+Quantitative and Qualitative Comparisons
+We compare our approach qualitatively and quantitatively.
+First, the quantitative comparisons between our approach and other state-of-the-art methods on the BlenderMVS (BMVS)
+(
+Yao et al. 2020
+)
+and DTU
+(
+Aanæs et al. 2016
+)
+datasets are reported in Tab.
+1
+.
+Then we show the qualitative comparison on the reconstruction of
+appearance
+in Appendix Fig. 2 and
+surface
+in Appendix Fig. 1.
+Our approach demonstrates superior reconstruction performance for challenging scenes and fine details while maintaining a significantly lighting scene representation.
+Compared with GS methods such as SuGaR
+(
+Guédon and Lepetit 2024
+)
+and GaussianSurfels
+(
+Dai et al. 2024
+)
+, our approach achieves competitive results.
+GSDF
+(
+Yu et al. 2024
+)
+proposes a hybrid representation composed of SDF and 3DGS, which achieves better PSNR and SSIM. However, the design of dual branch affects its robustness (Appendix Fig. 1) and increases resource consumption (Tab.
+1
+). In contrast, our method achieves better results with only 2% to 5% parameters.
+Moreover, ProbeSDF
+(
+Toussaint, Thomas, and Franco 2025
+)
+prioritizes high-fidelity surface reconstruction while neglecting appearance reconstruction. It shows obvious color distortion (Okologisk mysli in Appendix Fig. 2) of the novel view in the DTU dataset
+(
+Aanæs et al. 2016
+)
+.
+Figure 6:
+Effect of Separate Rendering.
+Separate rendering efficiently manages Gaussian attributes and avoids compromised performance, achieving better reconstruction of appearance (bottom) and surface (top).
+Method
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+BMVS
+SuGaR
+29.21
+0.907
+8.71
+222.2
+SURFELS
+29.63
+0.932
+2.27
+86.66
+GSDF
+30.19
+0.908
+4.80
+811.8
+ProbeSDF
+29.90
+0.885
+2.24
+50.00
+Ours
+31.54
+0.951
+2.67
+45.14
+DTU
+SuGaR
+31.60
+0.922
+2.04
+259.5
+SURFELS
+33.21
+0.949
+0.88
+41.69
+GSDF
+33.66
+0.949
+0.80
+838.7
+ProbeSDF
+33.49
+0.944
+0.66
+57.78
+Ours
+34.85
+0.956
+0.80
+17.44
+Table 1:
+Quantitative Comparison against baseline on BMVS and DTU Dataset.
+SuGaR, GSDF, SURFELS and our approach initialize the primitives with
+random
+points. We reproduce ProbeSDF using official implementation for fair comparison. GSDF fails to reconstruct surface in some scene, see appendix Tab. 3 and Tab. 4 for more details.
+Setting
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+BMVS
+GSDF
+30.19
+0.908
+4.80
+811.80
+GSDF w/ GM
+29.75
+0.932
+4.07
+43.08
+SURFELS
+29.63
+0.932
+2.35
+86.66
+SURFELS w/ GM
+31.46
+0.948
+2.93
+43.82
+CoRe
+31.33
+0.960
+2.24
+220.0
+CoRe w/ GM(ours)
+31.54
+0.951
+2.67
+45.14
+DTU
+GSDF
+33.66
+0.949
+1.91
+838.7
+GSDF w/ GM
+34.85
+0.954
+1.19
+17.19
+SURFELS
+33.21
+0.949
+0.90
+41.69
+SURFELS w/ GM
+34.83
+0.956
+0.94
+17.69
+CoRe
+34.61
+0.958
+0.83
+118.3
+CoRe w/ GM(ours)
+34.85
+0.956
+0.80
+17.44
+Table 2:
+Compatibility of Gaussian management (GM).
+We replace CoRe with other works such as GSDF
+(
+Yu et al. 2024
+)
+and SURFELS
+(
+Dai et al. 2024
+)
+to demonstrate its compatibility and the importance of high-quality supervision of geometry used for management.
+Figure 7:
+Failure Cases.
+When the geometry supervision used for management fails (using failure cases of GSDF to replace CoRe as an illustration), our method obtains poor surface reconstruction results.
+5.3
+Ablation Studies
+To verify the effectiveness of our design choices, we performed a series of ablation experiments of various major components of our method.
+In general, the experiment settings and corresponding analyses are summarized as:
+(a) w/o confidence(Conf.):
+We evaluate the effect of the confidence mechanism and present the result in the Tab.
+3
+(w/o Conf.). Using the confidence mechanism, our method obtains better geometry and further mapping this advantage to appearance.
+Fig.
+5
+demonstrates the effectiveness of the confidence mechanism in suppressing noise signals.
+(b) w/o separate rendering(S.R.):
+We evaluate the effect of densification based on separate rendering. As an important operation for controlling the quantity of Gaussian, the task-decoupled prune will lose its effect when the separate rendering is removed. Therefore, we replace it with the contribution prune operation that is effective for all Gaussians to avoid ambiguous experiments. The results are shown in Tab.
+3
+(w/o S.R.) and Fig.
+6
+.
+(c) different color representation:
+We evaluate the effect of the adaptive color representation. Specifically, we design four sets of experiments explicitly setting the order of SHs to fixed numbers, corresponding to D #(0, 1, 2, 3) in the Tab.
+3
+. The results show that our method only uses the equivalent of 1 or 2 order corresponding parameters while achieving 3 order reconstruction quality, and its parameter amount is approximately 1.5 to 2 times that of ours.
+(d) compatibility of Gaussian management (GM):
+To demonstrate the compatibility of management, we use different methods to replace CoRe, then report their reproduced and updated results in the Tab.
+2
+. Management avoids redundancy while ensuring reconstruction accuracy.
+Notably, we use their results to supervise the management, therefore, we reproduce and report the results of GSDF
+(
+Yu et al. 2024
+)
+and SURFELS
+(
+Dai et al. 2024
+)
+in Tab.
+2
+for the sake of fairness.
+Setting
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+BMVS
+Ours w/o Conf.
+31.23
+0.948
+3.25
+45.82
+Ours
+31.54
+0.951
+2.67
+45.14
+Ours w/o S.R.
+30.52
+0.939
+2.69
+49.51
+Ours
+31.54
+0.951
+2.67
+45.14
+Ours w/ D.#0
+29.64
+0.931
+3.61
+17.22
+Ours w/ D.#1
+30.15
+0.938
+3.28
+27.26
+Ours w/ D.#2
+31.03
+0.946
+2.93
+45.67
+Ours w/ D.#3
+31.78
+0.950
+2.77
+69.40
+Ours
+31.54
+0.951
+2.67
+45.14
+DTU
+Ours w/o Conf.
+34.76
+0.955
+0.87
+17.04
+Ours
+34.85
+0.956
+0.80
+17.44
+Ours w/o S.R.
+34.36
+0.953
+0.84
+18.36
+Ours
+34.85
+0.956
+0.80
+17.44
+Ours w/ D.#0
+33.91
+0.949
+1.11
+8.98
+Ours w/ D.#1
+34.18
+0.952
+0.95
+13.99
+Ours w/ D.#2
+34.70
+0.956
+0.87
+22.67
+Ours w/ D.#3
+35.22
+0.958
+0.84
+34.35
+Ours
+34.85
+0.956
+0.80
+17.44
+Table 3:
+Ablation Studies on BMVS
+(
+Yao et al. 2020
+)
+and DTU
+(
+Aanæs et al. 2016
+)
+dataset of Key Component in our work.
+We first evaluate the effectiveness of the confidence mechanism (w/o Conf.), then evaluate the effectiveness of separate rendering (w/o S.R.), and finally show experimental results under the different settings of color representation to prove the effectiveness of adaptive color representation (w/ D. #0 - #3).
+5.4
+Discussions
+Our method is not without limitations. The first issue that needs to be urgently addressed is the problem of training time. On a
+single
+RTX 3090 GPU, the training of a single scene takes 1 to 2 hours, and the main time consuming lies in the training of volume rendering. Moreover, our method shows a high dependence on high-precision geometric supervision, as shown in the Tab.
+2
+and Fig.
+3
+. This is also an open question of this topic. Furthermore, our method only considers the reconstruction and compression of individual objects rather than unbounded scenes. Its scalability remains to be studied, and recent research has provided the possibility of handling them.
+6
+Conclusion
+In this work, we propose a novel Gaussian management approach for high-fidelity object reconstruction. By integrating a confidence-based surface reconstruction module, we enable reliable geometric supervision for surfel-based representations. Our separate rendering strategy allows Gaussians to selectively activate attributes, mitigating gradient conflicts, while the adaptive color representation dynamically adjusts expressiveness based on scene complexity. These designs jointly achieve a favorable result between appearance quality, geometry accuracy, and model size. Extensive experiments on standard benchmarks demonstrate that our approach outperforms state-of-the-art methods across multiple metrics and can be flexibly integrated into existing pipelines, highlighting its practical effectiveness and generality.
+References
+Aanæs et al. (2016)
+Aanæs, H.; Jensen, R. R.; Vogiatzis, G.; Tola, E.; and Dahl, A. B. 2016.
+Large-Scale Data for Multiple-View Stereopsis.
+International Journal of Computer Vision
+, 1–16.
+Barron et al. (2022)
+Barron, J. T.; Mildenhall, B.; Verbin, D.; Srinivasan, P. P.; and Hedman, P. 2022.
+Mip-nerf 360: Unbounded anti-aliased neural radiance fields.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+, 5470–5479.
+Cazals and Giesen (2006)
+Cazals, F.; and Giesen, J. 2006.
+Delaunay triangulation based surface reconstruction.
+In
+Effective computational geometry for curves and surfaces
+, 231–276. Springer.
+Chen, Li, and Lee (2023)
+Chen, H.; Li, C.; and Lee, G. H. 2023.
+Neusg: Neural implicit surface reconstruction with 3d gaussian splatting guidance.
+arXiv preprint arXiv:2312.00846
+.
+Dai et al. (2024)
+Dai, P.; Xu, J.; Xie, W.; Liu, X.; Wang, H.; and Xu, W. 2024.
+High-quality Surface Reconstruction using Gaussian Surfels.
+In
+ACM SIGGRAPH 2024 Conference Papers
+. Association for Computing Machinery.
+Fan et al. (2024)
+Fan, Z.; Wang, K.; Wen, K.; Zhu, Z.; Xu, D.; Wang, Z.; et al. 2024.
+Lightgaussian: Unbounded 3d gaussian compression with 15x reduction and 200+ fps.
+Advances in neural information processing systems
+, 37: 140138–140158.
+Guédon and Lepetit (2024)
+Guédon, A.; and Lepetit, V. 2024.
+Sugar: Surface-aligned gaussian splatting for efficient 3d mesh reconstruction and high-quality mesh rendering.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 5354–5363.
+Guo (2022)
+Guo, Y.-C. 2022.
+Instant Neural Surface Reconstruction.
+Https://github.com/bennyguo/instant-nsr-pl.
+Hanson et al. (2025)
+Hanson, A.; Tu, A.; Singla, V.; Jayawardhana, M.; Zwicker, M.; and Goldstein, T. 2025.
+Pup 3d-gs: Principled uncertainty pruning for 3d gaussian splatting.
+In
+Proceedings of the Computer Vision and Pattern Recognition Conference
+, 5949–5958.
+Huang et al. (2024)
+Huang, B.; Yu, Z.; Chen, A.; Geiger, A.; and Gao, S. 2024.
+2d gaussian splatting for geometrically accurate radiance fields.
+In
+ACM SIGGRAPH 2024 conference papers
+, 1–11.
+Izadi et al. (2011)
+Izadi, S.; Kim, D.; Hilliges, O.; Molyneaux, D.; Newcombe, R.; Kohli, P.; Shotton, J.; Hodges, S.; Freeman, D.; Davison, A.; et al. 2011.
+Kinectfusion: real-time 3d reconstruction and interaction using a moving depth camera.
+In
+Proceedings of the 24th annual ACM symposium on User interface software and technology
+, 559–568.
+Kazhdan and Hoppe (2013)
+Kazhdan, M.; and Hoppe, H. 2013.
+Screened poisson surface reconstruction.
+ACM Transactions on Graphics (ToG)
+, 32(3): 1–13.
+Kerbl et al. (2023)
+Kerbl, B.; Kopanas, G.; Leimkühler, T.; and Drettakis, G. 2023.
+3D Gaussian Splatting for Real-Time Radiance Field Rendering.
+ACM Transactions on Graphics
+, 42(4).
+Kim, Seo, and Han (2022)
+Kim, M.; Seo, S.; and Han, B. 2022.
+Infonerf: Ray entropy minimization for few-shot neural volume rendering.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 12912–12921.
+Li et al. (2023)
+Li, Z.; Müller, T.; Evans, A.; Taylor, R. H.; Unberath, M.; Liu, M.-Y.; and Lin, C.-H. 2023.
+Neuralangelo: High-fidelity neural surface reconstruction.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 8456–8465.
+Liu et al. (2024)
+Liu, H.; Liu, Y.; Li, C.; Li, W.; and Yuan, Y. 2024.
+Lgs: A light-weight 4d gaussian splatting for efficient surgical scene reconstruction.
+In
+International Conference on Medical Image Computing and Computer-Assisted Intervention
+, 660–670. Springer.
+Lu et al. (2024)
+Lu, T.; Yu, M.; Xu, L.; Xiangli, Y.; Wang, L.; Lin, D.; and Dai, B. 2024.
+Scaffold-gs: Structured 3d gaussians for view-adaptive rendering.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 20654–20664.
+Mildenhall et al. (2021)
+Mildenhall, B.; Srinivasan, P. P.; Tancik, M.; Barron, J. T.; Ramamoorthi, R.; and Ng, R. 2021.
+Nerf: Representing scenes as neural radiance fields for view synthesis.
+Communications of the ACM
+, 65(1): 99–106.
+Müller et al. (2022)
+Müller, T.; Evans, A.; Schied, C.; and Keller, A. 2022.
+Instant neural graphics primitives with a multiresolution hash encoding.
+ACM transactions on graphics (TOG)
+, 41(4): 1–15.
+Pizzoli, Forster, and Scaramuzza (2014)
+Pizzoli, M.; Forster, C.; and Scaramuzza, D. 2014.
+REMODE: Probabilistic, monocular dense reconstruction in real time.
+In
+2014 IEEE international conference on robotics and automation (ICRA)
+, 2609–2616. IEEE.
+Seitz et al. (2006)
+Seitz, S. M.; Curless, B.; Diebel, J.; Scharstein, D.; and Szeliski, R. 2006.
+A comparison and evaluation of multi-view stereo reconstruction algorithms.
+In
+2006 IEEE computer society conference on computer vision and pattern recognition (CVPR’06)
+, volume 1, 519–528. IEEE.
+Singh, Garg, and Mitra (2024)
+Singh, S.; Garg, A.; and Mitra, K. 2024.
+Hdrsplat: Gaussian splatting for high dynamic range 3d scene reconstruction from raw images.
+arXiv preprint arXiv:2407.16503
+.
+Toussaint, Thomas, and Franco (2025)
+Toussaint, B.; Thomas, D.; and Franco, J.-S. 2025.
+ProbeSDF: Light Field Probes For Neural Surface Reconstruction.
+In
+Proceedings of the Computer Vision and Pattern Recognition Conference
+, 11026–11035.
+Wang et al. (2021)
+Wang, P.; Liu, L.; Liu, Y.; Theobalt, C.; Komura, T.; and Wang, W. 2021.
+Neus: Learning neural implicit surfaces by volume rendering for multi-view reconstruction.
+arXiv preprint arXiv:2106.10689
+.
+Wang et al. (2023)
+Wang, Y.; Han, Q.; Habermann, M.; Daniilidis, K.; Theobalt, C.; and Liu, L. 2023.
+Neus2: Fast learning of neural implicit surfaces for multi-view reconstruction.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+, 3295–3306.
+Wu et al. (2025)
+Wu, T.; Sun, J.-M.; Lai, Y.-K.; Ma, Y.; Kobbelt, L.; and Gao, L. 2025.
+DeferredGS: Decoupled and relightable Gaussian splatting with deferred shading.
+IEEE Transactions on Pattern Analysis and Machine Intelligence
+.
+Yang et al. (2024a)
+Yang, Z.; Gao, X.; Sun, Y.-T.; Huang, Y.; Lyu, X.; Zhou, W.; Jiao, S.; Qi, X.; and Jin, X. 2024a.
+Spec-gaussian: Anisotropic view-dependent appearance for 3d gaussian splatting.
+Advances in Neural Information Processing Systems
+, 37: 61192–61216.
+Yang et al. (2024b)
+Yang, Z.; Gao, X.; Zhou, W.; Jiao, S.; Zhang, Y.; and Jin, X. 2024b.
+Deformable 3d gaussians for high-fidelity monocular dynamic scene reconstruction.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+, 20331–20341.
+Yao et al. (2020)
+Yao, Y.; Luo, Z.; Li, S.; Zhang, J.; Ren, Y.; Zhou, L.; Fang, T.; and Quan, L. 2020.
+BlendedMVS: A Large-scale Dataset for Generalized Multi-view Stereo Networks.
+Computer Vision and Pattern Recognition (CVPR)
+.
+Yu et al. (2024)
+Yu, M.; Lu, T.; Xu, L.; Jiang, L.; Xiangli, Y.; and Dai, B. 2024.
+Gsdf: 3dgs meets sdf for improved rendering and reconstruction.
+arXiv preprint arXiv:2403.16964
+.
+Zhang et al. (2020)
+Zhang, K.; Riegler, G.; Snavely, N.; and Koltun, V. 2020.
+Nerf++: Analyzing and improving neural radiance fields.
+arXiv preprint arXiv:2010.07492
+.
+Zwicker et al. (2002)
+Zwicker, M.; Pfister, H.; Van Baar, J.; and Gross, M. 2002.
+EWA splatting.
+IEEE Transactions on Visualization and Computer Graphics
+, 8(3): 223–238.
+Appendix A
+Overview
+In the appendix, we first introduce the optimization of the confidence mechanism mentioned in Sec. 4.1, and then we provide implementation details of our method, including the training strategy, loss functions, and hyperparameters involved in the manuscript.
+Finally, we show additional results of our approach on BMVS
+(
+Yao et al. 2020
+)
+and DTU
+(
+Aanæs et al. 2016
+)
+datasets to demonstrate effectiveness.
+Appendix B
+Optimization of Confidence Mechanism
+In the section, we introduce how to optimize the confidence in
+ℬ
+g
+\mathcal{B}_{g}
+and
+ℬ
+v
+\mathcal{B}_{v}
+, respectively.
+Confidence Map in
+ℬ
+g
+\mathcal{B}_{g}
+.
+We want the rendered confidence map
+𝐅
+g
+\mathbf{F}_{g}
+to pay attention to pixels with low radiance loss and high geometry loss. So, we first define the loss of radiance
+ℒ
+r
+​
+a
+​
+d
+\mathcal{L}_{rad}
+and geometry
+ℒ
+g
+​
+e
+​
+o
+a
+\mathcal{L}_{geo}^{a}
+.
+ℒ
+g
+​
+e
+​
+o
+\mathcal{L}_{geo}
+has been defined in Eq. (5).
+ℒ
+r
+​
+a
+​
+d
+\displaystyle\mathcal{L}_{rad}
+=
+(
+1
+−
+λ
+s
+​
+s
+​
+i
+​
+m
+)
+​
+ℒ
+1
+​
+(
+𝐂
+g
+,
+𝐂
+)
+\displaystyle=(1-\lambda_{ssim})\mathcal{L}_{1}(\mathbf{C}_{g},\mathbf{C})
+(13)
++
+λ
+s
+​
+s
+​
+i
+​
+m
+​
+ℒ
+s
+​
+s
+​
+i
+​
+m
+​
+(
+𝐂
+g
+,
+𝐂
+)
+,
+\displaystyle+\lambda_{ssim}\mathcal{L}_{ssim}(\mathbf{C}_{g},\mathbf{C}),
+where
+𝐂
+\mathbf{C}
+means ground truth images and we define
+λ
+s
+​
+s
+​
+i
+​
+m
+=
+0.2
+\lambda_{ssim}=0.2
+in all experiments.
+Thus, we can optimize the confidence map as follows:
+ℒ
+𝐅
+g
+\displaystyle\mathcal{L}_{\mathbf{F}_{g}}
+=
+‖
+𝐅
+g
+−
+𝐅
+g
+g
+​
+t
+‖
+2
+,
+\displaystyle=||\mathbf{F}_{g}-\mathbf{F}_{g}^{gt}||_{2},
+(14)
+𝐅
+g
+g
+​
+t
+=
+𝕀
+⁡
+(
+‖
+∂
+ℒ
+r
+​
+a
+​
+d
+∂
+𝐩
+‖
+CLOSE
+\displaystyle\mathbf{F}_{g}^{gt}=\mathbb{I}(||\frac{\partial\mathcal{L}_{rad}}{\partial\mathbf{p}}||
+OPEN
+<
+ζ
+r
+​
+a
+​
+d
+∧
+‖
+∂
+ℒ
+g
+​
+e
+​
+o
+∂
+𝐑
+‖
+>
+ζ
+g
+​
+e
+​
+o
+)
+,
+\displaystyle<\zeta_{rad}\wedge||\frac{\partial\mathcal{L}_{geo}}{\partial\mathbf{R}}||>\zeta_{geo}),
+where we use
+ζ
+r
+​
+a
+​
+d
+=
+0.0002
+\zeta_{rad}=0.0002
+and
+ζ
+g
+​
+e
+​
+o
+=
+0.0001
+\zeta_{geo}=0.0001
+in all experiments.
+Confidence net in
+ℬ
+v
+\mathcal{B}_{v}
+.
+We hope that the output of the confidence net will be positively correlated with the reconstruction result. So, we directly use the appearance reconstruction error
+𝐄
+\mathbf{E}
+as the supervision and measure the Shannon entropy
+𝐇
+\mathbf{H}
+of each ray
+r
+r
+as the geometry evaluation.
+𝐄
+⁡
+(
+r
+)
+=
+1
+−
+‖
+𝐂
+v
+​
+(
+r
+)
+−
+𝐂
+⁡
+(
+r
+)
+‖
+1
+,
+\displaystyle\mathbf{E}(r)=1-||\mathbf{C}_{v}(r)-\mathbf{C}(r)||_{1},
+(15)
+𝐇
+⁡
+(
+r
+)
+=
+\displaystyle\mathbf{H}(r)=
+1
+−
+∑
+j
+=
+0
+n
+−
+𝐡
+j
+log
+(
+𝐡
+j
+)
+,
+𝐡
+j
+=
+α
+j
+∑
+i
+=
+0
+n
+α
+i
+,
+\displaystyle 1-\sum_{j=0}^{n}-\mathbf{h}_{j}\log(\mathbf{h}_{j}),\quad\mathbf{h}_{j}=\frac{\alpha_{j}}{\sum_{i=0}^{n}\alpha_{i}},
+ℒ
+𝐅
+v
+​
+(
+r
+)
+=
+\displaystyle\mathcal{L}_{\mathbf{F}_{v}}(r)=
+‖
+𝐅
+v
+​
+(
+r
+)
+−
+𝐄
+⁡
+(
+r
+)
+‖
+2
+\displaystyle||\mathbf{F}_{v}(r)-\mathbf{E}(r)||_{2}
+(16)
++
+\displaystyle+
+λ
+H
+​
+‖
+𝐅
+v
+​
+(
+r
+)
+−
+𝐇
+⁡
+(
+r
+)
+‖
+2
+,
+\displaystyle\lambda_{H}||\mathbf{F}_{v}(r)-\mathbf{H}(r)||_{2},
+where we use
+λ
+H
+=
+0.005
+\lambda_{H}=0.005
+in all experiments.
+𝐄
+∈
+[
+0
+,
+1
+]
+\mathbf{E}\in[0,1]
+, so there is no need to normalize it.
+Appendix C
+Implementation Details
+We first introduce the specific training process of the CoRe, then introduce the overall optimization process of Gaussian management after obtaining geometry supervision from the CoRe, and finally give the experimental settings in the paper.
+C.1
+Training Details of CoRe
+Training strategy.
+CoRe divides the training process into three stages; warm-up of
+ℬ
+g
+\mathcal{B}_{g}
+, optimization of
+ℬ
+v
+\mathcal{B}_{v}
+and refinement of
+ℬ
+g
+\mathcal{B}_{g}
+. The iteration of three stages is 15k, 30k, and 15k, respectively. So,
+𝒯
+i
+\mathcal{T}_{i}
+mentioned in Eq. (8) is set to 15k.
+In the first stage,
+ℬ
+g
+\mathcal{B}_{g}
+follows the settings of SURFELS
+(
+Dai et al. 2024
+)
+and uses the pre-trained normal estimator to get normal supervision to participate in the warm-up.
+In the second stage, we refer to the optimization of the GSDF
+(
+Yu et al. 2024
+)
+, use the
+𝐃
+g
+\mathbf{D}_{g}
+to guide ray sampling in volume rendering to accelerate fitting, and use the
+𝐍
+g
+\mathbf{N}_{g}
+as supervision also. In the last stage, we freeze the parameters of
+ℬ
+v
+\mathcal{B}_{v}
+and use its normal map
+𝐍
+v
+\mathbf{N}_{v}
+and confidence map
+𝐅
+v
+\mathbf{F}_{v}
+for the final optimization of
+ℬ
+g
+\mathcal{B}_{g}
+.
+Loss Function
+. In the first stage, the loss is designed around the results of
+ℬ
+g
+\mathcal{B}_{g}
+, which includes the supervision of appearance and geometry and regularization.
+ℒ
+\displaystyle\mathcal{L}
+s
+​
+t
+​
+a
+​
+g
+​
+e
+​
+1
+=
+ℒ
+r
+​
+a
+​
+d
++
+ℒ
+g
+​
+e
+​
+o
+a
++
+λ
+c
+​
+u
+​
+r
+​
+v
+ℒ
+c
+​
+u
+​
+r
+​
+v
+\displaystyle{}_{stage1}=\mathcal{L}_{rad}+\mathcal{L}_{geo}^{a}+\lambda_{curv}\mathcal{L}_{curv}
+(17)
++
+λ
+o
+​
+p
+​
+a
+​
+c
+​
+ℒ
+o
+​
+p
+​
+a
+​
+c
++
+λ
+m
+​
+a
+​
+s
+​
+k
+​
+ℒ
+m
+​
+a
+​
+s
+​
+k
++
+ℒ
+𝐅
+g
+,
+\displaystyle+\lambda_{opac}\mathcal{L}_{opac}+\lambda_{mask}\mathcal{L}_{mask}+\mathcal{L}_{\mathbf{F}_{g}},
+where
+ℒ
+c
+​
+u
+​
+r
+​
+v
+\mathcal{L}_{curv}
+is the curvature loss,
+ℒ
+o
+​
+p
+​
+a
+​
+c
+\mathcal{L}_{opac}
+and
+ℒ
+m
+​
+a
+​
+s
+​
+k
+\mathcal{L}_{mask}
+are the opacity loss for attributes
+𝐨
+\mathbf{o}
+and the rendered mask
+𝐎
+\mathbf{O}
+, respectively. We set
+λ
+c
+​
+u
+​
+r
+​
+v
+=
+0.005
+\lambda_{curv}=0.005
+,
+λ
+o
+​
+p
+​
+a
+​
+c
+=
+0.01
+\lambda_{opac}=0.01
+,
+λ
+m
+​
+a
+​
+s
+​
+k
+=
+0.01
+\lambda_{mask}=0.01
+for the BMVS dataset
+(
+Yao et al. 2020
+)
+and
+λ
+m
+​
+a
+​
+s
+​
+k
+=
+1
+\lambda_{mask}=1
+for the DTU dataset
+(
+Aanæs et al. 2016
+)
+, respectively.
+λ
+n
+\lambda_{n}
+and
+λ
+s
+\lambda_{s}
+in
+ℒ
+g
+​
+e
+​
+o
+a
+\mathcal{L}_{geo}^{a}
+defined in Eq. (7) change linearly,
+λ
+n
+\lambda_{n}
+decays from 0.04 to 0.02, and
+λ
+s
+\lambda_{s}
+increases from 0.01 to 0.11.
+In the second stage, we follow the loss design
+ℒ
+n
+​
+s
+​
+r
+\mathcal{L}_{nsr}
+of the work
+(
+Guo 2022
+)
+and add the normal loss
+ℒ
+v
+​
+o
+​
+l
+\mathcal{L}_{vol}
+and the confidence loss
+ℒ
+𝐅
+v
+\mathcal{L}_{\mathbf{F}_{v}}
+.
+ℒ
+s
+​
+t
+​
+a
+​
+g
+​
+e
+​
+2
+=
+ℒ
+n
+​
+s
+​
+r
++
+λ
+v
+​
+o
+​
+l
+​
+ℒ
+c
+​
+o
+​
+s
+​
+(
+𝐍
+v
+,
+𝐍
+g
+)
++
+λ
+c
+​
+o
+​
+n
+​
+f
+​
+ℒ
+𝐅
+v
+,
+\mathcal{L}_{stage2}=\mathcal{L}_{nsr}+\lambda_{vol}\mathcal{L}_{cos}(\mathbf{N}_{v},\mathbf{N}_{g})+\lambda_{conf}\mathcal{L}_{\mathbf{F}_{v}},
+(18)
+where we use
+λ
+v
+​
+o
+​
+l
+=
+0.01
+\lambda_{vol}=0.01
+and
+λ
+c
+​
+o
+​
+n
+​
+f
+=
+0.005
+\lambda_{conf}=0.005
+in all experiments.
+In the last stage, we follow the loss design of the first stage and update
+λ
+n
+\lambda_{n}
+and
+λ
+s
+\lambda_{s}
+in
+ℒ
+g
+​
+e
+​
+o
+\mathcal{L}_{geo}
+to 0.5 and 1, respectively.
+C.2
+Training Details of Management
+Training strategy
+. After completing the optimization of the CoRe, we have obtained the final geometry used for supervision. Then we use
+ℬ
+g
+\mathcal{B}_{g}
+without the confidence mechanism as the backbone and add lightweight representation to achieve the final result.
+The total optimization iteration is set to 15k for all datasets. Adaptive color representation is performed throughout the whole process, the densification based on separate rendering is used from 5k to 15k iteration, the transformation in separate rendering is used from 5k to 10k iteration, and task-decoupled pruning is used in the next 5k iterations. We prune Gaussian every
+𝒯
+h
+=
+750
+\mathcal{T}_{h}=750
+iterations.
+Loss Function
+. We follow the loss design in the first stage of CoRe and update
+𝐍
+\mathbf{N}
+in
+ℒ
+g
+​
+e
+​
+o
+\mathcal{L}_{geo}
+to the normal map of CoRe, and increase
+λ
+n
+\lambda_{n}
+to 1 after 5k iterations.
+ℒ
+\displaystyle\mathcal{L}
+m
+​
+a
+​
+n
+​
+a
+​
+g
+​
+e
+=
+ℒ
+r
+​
+a
+​
+d
++
+ℒ
+g
+​
+e
+​
+o
++
+λ
+c
+​
+u
+​
+r
+​
+v
+ℒ
+c
+​
+u
+​
+r
+​
+v
+\displaystyle{}_{manage}=\mathcal{L}_{rad}+\mathcal{L}_{geo}+\lambda_{curv}\mathcal{L}_{curv}
+(19)
++
+λ
+o
+​
+p
+​
+a
+​
+c
+​
+ℒ
+o
+​
+p
+​
+a
+​
+c
++
+λ
+m
+​
+a
+​
+s
+​
+k
+​
+ℒ
+m
+​
+a
+​
+s
+​
+k
+,
+\displaystyle+\lambda_{opac}\mathcal{L}_{opac}+\lambda_{mask}\mathcal{L}_{mask},
+C.3
+Experimental Settings
+We implemented our approach in Python using the PyTorch framework and rewrote the rasterization used in
+(
+Dai et al. 2024
+)
+to perform Gaussian management. All experiments were performed on a single NVIDIA RTX 3090 GPU with 24GB memory. The complete training process takes 1   2 hours depending on the complexity of the dataset and resolution of the input images.
+Appendix D
+Full Evaluation
+In the section, we show additional results of our method on BMVS
+(
+Yao et al. 2020
+)
+and DTU
+(
+Aanæs et al. 2016
+)
+dataset.
+we first compare CoRe with the state-of-the-art (SOTA) methods to demonstrate its effectiveness. CoRe combines the advantages of two types of rendering methods, so it achieves better rendering accuracy (Tab.
+4
+, Tab.
+5
+).
+Then we give the specific results of the comparison between our approach and other SOTA methods, which is a supplement to the results in the manuscripts (Tab.
+6
+, Tab.
+7
+). At the same time, we also give the qualitative comparison results of our method and other SOTA methods (Fig.
+9
+, Fig.
+8
+). Our method not only achieves better overall reconstruction results, but also outperforms other methods in scene compression.
+Finally, we give the specific results of the ablation studies involved in the manuscripts to prove the validity.
+Tab.
+8
+and Tab.
+9
+demonstrate the compatibility of Gaussian management (GM), we use GSDF
+(
+Yu et al. 2024
+)
+and SURFELS
+(
+Dai et al. 2024
+)
+as an alternative of CoRe to perform GM.
+Tab.
+10
+and Tab.
+11
+are the specific experimental results of the ablation of the confidence mechanism.
+Tab.
+12
+and Tab.
+13
+evaluate the effect of sthe densification based on separate rendering. Tab.
+14
+and Tab.
+15
+,) show the adaptability of adaptive color representation.
+Figure 8:
+Qualitative Comparison of Surface Reconstruction with SOTA methods on BMVS and DTU Datasets.
+Figure 9:
+Qualitative Comparison of Appearance Reconstruction with SOTA methods on BMVS and DTU Datasets.
+Method
+SuGaR
+SURFELS
+GSDF
+ProbeSDF
+CoRe
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+Basketball
+24.33
+0.857
+8.00
+195.5
+27.84
+0.951
+1.55
+185.3
+25.38
+0.878
+3.61
+849.2
+22.60
+0.762
+2.07
+28.70
+28.70
+0.970
+1.53
+493.7
+Bear
+26.72
+0.813
+9.73
+205.1
+27.26
+0.843
+1.96
+62.2
+28.43
+0.814
+2.19
+786.9
+28.32
+0.781
+2.25
+35.97
+27.94
+0.907
+1.54
+193.1
+Bread
+32.29
+0.943
+7.65
+261.3
+32.33
+0.967
+1.17
+59.7
+32.43
+0.948
+9.47
+794.0
+31.32
+0.918
+3.46
+17.49
+33.87
+0.975
+1.06
+195.9
+Camera
+23.82
+0.794
+7.77
+302.5
+22.83
+0.854
+2.34
+125.1
+24.66
+0.770
+2.23
+799.8
+23.22
+0.695
+2.40
+43.25
+25.81
+0.913
+1.74
+264.8
+Clock
+22.06
+0.858
+9.21
+202.6
+26.11
+0.867
+3.41
+80.5
+30.17
+0.911
+3.56
+822.2
+33.70
+0.947
+2.42
+57.08
+30.38
+0.950
+3.33
+168.8
+Cow
+30.27
+0.952
+8.69
+225.4
+30.35
+0.948
+2.17
+69.7
+31.41
+0.930
+10.9
+806.3
+30.15
+0.912
+2.10
+43.96
+31.51
+0.962
+2.06
+140.9
+Dog
+32.15
+0.913
+9.27
+177.2
+32.72
+0.940
+2.89
+78.0
+35.52
+0.959
+10.2
+811.4
+32.57
+0.908
+2.56
+51.95
+35.13
+0.977
+2.44
+211.2
+Doll
+28.54
+0.895
+8.75
+256.1
+29.36
+0.937
+2.13
+125.1
+29.40
+0.898
+1.76
+807.0
+24.21
+0.859
+2.01
+122.31
+31.29
+0.961
+2.51
+355.7
+Dragon
+23.42
+0.881
+9.76
+113.6
+24.12
+0.940
+2.75
+51.1
+30.98
+0.957
+2.59
+803.5
+29.93
+0.930
+1.95
+12.96
+28.26
+0.945
+2.99
+56.7
+Durian
+28.39
+0.907
+8.04
+339.8
+25.71
+0.863
+2.35
+94.1
+28.90
+0.895
+2.56
+797.3
+18.72
+0.768
+3.69
+122.50
+29.13
+0.934
+3.34
+297.5
+Fountain
+31.29
+0.968
+9.05
+211.0
+29.43
+0.967
+3.01
+83.7
+31.37
+0.963
+4.19
+854.3
+34.23
+0.968
+2.47
+46.14
+30.02
+0.968
+2.89
+174.4
+Gundam
+26.67
+0.890
+7.32
+233.4
+29.58
+0.969
+0.85
+68.2
+29.03
+0.912
+2.24
+841.4
+28.94
+0.925
+1.52
+12.94
+30.79
+0.977
+1.08
+162.2
+House
+32.02
+0.932
+7.28
+215.5
+33.19
+0.957
+2.12
+103.2
+31.97
+0.939
+10.6
+801.5
+30.88
+0.902
+2.64
+54.27
+32.71
+0.971
+1.89
+269.7
+Jade
+29.71
+0.925
+10.7
+155.1
+31.83
+0.963
+3.50
+50.2
+33.99
+0.953
+3.68
+798.7
+34.03
+0.963
+3.31
+81.98
+30.75
+0.963
+3.41
+91.7
+Man
+39.44
+0.981
+9.29
+202.9
+41.09
+0.987
+2.47
+38.2
+40.47
+0.987
+-
+39.8
+36.77
+0.982
+1.88
+42.85
+39.59
+0.990
+2.30
+85.1
+Monster
+31.15
+0.937
+8.20
+207.1
+24.19
+0.950
+1.38
+73.9
+31.88
+0.940
+-
+51.70
+31.04
+0.920
+1.63
+35.70
+29.00
+0.970
+1.33
+188.7
+Sculpture
+33.72
+0.968
+8.98
+207.7
+34.46
+0.972
+2.90
+50.8
+36.89
+0.971
+-
+54.0
+40.54
+0.981
+1.48
+45.04
+34.45
+0.978
+2.70
+105.8
+Stone
+29.81
+0.912
+9.19
+287.8
+30.95
+0.938
+1.84
+160.8
+29.24
+0.893
+2.22
+803.1
+27.21
+0.807
+1.67
+44.96
+33.19
+0.973
+2.16
+503.2
+Means
+29.21
+0.907
+8.71
+222.2
+29.63
+0.932
+2.27
+86.66
+30.19
+0.908
+4.80
+811.8
+29.90
+0.885
+2.24
+50.00
+31.33
+0.960
+2.24
+220.0
+Table 4:
+Appearance and Geometry Reconstruction Comparisons against baseline on BMVS Dataset.
+We follow SURFELS to select 18 scenes in dataset. SuGaR, GSDF SURFELS and CoRe initialized the primitives of rendering with
+random
+points. GSDF fails to reconstruct some geometry of scene. We indicate this with
+−
+-
+in the table and exclude these results from the final calculation of the average result. We follow the official script of ProbeSDF and use same evaluate method to ensure fairness.
+Method
+SuGaR
+SURFELS
+GSDF
+ProbeSDF
+CoRe
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+24
+28.99
+0.879
+1.85
+242.2
+30.31
+0.917
+0.66
+81.90
+30.16
+0.916
+0.59
+835.0
+30.15
+0.895
+0.69
+91.30
+32.48
+0.941
+0.61
+260.5
+37
+26.63
+0.880
+1.19
+333.3
+27.65
+0.924
+0.93
+108.3
+27.65
+0.905
+0.94
+945.6
+28.75
+0.909
+0.74
+89.65
+30.14
+0.946
+0.89
+265.3
+40
+29.19
+0.827
+1.91
+223.0
+30.60
+0.908
+0.54
+123.0
+28.92
+0.902
+0.46
+984.2
+30.67
+0.878
+0.33
+64.53
+33.29
+0.946
+0.53
+478.1
+55
+29.38
+0.911
+1.64
+231.5
+32.49
+0.960
+0.41
+77.40
+32.90
+0.959
+0.38
+881.4
+32.33
+0.952
+0.33
+54.99
+34.00
+0.971
+0.50
+244.1
+63
+34.26
+0.956
+2.76
+278.6
+34.83
+0.957
+1.06
+10.60
+35.46
+0.965
+1.30
+787.2
+36.94
+0.963
+0.95
+91.30
+36.17
+0.966
+0.98
+22.4
+65
+32.93
+0.956
+1.94
+252.9
+32.27
+0.957
+1.14
+14.80
+33.73
+0.963
+0.77
+818.3
+34.86
+0.963
+0.76
+67.22
+34.14
+0.963
+0.99
+33.1
+69
+30.94
+0.934
+1.97
+191.0
+30.75
+0.938
+0.85
+27.30
+29.46
+0.938
+0.73
+839.5
+29.59
+0.936
+0.63
+65.85
+32.57
+0.950
+0.99
+77.7
+83
+35.56
+0.970
+3.07
+276.2
+38.12
+0.974
+1.29
+7.20
+39.32
+0.978
+1.59
+823.4
+37.63
+0.978
+1.29
+44.67
+38.57
+0.974
+1.29
+12.9
+97
+28.59
+0.919
+2.38
+277.4
+30.56
+0.948
+1.53
+31.70
+32.28
+0.947
+1.29
+835.2
+30.90
+0.939
+0.82
+37.36
+31.33
+0.951
+1.22
+50.8
+105
+32.53
+0.930
+1.33
+248.9
+34.08
+0.949
+0.79
+21.50
+36.81
+0.957
+0.76
+786.9
+35.64
+0.953
+0.72
+45.69
+33.72
+0.946
+0.68
+61.4
+106
+32.64
+0.926
+1.69
+234.0
+36.35
+0.960
+0.82
+34.00
+36.47
+0.959
+0.59
+808.3
+33.78
+0.954
+0.56
+52.76
+37.41
+0.966
+0.78
+69.2
+110
+30.53
+0.940
+3.61
+260.5
+33.12
+0.947
+1.58
+17.50
+34.00
+0.960
+1.22
+800.5
+32.79
+0.957
+0.85
+37.36
+34.09
+0.951
+1.20
+39.1
+114
+29.43
+0.903
+1.53
+234.1
+32.12
+0.948
+0.45
+33.60
+30.99
+0.939
+0.38
+809.1
+31.86
+0.935
+0.36
+35.63
+32.49
+0.947
+0.51
+84.9
+118
+34.25
+0.943
+1.83
+352.3
+36.89
+0.967
+0.66
+19.80
+37.57
+0.967
+0.52
+803.9
+35.65
+0.968
+0.43
+44.67
+39.30
+0.972
+0.62
+43.2
+122
+38.10
+0.958
+1.97
+256.2
+38.08
+0.974
+0.53
+16.70
+39.17
+0.975
+0.51
+822.1
+40.78
+0.977
+0.46
+43.69
+39.40
+0.977
+0.67
+31.9
+Means
+31.60
+0.922
+2.04
+259.5
+33.21
+0.949
+0.88
+41.69
+33.66
+0.949
+0.80
+838.7
+33.49
+0.944
+0.66
+57.78
+34.61
+0.958
+0.83
+118.3
+Table 5:
+Appearance and Geometry Reconstruction Comparisons against baseline on DTU Dataset.
+We follow SURFELS to select 15 scenes in dataset. SuGaR, GSDF, SURFELS and CoRe initialized the primitives of rendering with
+random
+points. We followed the previous method and only used images at
+7
+8
+\frac{7}{8}
+for training, which is different from the setting of ProbeSDF. So we retrain it on DTU dataset.
+Method
+SuGaR
+SURFELS
+GSDF
+ProbeSDF
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+Basketball
+24.33
+0.857
+8.00
+195.5
+27.84
+0.951
+1.55
+185.3
+25.38
+0.878
+3.61
+849.2
+22.60
+0.762
+2.07
+28.70
+28.45
+0.949
+1.47
+98.21
+Bear
+26.72
+0.813
+9.73
+205.1
+27.26
+0.843
+1.96
+62.2
+28.43
+0.814
+2.19
+786.9
+28.32
+0.781
+2.25
+35.97
+27.86
+0.878
+1.87
+46.35
+Bread
+32.29
+0.943
+7.65
+261.3
+32.33
+0.967
+1.17
+59.7
+32.43
+0.948
+9.47
+794.0
+31.32
+0.918
+3.46
+17.49
+33.12
+0.967
+1.44
+37.61
+Camera
+23.82
+0.794
+7.77
+302.5
+22.83
+0.854
+2.34
+125.1
+24.66
+0.770
+2.23
+799.8
+23.22
+0.695
+2.40
+43.25
+25.39
+0.890
+2.32
+91.42
+Clock
+22.06
+0.858
+9.21
+202.6
+26.11
+0.867
+3.41
+80.5
+30.17
+0.911
+3.56
+822.2
+33.70
+0.947
+2.42
+57.08
+30.72
+0.947
+4.41
+48.89
+Cow
+30.27
+0.952
+8.69
+225.4
+30.35
+0.948
+2.17
+69.7
+31.41
+0.930
+10.9
+806.3
+30.15
+0.912
+2.10
+43.96
+31.05
+0.952
+2.87
+35.66
+Dog
+32.15
+0.913
+9.27
+177.2
+32.72
+0.940
+2.89
+78.0
+35.52
+0.959
+10.2
+811.4
+32.57
+0.908
+2.56
+51.95
+33.44
+0.946
+2.98
+35.87
+Doll
+28.54
+0.895
+8.75
+256.1
+29.36
+0.937
+2.13
+125.1
+29.40
+0.898
+1.76
+807.0
+24.21
+0.859
+2.01
+122.31
+29.45
+0.937
+3.23
+45.41
+Dragon
+23.42
+0.881
+9.76
+113.6
+24.12
+0.940
+2.75
+51.1
+30.98
+0.957
+2.59
+803.5
+29.93
+0.930
+1.95
+12.96
+29.44
+0.956
+3.13
+30.61
+Durian
+28.39
+0.907
+8.04
+339.8
+25.71
+0.863
+2.35
+94.1
+28.90
+0.895
+2.56
+797.3
+18.72
+0.768
+3.69
+122.50
+29.03
+0.927
+3.76
+72.81
+Fountain
+31.29
+0.968
+9.05
+211.0
+29.43
+0.967
+3.01
+83.7
+31.37
+0.963
+4.19
+854.3
+34.23
+0.968
+2.47
+46.14
+32.15
+0.973
+2.77
+30.93
+Gundam
+26.67
+0.890
+7.32
+233.4
+29.58
+0.969
+0.85
+68.2
+29.03
+0.912
+2.24
+841.4
+28.94
+0.925
+1.52
+12.94
+31.07
+0.974
+1.08
+44.67
+House
+32.02
+0.932
+7.28
+215.5
+33.19
+0.957
+2.12
+103.2
+31.97
+0.939
+10.6
+801.5
+30.88
+0.902
+2.64
+54.27
+33.08
+0.955
+2.12
+54.02
+Jade
+29.71
+0.925
+10.7
+155.1
+31.83
+0.963
+3.50
+50.2
+33.99
+0.953
+3.68
+798.7
+34.03
+0.963
+3.31
+81.98
+31.87
+0.964
+3.74
+23.66
+Man
+39.44
+0.981
+9.29
+202.9
+41.09
+0.987
+2.47
+38.2
+40.47
+0.987
+-
+39.8
+36.77
+0.982
+1.88
+42.85
+41.02
+0.986
+2.38
+17.84
+Monster
+31.15
+0.937
+8.20
+207.1
+24.19
+0.950
+1.38
+73.9
+31.88
+0.940
+-
+51.70
+31.04
+0.920
+1.63
+35.70
+32.22
+0.970
+1.33
+20.39
+Sculpture
+33.72
+0.968
+8.98
+207.7
+34.46
+0.972
+2.90
+50.8
+36.89
+0.971
+-
+54.0
+40.54
+0.981
+1.48
+45.04
+35.15
+0.974
+3.33
+26.57
+Stone
+29.81
+0.912
+9.19
+287.8
+30.95
+0.938
+1.84
+160.8
+29.24
+0.893
+2.22
+803.1
+27.21
+0.807
+1.67
+44.96
+33.19
+0.973
+3.79
+51.65
+Means
+29.21
+0.907
+8.71
+222.2
+29.63
+0.932
+2.27
+86.66
+30.19
+0.908
+4.80
+811.8
+29.90
+0.885
+2.24
+50.00
+31.54
+0.951
+2.67
+45.14
+Table 6:
+Appearance and Geometry Reconstruction Comparisons against baseline on BMVS Dataset.
+We follow SURFELS to select 18 scenes in dataset. SuGaR, GSDF, SURFELS and our approach initializes the primitives of rendering with
+random
+points. GSDF fails to reconstruct some geometry of scene. We indicate this with
+−
+-
+in the table and exclude these results from the final calculation of the average result. We follow the official script of ProbeSDF and use the same evaluate method to ensure fairness.
+Method
+SuGaR
+SURFELS
+GSDF
+ProbeSDF
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+24
+28.99
+0.879
+1.85
+242.2
+30.31
+0.917
+0.66
+81.90
+30.16
+0.916
+0.59
+835.0
+30.15
+0.895
+0.69
+91.30
+31.78
+0.927
+0.61
+30.77
+37
+26.63
+0.880
+1.19
+333.3
+27.65
+0.924
+0.93
+108.3
+27.65
+0.905
+0.94
+945.6
+28.75
+0.909
+0.74
+89.65
+29.29
+0.930
+0.94
+30.77
+40
+29.19
+0.827
+1.91
+223.0
+30.60
+0.908
+0.54
+123.0
+28.92
+0.902
+0.46
+984.2
+30.67
+0.878
+0.33
+64.53
+32.09
+0.923
+0.69
+53.26
+55
+29.38
+0.911
+1.64
+231.5
+32.49
+0.960
+0.41
+77.40
+32.90
+0.959
+0.38
+881.4
+32.33
+0.952
+0.33
+54.99
+33.59
+0.968
+0.50
+25.23
+63
+34.26
+0.956
+2.76
+278.6
+34.83
+0.957
+1.06
+10.60
+35.46
+0.965
+1.30
+787.2
+36.94
+0.963
+0.95
+91.30
+38.03
+0.966
+0.98
+6.99
+65
+32.93
+0.956
+1.94
+252.9
+32.27
+0.957
+1.14
+14.80
+33.73
+0.963
+0.77
+818.3
+34.86
+0.963
+0.76
+67.22
+34.61
+0.965
+0.98
+9.68
+69
+30.94
+0.934
+1.97
+191.0
+30.75
+0.938
+0.85
+27.30
+29.46
+0.938
+0.73
+839.5
+29.59
+0.936
+0.63
+65.85
+31.56
+0.949
+0.98
+13.44
+83
+35.56
+0.970
+3.07
+276.2
+38.12
+0.974
+1.29
+7.20
+39.32
+0.978
+1.59
+823.4
+37.63
+0.978
+1.29
+44.67
+40.59
+0.979
+1.06
+4.93
+97
+28.59
+0.919
+2.38
+277.4
+30.56
+0.948
+1.53
+31.70
+32.28
+0.947
+1.29
+835.2
+30.90
+0.939
+0.82
+37.36
+32.21
+0.952
+1.11
+13.51
+105
+32.53
+0.930
+1.33
+248.9
+34.08
+0.949
+0.79
+21.50
+36.81
+0.957
+0.76
+786.9
+35.64
+0.953
+0.72
+45.69
+36.77
+0.959
+0.61
+11.90
+106
+32.64
+0.926
+1.69
+234.0
+36.35
+0.960
+0.82
+34.00
+36.47
+0.959
+0.59
+808.3
+33.78
+0.954
+0.56
+52.76
+37.20
+0.965
+0.75
+17.25
+110
+30.53
+0.940
+3.61
+260.5
+33.12
+0.947
+1.58
+17.50
+34.00
+0.960
+1.22
+800.5
+32.79
+0.957
+0.85
+37.36
+34.07
+0.954
+1.09
+8.26
+114
+29.43
+0.903
+1.53
+234.1
+32.12
+0.948
+0.45
+33.60
+30.99
+0.939
+0.38
+809.1
+31.86
+0.935
+0.36
+35.63
+32.26
+0.949
+0.50
+15.35
+118
+34.25
+0.943
+1.83
+352.3
+36.89
+0.967
+0.66
+19.80
+37.57
+0.967
+0.52
+803.9
+35.65
+0.968
+0.43
+44.67
+39.00
+0.972
+0.64
+11.40
+122
+38.10
+0.958
+1.97
+256.2
+38.08
+0.974
+0.53
+16.70
+39.17
+0.975
+0.51
+822.1
+40.78
+0.977
+0.46
+43.69
+39.73
+0.978
+0.57
+8.84
+Means
+31.60
+0.922
+2.04
+259.5
+33.21
+0.949
+0.88
+41.69
+33.66
+0.949
+0.80
+838.7
+33.49
+0.944
+0.66
+57.78
+34.85
+0.956
+0.80
+17.44
+Table 7:
+Appearance and Geometry Reconstruction Comparisons against baseline on DTU Dataset.
+We follow Gaussian surfels to select 15 scenes in dataset. 3DGS, SuGaR, GSDF, SURFELS and NSUR initialized the Primitives of Rendering with
+random
+points. We followed the previous method and only used images at
+7
+8
+\frac{7}{8}
+for training, which is different from the setting of ProbeSDF. So we retrain it on DTU dataset.
+Method
+GSDF w/ GM
+SURFELS w/ GM
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+Basketball
+27.95
+0.940
+2.24
+87.05
+28.36
+0.948
+1.58
+91.29
+28.45
+0.949
+1.47
+98.21
+Bear
+27.81
+0.871
+2.66
+42.67
+27.95
+0.877
+2.34
+44.75
+27.86
+0.878
+1.87
+46.35
+Bread
+31.42
+0.958
+5.20
+27.91
+33.41
+0.969
+1.69
+41.95
+33.12
+0.967
+1.44
+37.61
+Camera
+25.03
+0.879
+2.65
+92.41
+25.41
+0.889
+2.51
+87.20
+25.39
+0.890
+2.32
+91.42
+Clock
+30.12
+0.935
+5.31
+22.93
+30.28
+0.932
+5.27
+21.11
+30.72
+0.947
+4.41
+48.89
+Cow
+30.17
+0.933
+6.10
+25.02
+31.18
+0.952
+3.54
+38.51
+31.05
+0.952
+2.87
+35.66
+Dog
+30.86
+0.900
+6.19
+18.83
+33.44
+0.944
+3.28
+34.59
+33.44
+0.946
+2.98
+35.87
+Doll
+28.86
+0.920
+3.31
+39.91
+29.30
+0.935
+3.27
+44.89
+29.45
+0.937
+3.23
+45.41
+Dragon
+29.27
+0.957
+2.83
+33.20
+29.46
+0.957
+3.33
+32.34
+29.44
+0.956
+3.13
+30.61
+Durian
+28.98
+0.926
+4.51
+74.17
+28.77
+0.914
+4.45
+73.99
+29.03
+0.927
+3.76
+72.81
+Fountain
+31.49
+0.967
+4.01
+25.84
+32.16
+0.973
+2.69
+31.80
+32.15
+0.973
+2.77
+30.93
+Gundam
+30.63
+0.970
+1.99
+41.70
+31.07
+0.974
+1.12
+43.44
+31.07
+0.974
+1.08
+44.67
+House
+31.16
+0.921
+5.09
+33.84
+33.12
+0.956
+1.76
+53.89
+33.08
+0.955
+2.12
+54.02
+Jade
+31.18
+0.960
+4.06
+21.34
+31.71
+0.963
+3.77
+22.65
+31.87
+0.964
+3.74
+23.66
+Man
+-
+-
+-
+-
+40.81
+0.986
+2.48
+16.89
+41.02
+0.986
+2.38
+17.84
+Monster
+-
+-
+-
+-
+33.48
+0.970
+1.79
+32.81
+32.22
+0.970
+1.33
+20.39
+Sculpture
+-
+-
+-
+-
+35.02
+0.973
+3.62
+25.32
+35.15
+0.974
+3.33
+26.57
+Stone
+31.36
+0.946
+4.93
+59.35
+31.43
+0.946
+4.21
+51.30
+33.19
+0.973
+3.79
+51.65
+Mean
+29.75
+0.932
+4.07
+43.08
+31.46
+0.948
+2.93
+43.82
+31.54
+0.951
+2.67
+45.14
+Table 8:
+Ablation Studies of Compatibility of Key Components on the BMVS dataset.
+In order to evaluate the compatibility of Gaussian management (GM), we replace CoRe with other methods for experiments. GSDF fails to reconstruct some geometry of scene. We indicate this with
+−
+-
+in the table.
+Method
+GSDF w/ GM
+SURFELS w/ GM
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+24
+31.66
+0.925
+1.29
+29.41
+31.81
+0.927
+0.71
+30.21
+31.78
+0.927
+0.61
+30.77
+37
+29.11
+0.929
+1.98
+29.33
+29.23
+0.930
+1.24
+35.86
+29.29
+0.930
+0.94
+30.77
+40
+31.25
+0.911
+1.74
+46.14
+32.10
+0.923
+0.73
+50.69
+32.09
+0.923
+0.69
+53.26
+55
+33.53
+0.967
+0.51
+25.89
+33.63
+0.968
+0.50
+25.70
+33.59
+0.968
+0.50
+25.23
+63
+37.38
+0.961
+1.73
+6.72
+37.84
+0.966
+1.09
+7.12
+38.03
+0.966
+0.98
+6.99
+65
+34.46
+0.964
+1.11
+9.57
+34.56
+0.965
+1.21
+10.45
+34.61
+0.965
+0.98
+9.68
+69
+-
+-
+-
+-
+31.69
+0.950
+1.00
+14.07
+31.56
+0.949
+0.98
+13.44
+83
+40.38
+0.979
+1.13
+5.50
+40.60
+0.979
+1.11
+4.97
+40.59
+0.979
+1.06
+4.93
+97
+31.92
+0.951
+1.55
+11.33
+32.23
+0.952
+1.30
+15.21
+32.21
+0.952
+1.11
+13.51
+105
+36.76
+0.959
+0.66
+12.44
+36.79
+0.959
+0.72
+11.22
+36.77
+0.959
+0.61
+11.90
+106
+36.98
+0.964
+0.76
+17.57
+37.10
+0.965
+0.85
+16.57
+37.20
+0.965
+0.75
+17.25
+110
+33.69
+0.951
+2.34
+8.05
+33.85
+0.953
+1.71
+7.89
+34.07
+0.954
+1.09
+8.26
+114
+32.34
+0.949
+0.56
+16.41
+32.37
+0.949
+0.57
+14.88
+32.26
+0.949
+0.50
+15.35
+118
+38.95
+0.972
+0.67
+12.38
+39.00
+0.972
+0.67
+11.62
+39.00
+0.972
+0.64
+11.40
+122
+39.53
+0.977
+0.59
+9.98
+39.72
+0.978
+0.63
+8.92
+39.73
+0.978
+0.57
+8.84
+Mean
+34.85
+0.954
+1.19
+17.19
+34.83
+0.956
+0.94
+17.69
+34.85
+0.956
+0.80
+17.44
+Table 9:
+Ablation Studies of Compatibility of Key Components on the DTU dataset.
+In order to evaluate the adaptability of Gaussian management (GM), we replace CoRe with other methods for experiments. GSDF fails to reconstruct some geometry of scene. We indicate this with
+−
+-
+in the table.
+Method
+Ours w/o Conf.
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+Basketball
+28.44
+0.949
+1.51
+105.16
+28.45
+0.949
+1.47
+98.21
+Bear
+27.97
+0.875
+2.10
+43.40
+27.86
+0.878
+1.87
+46.35
+Bread
+33.25
+0.968
+1.57
+39.80
+33.12
+0.967
+1.44
+37.61
+Camera
+25.32
+0.887
+2.26
+91.97
+25.39
+0.890
+2.32
+91.42
+Clock
+30.74
+0.947
+4.18
+47.04
+30.72
+0.947
+4.41
+48.89
+Cow
+31.15
+0.953
+2.86
+37.15
+31.05
+0.952
+2.87
+35.66
+Dog
+33.40
+0.945
+3.09
+35.52
+33.44
+0.946
+2.98
+35.87
+Doll
+29.45
+0.937
+4.56
+46.06
+29.45
+0.937
+3.23
+45.41
+Dragon
+29.42
+0.957
+7.93
+31.08
+29.44
+0.956
+3.13
+30.61
+Durian
+28.94
+0.925
+4.85
+68.00
+29.03
+0.927
+3.76
+72.81
+Fountain
+31.98
+0.972
+2.91
+29.17
+32.15
+0.973
+2.77
+30.93
+Gundam
+31.05
+0.974
+1.04
+45.83
+31.07
+0.974
+1.08
+44.67
+House
+32.92
+0.955
+2.48
+55.44
+33.08
+0.955
+2.12
+54.02
+Jade
+31.82
+0.963
+3.82
+23.44
+31.87
+0.964
+3.74
+23.66
+Man
+40.72
+0.986
+2.85
+17.23
+41.02
+0.986
+2.38
+17.84
+Monster
+29.00
+0.949
+3.08
+23.48
+32.22
+0.970
+1.33
+20.39
+Sculpture
+34.98
+0.973
+3.48
+26.22
+35.15
+0.974
+3.33
+26.57
+Stone
+31.53
+0.948
+3.90
+58.75
+33.19
+0.973
+3.79
+51.65
+Means
+31.23
+0.948
+3.25
+45.82
+31.54
+0.951
+2.67
+45.14
+Table 10:
+Ablation Studies of Confidence Mechanism on the BMVS dataset.
+We evaluate the effectiveness of our proposed confidence mechanism. We followed the same training strategy and ensured the same training iterations to ensure fairness.
+Method
+Ours w/o Conf.
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+24
+31.78
+0.927
+0.68
+30.18
+31.78
+0.927
+0.61
+30.77
+37
+29.12
+0.930
+1.04
+30.35
+29.29
+0.930
+0.94
+30.77
+40
+32.07
+0.923
+0.78
+51.12
+32.09
+0.923
+0.69
+53.26
+55
+33.54
+0.968
+0.51
+24.79
+33.59
+0.968
+0.50
+25.23
+63
+38.00
+0.966
+0.95
+7.40
+38.03
+0.966
+0.98
+6.99
+65
+34.63
+0.965
+1.10
+9.28
+34.61
+0.965
+0.98
+9.68
+69
+31.49
+0.949
+1.01
+12.38
+31.56
+0.949
+0.98
+13.44
+83
+39.32
+0.971
+1.19
+4.44
+40.59
+0.979
+1.06
+4.93
+97
+32.23
+0.952
+1.13
+13.87
+32.21
+0.952
+1.11
+13.51
+105
+36.87
+0.959
+0.62
+11.81
+36.77
+0.959
+0.61
+11.90
+106
+37.14
+0.965
+0.79
+16.66
+37.20
+0.965
+0.75
+17.25
+110
+34.14
+0.955
+1.29
+8.25
+34.07
+0.954
+1.09
+8.26
+114
+32.36
+0.949
+0.56
+15.00
+32.26
+0.949
+0.50
+15.35
+118
+38.97
+0.972
+0.73
+11.38
+39.00
+0.972
+0.64
+11.40
+122
+39.69
+0.977
+0.64
+8.70
+39.73
+0.978
+0.57
+8.84
+Means
+34.76
+0.955
+0.87
+17.04
+34.85
+0.956
+0.80
+17.44
+Table 11:
+Ablation Studies of Confidence Mechanism on the DTU dataset.
+We evaluate the effectiveness of our proposed confidence mechanism. We followed the same training strategy and ensured the same training iterations to ensure fairness.
+Method
+Ours w/o S.R.
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+Basketball
+27.60
+0.936
+1.55
+107.32
+28.45
+0.949
+1.47
+98.21
+Bear
+27.14
+0.857
+1.79
+49.78
+27.86
+0.878
+1.87
+46.35
+Bread
+32.42
+0.965
+1.29
+39.48
+33.12
+0.967
+1.44
+37.61
+Camera
+24.75
+0.874
+2.45
+108.5
+25.39
+0.890
+2.32
+91.42
+Clock
+30.11
+0.945
+3.74
+72.62
+30.72
+0.947
+4.41
+48.89
+Cow
+29.92
+0.945
+2.30
+38.67
+31.05
+0.952
+2.87
+35.66
+Dog
+32.35
+0.939
+2.79
+41.77
+33.44
+0.946
+2.98
+35.87
+Doll
+28.47
+0.924
+3.89
+45.45
+29.45
+0.937
+3.23
+45.41
+Dragon
+28.86
+0.951
+3.27
+29.86
+29.44
+0.956
+3.13
+30.61
+Durian
+28.34
+0.913
+4.34
+65.87
+29.03
+0.927
+3.76
+72.81
+Fountain
+31.33
+0.967
+2.93
+30.96
+32.15
+0.973
+2.77
+30.93
+Gundam
+30.58
+0.971
+1.00
+48.24
+31.07
+0.974
+1.08
+44.67
+House
+32.05
+0.950
+2.17
+58.47
+33.08
+0.955
+2.12
+54.02
+Jade
+31.00
+0.958
+3.76
+24.44
+31.87
+0.964
+3.74
+23.66
+Man
+40.07
+0.985
+2.74
+18.64
+41.02
+0.986
+2.38
+17.84
+Monster
+30.04
+0.916
+2.09
+22.27
+32.22
+0.970
+1.33
+20.39
+Sculpture
+34.14
+0.970
+3.42
+30.95
+35.15
+0.974
+3.33
+26.57
+Stone
+30.23
+0.928
+3.90
+57.81
+33.19
+0.973
+3.79
+51.65
+Means
+30.52
+0.939
+2.69
+49.51
+31.54
+0.951
+2.67
+45.14
+Table 12:
+Ablation Studies of Densification based on Separate Rendering on the BMVS dataset.
+We evaluate the effectiveness of our proposed densification. We followed the same training strategy and ensured the same training iterations to ensure fairness. To avoid compromise experiments, we use the contribution-based prune operation for all Gaussians instead of the task-independent prune operation to ensure the size roughly consistent.
+Method
+Ours w/o S.R.
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+24
+31.29
+0.923
+0.67
+29.81
+31.78
+0.927
+0.61
+30.77
+37
+28.82
+0.925
+1.01
+27.31
+29.29
+0.930
+0.94
+30.77
+40
+31.38
+0.915
+0.68
+58.18
+32.09
+0.923
+0.69
+53.26
+55
+32.76
+0.964
+0.51
+27.72
+33.59
+0.968
+0.50
+25.23
+63
+37.39
+0.965
+1.02
+8.09
+38.03
+0.966
+0.98
+6.99
+65
+34.00
+0.964
+1.04
+11.03
+34.61
+0.965
+0.98
+9.68
+69
+31.05
+0.947
+0.942
+14.88
+31.56
+0.949
+0.98
+13.44
+83
+40.26
+0.978
+1.13
+5.42
+40.59
+0.979
+1.06
+4.93
+97
+31.83
+0.950
+1.17
+13.52
+32.21
+0.952
+1.11
+13.51
+105
+36.43
+0.957
+0.62
+12.96
+36.77
+0.959
+0.61
+11.90
+106
+36.69
+0.963
+0.82
+18.02
+37.20
+0.965
+0.75
+17.25
+110
+33.64
+0.953
+1.20
+9.83
+34.07
+0.954
+1.09
+8.26
+114
+32.01
+0.947
+0.62
+14.74
+32.26
+0.949
+0.50
+15.35
+118
+38.56
+0.971
+0.64
+13.39
+39.00
+0.972
+0.64
+11.40
+122
+39.27
+0.976
+0.59
+10.43
+39.73
+0.978
+0.57
+8.84
+Means
+34.36
+0.953
+0.84
+18.36
+34.85
+0.956
+0.80
+17.44
+Table 13:
+Ablation Studies of the densification based on Separate Rendering on the DTU dataset.
+We evaluate the effectiveness of our proposed densification. We followed the same training strategy and ensured the same training iterations to ensure fairness. To avoid compromise experiments, we use the contribution-based prune operation for all Gaussians instead of the task-independent prune operation to ensure the size roughly consistent.
+Method
+Ours w/ SD#0
+Ours w/ SD#1
+Ours w/ SD#2
+Ours w/ SD#3
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+Basketball
+26.51
+0.928
+1.67
+31.00
+27.20
+0.938
+1.63
+49.48
+28.11
+0.946
+1.51
+80.44
+28.81
+0.952
+1.51
+126.39
+28.45
+0.949
+1.47
+98.21
+Bear
+26.36
+0.846
+3.13
+10.88
+26.91
+0.861
+2.47
+18.18
+27.66
+0.877
+1.95
+33.40
+28.03
+0.881
+1.89
+52.18
+27.86
+0.878
+1.87
+46.35
+Bread
+30.62
+0.954
+1.99
+10.45
+31.33
+0.961
+1.56
+17.18
+32.39
+0.966
+1.41
+30.20
+33.57
+0.969
+1.47
+45.75
+33.12
+0.967
+1.44
+37.61
+Camera
+23.31
+0.840
+3.53
+24.09
+23.74
+0.856
+3.27
+41.64
+24.76
+0.880
+2.54
+73.20
+25.15
+0.886
+2.44
+117.71
+25.39
+0.890
+2.32
+91.42
+Clock
+29.33
+0.931
+6.14
+17.92
+29.66
+0.936
+5.86
+27.69
+30.45
+0.944
+5.29
+46.80
+31.10
+0.947
+4.62
+69.76
+30.72
+0.947
+4.41
+48.89
+Cow
+28.59
+0.931
+4.03
+10.27
+29.11
+0.940
+3.16
+16.54
+30.08
+0.947
+2.99
+27.46
+31.22
+0.953
+3.08
+43.58
+31.05
+0.952
+2.87
+35.66
+Dog
+30.70
+0.912
+5.12
+12.59
+31.04
+0.919
+4.49
+18.88
+32.34
+0.937
+3.64
+34.32
+33.68
+0.947
+3.24
+53.59
+33.44
+0.946
+2.98
+35.87
+Doll
+28.06
+0.923
+3.82
+24.44
+28.47
+0.930
+3.58
+38.60
+29.22
+0.938
+3.44
+62.53
+29.95
+0.943
+3.41
+92.94
+29.45
+0.937
+3.23
+45.41
+Dragon
+27.79
+0.941
+4.49
+8.52
+28.07
+0.945
+4.17
+13.16
+28.75
+0.954
+3.45
+24.41
+29.52
+0.958
+3.28
+35.69
+29.44
+0.956
+3.13
+30.61
+Durian
+27.38
+0.905
+4.14
+32.55
+27.94
+0.916
+4.17
+53.45
+28.79
+0.929
+4.12
+92.56
+29.42
+0.933
+4.08
+134.84
+29.03
+0.927
+3.76
+72.81
+Fountain
+31.72
+0.971
+2.86
+21.67
+32.01
+0.973
+2.77
+31.68
+32.25
+0.974
+2.81
+50.32
+32.54
+0.975
+2.76
+74.15
+32.15
+0.973
+2.77
+30.93
+Gundam
+28.96
+0.963
+1.46
+13.91
+29.45
+0.968
+1.08
+22.22
+30.32
+0.972
+1.01
+36.66
+31.20
+0.976
+1.00
+55.23
+31.07
+0.974
+1.08
+44.67
+House
+30.24
+0.931
+2.87
+17.75
+31.24
+0.943
+2.45
+29.09
+32.68
+0.954
+2.13
+50.57
+33.79
+0.960
+2.08
+77.00
+33.08
+0.955
+2.12
+54.02
+Jade
+31.33
+0.960
+4.07
+15.35
+31.65
+0.963
+3.86
+22.58
+32.08
+0.966
+3.71
+35.32
+32.53
+0.968
+3.67
+52.14
+31.87
+0.964
+3.74
+23.66
+Man
+38.47
+0.981
+4.64
+6.66
+39.47
+0.984
+2.98
+11.38
+41.16
+0.987
+2.67
+19.12
+41.69
+0.987
+2.60
+26.62
+41.02
+0.986
+2.38
+17.84
+Monster
+30.35
+0.926
+2.85
+7.26
+30.91
+0.930
+3.68
+11.18
+31.75
+0.938
+2.55
+19.91
+32.26
+0.942
+1.56
+31.03
+32.22
+0.970
+1.33
+20.39
+Sculpture
+32.70
+0.964
+4.91
+8.53
+33.21
+0.967
+4.45
+13.49
+33.96
+0.970
+3.95
+22.38
+35.35
+0.975
+3.56
+34.64
+35.15
+0.974
+3.33
+26.57
+Stone
+31.10
+0.945
+3.31
+36.11
+31.37
+0.948
+3.42
+54.27
+31.77
+0.951
+3.53
+82.53
+32.14
+0.954
+3.64
+125.89
+33.19
+0.973
+3.79
+51.65
+Means
+29.64
+0.931
+3.61
+17.22
+30.15
+0.938
+3.28
+27.26
+31.03
+0.946
+2.93
+45.67
+31.78
+0.950
+2.77
+69.40
+31.54
+0.951
+2.67
+45.14
+Table 14:
+Ablation Studies of Adaptive Color Representation on the BMVS dataset.
+We conduct experiments by fixing the degree of SHs of all Gaussians to a certain number (0, 1, 2, 3) during training to verify the effectiveness of our proposed high-degree-of-freedom SHs compression. D.#x means all Gaussians have x-degree of SHs representation.
+Method
+Ours w/o SD#0
+Ours w/ SD#1
+Ours w/ SD#2
+Ours w/ SD#3
+Ours
+Metrics
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+PSNR
+↑
+\uparrow
+SSIM
+↑
+\uparrow
+CD
+↓
+\downarrow
+Size
+↓
+\downarrow
+24
+30.57
+0.908
+0.92
+11.62
+30.88
+0.917
+0.74
+19.22
+31.51
+0.924
+0.69
+31.71
+32.22
+0.929
+0.67
+48.33
+31.78
+0.927
+0.61
+30.77
+37
+28.65
+0.924
+1.04
+21.17
+28.74
+0.926
+1.01
+32.32
+29.19
+0.932
+1.07
+51.04
+29.68
+0.937
+0.96
+78.68
+29.29
+0.930
+0.94
+30.77
+40
+31.08
+0.909
+1.09
+28.81
+31.41
+0.915
+0.80
+43.64
+31.96
+0.923
+0.66
+69.76
+32.52
+0.929
+0.65
+102.4
+32.09
+0.923
+0.69
+53.26
+55
+32.83
+0.964
+0.62
+18.64
+33.14
+0.967
+0.54
+28.56
+33.71
+0.970
+0.52
+44.57
+34.50
+0.973
+0.52
+66.25
+33.59
+0.968
+0.50
+25.23
+63
+36.74
+0.958
+1.53
+3.24
+37.14
+0.961
+1.33
+5.16
+37.90
+0.966
+1.13
+8.93
+38.40
+0.968
+1.04
+14.23
+38.03
+0.966
+0.98
+6.99
+65
+33.45
+0.959
+1.45
+4.00
+33.64
+0.961
+1.28
+5.93
+34.35
+0.964
+1.15
+9.94
+34.90
+0.966
+1.07
+14.79
+34.61
+0.965
+0.98
+9.68
+69
+31.03
+0.944
+1.32
+6.37
+31.08
+0.946
+1.09
+9.52
+31.32
+0.949
+1.00
+15.28
+31.70
+0.952
+0.98
+22.88
+31.56
+0.949
+0.98
+13.44
+83
+39.59
+0.976
+1.31
+2.47
+40.04
+0.978
+1.12
+3.89
+40.53
+0.979
+1.09
+6.37
+40.91
+0.980
+1.12
+9.65
+40.59
+0.979
+1.06
+4.93
+97
+31.44
+0.947
+1.34
+6.06
+31.64
+0.949
+1.26
+9.57
+32.04
+0.952
+1.22
+15.41
+32.59
+0.955
+1.18
+23.15
+32.21
+0.952
+1.11
+13.51
+105
+35.51
+0.948
+0.80
+4.69
+36.09
+0.954
+0.65
+8.07
+36.64
+0.959
+0.61
+13.70
+37.07
+0.961
+0.61
+21.38
+36.77
+0.959
+0.61
+11.90
+106
+36.14
+0.959
+1.05
+7.47
+36.46
+0.962
+0.89
+12.04
+37.03
+0.965
+0.80
+21.04
+37.51
+0.967
+0.78
+32.25
+37.20
+0.965
+0.75
+17.25
+110
+33.03
+0.947
+1.55
+3.02
+33.17
+0.949
+1.40
+4.93
+33.54
+0.952
+1.33
+8.45
+34.22
+0.955
+1.27
+12.97
+34.07
+0.954
+1.09
+8.26
+114
+31.72
+0.942
+0.93
+6.26
+31.79
+0.944
+0.76
+9.61
+32.26
+0.948
+0.60
+16.63
+32.57
+0.951
+0.55
+26.65
+32.26
+0.949
+0.50
+15.35
+118
+38.10
+0.968
+0.84
+6.36
+38.48
+0.971
+0.67
+10.00
+38.95
+0.973
+0.61
+15.38
+39.41
+0.974
+0.61
+24.24
+39.00
+0.972
+0.64
+11.40
+122
+38.75
+0.975
+0.85
+4.49
+38.98
+0.976
+0.65
+7.41
+39.58
+0.978
+0.60
+11.81
+40.11
+0.979
+0.60
+17.33
+39.73
+0.978
+0.57
+8.84
+Mean
+33.91
+0.949
+1.11
+8.98
+34.18
+0.952
+0.95
+13.99
+34.70
+0.956
+0.87
+22.67
+35.22
+0.958
+0.84
+34.35
+34.85
+0.956
+0.80
+17.44
+Table 15:
+Ablation Studies of Adaptive Color Representation on the DTU dataset.
+We conduct experiments by fixing the degree of SHs of all Gaussians to a certain number (0, 1, 2, 3) during training to verify the effectiveness of our proposed high-degree-of-freedom SHs compression. D.#x means all Gaussians have x-degree of SHs representation.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

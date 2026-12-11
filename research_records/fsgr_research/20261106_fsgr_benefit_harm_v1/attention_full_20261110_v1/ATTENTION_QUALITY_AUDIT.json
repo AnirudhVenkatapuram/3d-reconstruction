@@ -1,0 +1,304 @@
+{
+  "contrasts": [],
+  "job_id": "22788312",
+  "limitations": [
+    "t04 is one campus capture",
+    "two seeds are descriptive only",
+    "per-view scores are correlated",
+    "parity gate failure for sparse near-zero-gradient scales is disclosed",
+    "threshold controls preserve mean effective threshold; permuted also preserves its histogram",
+    "no claim about VGGT internal attention architecture"
+  ],
+  "rows": [
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_0",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 0,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned",
+      "policy": "aligned",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C00_aligned",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_1",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 1,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_permuted",
+      "policy": "permuted",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C00_permuted",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_2",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 2,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_uniform",
+      "policy": "uniform",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C00_uniform",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_3",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 3,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_error_only",
+      "policy": "error_only",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C00_error_only",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_4",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 4,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_aligned",
+      "policy": "aligned",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C11_aligned",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_5",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 5,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_permuted",
+      "policy": "permuted",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C11_permuted",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "3",
+        "ExitCode": "2:0",
+        "JobID": "22788243_6",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 6,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_uniform",
+      "policy": "uniform",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C11_uniform",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_7",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 7,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C11_error_only",
+      "policy": "error_only",
+      "seed": 42,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s42_C11_error_only",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_8",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 8,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned",
+      "policy": "aligned",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C00_aligned",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "3",
+        "ExitCode": "2:0",
+        "JobID": "22788243_9",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 9,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_permuted",
+      "policy": "permuted",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C00_permuted",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_10",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 10,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_uniform",
+      "policy": "uniform",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C00_uniform",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_11",
+        "State": "FAILED"
+      },
+      "arm": "C00",
+      "error": "ValueError('Slurm state')",
+      "index": 11,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_error_only",
+      "policy": "error_only",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C00_error_only",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_12",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 12,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned",
+      "policy": "aligned",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C11_aligned",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_13",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 13,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_permuted",
+      "policy": "permuted",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C11_permuted",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_14",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 14,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_uniform",
+      "policy": "uniform",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C11_uniform",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    },
+    {
+      "accounting": {
+        "AllocTRES": "billing=187,cpu=4,gres/gpu=1,mem=48G,node=1",
+        "ElapsedRaw": "4",
+        "ExitCode": "2:0",
+        "JobID": "22788243_15",
+        "State": "FAILED"
+      },
+      "arm": "C11",
+      "error": "ValueError('Slurm state')",
+      "index": 15,
+      "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_error_only",
+      "policy": "error_only",
+      "seed": 43,
+      "status": "FAIL_OR_MISSING",
+      "task_id": "attention_t04_s43_C11_error_only",
+      "traceback": "Traceback (most recent call last):\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 42, in run\n    try:entry.update(validate(row,entry['accounting']))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/audit.py\", line 14, in validate\n    if not account or account['State']!='COMPLETED' or account['ExitCode']!='0:0':raise ValueError('Slurm state')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm state\n"
+    }
+  ],
+  "source_matrix_sha256": "461c6b19af5f625db4dde8e256e78e28c8998101c484ee5cea0e27d6b7caa083",
+  "status": "INCOMPLETE_OR_FAILED"
+}

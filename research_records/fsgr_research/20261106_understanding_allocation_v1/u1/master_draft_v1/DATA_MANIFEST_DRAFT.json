@@ -1,0 +1,87 @@
+{
+  "status": "PROVISIONAL_NOT_FROZEN_NOT_FOR_TRAINING",
+  "scene_counts_train_validation_test": {
+    "bicycle": [
+      166,
+      9,
+      19
+    ],
+    "garden": [
+      158,
+      9,
+      18
+    ],
+    "room": [
+      265,
+      15,
+      31
+    ],
+    "train": [
+      256,
+      15,
+      30
+    ],
+    "truck": [
+      214,
+      12,
+      25
+    ],
+    "playroom": [
+      192,
+      11,
+      22
+    ]
+  },
+  "archive_sha256": {
+    "360_v2.zip": "77332bf4eba3b8ca0c7f70130849b1e394efdd60d8f20efa6f217081d08a8b2a",
+    "tandt_db.zip": "816e62f22a161abbfe841d2a6b10cdf036e297c9fa289b3bfeee9c6ec526d7e1"
+  },
+  "receipts": {
+    "PROSPECTIVE_INVENTORY.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/PROSPECTIVE_INVENTORY.json",
+      "sha256": "f169a5aef890f9af05a6a6067ad05836c1b6c8d219a64b2e76f2c606bff19474"
+    },
+    "SPLIT_CANDIDATES.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/SPLIT_CANDIDATES.json",
+      "sha256": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e"
+    },
+    "INPUT_LOADER_AUDIT.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/INPUT_LOADER_AUDIT.json",
+      "sha256": "d1465f16981d750b22d75863b3e1f93314bce73af4d60eb1b92425d27bac279f"
+    },
+    "DIMENSIONS_AUDIT.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/DIMENSIONS_AUDIT.json",
+      "sha256": "b68023a2cd6d0f68f1dfefd987dfce8608be0490caf65a24a6275f1bbc084dfa"
+    },
+    "CAMERA_SCALE_PROBE.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/CAMERA_SCALE_PROBE.json",
+      "sha256": "5b2ef55789772e756df9688002c386cfe716bfab12b6834190c4cb0b2ecb04c1"
+    },
+    "MASK_LOADER_AUDIT.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/MASK_LOADER_AUDIT.json",
+      "sha256": "da41910d4593f04957add5956407fbde9a29d6fb750c0d170d0d682c7325dce1"
+    },
+    "MASK_LOADER_AUDIT_v2.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/MASK_LOADER_AUDIT_v2.json",
+      "sha256": "f4c091b2be6c865dbf591c37c4068bef1825704d301ada3b37276b4ad5cf8ade"
+    },
+    "DATAMANAGER_PROBE.json": {
+      "path": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/DATAMANAGER_PROBE.json",
+      "sha256": "580062e29463d42e052bdead7f9ad53d0bb6433ad9b1d20c43b6998d5de7ffd6"
+    }
+  },
+  "exposure": {
+    "renderer_fitting": "candidate train IDs only; actual fitting harness enforcement unverified",
+    "teacher_context": "candidate training images only; confirmation teacher not yet extracted or verified",
+    "calibration": "supplied COLMAP registration includes prospective heldout views; target-assisted",
+    "initialization": "supplied SfM points; exact upstream point construction exposure unverified"
+  },
+  "issues": [
+    "actual train/truck image/camera dimensions differ; isolated metadata correction passes no-fit probe",
+    "unknown upstream resize convention may shift principal point approximately 0.25 pixels",
+    "factor 1 used for no-fit probe only, not frozen nor GPU-feasible by implication",
+    "candidate mask data manager not integrated into fitting harness",
+    "original mask test 22555280 returned process 0 but all scene tests ERROR; versioned recovery 22555359 passed",
+    "discovery attention provenance audit covers original maps, not derived paired-growth guides"
+  ]
+}

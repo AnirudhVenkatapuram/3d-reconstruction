@@ -1,0 +1,35 @@
+Fatal Python error: Segmentation fault
+
+Current thread 0x00007f0e55cf6740 (most recent call first):
+  File "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/pathlib.py", line 67 in parse_parts
+  File "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/pathlib.py", line 502 in _parse_args
+  File "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/pathlib.py", line 509 in _from_parts
+  File "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/pathlib.py", line 871 in __new__
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/nodes.py", line 452 in _repr_failure_py
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/nodes.py", line 534 in repr_failure
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/runner.py", line 411 in pytest_make_collect_report
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_callers.py", line 103 in _multicall
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_hooks.py", line 513 in __call__
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/runner.py", line 567 in collect_one_node
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 835 in _collect_one_node
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 970 in genitems
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 975 in genitems
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 809 in perform_collect
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 347 in pytest_collection
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_callers.py", line 103 in _multicall
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_hooks.py", line 513 in __call__
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 336 in _main
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 283 in wrap_session
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/main.py", line 330 in pytest_cmdline_main
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_callers.py", line 103 in _multicall
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pluggy/_hooks.py", line 513 in __call__
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/config/__init__.py", line 175 in main
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/_pytest/config/__init__.py", line 201 in console_main
+  File "/home/qzf7nj/.local/lib/python3.11/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: numpy.core._multiarray_umath, numpy.core._multiarray_tests, numpy.linalg._umath_linalg, numpy.fft._pocketfft_internal, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special (total: 24)

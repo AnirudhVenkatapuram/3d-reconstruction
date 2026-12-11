@@ -1,0 +1,21 @@
+test_bad_digest_missing_key_dtype_and_class (test_attestation.Attestation.test_bad_digest_missing_key_dtype_and_class) ... ok
+test_blocked_public_entry (test_attestation.Attestation.test_blocked_public_entry) ... ok
+test_exact_tensors_keys_and_rng (test_attestation.Attestation.test_exact_tensors_keys_and_rng) ... ok
+test_mutation_and_modes_refused (test_attestation.Attestation.test_mutation_and_modes_refused) ... ok
+test_exact_teacher_bound_to_authority (test_teacher_bound.Binding.test_exact_teacher_bound_to_authority) ... ok
+test_public_attestation_not_caller_authorized (test_teacher_bound.Binding.test_public_attestation_not_caller_authorized) ... ok
+test_public_entry_blocked (test_training_bound.TestTrainingBinding.test_public_entry_blocked) ... ok
+test_teacher_attested_once_before_return_and_rejected_on_mismatch (test_training_bound.TestTrainingBinding.test_teacher_attested_once_before_return_and_rejected_on_mismatch) ... ok
+test_native_order_and_result_check (test_native_step.Test.test_native_order_and_result_check) ... ok
+test_wrong_step_or_missing_before_fails (test_native_step.Test.test_wrong_step_or_missing_before_fails) ... ok
+test_changed_source_or_circular_authority_refused (test_wiring.WiringTest.test_changed_source_or_circular_authority_refused) ... ok
+test_child_cli_refuses_unreleased_before_loading_provider (test_wiring.WiringTest.test_child_cli_refuses_unreleased_before_loading_provider) ... ok
+test_parent_origins_and_draft_source_manifest (test_wiring.WiringTest.test_parent_origins_and_draft_source_manifest) ... ok
+test_runtime_partition_requires_exact_frozen_value (test_wiring.WiringTest.test_runtime_partition_requires_exact_frozen_value) ... ok
+test_single_snapshot_sources_and_signatures (test_wiring.WiringTest.test_single_snapshot_sources_and_signatures) ... ok
+test_wrong_control_signature_refused (test_wiring.WiringTest.test_wrong_control_signature_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.193s
+
+OK

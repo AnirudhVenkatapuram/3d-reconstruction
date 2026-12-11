@@ -1,0 +1,127 @@
+
+ 
+ 
+ Variance and Displacement Consistency Aware Densification for Gaussian Splatting
+ 
+ 
+
+ 
+
+Communities & Collections
+
+All of DSpace
+
+Statistics
+
+ English 
+ Čeština 
+ Deutsch 
+ Español 
+ Français 
+ Gàidhlig 
+ Latviešu 
+ Magyar 
+ Nederlands 
+ Português 
+ Português do Brasil 
+ Suomi 
+ Svenska 
+ Türkçe 
+ Қазақ 
+ বাংলা 
+ हिंदी 
+ Ελληνικά 
+
+Log In
+
+Email addressPassword Log in
+or
+New user? Click here to register.Have you forgotten your password?
+
+Home
+
+Eurographics Partner Events
+
+VMV: Vision, Modeling, and Visualization
+
+VMV2026
+
+Variance and Displacement Consistency Aware Densification for Gaussian Splatting
+
+ 
+
+Variance and Displacement Consistency Aware Densification for Gaussian Splatting
+
+Loading...
+
+Files
+
+vmv20261016.pdf (17.14 MB)
+
+Date
+2026
+
+Authors
+ Bender, Marco Bisht, Pratik Singh Kolb, Andreas 
+
+Journal Title
+
+Journal ISSN
+
+Volume Title
+
+Publisher
+The Eurographics Association
+
+Abstract
+3D Gaussian Splatting (3DGS) achieves high-quality novel-view synthesis with real-time rendering by representing scenes as anisotropic splats and refining them through adaptive densification. Recent work has shown that using smoothed gradient statistics can improve densification decisions over the original view-averaged criterion. In this paper we present more comprehensive measures for better densification judgment identifying that gradient magnitude alone remains insufficient. Our investigations show that large gradients may still be temporally unstable or arise from fluctuating optimization trajectories, which leads to redundant split/clone operations and unnecessary growth in splat count. We, therefore, extend the gradient-based densification with two additional criteria: First, we maintain an online variance estimate of the position gradient magnitude statistics to distinguish persistent signal from noise. Second, we introduce a displacement consistency score based on the ratio between the net displacement of a Gaussian and the total distance it travels during the optimization stage, allowing us to differentiate splats with fluctuating or conflicting signals from the coherent ones. A splat is selected for densification only when its smooth average gradient magnitude is sufficiently strong, its temporal variance is low, and its displacement consistency ratio is low. This produces a more selective refinement strategy that reduces over-densification and final point count by approximately 20% with comparable reconstruction quality. The method is lightweight, requires only training-side control changes, and can be integrated into existing 3DGS pipelines with minimal overhead.
+
+Description
+
+ BibTeX 
+
+ 
+@inproceedings{
+10.2312:vmv20261016,
+booktitle = {
+Vision, Modeling, and Visualization (VMV)},
+editor = {
+Leimkühler, Thomas
+ and 
+Weinkauf, Tino
+ and 
+Campen, Marcel},
+title = {{
+Variance and Displacement Consistency Aware Densification for Gaussian Splatting}},
+author = {
+Bender, Marco
+ and 
+Bisht, Pratik Singh
+ and 
+Kolb, Andreas},
+year = {
+2026},
+publisher = {
+The Eurographics Association},
+ISBN = {
+978-3-03868-318-6},
+DOI = {
+10.2312/vmv20261016}
+}
+ 
+
+Citation
+
+URI
+ https://doi.org/10.2312/vmv20261016 https://diglib.eg.org/handle/10.2312/vmv20261016
+Collections
+
+VMV2026
+ Full item page 
+
+Eurographics Association © 2013-2026  |  System hosted at Graz University of Technology       DSpace software copyright © 2002-2026 LYRASIS
+Cookie settings
+Privacy policy
+End User Agreement
+Send Feedback
+

@@ -1,0 +1,23 @@
+{
+  "reviewer_type": "AI",
+  "human_ratings_untouched": true,
+  "unblinded": true,
+  "panels_reviewed": [
+    "dense_image_000061.png",
+    "dense_image_000055.png",
+    "paired_s43_image_000055.png",
+    "paired_s44_image_000061.png",
+    "t04_s42_image_000006.png",
+    "t04_s42_image_000159.png",
+    "t04_s42_image_000296.png"
+  ],
+  "observations": {
+    "dense061": "Feature beta1e-5 resolves facade/windows/parking stripes while native, disabled and Full1e-6 show severe blur. These targets are observed during training.",
+    "dense055": "Feature beta1e-5 is substantially blurrier than native and disabled, including the person/facade. Its lower mean does not imply consistently better detail.",
+    "paired43_055": "Shifted has a broad bright foreground veil; disabled and residual expose more scene. Shift is not uniformly better.",
+    "paired44_061": "All selected methods have severe foreground shards and sky artifacts despite recognizable facade.",
+    "t04_006": "All selected controls/attention variants severely fragmented.",
+    "t04_159": "All broadly preserve parking geometry and distant building; small detail differences.",
+    "t04_296": "All have smeared windows and sidewalk/markings; no clear categorical attention improvement."
+  }
+}

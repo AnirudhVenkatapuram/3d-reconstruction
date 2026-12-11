@@ -1,0 +1,17 @@
+\begin{table}[tb]
+\centering\small
+\caption{Historical recreation, t04, 100\% support. COLMAP quality is conditional on 11/30 designated targets, so rows do not share evaluation support.}
+\label{pilot_t04}
+\begin{tabular}{lrrrrr}
+\toprule
+Pipeline & $n/N$ & DreamSim $\downarrow$ & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+\midrule
+WRIVA + NeRF & 30/30 & 0.596 & 14.45 & 0.376 & 0.811 \\
+WRIVA + 3DGS & 30/30 & 0.217 & 22.80 & 0.649 & 0.502 \\
+COLMAP + NeRF & 11/30 & 0.326 & 16.23 & 0.421 & 0.686 \\
+COLMAP + 3DGS & 11/30 & 0.067 & 23.09 & 0.688 & 0.379 \\
+VGGT + NeRF & 30/30 & 0.687 & 12.83 & 0.345 & 0.844 \\
+VGGT + 3DGS & 30/30 & 0.401 & 19.42 & 0.537 & 0.669 \\
+\bottomrule
+\end{tabular}
+\end{table}

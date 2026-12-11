@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-10-17T18:20:00.630118+00:00",
+  "account": "ml_at_uva",
+  "jobs": {
+    "preflight": "21505144",
+    "train:A0_splatfacto": "21505145",
+    "evaluate:A0_splatfacto": "21505146",
+    "train:A0_fsgr_control": "21505147",
+    "evaluate:A0_fsgr_control": "21505148",
+    "train:A1_sal_l1": "21505149",
+    "evaluate:A1_sal_l1": "21505150",
+    "train:A2_densify": "21505151",
+    "evaluate:A2_densify": "21505152",
+    "train:A3_perceptual": "21505153",
+    "evaluate:A3_perceptual": "21505154",
+    "train:A4_full": "21505155",
+    "evaluate:A4_full": "21505156",
+    "summary": "21505404"
+  },
+  "queue": [
+    "21505156|PENDING|(Dependency)",
+    "21505155|PENDING|(Dependency)",
+    "21505154|PENDING|(Dependency)",
+    "21505153|PENDING|(Dependency)",
+    "21505152|PENDING|(Dependency)",
+    "21505151|PENDING|(Dependency)",
+    "21505150|PENDING|(Dependency)",
+    "21505149|PENDING|(Dependency)",
+    "21505148|PENDING|(Dependency)",
+    "21505147|PENDING|(Dependency)",
+    "21505146|PENDING|(Dependency)",
+    "21505145|PENDING|(Dependency)",
+    "21505144|RUNNING|udc-an25-24",
+    "21505404|PENDING|(Dependency)"
+  ],
+  "preflight_resources": {
+    "memory_gb": 32,
+    "time_limit_minutes": 20
+  },
+  "cuda_compilation_objects_complete": 12,
+  "new_metrics_available": false
+}

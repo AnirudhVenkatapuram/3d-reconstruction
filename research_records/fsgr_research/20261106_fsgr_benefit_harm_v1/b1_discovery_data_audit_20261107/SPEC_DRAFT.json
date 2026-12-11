@@ -1,0 +1,64 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "b2_draft": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/B2_SPEC_DRAFT_20261107.json",
+  "b2_draft_expected_sha256": "cc787e40f8011700f52f751ce0ccf4d5b2c894bcac9b1a04c96b1485af5b84ee",
+  "teacher_files": {
+    "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9/model.safetensors": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+    "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9/config.json": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+  },
+  "scenes": {
+    "t02": {
+      "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100",
+      "split_counts": {
+        "train": 85,
+        "val": 5,
+        "test": 10
+      },
+      "attention_plan": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/PLAN.json",
+      "attention_provenance": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/attention/provenance.json",
+      "attention_manifest": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/cache_manifest.json",
+      "token_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache",
+      "token_provenance": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache/provenance.json",
+      "prefix_source_plan": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/PLAN.json",
+      "prefix_metadata": [
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_reliable_allocation_v1/r3/campaign_v1/t02/prefixes/seed42/paired_prefix.json",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_reliable_allocation_v1/r3/campaign_v1/t02/prefixes/seed43/paired_prefix.json"
+      ],
+      "teacher_expected_sha256s": [
+        "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+        "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+      ],
+      "teacher_snapshot": "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9"
+    },
+    "t04": {
+      "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t04/heldout/100",
+      "split_counts": {
+        "train": 255,
+        "val": 15,
+        "test": 30
+      },
+      "attention_plan": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/PLAN.json",
+      "attention_provenance": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/attention/provenance.json",
+      "attention_manifest": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/cache_manifest.json",
+      "token_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t04_heldout_v1/cache",
+      "token_provenance": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t04_heldout_v1/cache/provenance.json",
+      "prefix_source_plan": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/PLAN.json",
+      "prefix_metadata": [
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_reliable_allocation_v1/r3/campaign_v1/t04/prefixes/seed42/paired_prefix.json",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_reliable_allocation_v1/r3/campaign_v1/t04/prefixes/seed43/paired_prefix.json"
+      ],
+      "teacher_expected_sha256s": [
+        "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+        "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+      ],
+      "teacher_snapshot": "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9"
+    }
+  },
+  "limitations": [
+    "metadata identity only; no actual live trainer, loader, checkpoint restore, camera queue or teacher invocation",
+    "recorded attention contexts and current checkpoint bytes do not prove historic token-extractor weight identity",
+    "test image IDs and transform metadata audited; no test image content or quality outcomes inspected",
+    "prefix checkpoint and sidecar recorded hashes not freshly rehashed by this task; separate receipt 22608646 exists",
+    "camera calibration and historical target-image exposure require separate disclosure"
+  ]
+}

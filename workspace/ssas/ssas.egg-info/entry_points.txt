@@ -1,0 +1,13 @@
+[console_scripts]
+ssas-benchmark-report = ssas.eval.benchmark_report:main
+ssas-build-splits = ssas.wriva.splits:main
+ssas-eval = ssas.eval.run_metrics:main
+ssas-export-geometry = ssas.geometry.export_geometry:main
+ssas-fuse-geometry = ssas.geometry.procrustes_alignment:main
+ssas-precompute-features = ssas.precompute_features:main
+ssas-precompute-pairs = ssas.precompute_pairs:main
+ssas-run-mast3r = ssas.geometry.mast3r_wrapper:main
+ssas-tto = ssas.eval.tto_latent:main
+
+[nerfstudio.method_configs]
+ssas = ssas.method_config:ssas_method

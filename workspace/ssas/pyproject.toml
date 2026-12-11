@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssas"
+version = "0.1.0"
+description = "Spatio-Semantic Anchor Splatting — Nerfstudio plugin for WRIVA"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "qzf7nj" }]
+license = { text = "MIT" }
+dependencies = [
+    "numpy",
+    "torch",
+    "Pillow",
+    "tqdm",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+pre = [
+    "einops",
+    "safetensors",
+    "huggingface_hub",
+    "pyproj",
+    "torchmetrics",
+]
+train = [
+    "nerfstudio>=1.1.0",
+    "gsplat>=1.0.0",
+    "torchmetrics",
+]
+eval = [
+    "torchmetrics",
+]
+
+[project.entry-points."nerfstudio.method_configs"]
+ssas = "ssas.method_config:ssas_method"
+
+[project.scripts]
+ssas-precompute-features = "ssas.precompute_features:main"
+ssas-precompute-pairs = "ssas.precompute_pairs:main"
+ssas-run-mast3r = "ssas.geometry.mast3r_wrapper:main"
+ssas-fuse-geometry = "ssas.geometry.procrustes_alignment:main"
+ssas-export-geometry = "ssas.geometry.export_geometry:main"
+ssas-build-splits = "ssas.wriva.splits:main"
+ssas-eval = "ssas.eval.run_metrics:main"
+ssas-tto = "ssas.eval.tto_latent:main"
+ssas-benchmark-report = "ssas.eval.benchmark_report:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ssas*"]
+exclude = ["tests*", "scripts*", "env*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"

@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-19T15:56:51.615215+00:00",
+  "commands": [
+    [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history/source/scripts/collect_bounded_pilot.py",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history"
+    ],
+    [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/audit_footprint_history.py",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history"
+    ]
+  ],
+  "reason": "All three GPU jobs completed successfully. Execute the same lightweight reporting/audit locally rather than waiting for pending CPU jobs; preserve original Slurm IDs and canceled reporting provenance.",
+  "tests_passed": 91
+}

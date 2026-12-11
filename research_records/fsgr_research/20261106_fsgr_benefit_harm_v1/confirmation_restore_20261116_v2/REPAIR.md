@@ -1,0 +1,1 @@
+Preserve22967151. Remove invalid initial-SfM-count assertion after checkpoint loading; compare checkpoint means count instead. Separate audit log directory to preserve prefix evidence. No optimizer/teacher/outcome fit. Same12 rows,2GPU throttle,30min/task,6GPUh ceiling. Restore digest failures remain failures.

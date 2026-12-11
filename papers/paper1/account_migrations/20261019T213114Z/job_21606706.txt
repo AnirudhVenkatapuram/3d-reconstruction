@@ -1,0 +1,29 @@
+JobId=21606706 ArrayJobId=21606706 ArrayTaskId=3 JobName=p1v2_vggt_t04_probe
+   UserId=qzf7nj(7891890) GroupId=users(100) MCS_label=N/A
+   Priority=5200902 Nice=0 Account=torrey-group QOS=normal
+   JobState=PENDING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=00:15:00 TimeMin=N/A
+   SubmitTime=2026-10-19T17:17:43 EligibleTime=2026-10-19T17:17:44
+   AccrueTime=2026-10-19T17:17:44
+   StartTime=2026-10-19T19:00:00 EndTime=2026-10-19T19:15:00 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-19T17:31:02 Scheduler=Backfill:*
+   Partition=gpu-a6000,gpu-a40,gpu-a100-80 AllocNode:Sid=udc-aw32-1c0:644547
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=udc-ba04-35
+   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=64G,node=1,billing=212,gres/gpu=1
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0
+   Features=a6000|a40|a100_80gb DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/wriva_work/scripts/sbatch_paper1_v2_calibration.slurm
+   WorkDir=/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf
+   StdErr=/scratch/qzf7nj/wriva/paper1_v2/logs/calibration_vggt_21606706_4294967294.err
+   StdIn=/dev/null
+   StdOut=/scratch/qzf7nj/wriva/paper1_v2/logs/calibration_vggt_21606706_4294967294.out
+   TresPerNode=gres/gpu:1
+   TresPerTask=cpu=8
+   
+

@@ -1,0 +1,18 @@
+{
+  "job_id": "22154887",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterok:22154884",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=fsgr_rdr_crop_release",
+    "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_structural_crops_consistency_v1/release_%j.out",
+    "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_structural_crops_consistency_v1/release_%j.err",
+    "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_structural_crops_consistency_v1/release.sh"
+  ]
+}

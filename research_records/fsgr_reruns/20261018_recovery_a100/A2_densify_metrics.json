@@ -1,0 +1,490 @@
+{
+  "experiment_name": "reconstruction",
+  "method_name": "fsgr",
+  "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/fsgr_corrected_20261017_corrected_cuda128/A2_densify/reconstruction/fsgr/corrected/nerfstudio_models/step-000029999.ckpt",
+  "step": 29999,
+  "split": "test",
+  "num_images": 10,
+  "aggregate": {
+    "psnr": 23.944474983215333,
+    "psnr_std": 3.720814967078085,
+    "ssim": 0.7149141490459442,
+    "ssim_std": 0.19065966503336476,
+    "lpips": 0.3734817117452621,
+    "lpips_std": 0.2733429175724624,
+    "dreamsim": 0.17154722809791564,
+    "dreamsim_std": 0.2148042765142248,
+    "dreamsim_type": "open_clip_vitb32",
+    "dreamsim_version": "unknown"
+  },
+  "per_image": [
+    {
+      "frame_index": 0,
+      "image_idx": 0,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000091.jpg",
+      "image_stem": "image_000091",
+      "psnr": 25.23217010498047,
+      "ssim": 0.6916174292564392,
+      "lpips": 0.38685342669487,
+      "dreamsim": 0.05002856254577637
+    },
+    {
+      "frame_index": 1,
+      "image_idx": 1,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000092.jpg",
+      "image_stem": "image_000092",
+      "psnr": 28.675813674926758,
+      "ssim": 0.9062738418579102,
+      "lpips": 0.09603101015090942,
+      "dreamsim": 0.005591869354248047
+    },
+    {
+      "frame_index": 2,
+      "image_idx": 2,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000093.jpg",
+      "image_stem": "image_000093",
+      "psnr": 27.552003860473633,
+      "ssim": 0.9183875918388367,
+      "lpips": 0.10701721906661987,
+      "dreamsim": 0.010999441146850586
+    },
+    {
+      "frame_index": 3,
+      "image_idx": 3,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000094.jpg",
+      "image_stem": "image_000094",
+      "psnr": 22.515396118164062,
+      "ssim": 0.7273715734481812,
+      "lpips": 0.4163801670074463,
+      "dreamsim": 0.09919416904449463
+    },
+    {
+      "frame_index": 4,
+      "image_idx": 4,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000095.jpg",
+      "image_stem": "image_000095",
+      "psnr": 21.815326690673828,
+      "ssim": 0.6229584813117981,
+      "lpips": 0.49721652269363403,
+      "dreamsim": 0.2852732539176941
+    },
+    {
+      "frame_index": 5,
+      "image_idx": 5,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000096.jpg",
+      "image_stem": "image_000096",
+      "psnr": 17.277488708496094,
+      "ssim": 0.4280877113342285,
+      "lpips": 0.8549782037734985,
+      "dreamsim": 0.5901859402656555
+    },
+    {
+      "frame_index": 6,
+      "image_idx": 6,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000097.jpg",
+      "image_stem": "image_000097",
+      "psnr": 28.248685836791992,
+      "ssim": 0.8544200658798218,
+      "lpips": 0.16902373731136322,
+      "dreamsim": 0.016815245151519775
+    },
+    {
+      "frame_index": 7,
+      "image_idx": 7,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000098.jpg",
+      "image_stem": "image_000098",
+      "psnr": 24.602012634277344,
+      "ssim": 0.8121180534362793,
+      "lpips": 0.20306548476219177,
+      "dreamsim": 0.079897940158844
+    },
+    {
+      "frame_index": 8,
+      "image_idx": 8,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000099.jpg",
+      "image_stem": "image_000099",
+      "psnr": 18.45494270324707,
+      "ssim": 0.3332865238189697,
+      "lpips": 0.8528889417648315,
+      "dreamsim": 0.5534002780914307
+    },
+    {
+      "frame_index": 9,
+      "image_idx": 9,
+      "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000100.jpg",
+      "image_stem": "image_000100",
+      "psnr": 25.07090950012207,
+      "ssim": 0.8546202182769775,
+      "lpips": 0.15136240422725677,
+      "dreamsim": 0.024085581302642822
+    }
+  ],
+  "worst_by_metric": {
+    "lowest_psnr": [
+      {
+        "frame_index": 5,
+        "image_idx": 5,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000096.jpg",
+        "image_stem": "image_000096",
+        "psnr": 17.277488708496094,
+        "ssim": 0.4280877113342285,
+        "lpips": 0.8549782037734985
+      },
+      {
+        "frame_index": 8,
+        "image_idx": 8,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000099.jpg",
+        "image_stem": "image_000099",
+        "psnr": 18.45494270324707,
+        "ssim": 0.3332865238189697,
+        "lpips": 0.8528889417648315
+      },
+      {
+        "frame_index": 4,
+        "image_idx": 4,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000095.jpg",
+        "image_stem": "image_000095",
+        "psnr": 21.815326690673828,
+        "ssim": 0.6229584813117981,
+        "lpips": 0.49721652269363403
+      },
+      {
+        "frame_index": 3,
+        "image_idx": 3,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000094.jpg",
+        "image_stem": "image_000094",
+        "psnr": 22.515396118164062,
+        "ssim": 0.7273715734481812,
+        "lpips": 0.4163801670074463
+      },
+      {
+        "frame_index": 7,
+        "image_idx": 7,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000098.jpg",
+        "image_stem": "image_000098",
+        "psnr": 24.602012634277344,
+        "ssim": 0.8121180534362793,
+        "lpips": 0.20306548476219177
+      },
+      {
+        "frame_index": 9,
+        "image_idx": 9,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000100.jpg",
+        "image_stem": "image_000100",
+        "psnr": 25.07090950012207,
+        "ssim": 0.8546202182769775,
+        "lpips": 0.15136240422725677
+      },
+      {
+        "frame_index": 0,
+        "image_idx": 0,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000091.jpg",
+        "image_stem": "image_000091",
+        "psnr": 25.23217010498047,
+        "ssim": 0.6916174292564392,
+        "lpips": 0.38685342669487
+      },
+      {
+        "frame_index": 2,
+        "image_idx": 2,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000093.jpg",
+        "image_stem": "image_000093",
+        "psnr": 27.552003860473633,
+        "ssim": 0.9183875918388367,
+        "lpips": 0.10701721906661987
+      },
+      {
+        "frame_index": 6,
+        "image_idx": 6,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000097.jpg",
+        "image_stem": "image_000097",
+        "psnr": 28.248685836791992,
+        "ssim": 0.8544200658798218,
+        "lpips": 0.16902373731136322
+      },
+      {
+        "frame_index": 1,
+        "image_idx": 1,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000092.jpg",
+        "image_stem": "image_000092",
+        "psnr": 28.675813674926758,
+        "ssim": 0.9062738418579102,
+        "lpips": 0.09603101015090942
+      }
+    ],
+    "lowest_ssim": [
+      {
+        "frame_index": 8,
+        "image_idx": 8,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000099.jpg",
+        "image_stem": "image_000099",
+        "psnr": 18.45494270324707,
+        "ssim": 0.3332865238189697,
+        "lpips": 0.8528889417648315
+      },
+      {
+        "frame_index": 5,
+        "image_idx": 5,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000096.jpg",
+        "image_stem": "image_000096",
+        "psnr": 17.277488708496094,
+        "ssim": 0.4280877113342285,
+        "lpips": 0.8549782037734985
+      },
+      {
+        "frame_index": 4,
+        "image_idx": 4,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000095.jpg",
+        "image_stem": "image_000095",
+        "psnr": 21.815326690673828,
+        "ssim": 0.6229584813117981,
+        "lpips": 0.49721652269363403
+      },
+      {
+        "frame_index": 0,
+        "image_idx": 0,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000091.jpg",
+        "image_stem": "image_000091",
+        "psnr": 25.23217010498047,
+        "ssim": 0.6916174292564392,
+        "lpips": 0.38685342669487
+      },
+      {
+        "frame_index": 3,
+        "image_idx": 3,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000094.jpg",
+        "image_stem": "image_000094",
+        "psnr": 22.515396118164062,
+        "ssim": 0.7273715734481812,
+        "lpips": 0.4163801670074463
+      },
+      {
+        "frame_index": 7,
+        "image_idx": 7,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000098.jpg",
+        "image_stem": "image_000098",
+        "psnr": 24.602012634277344,
+        "ssim": 0.8121180534362793,
+        "lpips": 0.20306548476219177
+      },
+      {
+        "frame_index": 6,
+        "image_idx": 6,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000097.jpg",
+        "image_stem": "image_000097",
+        "psnr": 28.248685836791992,
+        "ssim": 0.8544200658798218,
+        "lpips": 0.16902373731136322
+      },
+      {
+        "frame_index": 9,
+        "image_idx": 9,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000100.jpg",
+        "image_stem": "image_000100",
+        "psnr": 25.07090950012207,
+        "ssim": 0.8546202182769775,
+        "lpips": 0.15136240422725677
+      },
+      {
+        "frame_index": 1,
+        "image_idx": 1,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000092.jpg",
+        "image_stem": "image_000092",
+        "psnr": 28.675813674926758,
+        "ssim": 0.9062738418579102,
+        "lpips": 0.09603101015090942
+      },
+      {
+        "frame_index": 2,
+        "image_idx": 2,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000093.jpg",
+        "image_stem": "image_000093",
+        "psnr": 27.552003860473633,
+        "ssim": 0.9183875918388367,
+        "lpips": 0.10701721906661987
+      }
+    ],
+    "highest_lpips": [
+      {
+        "frame_index": 5,
+        "image_idx": 5,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000096.jpg",
+        "image_stem": "image_000096",
+        "psnr": 17.277488708496094,
+        "ssim": 0.4280877113342285,
+        "lpips": 0.8549782037734985
+      },
+      {
+        "frame_index": 8,
+        "image_idx": 8,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000099.jpg",
+        "image_stem": "image_000099",
+        "psnr": 18.45494270324707,
+        "ssim": 0.3332865238189697,
+        "lpips": 0.8528889417648315
+      },
+      {
+        "frame_index": 4,
+        "image_idx": 4,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000095.jpg",
+        "image_stem": "image_000095",
+        "psnr": 21.815326690673828,
+        "ssim": 0.6229584813117981,
+        "lpips": 0.49721652269363403
+      },
+      {
+        "frame_index": 3,
+        "image_idx": 3,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000094.jpg",
+        "image_stem": "image_000094",
+        "psnr": 22.515396118164062,
+        "ssim": 0.7273715734481812,
+        "lpips": 0.4163801670074463
+      },
+      {
+        "frame_index": 0,
+        "image_idx": 0,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000091.jpg",
+        "image_stem": "image_000091",
+        "psnr": 25.23217010498047,
+        "ssim": 0.6916174292564392,
+        "lpips": 0.38685342669487
+      },
+      {
+        "frame_index": 7,
+        "image_idx": 7,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000098.jpg",
+        "image_stem": "image_000098",
+        "psnr": 24.602012634277344,
+        "ssim": 0.8121180534362793,
+        "lpips": 0.20306548476219177
+      },
+      {
+        "frame_index": 6,
+        "image_idx": 6,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000097.jpg",
+        "image_stem": "image_000097",
+        "psnr": 28.248685836791992,
+        "ssim": 0.8544200658798218,
+        "lpips": 0.16902373731136322
+      },
+      {
+        "frame_index": 9,
+        "image_idx": 9,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000100.jpg",
+        "image_stem": "image_000100",
+        "psnr": 25.07090950012207,
+        "ssim": 0.8546202182769775,
+        "lpips": 0.15136240422725677
+      },
+      {
+        "frame_index": 2,
+        "image_idx": 2,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000093.jpg",
+        "image_stem": "image_000093",
+        "psnr": 27.552003860473633,
+        "ssim": 0.9183875918388367,
+        "lpips": 0.10701721906661987
+      },
+      {
+        "frame_index": 1,
+        "image_idx": 1,
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000092.jpg",
+        "image_stem": "image_000092",
+        "psnr": 28.675813674926758,
+        "ssim": 0.9062738418579102,
+        "lpips": 0.09603101015090942
+      }
+    ],
+    "highest_dreamsim": [
+      {
+        "image_stem": "image_000096",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000096.jpg",
+        "psnr": 17.277488708496094,
+        "ssim": 0.4280877113342285,
+        "lpips": 0.8549782037734985,
+        "dreamsim": 0.5901859402656555
+      },
+      {
+        "image_stem": "image_000099",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000099.jpg",
+        "psnr": 18.45494270324707,
+        "ssim": 0.3332865238189697,
+        "lpips": 0.8528889417648315,
+        "dreamsim": 0.5534002780914307
+      },
+      {
+        "image_stem": "image_000095",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000095.jpg",
+        "psnr": 21.815326690673828,
+        "ssim": 0.6229584813117981,
+        "lpips": 0.49721652269363403,
+        "dreamsim": 0.2852732539176941
+      },
+      {
+        "image_stem": "image_000094",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000094.jpg",
+        "psnr": 22.515396118164062,
+        "ssim": 0.7273715734481812,
+        "lpips": 0.4163801670074463,
+        "dreamsim": 0.09919416904449463
+      },
+      {
+        "image_stem": "image_000098",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000098.jpg",
+        "psnr": 24.602012634277344,
+        "ssim": 0.8121180534362793,
+        "lpips": 0.20306548476219177,
+        "dreamsim": 0.079897940158844
+      },
+      {
+        "image_stem": "image_000091",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000091.jpg",
+        "psnr": 25.23217010498047,
+        "ssim": 0.6916174292564392,
+        "lpips": 0.38685342669487,
+        "dreamsim": 0.05002856254577637
+      },
+      {
+        "image_stem": "image_000100",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000100.jpg",
+        "psnr": 25.07090950012207,
+        "ssim": 0.8546202182769775,
+        "lpips": 0.15136240422725677,
+        "dreamsim": 0.024085581302642822
+      },
+      {
+        "image_stem": "image_000097",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000097.jpg",
+        "psnr": 28.248685836791992,
+        "ssim": 0.8544200658798218,
+        "lpips": 0.16902373731136322,
+        "dreamsim": 0.016815245151519775
+      },
+      {
+        "image_stem": "image_000093",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000093.jpg",
+        "psnr": 27.552003860473633,
+        "ssim": 0.9183875918388367,
+        "lpips": 0.10701721906661987,
+        "dreamsim": 0.010999441146850586
+      },
+      {
+        "image_stem": "image_000092",
+        "image_filename": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/images_4/image_000092.jpg",
+        "psnr": 28.675813674926758,
+        "ssim": 0.9062738418579102,
+        "lpips": 0.09603101015090942,
+        "dreamsim": 0.005591869354248047
+      }
+    ]
+  },
+  "dreamsim_source": {
+    "pair_dir": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/fsgr_corrected_20261017_corrected_cuda128/A2_densify/metrics/pairs",
+    "composite_dir": null,
+    "device": "cuda",
+    "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+    "dreamsim_type": "open_clip_vitb32",
+    "dreamsim_version": "unknown"
+  }
+}

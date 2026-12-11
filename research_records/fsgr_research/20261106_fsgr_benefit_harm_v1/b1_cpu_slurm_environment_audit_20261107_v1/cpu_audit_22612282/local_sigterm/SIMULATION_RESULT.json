@@ -1,0 +1,40 @@
+{
+  "child_after_samples": [
+    {
+      "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+      "pgrp": 550272,
+      "pid": 550272,
+      "ppid": 1,
+      "state": "R"
+    },
+    {
+      "pid": 550272,
+      "state": "ABSENT"
+    }
+  ],
+  "child_before": {
+    "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+    "pgrp": 550272,
+    "pid": 550272,
+    "ppid": 550268,
+    "state": "S"
+  },
+  "child_report": {
+    "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+    "pgrp": 550272,
+    "pid": 550272,
+    "ppid": 550268
+  },
+  "kind": "LOCAL_OWN_PROCESS_PARENT_SIGTERM_ONLY",
+  "parent_before": {
+    "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+    "pgrp": 550255,
+    "pid": 550268,
+    "ppid": 550255,
+    "state": "S"
+  },
+  "parent_kill_observation": "DIRECT_CHILD_EXITED_OR_ZOMBIE",
+  "parent_pid": 550268,
+  "parent_returncode": -15,
+  "slurm_preemption_test": false
+}

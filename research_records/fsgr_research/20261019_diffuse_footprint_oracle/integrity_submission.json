@@ -1,0 +1,18 @@
+{
+  "job": "21590276",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterany:21590275",
+    "--job-name=diffuse_footprint_integrity",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/integrity_slurm.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/integrity_slurm.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/audit_diffuse_footprint.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle"
+  ],
+  "stderr": ""
+}

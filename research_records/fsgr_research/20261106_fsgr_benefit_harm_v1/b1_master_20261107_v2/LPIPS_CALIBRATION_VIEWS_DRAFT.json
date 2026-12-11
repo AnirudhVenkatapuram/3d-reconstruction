@@ -1,0 +1,107 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_RELEASED",
+  "created_utc": "2026-11-07T16:08:17.417988+00:00",
+  "selection_rule": "lexicographic recorded training-image paths, eight evenly spaced indices floor(i*(n-1)/7), i=0..7; selected before new quality outcomes",
+  "purpose": "LPIPS-Alex vs beta*VGGT rendered-RGB gradient norm calibration, seed-42 step-1000 prefixes; no quality fitting or sweep",
+  "captures": {
+    "t02": {
+      "provenance": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/attention/provenance.json",
+      "provenance_sha256": "6d98b4aa770f682eb6822e98c44ef0ad228a346c1f56caeee4b5c1be00942594",
+      "training_count": 85,
+      "views": [
+        {
+          "rank": 0,
+          "path": "images/image_000001.png",
+          "recorded_sha256": "0231a26f337a702feba73442a421ce9eba6393eff4b64d5cfda8ca551e146e7f"
+        },
+        {
+          "rank": 12,
+          "path": "images/image_000013.png",
+          "recorded_sha256": "fbd5c679e5acd7edea5f5af1bb06777824aa46633ca9ba30618c7f3cd882c3d4"
+        },
+        {
+          "rank": 24,
+          "path": "images/image_000026.png",
+          "recorded_sha256": "377f7399e86a0b6ebff8f5c7828c3678e559009054c76cb1d861c2053c2ba492"
+        },
+        {
+          "rank": 36,
+          "path": "images/image_000042.png",
+          "recorded_sha256": "962c876559efc0af38f237751aebe56a5161afa632656540ed9bad18a04ce22f"
+        },
+        {
+          "rank": 48,
+          "path": "images/image_000059.png",
+          "recorded_sha256": "23c23f1c47264918c5a1912348f8bb1d21570048ba56dbf05d3980ee1eac4ed6"
+        },
+        {
+          "rank": 60,
+          "path": "images/image_000073.png",
+          "recorded_sha256": "53c043c50db6966705a42252839288672996ef1db87166baaab524229343c160"
+        },
+        {
+          "rank": 72,
+          "path": "images/image_000086.png",
+          "recorded_sha256": "2f7a77233e998bea015dc6c9dff86c08ba16471f9213ddf76dab3be2a9d1fb79"
+        },
+        {
+          "rank": 84,
+          "path": "images/image_000100.png",
+          "recorded_sha256": "5d3b83a1734c64ac1e69e9cdf2322ef79261f924a8983ebca291d65e52e810d5"
+        }
+      ]
+    },
+    "t04": {
+      "provenance": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/attention/provenance.json",
+      "provenance_sha256": "f6bf3cff3818c75d1d4cffdbdbef73df071686cc4e9046ba514a6695ee81ed34",
+      "training_count": 255,
+      "views": [
+        {
+          "rank": 0,
+          "path": "images/image_000001.png",
+          "recorded_sha256": "52217dc3d7cba7e8bb0f12d08887681e16d1087335dbcf0bee4fb25384c48455"
+        },
+        {
+          "rank": 36,
+          "path": "images/image_000046.png",
+          "recorded_sha256": "679ed69fd65a37a58fa4e8a555713de0834912ce65f1f2d59a55b2ab7f4cbc5f"
+        },
+        {
+          "rank": 72,
+          "path": "images/image_000088.png",
+          "recorded_sha256": "820c735059c45f508127f411c61376fead7372c2fc202ee595970ff1103a03fe"
+        },
+        {
+          "rank": 108,
+          "path": "images/image_000126.png",
+          "recorded_sha256": "36f94dd1103e9f23f8173117bb7dbdda033dc19596496414b5be64932bc31a95"
+        },
+        {
+          "rank": 145,
+          "path": "images/image_000168.png",
+          "recorded_sha256": "3cd8f2094eb141a8f352a399d4b67cbebe3fe6f4e899fdaccda935b9ff31d2fd"
+        },
+        {
+          "rank": 181,
+          "path": "images/image_000215.png",
+          "recorded_sha256": "6c20b8fb45da80a9c286255e31991320ffe890799355401bebaed25b07a192d6"
+        },
+        {
+          "rank": 217,
+          "path": "images/image_000259.png",
+          "recorded_sha256": "73ddb5286b72108550c8b037cc37d24322214b3bbf8c3463ff58b8b6c65cb6a5"
+        },
+        {
+          "rank": 254,
+          "path": "images/image_000300.png",
+          "recorded_sha256": "cfe139db75e8cc6768b9a737daeff632d16d9f04e5b185fc69e938bee05607e2"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Prior train-only provenance is not proof of actual trainer split or teacher context.",
+    "Input bytes, train camera indices, masks, 16 actual gradients and matched checkpoint remain to be verified.",
+    "No calibration executed; freeze only after B1 reconciles all locks."
+  ]
+}

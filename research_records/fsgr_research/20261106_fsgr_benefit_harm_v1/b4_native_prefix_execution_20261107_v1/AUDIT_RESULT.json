@@ -1,0 +1,488 @@
+{
+  "job_id": "22650620",
+  "limitations": [
+    "training has not run",
+    "teacher context and GPU renderer unverified",
+    "all-view SfM registration and points are target-assisted",
+    "train/truck upstream resize/crop and pixel origin unknown",
+    "image header verification and one decoded sample per split, not a full content hash"
+  ],
+  "scenes": {
+    "deep_blending_playroom": {
+      "camera_sha256": "b843e26f1ca05b613caae77e760678f7d3618a46a43a276822f480a41c0f3712",
+      "counts": {
+        "test": 22,
+        "training": 192,
+        "validation": 11
+      },
+      "data_root": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/3dgs/db/playroom",
+      "decoded_samples": {
+        "test": {
+          "file": "DSC05582.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            832,
+            1264,
+            3
+          ]
+        },
+        "training": {
+          "file": "DSC05572.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            832,
+            1264,
+            3
+          ]
+        },
+        "validation": {
+          "file": "DSC05584.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            832,
+            1264,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 22,
+            "height": 832,
+            "width": 1264
+          }
+        ],
+        "training": [
+          {
+            "count": 192,
+            "height": 832,
+            "width": 1264
+          }
+        ],
+        "validation": [
+          {
+            "count": 11,
+            "height": 832,
+            "width": 1264
+          }
+        ]
+      },
+      "downscale_factor": 1,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 37005,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "mip360_bicycle": {
+      "camera_sha256": "b908dd62c1ef207f7966db0956756472f792b8bb767d33b46aac3ef7935d8051",
+      "counts": {
+        "test": 19,
+        "training": 166,
+        "validation": 9
+      },
+      "data_root": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/bicycle",
+      "decoded_samples": {
+        "test": {
+          "file": "_DSC8682.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            822,
+            1237,
+            3
+          ]
+        },
+        "training": {
+          "file": "_DSC8679.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            822,
+            1237,
+            3
+          ]
+        },
+        "validation": {
+          "file": "_DSC8680.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            822,
+            1237,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 19,
+            "height": 822,
+            "width": 1237
+          }
+        ],
+        "training": [
+          {
+            "count": 166,
+            "height": 822,
+            "width": 1237
+          }
+        ],
+        "validation": [
+          {
+            "count": 9,
+            "height": 822,
+            "width": 1237
+          }
+        ]
+      },
+      "downscale_factor": 4,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 54275,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "mip360_garden": {
+      "camera_sha256": "8472cc1a821db10de24155a120abfacec9268c39b562b924f8993ca0e0f299e4",
+      "counts": {
+        "test": 18,
+        "training": 158,
+        "validation": 9
+      },
+      "data_root": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/garden",
+      "decoded_samples": {
+        "test": {
+          "file": "DSC07959.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            840,
+            1297,
+            3
+          ]
+        },
+        "training": {
+          "file": "DSC07956.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            840,
+            1297,
+            3
+          ]
+        },
+        "validation": {
+          "file": "DSC07966.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            840,
+            1297,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 18,
+            "height": 840,
+            "width": 1297
+          }
+        ],
+        "training": [
+          {
+            "count": 158,
+            "height": 840,
+            "width": 1297
+          }
+        ],
+        "validation": [
+          {
+            "count": 9,
+            "height": 840,
+            "width": 1297
+          }
+        ]
+      },
+      "downscale_factor": 4,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 138766,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "mip360_room": {
+      "camera_sha256": "affcfac9e8af524b36c6acdffa6d0bb19a1c3c05833f40d2453e28083058b0ba",
+      "counts": {
+        "test": 31,
+        "training": 265,
+        "validation": 15
+      },
+      "data_root": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/room",
+      "decoded_samples": {
+        "test": {
+          "file": "DSCF4668.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            519,
+            779,
+            3
+          ]
+        },
+        "training": {
+          "file": "DSCF4667.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            519,
+            779,
+            3
+          ]
+        },
+        "validation": {
+          "file": "DSCF4707.JPG",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            519,
+            779,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 31,
+            "height": 519,
+            "width": 779
+          }
+        ],
+        "training": [
+          {
+            "count": 265,
+            "height": 519,
+            "width": 779
+          }
+        ],
+        "validation": [
+          {
+            "count": 15,
+            "height": 519,
+            "width": 779
+          }
+        ]
+      },
+      "downscale_factor": 4,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 112627,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "tanks_temples_train": {
+      "camera_sha256": "2c5e9c93df99974a064e09dea5f8faaaa6e644ea07721b250af8e6f00f8bb97a",
+      "counts": {
+        "test": 30,
+        "training": 256,
+        "validation": 15
+      },
+      "data_root": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_train",
+      "decoded_samples": {
+        "test": {
+          "file": "00008.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            545,
+            980,
+            3
+          ]
+        },
+        "training": {
+          "file": "00001.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            545,
+            980,
+            3
+          ]
+        },
+        "validation": {
+          "file": "00007.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            545,
+            980,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 30,
+            "height": 545,
+            "width": 980
+          }
+        ],
+        "training": [
+          {
+            "count": 256,
+            "height": 545,
+            "width": 980
+          }
+        ],
+        "validation": [
+          {
+            "count": 15,
+            "height": 545,
+            "width": 980
+          }
+        ]
+      },
+      "downscale_factor": 1,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 182686,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    },
+    "tanks_temples_truck": {
+      "camera_sha256": "73c5d017506289508f5048db73210c0ba1c916aceb31bdd7a78ea59c683d4b9b",
+      "counts": {
+        "test": 25,
+        "training": 214,
+        "validation": 12
+      },
+      "data_root": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_truck",
+      "decoded_samples": {
+        "test": {
+          "file": "000027.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            546,
+            979,
+            3
+          ]
+        },
+        "training": {
+          "file": "000001.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            546,
+            979,
+            3
+          ]
+        },
+        "validation": {
+          "file": "000026.jpg",
+          "keys": [
+            "image",
+            "image_idx"
+          ],
+          "shape": [
+            546,
+            979,
+            3
+          ]
+        }
+      },
+      "dimensions": {
+        "test": [
+          {
+            "count": 25,
+            "height": 546,
+            "width": 979
+          }
+        ],
+        "training": [
+          {
+            "count": 214,
+            "height": 546,
+            "width": 979
+          }
+        ],
+        "validation": [
+          {
+            "count": 12,
+            "height": 546,
+            "width": 979
+          }
+        ]
+      },
+      "downscale_factor": 1,
+      "mask_file_counts": {
+        "test": 0,
+        "training": 0,
+        "validation": 0
+      },
+      "points": 136029,
+      "source_calibration": "target-assisted supplied all-view SfM; point-cloud provenance not independently reproduced",
+      "status": "PASS_LOADER_DIMENSIONS_NOT_SCIENTIFIC_RELEASE"
+    }
+  },
+  "split_sha256": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e",
+  "status": "PASS_ALL_SIX_LOADER_DIMENSIONS_ONLY"
+}

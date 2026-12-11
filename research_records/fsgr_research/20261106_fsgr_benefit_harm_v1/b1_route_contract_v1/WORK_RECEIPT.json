@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-11-07T14:09:35.259993+00:00",
+  "status": "IN_PROGRESS_NOT_RELEASED",
+  "files_sha256": {
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/route_contract.py": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/route_adapter.py": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/teacher_data_guard.py": "87c843ed4fe2e91d804fc95e9d27c648d3a842eaf5f3c4b1bfe3566c8d5044e0",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/check_synthetic.py": "1e9e6b0a308a7763cae1ff702e69cc9039e5a963204c0764372a4a4c58318b25",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/check_teacher_guard.py": "b44c9b6c7b99b672c2609b3270d058fb6b2ebdc826e0aefc46bd081d520cadd0",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/check_composed_guard.py": "4be2a85905ed76548a708142fab24a3324bcd3df15cda5ddae88ad313197a5bc",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/TEACHER_GUARD_ORIGIN.json": "03f8d77d0d9f3a0390604a3bb2e8203f6a2467aba4b0e5ba09e328630be6ec63",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/README.md": "0e766c91dcffbc4e4fef1a346a7f1fb8f5dd6aa7de4961c0420a42b668263659",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/CPU_CHECK_RECEIPT.md": "e43f28e0310052cfe06d3428b7dd47c0ddb98b9fdc3508f206e67936f57b7415",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/B2_SPEC_DRAFT_20261107.json": "cc787e40f8011700f52f751ce0ccf4d5b2c894bcac9b1a04c96b1485af5b84ee",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/SOURCE_OBSERVED_20261107.json": "8e9c15460ed10e00616d10142a7bfabe341553901b3981cb7e11152ff99c651d",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/CAUSAL_INTERPRETATION_20261107.md": "c0dc08247eb3d5c0316c97cba8b19984a85b2068ad9a0709b8491c15cfe3de0a",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/IMPROVEMENT_T02_T04_DRAFT_20261107.md": "d6ca39fc593eebe60c1b8b64497e2f3e0eef12874a361793618b15613aa4ca5e",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/TRACK_A1_DESIGN_20261107.md": "481b261c95e11761964ec978959ca57d088f3e6af680c897acea6578586d1bcb",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/TRACK_A1_TASKS_DRAFT_20261107.json": "bce3b127c4961782cc3865fe44887fda6b4c1d239d69e9921a3ae9adacfbb935",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/B1_CAMERA_CONVENTION_20261107.json": "407304ff504eb2347591b7651ee95b7588ac26f1af5cca0ca3ae812fa0cdf4a5"
+  },
+  "cpu_checks": [
+    "five route choices, visibility mask and finite/zero guards",
+    "five fake-rasterizer CPU parameter/ADC selections and callback uninstall",
+    "captured versus ordinary backward mismatch fails closed",
+    "detached zero feature-loss fallback refused",
+    "six mock teacher guard unit checks including preloaded teacher refusal",
+    "mock composition of teacher guard and all five routes"
+  ],
+  "cpu_check_status": "PASS_SYNTHETIC_ONLY",
+  "gpu_correctness": "NOT_RUN",
+  "scientific_fits": "NOT_RUN",
+  "slurm_ids": [
+    "22608585",
+    "22608646"
+  ],
+  "live_training_integration": "NOT_DONE",
+  "valid_visible_candidates_enforcement": "CANDIDATE_MASK_FROM_RADII_NOT_RUNTIME_VERIFIED",
+  "causal_results": "NONE",
+  "updated_utc": "2026-11-07T14:33:30.874176+00:00",
+  "slurm_gpu_hours": 0
+}

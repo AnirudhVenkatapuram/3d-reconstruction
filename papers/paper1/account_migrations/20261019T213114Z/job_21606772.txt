@@ -1,0 +1,29 @@
+JobId=21606772 JobName=p1v2_calib_collect
+   UserId=qzf7nj(7891890) GroupId=users(100) MCS_label=N/A
+   Priority=5200899 Nice=0 Account=torrey-group QOS=normal
+   JobState=PENDING Reason=Dependency Dependency=afterany:21606511_*(unfulfilled),afterany:21606705_*(unfulfilled),afterany:21606706_*(unfulfilled),afterany:21606712_*(unfulfilled),afterany:21606890_*(unfulfilled),afterany:21606891(unfulfilled)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A
+   SubmitTime=2026-10-19T17:19:42 EligibleTime=Unknown
+   AccrueTime=Unknown
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-19T17:19:42 Scheduler=Main
+   Partition=standard-rivanna,standard-afton,standard-rivanna-largemem,standard-afton-largemem AllocNode:Sid=udc-aw32-1c0:649800
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=
+   NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=1,mem=2G,node=1,billing=2
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/wriva_work/scripts/sbatch_paper1_v2_collect_calibration.slurm
+   WorkDir=/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf
+   Comment=***TEST_COMMENT*** 
+   StdErr=/scratch/qzf7nj/wriva/paper1_v2/logs/calibration_collect_21606772.err
+   StdIn=/dev/null
+   StdOut=/scratch/qzf7nj/wriva/paper1_v2/logs/calibration_collect_21606772.out
+   TresPerTask=cpu=1
+   
+

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=gpu",
+    "--constraint=a6000|a40",
+    "--gres=gpu:1",
+    "--cpus-per-task=4",
+    "--mem=64G",
+    "--time=00:15:00",
+    "--job-name=fsgr_pose_backtracking",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_backtracking_v1/probe_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_backtracking_v1/probe_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_backtracking_v1/source/scripts/run.sh"
+  ],
+  "stdout": "22077980\n",
+  "stderr": "",
+  "returncode": 0
+}

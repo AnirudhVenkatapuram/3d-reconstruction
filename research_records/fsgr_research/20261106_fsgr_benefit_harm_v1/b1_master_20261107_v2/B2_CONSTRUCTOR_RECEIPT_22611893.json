@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-11-07T16:16:10.912722+00:00",
+  "phase": "B1",
+  "job_id": "22611893",
+  "status": "PASS",
+  "rows": [
+    {
+      "capture": "t02",
+      "seed": 42,
+      "arm": "C00",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 42,
+      "arm": "C10",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 42,
+      "arm": "C01",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 42,
+      "arm": "C11",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 43,
+      "arm": "C00",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 43,
+      "arm": "C10",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 43,
+      "arm": "C01",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t02",
+      "seed": 43,
+      "arm": "C11",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 42,
+      "arm": "C00",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 42,
+      "arm": "C10",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 42,
+      "arm": "C01",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 42,
+      "arm": "C11",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 43,
+      "arm": "C00",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 43,
+      "arm": "C10",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 43,
+      "arm": "C01",
+      "returncode": 0,
+      "exception": null
+    },
+    {
+      "capture": "t04",
+      "seed": 43,
+      "arm": "C11",
+      "returncode": 0,
+      "exception": null
+    }
+  ],
+  "result_sha256": "54fb28b9f617f17d22e001452f29969d351a2497d0fa6f5a354505628afb91ad",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22611893|b1_b2_ctor|COMPLETED|0:0|00:04:01|billing=2,cpu=1,mem=8G,node=1\n",
+  "scope": "CPU constructor/hard blocks only, no setup/restore/GPU/scientific outcome",
+  "gpu_hours": 0
+}

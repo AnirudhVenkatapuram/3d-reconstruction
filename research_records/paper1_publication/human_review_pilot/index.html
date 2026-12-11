@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper 1: pilot human verification</title><style>
+body{font:16px/1.5 system-ui;margin:24px auto;max-width:1500px;padding:0 20px;color:#172033;background:#f8fafc}
+h1{font-size:28px} .warning{background:#fff4df;border-left:5px solid #b45309;padding:14px}
+.toolbar{position:sticky;top:0;background:#fff;padding:12px;box-shadow:0 2px 8px #bbb;z-index:2;display:flex;gap:10px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit}button{padding:8px 13px;cursor:pointer}section{margin:32px 0;padding:20px;background:white;border:1px solid #d8dee8}
+.panel{width:100%;height:auto;border:1px solid #ccc}table{width:100%;border-collapse:collapse}th,td{padding:9px;text-align:left;border-bottom:1px solid #ddd}
+textarea{width:95%;min-width:130px} .scroll{overflow:auto}a{color:#164eab}small{color:#455}
+</style><h1>Paper 1: pilot human verification</h1>
+<p class="warning"><strong>Historical pilot only.</strong> Settings and reference pixel grids differ across pipelines. These ratings will not be attached to corrected runs.
+The panel uses one common reference for orientation; each native pair contains the exact reference (left) and prediction (right) used by that pipeline.
+Labels A–F are shuffled independently for every panel. Do not compare a letter across panels.</p>
+<p>Inspect the full image and native pairs, then rate each prediction. No AI labels are supplied. Ratings describe visible symptoms, not inferred causes.
+This first/middle/last target sample is for diagnosis; it does not estimate dataset-wide failure prevalence.</p>
+<p><strong>Rubric:</strong> blur = diffuse loss of detail; floaters = shards/streaks or intruding structure; opacity = haze/obscuration;
+dynamic = mismatch involving a transient object; specular = reflection/glass mismatch; missingobject = reference content absent in prediction.
+<strong>Overall severity:</strong> 0 no visible failure, 1 localized/minor, 2 conspicuous but scene usable, 3 dominant/severely corrupted. Leave unrated until inspected.</p>
+<div class="toolbar"><label>Reviewer <input id="reviewer" placeholder="Name or anonymous ID"></label><button id="json">Export JSON</button><button id="csv">Export CSV</button><button id="reset">Reset this browser</button><span id="status"></span></div>
+<p><small>Autosave stays in this browser only, when supported. Export before closing. No data is uploaded.
+For a second rater use a separate browser/profile. Empty templates: <a href="ratings_template.json">JSON</a> / <a href="ratings_template.csv">CSV</a>.</small></p>
+<main id="panels"></main><script>
+const panels=[{"panel_id": "t02_holdout_100_image_000091", "title": "t02 / image_000091 / renderer-held-out / 100% historical support", "panel": "panels/t02_holdout_100_image_000091.png", "codes": ["A", "B", "C", "D", "E", "F"]}, {"panel_id": "t02_holdout_100_image_000095", "title": "t02 / image_000095 / renderer-held-out / 100% historical support", "panel": "panels/t02_holdout_100_image_000095.png", "codes": ["A", "B", "C", "D", "E", "F"]}, {"panel_id": "t02_holdout_100_image_000100", "title": "t02 / image_000100 / renderer-held-out / 100% historical support", "panel": "panels/t02_holdout_100_image_000100.png", "codes": ["A", "B", "C", "D", "E", "F"]}, {"panel_id": "t02_reconstruction_100_image_000091", "title": "t02 / image_000091 / recreation (targets trained) / 100% historical support", "panel": "panels/t02_reconstruction_100_image_000091.png", "codes": ["A", "B", "C", "D", "E", "F"]}, {"panel_id": "t02_reconstruction_100_image_000095", "title": "t02 / image_000095 / recreation (targets trained) / 100% historical support", "panel": "panels/t02_reconstruction_100_image_000095.png", "codes": ["A", "B", "C", "D", "E", "F"]}, {"panel_id": "t02_reconstruction_100_image_000100", "title": "t02 / image_000100 / recreation (targets trained) / 100% historical support", "panel": "panels/t02_reconstruction_100_image_000100.png", "codes": ["A", "B", "C", "D", "E", "F"]}], tags=["blur", "floaters", "opacity", "dynamic", "specular", "missingobject"], storageKey='paper1-human-review-pilot-v1';
+const records=panels.flatMap(p=>p.codes.map(code=>({panel_id:p.panel_id,code,reviewer:'',reviewed:false,severity:null,...Object.fromEntries(tags.map(t=>[t,null])),comments:''})));
+let autosave=true;try{const old=JSON.parse(localStorage.getItem(storageKey)||'null');if(old){for(const row of records){const saved=old.ratings.find(x=>x.panel_id===row.panel_id&&x.code===row.code);if(saved)Object.assign(row,saved)}document.querySelector('#reviewer').value=old.reviewer||''}}catch(e){autosave=false}
+const find=(p,c)=>records.find(r=>r.panel_id===p&&r.code===c);
+function status(){document.querySelector('#status').textContent=records.filter(x=>x.reviewed).length+'/36 reviewed'+(autosave?' · autosave active':' · export to save')}
+function save(){for(const r of records)r.reviewer=document.querySelector('#reviewer').value;try{localStorage.setItem(storageKey,JSON.stringify({reviewer:document.querySelector('#reviewer').value,ratings:records}))}catch(e){autosave=false}status()}
+const main=document.querySelector('#panels');
+for(const p of panels){const section=document.createElement('section');const heading=document.createElement('h2');heading.textContent=p.title;section.append(heading);
+ const link=document.createElement('a');link.href=p.panel;link.target='_blank';link.textContent='Open full-resolution contact sheet';section.append(link);
+ const img=document.createElement('img');img.className='panel';img.src=p.panel;img.alt=p.title+' — reference and six blinded predictions';section.append(img);
+ const scroll=document.createElement('div');scroll.className='scroll';const table=document.createElement('table');table.innerHTML='<thead><tr><th>Prediction / native pair</th><th>Reviewed</th>'+tags.map(t=>'<th>'+t+'</th>').join('')+'<th>Severity</th><th>Comments</th></tr></thead>';const body=document.createElement('tbody');
+ for(const code of p.codes){const row=find(p.panel_id,code),tr=document.createElement('tr');const name=document.createElement('td');const pair=document.createElement('a');pair.href='pairs/'+p.panel_id+'_'+code+'.png';pair.target='_blank';pair.textContent=code+' — native pair';name.append(pair);tr.append(name);
+  for(const field of ['reviewed',...tags]){const td=document.createElement('td'),input=document.createElement('input');input.type='checkbox';input.checked=row[field]===true;input.setAttribute('aria-label',code+' '+field);input.onchange=()=>{row[field]=input.checked;if(field==='reviewed'&&input.checked){for(const tag of tags)if(row[tag]===null)row[tag]=false}save()};td.append(input);tr.append(td)}
+  const td=document.createElement('td'),select=document.createElement('select');select.innerHTML='<option value="">Unrated</option>'+[0,1,2,3].map(n=>'<option value="'+n+'">'+n+'</option>').join('');select.value=row.severity===null?'':String(row.severity);select.setAttribute('aria-label',code+' severity');select.onchange=()=>{row.severity=select.value===''?null:Number(select.value);save()};td.append(select);tr.append(td);
+  const comments=document.createElement('td'),textarea=document.createElement('textarea');textarea.value=row.comments;textarea.setAttribute('aria-label',code+' comments');textarea.oninput=()=>{row.comments=textarea.value;save()};comments.append(textarea);tr.append(comments);body.append(tr)}
+ table.append(body);scroll.append(table);section.append(scroll);main.append(section)}
+document.querySelector('#reviewer').oninput=save;
+function download(content,type,extension){const blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='paper1_pilot_ratings_'+(document.querySelector('#reviewer').value||'anonymous').replace(/[^a-zA-Z0-9_-]/g,'_')+'.'+extension;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.querySelector('#json').onclick=()=>{save();download(JSON.stringify({package:'paper1_human_review_pilot_v1',evidence_status:'historical_unharmonized_pilot',exported_utc:new Date().toISOString(),ratings:records},null,2),'application/json','json')};
+document.querySelector('#csv').onclick=()=>{save();const fields=Object.keys(records[0]),quote=x=>x===null?'':'"'+String(x).replace(/"/g,'""')+'"';download([fields.join(','),...records.map(r=>fields.map(f=>quote(r[f])).join(','))].join('\r\n'),'text/csv','csv')};
+document.querySelector('#reset').onclick=()=>{if(confirm('Clear this browser’s pilot ratings? Export first to preserve your work.')){try{localStorage.removeItem(storageKey)}catch(e){}location.reload()}};status();
+</script></html>

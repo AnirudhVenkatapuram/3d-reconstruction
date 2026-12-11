@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-10-28T20:07:17.574324+00:00",
+  "command": [
+    "scontrol",
+    "update",
+    "JobId=22118585",
+    "TimeLimit=01:00:00"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "22118585_4: Job has already finished\n",
+  "reason": "Measured finished held-out jobs14m46s through21m42s. One-hour request improves backfill opportunities; fixed30k steps/GPU/account/scientificsource unchanged.",
+  "old_requested_time": "02:00:00",
+  "new_requested_time": "01:00:00",
+  "original_receipts_preserved": true,
+  "observed_pending_job_time_limit": "01:00:00",
+  "command_nonzero_reason": "Array task4 finished during update; remaining array parent independently observed with one-hour limit."
+}

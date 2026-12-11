@@ -1,0 +1,90 @@
+{
+  "status": "PROVISIONAL_NO_FIT_CANDIDATE",
+  "input_sha256": {
+    "SPLIT_CANDIDATES.json": "c17449619833cba8149e582886313affd49b49a00ed461c35fb5266ed2ac601e",
+    "PROSPECTIVE_INVENTORY.json": "f169a5aef890f9af05a6a6067ad05836c1b6c8d219a64b2e76f2c606bff19474",
+    "INPUT_LOADER_AUDIT.json": "d1465f16981d750b22d75863b3e1f93314bce73af4d60eb1b92425d27bac279f",
+    "CAMERA_SCALE_PROBE.json": "5b2ef55789772e756df9688002c386cfe716bfab12b6834190c4cb0b2ecb04c1"
+  },
+  "resolution_policy": "native source images, downscale_factor=1 and camera_res_scale_factor=1.0 for every scene; predetermined solely for no-fit CPU metadata probe",
+  "limitations": [
+    "Candidate parser and masks are not a released fitting recipe.",
+    "This probe does not access RGB batches, train, extract teachers, test GPU correctness or check renderer quality.",
+    "All-view supplied SfM points and camera registration are target-assisted.",
+    "Upstream resize pixel origin for corrected Tanks & Temples cameras is unknown."
+  ],
+  "scenes": {
+    "mip360_bicycle": {
+      "status": "PASS_NO_FIT",
+      "counts": {
+        "training": 166,
+        "validation": 9,
+        "test": 19
+      },
+      "source_path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/bicycle",
+      "corrected_camera": false,
+      "camera_sha256": "b908dd62c1ef207f7966db0956756472f792b8bb767d33b46aac3ef7935d8051",
+      "initial_points": 54275
+    },
+    "mip360_garden": {
+      "status": "PASS_NO_FIT",
+      "counts": {
+        "training": 158,
+        "validation": 9,
+        "test": 18
+      },
+      "source_path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/garden",
+      "corrected_camera": false,
+      "camera_sha256": "8472cc1a821db10de24155a120abfacec9268c39b562b924f8993ca0e0f299e4",
+      "initial_points": 138766
+    },
+    "mip360_room": {
+      "status": "PASS_NO_FIT",
+      "counts": {
+        "training": 265,
+        "validation": 15,
+        "test": 31
+      },
+      "source_path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/mip360/room",
+      "corrected_camera": false,
+      "camera_sha256": "affcfac9e8af524b36c6acdffa6d0bb19a1c3c05833f40d2453e28083058b0ba",
+      "initial_points": 112627
+    },
+    "tanks_temples_train": {
+      "status": "PASS_NO_FIT",
+      "counts": {
+        "training": 256,
+        "validation": 15,
+        "test": 30
+      },
+      "source_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_train",
+      "corrected_camera": true,
+      "camera_sha256": "2c5e9c93df99974a064e09dea5f8faaaa6e644ea07721b250af8e6f00f8bb97a",
+      "initial_points": 182686
+    },
+    "tanks_temples_truck": {
+      "status": "PASS_NO_FIT",
+      "counts": {
+        "training": 214,
+        "validation": 12,
+        "test": 25
+      },
+      "source_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_truck",
+      "corrected_camera": true,
+      "camera_sha256": "73c5d017506289508f5048db73210c0ba1c916aceb31bdd7a78ea59c683d4b9b",
+      "initial_points": 136029
+    },
+    "deep_blending_playroom": {
+      "status": "PASS_NO_FIT",
+      "counts": {
+        "training": 192,
+        "validation": 11,
+        "test": 22
+      },
+      "source_path": "/scratch/qzf7nj/wriva/fsgr_research/20261106_understanding_allocation_data_v1/extracted/3dgs/db/playroom",
+      "corrected_camera": false,
+      "camera_sha256": "b843e26f1ca05b613caae77e760678f7d3618a46a43a276822f480a41c0f3712",
+      "initial_points": 37005
+    }
+  }
+}

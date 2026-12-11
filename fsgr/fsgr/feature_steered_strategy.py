@@ -67,10 +67,8 @@ def sample_saliency_at_means2d(
     """
     if saliency_map.dim() != 2:
         raise ValueError(f"saliency_map must be (H,W); got {tuple(saliency_map.shape)}")
-    h, w = saliency_map.shape
-    if h != height or w != width:
-        # accept any consistent map; just remap coords using actual map size
-        height, width = h, w
+    if width <= 0 or height <= 0:
+        raise ValueError("render width and height must be positive")
 
     if means2d_xy.numel() == 0:
         return means2d_xy.new_zeros(means2d_xy.shape[:-1])
@@ -78,15 +76,18 @@ def sample_saliency_at_means2d(
     x = means2d_xy[..., 0]
     y = means2d_xy[..., 1]
     in_bounds = (x >= 0) & (x <= width - 1) & (y >= 0) & (y <= height - 1)
-    norm_x = (x.clamp(0, width - 1) / max(width - 1, 1)) * 2.0 - 1.0
-    norm_y = (y.clamp(0, height - 1) / max(height - 1, 1)) * 2.0 - 1.0
+    # Render pixel centers -> normalized image coordinates. align_corners=False
+    # uses the same half-pixel convention as the L1 saliency resize, including
+    # when the feature cache and render have different aspect ratios/sizes.
+    norm_x = 2.0 * (x + 0.5) / width - 1.0
+    norm_y = 2.0 * (y + 0.5) / height - 1.0
     grid = torch.stack([norm_x, norm_y], dim=-1).reshape(1, -1, 1, 2)
     sampled = torch.nn.functional.grid_sample(
-        saliency_map[None, None].to(grid.dtype),
+        saliency_map[None, None].to(device=grid.device, dtype=grid.dtype),
         grid,
         mode="bilinear",
-        align_corners=True,
-        padding_mode="zeros",
+        align_corners=False,
+        padding_mode="border",
     )
     return torch.where(
         in_bounds.flatten().reshape(sampled.shape[:1] + sampled.shape[2:]),
@@ -113,10 +114,12 @@ def make_feature_steered_strategy(**kwargs: Any):
         """``DefaultStrategy`` whose densify thresholds bend toward salient pixels."""
 
         saliency_lambda: float = 2.0
+        max_gaussians: int = 0
 
         def initialize_state(self, scene_scale: float = 1.0) -> Dict[str, Any]:  # type: ignore[override]
             state = super().initialize_state(scene_scale=scene_scale)
             state["saliency_sum"] = None
+            state["saliency_count"] = None
             return state
 
         def _update_state(  # type: ignore[override]
@@ -134,6 +137,8 @@ def make_feature_steered_strategy(**kwargs: Any):
             if state["saliency_sum"] is None:
                 device = state["count"].device if state["count"] is not None else means2d.device
                 state["saliency_sum"] = torch.zeros(n_gauss, device=device)
+            if state.get("saliency_count") is None:
+                state["saliency_count"] = torch.zeros_like(state["saliency_sum"])
 
             if sal_map is None or means2d is None:
                 return
@@ -156,6 +161,7 @@ def make_feature_steered_strategy(**kwargs: Any):
             height = int(info["height"])
             sampled = sample_saliency_at_means2d(sal_map.detach(), xy.detach(), width, height)
             state["saliency_sum"].index_add_(0, gs_ids, sampled.to(state["saliency_sum"]))
+            state["saliency_count"].index_add_(0, gs_ids, torch.ones_like(sampled).to(state["saliency_count"]))
 
         @torch.no_grad()
         def _grow_gs(  # type: ignore[override]
@@ -176,7 +182,7 @@ def make_feature_steered_strategy(**kwargs: Any):
             thresh_per_gaussian = modulated_grow_threshold(
                 base_thresh=self.grow_grad2d,
                 saliency_sum=saliency_sum,
-                count=count,
+                count=state.get("saliency_count") if state.get("saliency_count") is not None else count,
                 saliency_lambda=self.saliency_lambda,
             )
 
@@ -186,12 +192,22 @@ def make_feature_steered_strategy(**kwargs: Any):
                 <= self.grow_scale3d * state["scene_scale"]
             )
             is_dupli = is_grad_high & is_small
-            n_dupli = int(is_dupli.sum().item())
 
             is_large = ~is_small
             is_split = is_grad_high & is_large
             if step < self.refine_scale2d_stop_iter:
                 is_split |= state["radii"] > self.grow_scale2d
+            if self.max_gaussians > 0:
+                from .residual_guidance import cap_growth_candidates
+
+                # Screen-size splitting can also select a small Gaussian.
+                # Give splitting precedence so every parent adds at most one.
+                is_dupli &= ~is_split
+                is_dupli, is_split = cap_growth_candidates(
+                    is_dupli, is_split, grads / thresh_per_gaussian.clamp_min(1e-12),
+                    self.max_gaussians - len(grads),
+                )
+            n_dupli = int(is_dupli.sum().item())
             n_split = int(is_split.sum().item())
 
             # gsplat.strategy.ops.{duplicate,split} iterate over ``state.items()``
@@ -243,6 +259,8 @@ def make_feature_steered_strategy(**kwargs: Any):
             sal = state.get("saliency_sum")
             if isinstance(sal, torch.Tensor):
                 sal.zero_()
+            if isinstance(state.get("saliency_count"), torch.Tensor):
+                state["saliency_count"].zero_()
 
     return FeatureSteeredStrategy(**kwargs)
 

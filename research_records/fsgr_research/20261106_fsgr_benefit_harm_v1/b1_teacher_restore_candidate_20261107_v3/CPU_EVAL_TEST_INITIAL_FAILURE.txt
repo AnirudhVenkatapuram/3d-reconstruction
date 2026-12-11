@@ -1,0 +1,33 @@
+Could not load tinycudann: Unknown compute capability. Ensure PyTorch with CUDA support is installed.
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:32: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float32)
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:38: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpu7f48ge6/step-000000123.ckpt
+ERROR
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmpi4rikuvv/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+
+======================================================================
+ERROR: test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_restore_candidate_20261107_v3/test_eval_hook.py", line 49, in test_teacher_eval_setup
+    (_,actual,_,step),receipt=self.evaluate(root,pipeline,path)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_restore_candidate_20261107_v3/test_eval_hook.py", line 43, in evaluate
+    result=ev.eval_setup(cfgfile,test_mode='inference')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/utils/eval_utils.py", line 111, in eval_setup
+    checkpoint_path, step = eval_load_checkpoint(config, pipeline)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_restore_candidate_20261107_v3/eval_hook.py", line 44, in intercept
+    raise RuntimeError('evaluation restore tensor or RNG mismatch')
+RuntimeError: evaluation restore tensor or RNG mismatch
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.068s
+
+FAILED (errors=1)

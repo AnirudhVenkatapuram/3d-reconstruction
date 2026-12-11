@@ -1,0 +1,166 @@
+{
+  "created_utc": "2026-10-19T14:54:38.359630+00:00",
+  "variants": {
+    "stock_continue": {
+      "sampled_camera_sequence_matches_dense": true,
+      "optimizer_counter_ranges": {
+        "means": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "scales": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "quats": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "features_dc": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "features_rest": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "opacities": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ]
+      },
+      "geometry_changed": {
+        "means": true,
+        "quats": true,
+        "scales": true,
+        "opacities": true
+      },
+      "final_step": 30599,
+      "rebound_optimizer_groups": [
+        "features_dc",
+        "features_rest",
+        "means",
+        "opacities",
+        "quats",
+        "scales"
+      ]
+    },
+    "stock_fixed_background": {
+      "sampled_camera_sequence_matches_dense": true,
+      "optimizer_counter_ranges": {
+        "means": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "scales": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "quats": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "features_dc": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "features_rest": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ],
+        "opacities": [
+          [
+            30000.0,
+            30000.0
+          ],
+          [
+            30600.0,
+            30600.0
+          ]
+        ]
+      },
+      "geometry_changed": {
+        "means": true,
+        "quats": true,
+        "scales": true,
+        "opacities": true
+      },
+      "final_step": 30599,
+      "rebound_optimizer_groups": [
+        "features_dc",
+        "features_rest",
+        "means",
+        "opacities",
+        "quats",
+        "scales"
+      ]
+    }
+  },
+  "slurm": "JobID|State|ExitCode|NodeList\n21582719|COMPLETED|0:0|udc-ba04-35\n21582720|COMPLETED|0:0|udc-ba04-35\n21582721|COMPLETED|0:0|udc-ba04-35\n21582722|COMPLETED|0:0|udc-an38-9\n21582723|COMPLETED|0:0|udc-ba05-38\n21582724|COMPLETED|0:0|udc-aw32-5c1\n"
+}

@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-10-28T20:09:42.027970+00:00",
+  "command": [
+    "scontrol",
+    "update",
+    "JobId=22118585",
+    "ArrayTaskThrottle=6"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "22118585_4: Job has already finished\n",
+  "old_throttle": 3,
+  "new_throttle": 6,
+  "scientific_recipe_unchanged": true,
+  "account": "ml_at_uva",
+  "reason": "User requests continuing experiments promptly; exploit available matched A6000 slots while preserving all seeds and controls.",
+  "observed_array_parent_throttle": 6,
+  "command_nonzero_reason": "Finished task4 warned during array update; parent throttle independently checked."
+}

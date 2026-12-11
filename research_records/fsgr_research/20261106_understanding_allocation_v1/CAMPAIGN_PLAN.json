@@ -1,0 +1,88 @@
+{
+  "study": "understanding_allocation_v1",
+  "date": "2026-11-06",
+  "status": "PLANNED_NOT_SUBMITTED",
+  "planning_only": true,
+  "source_of_truth": "PLAN.md",
+  "phase_order": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6"
+  ],
+  "phases": {
+    "U1": {
+      "status": "READY",
+      "full_tasks": 0,
+      "short_tasks": 0,
+      "probe_limit": 0,
+      "gpu_hour_ceiling": 0
+    },
+    "U2": {
+      "status": "NOT_RELEASED",
+      "full_tasks": 64,
+      "short_tasks": 0,
+      "probe_limit": 8,
+      "gpu_hour_ceiling": 68
+    },
+    "U3": {
+      "status": "NOT_RELEASED",
+      "full_tasks": 32,
+      "short_tasks": 40,
+      "probe_limit": 4,
+      "gpu_hour_ceiling": 38
+    },
+    "U4": {
+      "status": "NOT_RELEASED",
+      "full_tasks": 144,
+      "short_tasks": 0,
+      "probe_limit": 8,
+      "gpu_hour_ceiling": 150
+    },
+    "U5": {
+      "status": "NOT_RELEASED",
+      "full_tasks": 60,
+      "short_tasks": 0,
+      "probe_limit": 4,
+      "gpu_hour_ceiling": 64
+    },
+    "U6": {
+      "status": "NOT_RELEASED",
+      "full_tasks": 0,
+      "short_tasks": 0,
+      "probe_limit": 0,
+      "gpu_hour_ceiling": 10
+    }
+  },
+  "global_gpu_concurrency": 2,
+  "account": "ml_at_uva",
+  "partition": "gpu",
+  "constraint": "a6000",
+  "required_actual_gpu": "NVIDIA RTX A6000",
+  "scientific_full_tasks": 300,
+  "scientific_short_tasks": 40,
+  "correctness_probe_limit": 24,
+  "gpu_hour_ceiling": 330,
+  "max_population_resource_abort": 5000000,
+  "primary_confirmation_candidates": [
+    "A-T",
+    "QA-QT",
+    "(A-T)-(QA-QT)"
+  ],
+  "practical_margins": {
+    "mean_dreamsim": 0.005,
+    "tail_dreamsim": 0.01
+  },
+  "author_identities": "PENDING",
+  "frozen_child_specs_exist": false,
+  "new_slurm_submissions": [],
+  "limitations": [
+    "Planning rows are not runnable/frozen child specs",
+    "No power guarantee",
+    "One primary contrast must be selected before independent outcomes",
+    "All fits and preprocessing/scoring attempts consume phase caps",
+    "Versioned infrastructure retries retain originals and use the same task IDs; unique scientific tasks remain capped"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "verified_utc": "2026-10-19T15:56:07.439770+00:00",
+  "warm_pair_integrity": true,
+  "counter_ranges": [
+    30000,
+    30600
+  ],
+  "frozen_hashes_match": true,
+  "parity": {
+    "val": {
+      "maximum_per_view_dreamsim_difference": 0.00019681453704833984
+    },
+    "test": {
+      "maximum_per_view_dreamsim_difference": 0.0002837181091308594
+    }
+  },
+  "adapter_validation_dreamsim": 0.062379419803619385,
+  "native_validation_dreamsim": 0.0623741865158081,
+  "strongest_reference": 0.061692678928375246,
+  "relative_gap_to_strongest_reference": 0.01113164296271596,
+  "fraction_of_strongest_improvement_retained": 0.9572710368271031,
+  "within_original_1pct_gate": false,
+  "native_cold_control_pending": true,
+  "timing_memory_note": "Different GPUs; native control retains inactive optimizer states. No intrinsic speedup/memory-saving claim follows from these diagnostic runs."
+}

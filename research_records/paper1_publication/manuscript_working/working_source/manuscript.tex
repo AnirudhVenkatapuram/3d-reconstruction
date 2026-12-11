@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\input{generated/metadata.tex}
+\title{Calibration and Representation in Outdoor Scene Recreation:\\A Controlled Diagnostic Benchmark}
+\author{\PaperAuthors}
+\date{\PaperDate}
+\begin{document}
+\maketitle
+\begin{center}\small\textbf{\PaperStatus}\end{center}
+\begin{abstract}
+Image-based scene recreation depends on calibration, rendering representation,
+and the geometric support of the available photographs. We define a controlled
+comparison of WRIVA reference calibration, COLMAP and VGGT, each paired with
+Nerfacto and Splatfacto. The primary task is fidelity at observed images;
+a supporting track excludes those same images from renderer fitting while
+retaining identical calibration exposure. Spatially distributed nested subsets
+retain 100\%, 90\% and 75\% of a fixed candidate support pool. DreamSim is the
+primary metric, accompanied by PSNR, SSIM, LPIPS and registration/rendering
+coverage. The currently available evidence consists of historical single-seed
+pilots on two captures of one outdoor site, plus a validated revised split
+protocol. At full budget on the first capture, historical recreation DreamSim
+ranges from 0.084 to 0.113 for Splatfacto and 0.235 to 0.288 for Nerfacto;
+the renderer ordering on renderer-held-out images depends on calibration.
+On the second capture, COLMAP supplies only 11 of 30 designated targets,
+demonstrating why conditional quality must accompany coverage. Unequal pilot
+settings prevent causal attribution of these observations. The revised
+benchmark separates fitting fidelity, renderer transfer, calibration coverage,
+and observable failure appearance; controlled repeated-seed results and human
+verification are required before general interaction claims.
+\end{abstract}
+
+\section{Introduction}
+Recreating an outdoor site from photographs requires a pipeline to estimate
+camera parameters, recover a representation of scene geometry and appearance,
+and reproduce images under changing visibility. Vegetation, reflective facades,
+repetitive structures and moving people challenge different stages of this
+process. Image-quality scores summarize the final error but do not identify
+whether it arises from calibration, limited capture support, or the renderer's
+response to inconsistent observations.
+
+Scene-specific fitting is appropriate when the application requires a faithful
+recreation of observed site appearance. Reproducing images used during fitting
+and synthesizing renderer-unseen images answer different questions. An image
+may also be used to estimate cameras while remaining excluded from renderer
+fitting. We make these information boundaries explicit rather than using a
+single ambiguous train/test label.
+
+Our comparison crosses three calibration pipelines with two rendering methods.
+The factorial matrix itself has close precedents: NVS-HO uses COLMAP/VGGT with
+Nerfacto/Splatfacto~\citep{nvsho}, and camera-estimation benchmarks already
+evaluate downstream NeRF and Gaussian renderings~\citep{mezabench}.
+The question motivating our study is narrower: which calibration-dependent
+representation differences persist when observed-view fitting, renderer
+exposure, registration coverage and geometric capture support are distinguished?
+
+This working study provides a frozen spatial sampling and exposure protocol,
+audited pilot evidence, and an operational plan for human verification of
+matched-view failures. The recoverable data comprise two camera trajectories
+of one site. We do not claim independent-site replication, a universal method
+ranking, or a new rendering algorithm.
+
+\section{Related work}
+\paragraph{Calibration and rendering.}
+COLMAP estimates camera and scene structure through SfM~\citep{colmap}, while
+VGGT predicts cameras and scene geometry with a feedforward model~\citep{vggt}.
+NeRF and Gaussian Splatting use different scene representations and optimization
+procedures~\citep{nerf,gaussians}; we use the Nerfacto and Splatfacto implementations
+in Nerfstudio~\citep{nerfstudio}. Changing a complete calibration pipeline may
+change intrinsics, distortion handling and initialization as well as extrinsics.
+We therefore avoid calling a pipeline contrast an isolated pose-error effect.
+
+\paragraph{Closest benchmarks.}
+NVS-HO evaluates handheld-object captures with the same two renderers and
+COLMAP/VGGT, including refinement variants~\citep{nvsho}. Meza et al. evaluate
+classical and feedforward calibration through NeRF/GS image quality, using
+fixed splits and handling unregistered views~\citep{mezabench}. Princeton365
+compares reference and COLMAP cameras for both renderers and reports calibration
+failures~\citep{princeton365}. These precedents preclude a novelty claim based
+only on our matrix, reference calibration, or coverage reporting.
+
+\paragraph{Capture support and perceptual failure.}
+NerfBaselines emphasizes consistent evaluation~\citep{nerfbaselines};
+Nerfbusters discusses artifacts in casual captures~\citep{nerfbusters}.
+Mind the Gap studies matched-count spatial holdout, ranking changes and
+cross-representation generalization~\citep{mindthegap}. Thus our historical
+contiguous/interleaved comparison is a supporting protocol ablation.
+WRIVA/ULTRRA already supplies a challenging real-world site-modeling setting
+with heterogeneous cameras~\citep{ultrra}; KC-3DGS reports DreamSim and other
+metrics on this setting~\citep{kc3dgs}. Our perceptual metric choice is inherited,
+and does not establish human preference without validation~\citep{dreamsim,gsqa}.
+
+\section{Controlled benchmark protocol}
+\subsection{Data and unit of replication}
+The accessible exports contain 100 images in capture \texttt{t02} and 300 in
+\texttt{t04}, both at site A01 (JHU/APL). Reference camera-center diameters
+are 52.42\,m and 269.01\,m, respectively. Their vertical spans are 1.16\,m and
+5.23\,m. Although \texttt{t04} carries a varying-altitudes category name,
+the surviving input pool does not establish a complete altitude intervention.
+We analyze measured geometry descriptors rather than inferring acquisition
+conditions from a category label. Multiple captures of one site provide
+capture diversity, not independent-site replication.
+
+WRIVA camera exports are a dataset reference with their original calibration
+provenance. Disagreement with those cameras is not independently verified
+absolute pose error. Reference geometry is used consistently to construct
+splits; no calibration method selects its own easiest support images.
+
+\subsection{Spatially distributed nested support}
+One master split per capture fixes diagnostic targets (10\% of images) and
+validation identities (5\%). Farthest-point sampling (FPS) selects targets
+from the complete reference pool, validation from its remainder, and a fresh
+ordering of the remaining candidate support pool. The first
+$\lceil 0.75M\rceil$, $\lceil 0.90M\rceil$ and $M$ elements of that ordering
+define the nested budgets. For camera centers $c_i$ and rotations $R_i$,
+the FPS distance is
+\begin{equation}
+ d(i,j)=\sqrt{\left(\frac{\lVert c_i-c_j\rVert_2}{D}\right)^2+
+ \left(\frac{\theta(R_iR_j^\top)}{\pi}\right)^2},
+\end{equation}
+where $D$ is the center diameter of the current selection pool and $\theta$
+is the full SO(3) geodesic angle, including roll. The initial camera is farthest
+from the pool mean center; filename order breaks ties. There is no sampling RNG.
+The method distributes views in position and orientation but does not guarantee
+equal visibility or exact preservation of the trajectory's convex hull.
+
+Historical nested subsets were filename prefixes. They must not be relabeled
+as spatial sampling or compared numerically against new targets as a paired
+budget effect. Figure~\ref{fig:spatial} documents the revised protocol.
+\begin{figure}[tb]
+ \centering\includegraphics[width=\linewidth]{figures/spatial_splits_v2.pdf}
+ \caption{Reference geometry of the revised master splits and nested spatial
+ subsets, with a same-pool prefix diagnostic. This is a camera-support analysis,
+ not a result of renderer training. Both captures belong to one site.}
+ \label{fig:spatial}
+\end{figure}
+
+\subsection{Recreation and renderer-held-out tracks}
+The primary recreation track fits selected support plus all fixed diagnostic
+and validation images. Its scores measure observed-view fidelity. The supporting
+renderer-held-out track fits selected support only and scores the same diagnostic
+images. Both tracks use the same calibration image union and reuse the same
+calibration solution within a capture/budget. Consequently the supporting track
+is renderer holdout with target-assisted calibration, rather than strict exclusion
+of target imagery from every pipeline stage.
+
+\input{generated/counts.tex}
+Percentages describe the candidate support pool, not total recreation-fitting
+images. Fixed target exposure creates a support floor in recreation. Validation
+images included in that fitting set are not an independent generalization set;
+primary checkpoints use fixed final iterations. A recreation/holdout contrast
+includes the extra target observations and training count, and is called a
+target-inclusion effect rather than pure memorization. A matched-count replacement
+control would be needed to isolate image identity from the count change.
+
+\subsection{Calibration, rendering and effective controls}
+The controlled matrix is WRIVA/COLMAP/VGGT $\times$ Nerfacto/Splatfacto at each
+budget and exposure track. Seeds 42, 43 and 44 repeat renderer fitting. Two
+captures, two tracks, three budgets and six pipeline combinations yield 216
+planned renderer cells. Seeds quantify optimization variability conditional on
+the calibration and split; they do not replace independent sites.
+
+Within each renderer, keep parameters common across calibration sources.
+Disable camera refinement in the primary supplied-calibration comparison.
+Use one canonical image grid and preserve exact source/target pixel hashes;
+match scene normalization, collider behavior, Gaussian initialization and
+culling/densification policy. Record actual loaded initialization rather than
+inferring it from requested configuration values. Different camera models and
+intrinsics remain part of the calibration pipeline unless explicitly held fixed.
+Equal training iterations are a reproducible budget, not evidence of equal
+compute or convergence; report runtime and final training diagnostics.
+
+A focused additional comparison can freeze full-pool calibration while reducing
+renderer support, versus recalibrating each subset. Their difference diagnoses
+the consequence of recalibration under reduced support. It remains a pipeline
+intervention if intrinsics or initialization also change. No results of that
+additional comparison are claimed here.
+
+\subsection{Metrics, coverage and statistical units}
+DreamSim is primary; PSNR, SSIM and LPIPS are complementary. The pilot uses
+\texttt{open\_clip\_}\allowbreak\texttt{vitb32}. Its raw files report an unknown DreamSim package
+version, so exact metric package/weight identities must be pinned for the controlled
+track. Lower DreamSim/LPIPS and higher PSNR/SSIM indicate better image agreement.
+DreamSim does not measure accurate 3D geometry by itself.
+
+For designated targets $T$ and successfully scored subset $S$, report coverage
+$|S|/|T|$ and conditional mean quality on $S$ separately. Identify calibration,
+training and rendering failures. Pair pipeline contrasts only on an explicit
+common target intersection, and print its denominator. This conditional
+comparison does not remove the operational significance of missing targets.
+
+For calibration $p$, budget $b$ and track $t$, define
+\begin{equation}
+ \Delta_{p,b,t}=\frac{1}{|S|}\sum_{i\in S}
+ \left[D_{i,p,\mathrm{Splatfacto},b,t}-D_{i,p,\mathrm{Nerfacto},b,t}\right].
+\end{equation}
+Differences between $\Delta$s characterize calibration-dependent renderer
+contrasts; their changes across budgets describe support sensitivity. Compare
+same-target recreation and held-out scores only when calibration and renderer
+controls match. Analyze target images within capture and seed before describing
+cross-capture patterns. Adjacent images and seeds are not independent scene
+replicates. With one site, avoid population-level interaction tests and retain
+per-capture/seed estimates instead of a misleading narrow confidence interval.
+
+\section{Historical pilot evidence}
+The following measurements precede the harmonized protocol. They use one
+renderer seed (42), 30,000 iterations, and historical target identities.
+Nerfacto refines cameras while Splatfacto does not; collider behavior differs
+within Nerfacto, Gaussian culling/densification differs within Splatfacto, and
+WRIVA/Splatfacto reference grids differ by one pixel from the other cells.
+Initialization is not fully established. These are descriptive pipeline results,
+not estimates of isolated calibration or representation effects.
+
+\subsection{Recreation on the observed site images}
+\input{generated/pilot_recreation.tex}
+At full historical support, all three Splatfacto pipelines reproduce the first
+capture with lower mean DreamSim than their corresponding Nerfacto pipelines.
+This describes trained-image fidelity under the historical configurations.
+It does not establish transfer to unseen cameras or a general ranking of
+representation families.
+
+\subsection{Supporting renderer-held-out observations}
+\input{generated/pilot_heldout.tex}
+On the first capture, the historical mean Splatfacto-minus-Nerfacto DreamSim
+contrast is approximately $+0.044$ with WRIVA calibration, $-0.059$ with COLMAP
+and $-0.060$ with VGGT. The apparent renderer ordering depends on the calibration
+pipeline. The difference from recreation is informative for follow-up, but
+historical runs do not isolate renderer target inclusion under an identical
+effective calibration and configuration. Across-image variation is not
+seed variability, and a single seed cannot establish robust interaction.
+
+\subsection{Conditional quality and missing targets}
+\input{generated/pilot_t04.tex}
+The second capture supplies a concrete denominator problem: COLMAP scores
+11 of 30 designated images at all historical budgets; the other calibration
+sources score all 30. Its favorable conditional DreamSim cannot be ranked
+against full-target means without accounting for the missing 19 views.
+The category name alone also does not turn these results into a causal altitude
+experiment. The measured camera support and actual target availability must
+accompany the image metrics.
+
+\subsection{Nested historical budgets}
+\input{generated/pilot_budgets.tex}
+Historical 100/90/75 budget subsets retain a decreasing prefix of the candidate
+pool. They mix frame count with trajectory support. Nonmonotonic quality at
+reduced budgets could reflect calibration, visibility, optimizer behavior or
+changing successful registration. The revised FPS protocol provides a separate,
+explicitly measured intervention in support density; its results are not yet
+available in the pilot tables.
+
+\section{Observable failure taxonomy and human verification}
+Labels describe visible symptoms, and can co-occur across either representation.
+We distinguish diffuse detail loss (blur), fragments or streaks intruding into
+the image (floaters), continuous haze/obscuration (opacity), transient-object
+mismatch (dynamic), reflection/glass mismatch (specular), and absent reference
+content (missing object). A symptom does not identify its unique 3D cause.
+Use overall severity anchors 0 (no visible failure), 1 (localized/minor),
+2 (conspicuous but usable scene) and 3 (dominant/severely corrupted).
+
+The local pilot review package contains targets 091, 095 and 100 in both
+historical exposure tracks, with all six pipelines. It uses independently
+shuffled A--F identities, exact native reference/prediction pairs, and empty
+rating forms. The selection is a diagnostic first/middle/last sample, not an
+unbiased prevalence sample. No human rating has yet been supplied, and prior
+machine observations are not treated as human evidence. Figure~\ref{fig:pilot}
+is an unrated example that illustrates the material available for verification.
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=\linewidth]{figures/pilot_contact_sheet.png}
+ \caption{Unrated historical pilot, \texttt{t02/image\_000095}, renderer-held-out
+ track. Native images are padded without resampling. The common reference is
+ WRIVA/Nerfacto; exact method-specific reference pairs remain in the provenance
+ package because their pixel grids differ. Pipeline key: \PilotPanelKey.
+ This panel does not establish artifact frequency or validated human preference.}
+ \label{fig:pilot}
+\end{figure}
+
+The controlled taxonomy study requires new panels tied to corrected checkpoints.
+Prespecify a sample across captures, budgets and tracks; include successes as well
+as failures and keep metric-ranked extreme examples separately labeled. Obtain
+human ratings before revealing method identities or scores, preserve raw responses,
+report denominators and annotator agreement when multiple raters participate,
+and never transfer a pilot annotation to a new target/checkpoint identity.
+
+\section{Controlled-run reporting}
+\input{generated/canonical_status.tex}
+\input{generated/canonical_tables.tex}
+The revised sampling manifests and audits establish a data protocol, not
+completed camera inference, training, perceptual scoring or qualitative validation.
+An absent result is left absent. Production rows must identify capture, track,
+budget, calibration source, renderer, seed, scored/designated counts and raw
+metric provenance; explicit failures remain in the intended denominator.
+The frozen matrix and machine-readable completion report accompany this source.
+
+\section{Discussion and limitations}
+The pilot motivates separating observed-view fidelity, renderer transfer and
+operational coverage, but its unmatched settings prevent causal interpretation.
+Canonical reruns may preserve, weaken or eliminate the apparent interaction;
+all are scientifically meaningful outcomes when reported with controls.
+The recoverable data provide only one site's two captures. Claims about outdoor
+scenes generally require additional independent sites, while a completed local
+study should be described as a controlled diagnostic case study.
+
+The spatial sampling rule uses reference geometry, whose availability may not
+match every deployment. Its normalized center/orientation distance does not
+model occlusion or guarantee equal photometric support. Targets included in
+recreation support the representation at every budget. Target-assisted camera
+estimation makes the supporting track conditional on that information. Training
+seeds do not replicate camera-estimator uncertainty. RGB metrics and appearance
+labels do not establish physical geometry, nor do they resolve dynamic-scene
+ambiguity. These limitations shape the scope of any eventual result.
+
+The contiguous/interleaved comparison remains a separate supporting ablation;
+different target sets cannot be subtracted as a same-view capture-budget effect.
+FSGR changes optimization using VGGT-derived features with WRIVA calibration,
+so it belongs in a matched extension rather than the factorial matrix. No
+completed FSGR comparison is claimed in this manuscript.
+
+\section{Conclusion}
+A useful calibration/rendering benchmark must say which images each stage sees,
+which designated targets it can serve, and how geometric support is reduced.
+The audited pilot suggests calibration-dependent renderer ordering and exposes
+a substantial coverage shortfall, while the revised protocol makes their
+controlled investigation concrete. The current evidence supports those
+descriptive observations and protocol contributions; broader interaction and
+human-validated taxonomy claims require the corrected measurements.
+
+\section*{Data, code and tool use}
+Split membership, source hashes, configurations, metric artifacts and exact
+checkpoint identities are retained in the experiment manifests. Local image
+review artifacts remain outside the code repository; public imagery release
+must follow the dataset's redistribution terms. The source builder records
+input hashes and refuses a final release when required evidence is incomplete.
+
+The authors used a generative AI coding assistant to help inspect experiment
+provenance, develop evaluation tooling and prepare manuscript drafts.
+Exploratory machine-assisted observations were kept separate from human
+verification. Named human authors must review the final analyses, references
+and text and take responsibility for the work. No AI system is an author.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

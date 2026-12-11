@@ -1,0 +1,1384 @@
+What Builds the Scene? Luminance Dominates Geometry Formation in 3D Gaussian Splatting
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1 Introduction
+1. Geometry trained on luminance alone supports nearly the same reconstruction as RGB-trained geometry.
+2. Luminance provides most of the signal for learning geometry.
+3. Higher-order SH matters far more for luminance than for chroma.
+4. Chroma can be fully re-estimated on fixed geometry.
+5. Delayed chroma follows the same asymmetry.
+2 Related Work
+2.1 Monochromatic Reconstruction and 3D Colorization
+2.2 Luminance and Color-Space Treatments in Gaussian Splatting
+2.3 Appearance Recovery on Fixed Geometry
+2.4 Progressive Supervision in 3DGS Training
+2.5 Appearance Compression in Trained 3DGS Models
+3 Experimental Framework
+3.1 Datasets and evaluation protocol
+3.2 Color space
+3.3 Training conditions
+3.4 Appearance solve
+3.5 Metrics
+3.6 Controls and interventions
+4 Luminance-Trained Geometry Supports Nearly the Same Reconstruction
+5 Chroma Is Recoverable on Fixed Geometry and Uses Little Higher-Order Capacity
+6 Geometry Formation Is Luminance-Dominated
+7 Delayed Chroma Is Consistent with the Measured Asymmetry
+8 Discussion
+9 Conclusion
+A Supplementary Material
+A.1 Appearance-Solver Validation
+A.2 Geometry Replication, Basis Control, and Direct Diagnostics
+A.3 Protocol Amendments
+A.4 SSIM and LPIPS Companion Tables
+A.5 Per-Scene Solver Comparison and MSE-Domain Recovery
+A.6 Recovery Robustness, Specularity, and Generality
+A.7 Delayed-Chroma Boundary Controls
+A.8 Causal-Intervention Details
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2610.00749v1 [cs.CV] 30 Sep 2026
+What Builds the Scene? Luminance Dominates Geometry Formation in 3D Gaussian Splatting
+Rezvan Joshaghani
+Steven Cutchin
+Affiliation: Boise State University
+Email: RezvanJoshaghani@u.boisestate.edu
+StevenCutchin@boisestate.edu
+Abstract
+Standard 3D Gaussian Splatting (3DGS) learns geometry and appearance jointly from RGB supervision, making it difficult to isolate how luminance and chroma contribute to the learned representation. We study this by training models under different channel supervision, freezing their non-appearance parameters (position, scale, rotation, and opacity), and re-estimating appearance with the same solver before comparing held-out reconstruction. Across eleven benchmark scenes with four independent runs each, geometry learned from luminance alone supports held-out reconstruction 0.0850.085 dB below RGB-trained geometry on average. If chroma is deleted from a trained model, a sufficiently expressive solver can re-fit it on the frozen geometry to the original quality or slightly better. Higher-order spherical harmonics contribute much more reconstruction quality to luminance than to chroma, improving PSNR by 1.44 dB versus 0.19 dB on average, although on mirror-like surfaces hue does still change with viewpoint. The luminance advantage is even larger when geometry is being formed. Chroma-only supervision produces geometry 3.9–5.5 dB worse than luminance-only supervision after the same appearance solve; densification explains part of this gap. Overall, geometry formation in standard 3DGS is strongly luminance-dominated but not luminance-exclusive, and much of the chromatic appearance can be recovered after spatial support has formed.
+1 Introduction
+Standard RGB optimization in 3D Gaussian Splatting (3DGS) [9]
+combines two roles of the image signal: building the scene and
+coloring the scene. A standard degree-3 model represents appearance
+with 16 spherical-harmonic (SH) coefficients per color channel, or 48
+appearance coefficients per Gaussian. Because SH evaluation is linear in its
+coefficients, these appearance parameters can be re-expressed under a linear
+change of color basis. For example, YCbCr separates the image signal into one
+luminance-like channel, YY, and two chromatic channels, C​bCb and C​rCr.
+Yet these appearance parameters are not learned independently of scene
+structure. Standard 3DGS jointly optimizes Gaussian positions, scales,
+rotations, opacities, and SH coefficients against the same image-space
+reconstruction loss, while densification and pruning are driven by statistics
+of that optimization. An RGB residual therefore does not reveal which part of
+the color signal caused the representation to form.
+A simple training intervention exposes this ambiguity. We withhold chromatic
+supervision during the first half of training and optimize using only YY;
+C​bCb and C​rCr supervision are introduced later
+(Fig. 1b). When chroma is released, held-out
+reconstruction quality rises sharply, yet the delayed schedules often converge
+near ordinary RGB training. This does not tell us why. Luminance may already
+have built the geometry, with chroma filling in appearance; alternatively,
+the later full-color phase may repair geometry left incomplete by luminance. A successful final reconstruction after delayed chroma
+therefore does not tell us which signal actually built the representation.
+Several results already point to a separation of these roles along the
+luminance–chroma axis. Monochromatic reconstruction followed by colorization
+shows that a useful spatial representation can be learned without observed
+chroma and colored afterward
+[3, 5, 29]. Instant
+Colorization shows that appearance can be re-estimated on a fixed Gaussian
+representation without further geometric optimization
+[12]. LCD-GS and palette-based editing separate
+luminance-like and chromatic components explicitly, for HDR reconstruction
+and for appearance manipulation [34, 2]. GSICO,
+HiGS, and YUV-domain channel decorrelation show that higher-order chromatic
+SH can be pruned or coarsely quantized at little cost
+[15, 19, 26]. Outside neural rendering,
+image coding has long subsampled chroma and geometric vision runs on
+intensity alone [28, 13, 24]. Together these
+results establish feasibility: structure can exist without observed chroma,
+color can be fitted after geometry exists, and chromatic appearance can be
+stored compactly.
+Natural-image statistics supply a prior for what to expect. In natural
+images, luminance carries most of the spatial detail and contrast, while the
+chromatic channels are smoother and lower in amplitude
+[23, 16]. That prior predicts that
+luminance should matter more for geometry. It does not tell us how much worse
+chroma-only training will perform, or how much of that gap comes from
+densification, the process that adds Gaussians during training. We test whether
+the gap persists when both conditions keep the same set of Gaussians. We also
+measure how much chroma can be fitted on fixed geometry and how much each
+channel group benefits from view-dependent SH terms.
+These prior methods do not establish what chromatic supervision contributes to geometry learned during RGB training. Nor do they measure how changing when observed chroma enters the loss affects the learned geometry. The Delayed-Chroma result shows that final reconstruction quality alone cannot distinguish the possible explanations. To separate them, we freeze Gaussian position, scale, rotation, and opacity after training and apply the same full degree-3 appearance solve A∗A^{*} to each geometry (Fig. 1(a); Sec. 4). This measures the reconstruction each geometry can support after appearance is re-estimated under the same conditions. Throughout, geometry means the non-appearance parameters of the model, including opacity, and every model starts from the SfM initialization provided with its dataset. Our claims therefore concern reconstruction of the captured benchmark images after standard 3DGS optimization and densification from that initialization; they do not concern the physical accuracy of its surfaces, and they do not concern geometry formed without a spatial prior. We combine this comparison with fixed-geometry chroma recovery and the SH-capacity sweep (Sec. 5), and with direct changes to channel supervision (Sec. 6). All experiments use BT.601 YCbCr and the eleven-scene 3DGS benchmark unless stated otherwise.
+1. Geometry trained on luminance alone supports nearly the same reconstruction as RGB-trained geometry.
+After the same appearance solve, validated in contribution 4, with four independent runs per condition on every scene, the average difference in held-out PSNR is −0.085±0.037-0.085\pm 0.037 dB, a small advantage for RGB (95% CI [−0.166,−0.003][-0.166,-0.003]). Eight of eleven scenes fall inside the ±0.15\pm 0.15 dB band we set before the comparison. The three outliers are kitchen, dr. johnson, and playroom, where RGB-trained geometry keeps an average advantage of 0.20.2–0.30.3 dB over four independent runs. At seed 0, SSIM moves in the same direction by 0.0010.001, and LPIPS slightly favors luminance-trained geometry on average while favoring RGB-trained geometry on two of the three departure scenes. Controls for Gaussian count, appearance basis, and solver iteration budget support this interpretation in the tested settings.
+2. Luminance provides most of the signal for learning geometry.
+On three scenes, geometry trained on chroma alone supports 3.93.9–5.55.5 dB less reconstruction than geometry trained on luminance alone. Part of this gap comes from densification, because chroma produces smaller positional gradients and therefore fewer new Gaussians. However, when both conditions start from the same Gaussians with densification turned off, chroma-only geometry is still 1.41.4–2.52.5 dB worse. Chroma does still affect geometry. Giving each training view the chroma of another view, while leaving luminance unchanged, lowers reconstruction by 0.150.15–0.670.67 dB, and the drop appears in all four adversarial seeds.
+This effect is consistent but much smaller than the effect of removing luminance.
+3. Higher-order SH matters far more for luminance than for chroma.
+Removing SH degrees 1–3 lowers held-out PSNR by 1.4411.441 dB for luminance but only 0.1870.187 dB for chroma on average, and luminance loses more on every benchmark scene. In linear terms, held-out MSE rises by 35%35\% for luminance and 3.6%3.6\% for chroma. The same ordering holds on specular scenes. This does not mean that chroma is view independent. On the chrome ball, measured directly from the ground-truth views, chromaticity changes substantially with viewpoint.
+4. Chroma can be fully re-estimated on fixed geometry.
+We remove the chroma from trained RGB models and re-estimate it from the training images with the geometry frozen. Recovery rises from 0.3000.300 with a single scene-wide tint to 1.0171.017 with coupled degree-3 fitting, where 11 matches the trained model. Most of the chroma loss seen with simpler solves therefore comes from the solver, not from the geometry. Because this solve recovers appearance fully, we use it to compare geometries trained under different supervision without carrying over the appearance each model learned.
+5. Delayed chroma follows the same asymmetry.
+Withholding chroma for the first half of training preserves final quality on two of three replicated scenes and costs 0.270.27 dB on bonsai. When chroma is introduced, quality rises sharply, and the rise moves with the release time rather than with other training events such as the end of densification. When training continues from the same luminance-only checkpoint, adding chroma improves the reconstruction the final geometry supports by about 0.10.1 dB, which matches the RGB advantage measured in the main comparison. The pattern largely holds in an independent 3DGS implementation and in BT.709, YCoCg, and YIQ.
+Together, these results show that luminance provides most of the signal for learning geometry that supports reconstruction, and most of the benefit of view-dependent appearance. Chroma plays a smaller role in forming geometry, and most of its appearance can be fitted afterward with little higher-order SH. However, the asymmetry is not absolute. Chroma can still change the learned geometry, RGB-trained geometry keeps an advantage on three scenes, and view-dependent chromatic reflections can require higher-order chromatic SH.
+RGBimagesGRGBG_{\mathrm{RGB}}frozenA∗A^{*}full appearanceRGBreconstructionLuminanceimages (Y)(Y)GYG_{Y}frozenA∗A^{*}full appearanceRGBreconstructionidentical full-appearance solver
+(a) Different geometry supervision, identical appearance fitting.
+015k30k20202222242426262828YY onlyY+C​b​C​rY+CbCr+Δrelease+\Delta_{\mathrm{release}}Training iterationPSNR (dB)Delayed Chroma
+(b) Motivating Delayed-Chroma training observation.
+Figure 1:
+Separating geometry supervision from appearance fitting.
+(a) One geometry is trained with full RGB supervision and the
+other with luminance-only supervision; after freezing geometry, the same
+full-appearance solver A∗A^{*} is applied to both.
+(b) The Delayed-Chroma observation that motivated the study:
+chromatic supervision is withheld during an initial luminance phase and
+introduced later. This training behavior motivates the geometry test but
+is not itself evidence of geometry equivalence.
+2 Related Work
+The distinction between luminance and chroma has appeared in several areas of 3D reconstruction and Gaussian Splatting. It has been used for monochromatic reconstruction and colorization, appearance editing, progressive training, and compression. These works provide useful evidence about what can be learned from luminance alone and how chromatic appearance can be represented after training. They do not directly measure what chroma contributes while standard RGB-supervised 3DGS learns its geometry.
+2.1 Monochromatic Reconstruction and 3D Colorization
+Several methods reconstruct scenes from monochromatic views and add color afterward. Cheng et al. [3] learn luminance and density from monochromatic multiview images, then predict color for the reconstructed radiance field. ChromaDistill [5] studies a similar problem primarily with Plenoxels and also reports a 3DGS variant in its supplementary material. In that variant, the model is trained with luminance alone, and chroma is introduced through knowledge distillation from an image colorization model. Color3D [29] extends this to both static and dynamic scenes. It combines an image colorizer with a Lab-space Gaussian representation in which luminance and chroma are optimized separately. In all three cases, the input images contain no chromatic information. Color is estimated afterward using an image colorization model.
+Our setting removes chroma at a different point. Monochromatic reconstruction starts from input images with no chromatic observations. We start from the same RGB images used in standard 3DGS training. One model is trained on luminance alone and the other receives full RGB supervision. We then compare the learned geometries after the same full-appearance solve. This measures what chromatic supervision contributes while geometry is being learned.
+2.2 Luminance and Color-Space Treatments in Gaussian Splatting
+LCD-GS [34] uses a luminance–chromaticity decomposition for HDR reconstruction. Luminance-GS [4] addresses difficult illumination through per-view color mapping and view-adaptive curve correction during 3DGS training. Thinking Like Van Gogh [36] is a 3D stylizer that separates luminance-related structure from color to control the geometric deformation separately from appearance changes.
+In these methods, the separation between luminance and color is built into the representation or optimization. They do not test whether standard 3DGS training already relies more on luminance than on chroma when both are available through RGB supervision. We keep the representation, rasterizer, and geometric parameters unchanged and modify only the supervision. The learned geometries are then compared after the same full-appearance solve.
+2.3 Appearance Recovery on Fixed Geometry
+Other work solves for appearance after the Gaussian geometry has already been learned. Instant Colorization [12] is the closest algorithmic precedent for our post-training appearance recovery experiments. Lieber et al. [12] freeze a pretrained Gaussian representation and solve for new appearance coefficients using visibility-weighted least squares. Their formulation supports view-dependent spherical-harmonic appearance and applications such as colorization, relighting, and attribute transfer. Zhou [37] uses a similar setup to determine which spherical-harmonic coefficients can be recovered from the training views and remove poorly constrained directions from the solve. Chao and Gingold [2] keep geometry fixed while reparameterizing appearance for palette-based color and luminance editing.
+A good reconstruction after an appearance solve does not guarantee the physical correctness of the underlying geometry. Wang and Miller [30] show that view-dependent appearance can compensate for geometric errors while the reconstructed images still look correct. We therefore use reconstruction after appearance recovery to measure what a learned geometry can support, not whether it matches the true surface.
+We build on Instant Colorization and extend its formulation to arbitrary subsets of color channels in an affine color space. Solver quality matters because incomplete appearance recovery can reduce reconstruction quality even when the geometry supports a better solution. We therefore test several solvers and use the one that best reconstructs the training images from fixed geometry. The formulation and solver evaluation are described in Sec. 3.
+2.4 Progressive Supervision in 3DGS Training
+Several methods control when different parts of the training signal become available. FreGS [33] applies coarse-to-fine frequency regularization to encourage stable geometry before finer detail is introduced. Opti3DGS [6] progressively reduces blur in the training images so that high-frequency spatial detail enters later in training. AutoOpti3DGS [17] learns this schedule with a wavelet transform rather than setting it in advance. PDF-GS [25] filters distracting content across training phases before the final reconstruction. These methods show that the timing of supervision can affect the geometry learned during training. Opti3DGS highlights this connection by linking delayed fine-scale supervision to reduced premature densification.
+Our Delayed-Chroma experiment applies this idea to color. We withhold chroma early in training and introduce it later, while luminance remains available from the start. The 3DGS variant of ChromaDistill [5] uses the same luminance-first schedule, training on luminance and adding chroma afterward. The difference here is that our chroma is observed in the training images rather than distilled from a colorization model, so the schedule tests what observed chroma adds. The experiment is not intended as a new training strategy. We use it to test whether the learned geometry changes when chromatic supervision becomes available.
+2.5 Appearance Compression in Trained 3DGS Models
+Prior work also examines how much appearance capacity a trained 3DGS model needs. Methods reduce storage through compact or quantized Gaussian representations [18, 11], adaptive SH allocation and memory-aware parameter reduction [20], and entropy coding of Gaussian attributes [8]. Much of the stored appearance capacity can be removed or represented more compactly without substantially reducing reconstruction quality. These methods focus on compression rather than why the redundancy differs between luminance and chroma or how that difference arises during training.
+GSICO [15], HiGS [19], and Sony’s YUV-domain channel-decorrelation method [26] provide more direct evidence of this difference. GSICO transforms SH coefficients from RGB to BT.601 YUV and removes chrominance AC components before image-based coding. Sony’s method transforms the SH coefficients into YUV and retains the base color and luminance terms while removing higher-order chromatic coefficients. HiGS uses quantization rather than pruning. Its optional packed SH representation converts the coefficients to YCoCg-R and assigns 6 bits to luminance and 4 bits to each chromatic component, reducing per-Gaussian SH storage from 192 to 32 bytes while maintaining nearly the same rendering quality. These results show that chromatic SH can tolerate more aggressive compression than luminance. We investigate whether this post-training difference is related to the different roles played by luminance and chroma during geometry learning.
+3 Experimental Framework
+3.1 Datasets and evaluation protocol
+Our primary benchmark contains eleven standard 3DGS scenes from Mip-NeRF 360 [1], Tanks and Temples [10], and Deep Blending [7].11
+1
+The eleven scenes are bicycle, bonsai, counter, garden, kitchen, room, and stump from Mip-NeRF 360; train and truck from Tanks and Temples; and dr. johnson and playroom from Deep Blending. We additionally use Shiny Blender [27] for the view-dependence analysis described later. Unless stated otherwise, all models are trained for 30k iterations using the camera calibration and SfM initialization provided with each dataset. We use “stock” to mean the reference Inria 3DGS implementation and its defaults. Images are loaded at the stock resolution setting, which caps image width at 1600 pixels: the Mip-NeRF 360 scenes are downscaled by 1.951.95–3.24×3.24\times from their full-resolution images, and the Tanks and Temples and Deep Blending scenes train at native resolution. These initializations come from COLMAP [24], which extracts SIFT features on grayscale images, so the initial point positions are recovered from grayscale features in every condition. Resetting appearance before evaluation removes the stored initial colors, but does not rule out effects of those colors on the training trajectory. The main geometry comparison uses four independent training runs per condition on every scene. The single-seed realization that preceded the replication is the one shown in Table 1 and is summarized in the supplement. Runs with the same seed label share the camera order, but GPU rasterization is nondeterministic, so a seed label does not fully determine a run. We analyze the runs using condition means, and report a paired analysis of same-seed-label differences in the supplement as a sensitivity check. Throughout, ±\pm denotes a standard error unless a standard deviation is stated. Image quality is measured on the benchmark test views in RGB as PSNR, SSIM [31], and LPIPS [35]. PSNR is the primary metric; SSIM and LPIPS are reported for the main comparisons.
+Training in the stock 3DGS implementation also withholds eight training views, evenly spaced by image name, as a validation set. The stock delayed-chroma measurements in Sec. 7 and the supplement (the release curves of Fig. 6, release steps, early-freeze costs, and final delayed-versus-RGB differences) are scored on these eight views. The training curve in Fig. 1b, the FastGS [21] runs, and every A∗A^{*} comparison, including the shared-checkpoint fork of Sec. 7, are scored on the benchmark test views.
+The appearance solve fits all non-test views, including the eight validation views. On garden, for example, it fits 161 views and is evaluated on 24 benchmark test views.
+3.2 Color space
+To separate luminance from chroma, we transform the training images, background color, and SH appearance coefficients from RGB to full-range BT.601 YCbCr:
+Y\displaystyle Y
+=0.299​R+0.587​G+0.114​B,\displaystyle=0.299R+0.587G+0.114B,
+(1)
+C​b\displaystyle Cb
+=(B−Y)/1.772+0.5,\displaystyle=(B-Y)/1.772+0.5,
+(2)
+C​r\displaystyle Cr
+=(R−Y)/1.402+0.5.\displaystyle=(R-Y)/1.402+0.5.
+(3)
+Here YY is luma computed from the encoded RGB images, not physical luminance; we retain the term “luminance” for consistency. The affine offset is applied only to the SH DC term. Higher-order coefficients receive the linear part of the transform because they represent directional changes around the base color. The implementation removes the rasterizer’s +0.5+0.5 color bias from the DC term, applies the affine transform, and restores the bias. For full-range BT.601 the offsets cancel exactly, because the YY row of the matrix sums to one and the C​bCb and C​rCr rows sum to zero, so the net DC transform is the linear matrix alone; the two paths agree to 10−1510^{-15} numerically.
+The rasterizer applies a color clamp, so rendering in RGB and then converting the image to YCbCr is not exactly identical to rendering directly in YCbCr. In our validation, the difference is below 0.110.11 dB. All fixed-geometry comparisons use the same working color space, rendering path, appearance solve, and inverse transform. This standardizes evaluation, but does not rule out geometry-dependent effects of clamping.
+3.3 Training conditions
+Standard RGB training uses the usual ℒ1+\mathcal{L}_{1}+D-SSIM loss function over all three RGB channels. The YY condition uses the same loss function on the luminance channel only, while the C​bCb and C​rCr coefficients receive zero gradient and remain unsupervised. Because the ℒ1\mathcal{L}_{1} term is averaged over the supervised channels, supervising one channel does not change the loss scale by a factor of three. Unsupervised coefficients stay at their SfM initialization and are copied when Gaussians are cloned or split. The common solve replaces these coefficients before evaluation, but does not undo any effects they may have had during training. Delayed Chroma also begins with luminance-only supervision, but C​bCb and C​rCr are introduced at a chosen release iteration. The complementary C​b​C​rCbCr condition supervises only the two chromatic channels. We call each training condition an arm. In this paper, geometry is denoted by GG and includes Gaussian position, scale, rotation, and opacity. Opacity is included because 3DGS treats it as a spatial-support parameter: it drives pruning and determines which primitives contribute to a pixel. Opacity also affects rendered color, so it can retain appearance information that the SH solve does not reset; see the limitations. The SH appearance coefficients are not included in GG.
+The RGB and YY objectives differ in color basis as well as in channel content, because neither ℒ1\mathcal{L}_{1} nor SSIM is invariant to the YCbCr transform. Two controls bound this confound. A basis control trains the YCbCr SH parameterization under the stock RGB loss, so that only the appearance basis differs from RGB training. A full-YCbCr loss arm, which averages the stock loss over the three transformed channels, changes the scale and structure of the image-space gradients. This changes the densification operating point: how readily the gradients cross the fixed threshold and trigger new Gaussians. We report this arm only as a diagnostic.
+A reduced-luminance control tests whether weaker gradients explain the lower Gaussian count. It multiplies the whole luminance loss, including both ℒ1\mathcal{L}_{1} and D-SSIM, by a fixed per-scene factor 1/s1/s. Here ss is the ratio of the luminance-only to the chroma-only densification statistic, frozen before this arm’s outcome was inspected; pilot results from earlier arms were already available. The factors are 1/s=0.4111/s=0.411 on counter and 0.6530.653 on kitchen. On garden the frozen factor exceeds one, so the arm is not a valid reduced-luminance control there. With the densification threshold unchanged, reducing the luminance loss lowers its densification statistic and produces far fewer Gaussians; the scaling does not establish a match to the chroma-only gradient distribution. A complementary arm multiplies the chroma-only loss by ss. Both appear in Fig. 5, the reduced-luminance control as “Y-only, down-weighted” in panel b; details are in the supplement.
+3.4 Appearance solve
+To compare two learned geometries without also comparing the appearance coefficients they happened to learn during training, we re-estimate appearance after freezing GG. We write AS(L)​(G)A_{S}^{(L)}(G) for a solve over channel set S∈{Y,C​b​C​r,full}S\in\{Y,CbCr,\mathrm{full}\} using SH coefficients through degree LL. Our main operator is
+A∗≡Afull(3),A^{*}\equiv A_{\mathrm{full}}^{(3)},
+which resets and re-estimates all three appearance channels through SH degree 3 while keeping the geometry fixed.
+The solve begins with visibility-weighted least squares for each Gaussian. We then render the current solution, measure the remaining image error, and use that residual to update the Gaussians that contributed to those pixels. Because the residual contains every Gaussian’s contribution, repeating this step accounts for overlap between Gaussians, which the first per-Gaussian solve ignores. We also use a small regularization term to keep the solution stable. Its strength scales with each Gaussian’s total visibility and rises tenfold per SH degree from a base value of 10−610^{-6}. Refinement stops when the residual, the coefficient update, or the per-iteration improvement in the residual falls below a relative tolerance (the last for two consecutive iterations), or at an iteration cap. The geometry comparisons use a tolerance of 3×10−43\times 10^{-4} and a 60-iteration cap; the capacity sweep uses 5×10−45\times 10^{-4} and 70 iterations. All 88 solves of the main RGB-versus-YY comparison reach the cap before the tolerance, in both arms alike; the original protocol would have excluded capped solves, and the amendment that retained them is described in the supplement. Running two scenes to 200 iterations changes the RGB–Y gap by at most 0.0140.014 dB. The base ridge and the iteration budgets were chosen on garden and kitchen using held-out test-view scores and then fixed for the main geometry comparisons (supplement); the operator ladder and the capacity sweep use the separate settings reported there, and the fit itself uses no test images. Convergence and sensitivity to this regularization are reported in the supplement. Two properties of the solve matter for interpretation. It minimizes squared image error in the YCbCr working space, a quadratic objective close to the RGB squared error that PSNR measures, whereas training minimizes ℒ1+\mathcal{L}_{1}+D-SSIM; evaluation converts the render to RGB and reports RGB PSNR. It also fits all non-test views, including the eight validation views that training withheld. Every solve uses the same objective and fit views. Comparisons with trained checkpoints also include the effects of this different objective and the additional fit views (Secs. 4 and 5). One A∗A^{*} solve takes 13–28 minutes on a single NVIDIA L40S (median 19 minutes over the 22 seed-0 base solves), nearly all of it in the refinement; each scene’s comparison needs two solves.
+3.5 Metrics
+For scene kk, we measure the geometry difference as
+Δgeom,k=Qk​(A∗​(GY))−Qk​(A∗​(GRGB)),\Delta_{\mathrm{geom},k}=Q_{k}(A^{*}(G_{Y}))-Q_{k}(A^{*}(G_{\mathrm{RGB}})),
+(4)
+where QkQ_{k} is held-out RGB PSNR for scene kk. Before examining the eleven-scene comparison, we set ±0.15\pm 0.15 dB as the minimum threshold for a reconstruction difference large enough to investigate further, and retained it after estimating seed-to-seed variability from the replication. This is an effect-size threshold, not a confidence interval. The comparison was first run at a single seed. Scenes whose seed-0 difference fell outside the band, or within 0.030.03 dB of its edge, were replicated with four independent runs per condition, and the remaining scenes were then brought to four runs as well, so that every scene contributes the difference of its condition means. We treat a scene’s departure as persistent only if its condition-mean difference remains outside ±0.15\pm 0.15 dB and is larger than twice its standard error.
+We also separate the effect of re-estimating appearance from the effect of changing geometry. Let
+Q0=Q⁡(Aref​(GRGB)),Q1=Q⁡(A∗​(GRGB)),Q2=Q⁡(A∗​(GY)),Q_{0}=Q(A_{\mathrm{ref}}(G_{\mathrm{RGB}})),\qquad Q_{1}=Q(A^{*}(G_{\mathrm{RGB}})),\qquad Q_{2}=Q(A^{*}(G_{Y})),
+where ArefA_{\mathrm{ref}} is the appearance stored in the trained RGB checkpoint. The difference Q1−Q0Q_{1}-Q_{0} shows how much reconstruction quality changes when appearance is re-estimated on the original RGB geometry. The difference Q2−Q1Q_{2}-Q_{1} then compares RGB- and luminance-trained geometry after both have received the same appearance solve. Scene PSNR is the mean of per-image PSNR over the held-out views, and scene MSE is pooled over the same views, so a mean PSNR change and a mean MSE change do not convert into each other exactly.
+We use a similar setup to measure how well appearance can be recovered after individual channels are removed. For channel set SS, AS∅A_{S}^{\varnothing} denotes the representation after that appearance component has been removed, while ArefA_{\mathrm{ref}} denotes the appearance stored in the trained model. We measure the fraction of the lost reconstruction quality recovered by the solve as
+RS(L)=Q⁡(AS(L))−Q⁡(AS∅)Q⁡(Aref)−Q⁡(AS∅).R_{S}^{(L)}=\frac{Q(A_{S}^{(L)})-Q(A_{S}^{\varnothing})}{Q(A_{\mathrm{ref}})-Q(A_{S}^{\varnothing})}.
+(5)
+A value of R=1R=1 means that the solve restores the full PSNR difference between the removed state and the trained model. Values above one are possible when re-estimating appearance produces a better reconstruction than the appearance stored in the original checkpoint. Because PSNR is logarithmic, RR is a ratio of decibel differences rather than a fraction of recovered squared error, and it can be unstable when its denominator is small. We therefore also report its MSE-domain counterpart,
+RSMSE=MSE⁡(AS∅)−MSE⁡(AS(L))MSE⁡(AS∅)−MSE⁡(Aref),{\color[rgb]{0,0,0}R_{S}^{\mathrm{MSE}}=\frac{\mathrm{MSE}(A_{S}^{\varnothing})-\mathrm{MSE}(A_{S}^{(L)})}{\mathrm{MSE}(A_{S}^{\varnothing})-\mathrm{MSE}(A_{\mathrm{ref}})},}
+for the capacity sweep, together with the per-scene denominators of both ratios for the operator ladder and the sweep, in the supplement.
+To measure how much view-dependent appearance is needed, we also compare degree-0 appearance with the full degree-3 representation:
+HS=Q⁡(AS(3))−Q⁡(AS(0)).H_{S}=Q(A_{S}^{(3)})-Q(A_{S}^{(0)}).
+(6)
+This measures how much reconstruction quality is gained from higher-order SH for luminance or chroma. Its linear counterpart, the relative increase in held-out mean-squared error when degrees 1–3 are withheld, is reported alongside it as a per-scene mean. In these solves the other channel group keeps its trained appearance, so the degree-3 rows of the capacity sweep are not the same solves as A∗A^{*}. On the specular scenes we additionally use a collapse test, which zeroes the higher-order coefficients learned in training and measures the held-out loss without re-solving; unlike the solve, it cannot overfit sparsely observed views.
+Before using this measure, we check how much the appearance solver itself can recover. We begin with a single scene-wide color value, which allows only one global correction. We then allow each Gaussian to have its own view-independent DC color. The next solver refines those DC colors together through the rendered image residual, allowing overlapping Gaussians to share the correction. The final solver also includes higher-order SH, allowing appearance to vary with viewing direction. This sequence tells us whether poor recovery comes from the fixed geometry or simply from using an appearance model that is too limited. We separately repeat the solve with SH degrees L∈{0,1,2,3}L\in\{0,1,2,3\} for YY and C​b​C​rCbCr to measure how much directional capacity each requires. Both channels use the same geometry and the same camera views, so a difference between them cannot be explained by one channel being observed from more viewing directions than the other.
+3.6 Controls and interventions
+We use additional controls to check whether differences attributed to supervision are instead caused by changes in the number of Gaussians or in the densification process. To control for representation size, if a luminance-trained model contains more Gaussians than its RGB counterpart, we remove the lowest-opacity Gaussians until both models contain the same number and then rerun A∗A^{*}. This opacity-pruning diagnostic replaced the retraining at matched count that was originally planned (supplement). It tests whether the luminance result depends simply on having more primitives. We also compare rendered expected depth between the RGB- and luminance-trained models. Because independently trained 3DGS models vary even under the same condition, we compare these depth differences with the variation observed between repeated runs of the same training condition. The full depth analysis is reported in the supplement.
+To test whether luminance itself is more effective than chroma at forming useful geometry, we also train models using chroma alone. We compare A∗​(GC​b​C​r)A^{*}(G_{CbCr}) with A∗​(GY)A^{*}(G_{Y}) on garden, counter, and kitchen. Chroma-only training produces smaller values of the positional-gradient statistic used by 3DGS to trigger densification. It can therefore produce fewer new Gaussians even if the training schedule is otherwise unchanged. To separate this densification effect from the information carried by chroma, we run an additional chroma condition with a lower densification threshold. The threshold is chosen so that the fraction of Gaussians crossing it at the first densification event matches the luminance condition; all other settings remain unchanged. A densification-free comparison removes the confound outright: both arms start from the same dense point set, taken from a stock RGB run at 15k iterations, and train with densification, pruning, and opacity resets disabled, so that both arms keep the same set of primitives, with the same count and identities, while their positions, shapes, and opacities evolve separately. A contrast-stretched chroma condition scales C​bCb and C​rCr to the standard deviation of luminance inside the loss, with the densification threshold re-matched on the stretched statistic, to test whether the D-SSIM term’s response to low-contrast chroma explains part of the residual.
+Finally, we test whether incorrect chroma can disturb geometry when luminance remains correct. In this condition, luminance is preserved to floating-point precision before quantization, and the recorded uint8 conversion changes it by at most 0.5/2550.5/255, while each training view receives another view’s chroma through a derangement of the optimization views, in which no view keeps its own chroma and no test or validation view contributes any. Each seed uses its own derangement, generated from its training seed. The luminance structure is therefore unchanged up to rounding, while the chromatic information is deliberately inconsistent across views. This experiment tests whether chroma can substantially alter geometry even when the luminance signal remains available. It is run with four seeds per arm on every scene, against the four-run RGB and luminance-only references of the main comparison. To check the effect of Gaussian count, we prune the lowest-opacity Gaussians from the RGB reference to match the adversarial count whenever the counts differ by more than 5%.
+4 Luminance-Trained Geometry Supports Nearly the Same Reconstruction
+After the same appearance solve A∗A^{*}, luminance-trained geometry supports nearly the same held-out reconstruction as RGB-trained geometry. At seed 0 (Table 1), Q0Q_{0}, Q1Q_{1}, and Q2Q_{2} average 28.11228.112, 28.55528.555, and 28.45728.457 dB, respectively. Re-estimating appearance on the original RGB-trained geometry therefore improves reconstruction by 0.4430.443 dB on average. Part of this gain is expected from the solve itself: it minimizes squared error in the working space, close to what PSNR measures, whereas training minimizes ℒ1+\mathcal{L}_{1}+D-SSIM, and it fits the eight validation views that training withheld (Sec. 3). The gain is mainly in PSNR (SSIM +0.0022+0.0022, LPIPS unchanged). After the same appearance solve is applied to both geometries, the difference over four independent runs per condition on every scene is
+Δgeom=Q2−Q1=−0.085±0.037​dB,95%​CI​[−0.166,−0.003],{\color[rgb]{0,0,0}\Delta_{\mathrm{geom}}=Q_{2}-Q_{1}=-0.085\pm 0.037~\mathrm{dB},\qquad 95\%~\mathrm{CI}~[-0.166,\,-0.003],}
+where each scene contributes the difference of its condition means (Table 2) and the standard error is the between-scene standard deviation (0.1210.121 dB) divided by 11\sqrt{11}. This is a small deficit of about 0.080.08 dB whose 95% interval just excludes zero. The formal equivalence test at ±0.15\pm 0.15 dB narrowly fails: the 90% interval extends 0.0010.001 dB beyond the band. We kept the original band. The seed-0 realization gave −0.098±0.042-0.098\pm 0.042 dB (Table 1; supplement).
+In SSIM the seed-0 comparison gives −0.0011-0.0011, and in LPIPS −0.0011-0.0011, where lower LPIPS favors luminance-trained geometry (Table 1; per scene in Table 3). SSIM therefore moves in the same direction as PSNR, on seven of eleven scenes, while LPIPS favors luminance-trained geometry on average and RGB-trained geometry on playroom, dr. johnson, and train. Neither metric was replicated across seeds. Comparing Q2Q_{2} directly with the original RGB-trained checkpoint would mix the effect of changing geometry with the improvement from re-estimating appearance. The same operator recovers omitted chroma on fixed geometry almost completely (Sec. 5), which is why we trust it as the common reference. Both geometries use the same fit views, objective, regularization, and stopping rule. All 22 base solves reach the 60-iteration cap before satisfying the stopping tolerance. Running the solve to 200 iterations with stopping disabled on kitchen and counter moves the gap by only −0.014-0.014 and −0.010-0.010 dB, because both arms keep improving together. This supports stability of the gap on these two scenes, but does not establish convergence on every scene.
+Table 1: Reconstruction before and after the common appearance solve.
+Means are over eleven seed-0 scenes; this is the single-seed realization. The four-run results supporting the headline are in Table 2. The same A∗A^{*} is applied to the last three rows. The basis control trains the YCbCr SH parameterization under the stock RGB loss, so that only the appearance basis differs from RGB training. SSIM and LPIPS are computed on the same held-out views and render path as PSNR.
+PSNR
+Geometry
+dB
+vs. Q1Q_{1}
+SSIM ↑\uparrow
+LPIPS ↓\downarrow
+Trained appearance
+GRGBG_{\mathrm{RGB}}
+28.112
+–
+0.8694
+0.1469
+Common appearance solve A∗A^{*}
+GRGBG_{\mathrm{RGB}}
+28.555
+0.000
+0.8717
+0.1469
+GYG_{Y}
+28.457
+−0.098-0.098
+0.8706
+0.1458
+Basis control, same A∗A^{*}
+GYCbCrG_{\mathrm{YCbCr}}
+28.537
+−0.018-0.018
+0.8719
+0.1464
+A basis control separates channel content from color basis. Training the YCbCr SH parameterization under the stock RGB loss gives a matched-appearance difference of −0.018±0.041-0.018\pm 0.041 dB relative to RGB training (95% CI [−0.109,+0.073][-0.109,+0.073]), with Gaussian counts within 0.9670.967–1.0201.020 of the RGB count on all eleven scenes. The prespecified rule for this control had a mean clause and a count clause. The mean clause is met: the difference lies inside the band, so the appearance basis does not account for the geometry difference in the mean. The count clause compared single-seed counts: at a single seed the control places eight scenes inside the band against nine for the seed-0 main comparison, because kitchen moves in while train and playroom move out. The rule defined no outcome for this combination, so we report both results without a verdict. The count is secondary in any case, because the main comparison is summarized by its four-run mean.
+The full-YCbCr loss arm behaves differently: it densifies to 14%14\%–40%40\% of the RGB count on every scene, and on counter its reconstruction (29.12129.121 dB) matches the reduced-luminance control of Sec. 3 (29.03729.037 dB) within 0.150.15 dB, consistent with a deficit caused partly by fewer Gaussians. Averaging the stock loss over the three transformed channels changes both the scale and the structure of the image-space gradients, so the fixed densification threshold no longer represents the same operating point. The arm therefore measures how the densifier responds to a change of loss basis, not a limit of the YCbCr parameterization, which the basis control shows supports nearly the same reconstruction as RGB.
+With four runs per condition on every scene (Fig. 2A), eight of the eleven scenes lie inside the band. Their condition-mean differences range from −0.110-0.110 dB on bonsai to +0.119+0.119 dB on stump and average −0.026-0.026 dB, so the overall mean is not produced by cancellation between large opposite effects. Three scenes lie outside the band. kitchen is at −0.284±0.103-0.284\pm 0.103 dB; its effect is heterogeneous across runs, with same-seed-label differences spanning −0.452-0.452 to +0.046+0.046 dB, so we read it as a persistent average advantage rather than one reproduced in every run. dr. johnson is at −0.215±0.041-0.215\pm 0.041 dB and playroom at −0.226±0.054-0.226\pm 0.054 dB. Among the in-band scenes, bonsai (−0.110±0.035-0.110\pm 0.035 dB) and train (−0.102±0.051-0.102\pm 0.051 dB) lie nearest the lower edge, counter is at parity (+0.013±0.014+0.013\pm 0.014 dB), and stump favors luminance-trained geometry. The seed-0 realization had placed nine scenes in the band; replication moved playroom out and changed no other status. Replicating the scenes nearest the band edge first and the remaining scenes afterward shifted the mean by 0.0090.009 dB, so the order of replication did not shape the result.
+We therefore describe luminance-trained geometry as supporting nearly the same reconstruction as RGB-trained geometry, with a small average deficit and three replicated scene-specific departures of 0.20.2–0.30.3 dB, rather than as equivalent to it. Figure 3 shows both sides of the result on held-out views.
+(A)
+25253030252530308/118/11within ±0.15\pm 0.15 dBKitchen−0.284-0.284 dBDr. Johnson−0.215-0.215 dBPlayroom−0.226-0.226 dBMean −0.085-0.085 dBRGB-geometry PSNR after A∗A^{*} (dB)Y-geometry PSNR after A∗A^{*} (dB)
+(B)
+Figure 2:
+Luminance-trained geometry approaches RGB-trained geometry under the same appearance solve, and chroma can be recovered once geometry is fixed.
+(A) Each point compares held-out RGB reconstruction after applying the same full-appearance solve A∗A^{*} to RGB-trained and luminance-trained geometry. The dashed line marks exact parity, and the shaded region is the prespecified ±0.15\pm 0.15 dB investigation band. Every point is the condition mean over four independent runs per condition, so the mean difference of the points is the eleven-scene mean; the labels give the condition-mean differences for the three departures. Eight of eleven scenes lie inside the band; kitchen, dr. johnson, and playroom retain RGB-geometry advantages.
+(B) Chroma recovery from fixed RGB-trained geometry improves as the appearance solve moves from a single scene-wide tint to independent per-Gaussian DC, coupled DC, and coupled degree-3 SH. The dashed line at RC​b​C​r=1R_{CbCr}=1 marks the reconstruction quality of the appearance stored in the trained model.
+(a) garden, an in-band scene.
+(b) kitchen, an outside-band scene.
+Figure 3:
+Matched appearance fitting exposes both the typical
+near-equivalence and a scene-specific departure.
+Each row compares ground truth with the identical canonical
+full-appearance solve A∗A^{*} applied to RGB-trained geometry
+GRGBG_{\mathrm{RGB}} and luminance-trained geometry GYG_{Y}.
+(a) On garden, the two geometries support nearly
+identical held-out reconstructions on both the weakest and strongest views
+shown: 20.3920.39 versus 20.36​dB20.36~\mathrm{dB}, and 30.6330.63 versus
+30.61​dB30.61~\mathrm{dB}, respectively.
+(b) kitchen illustrates why benchmark-wide
+near-equivalence is not universal. Its weakest shown view favors
+RGB-trained geometry by 1.35​dB1.35~\mathrm{dB}
+(27.3827.38 versus 26.03​dB26.03~\mathrm{dB}), while the strongest shown view
+is effectively tied (35.7735.77 versus 35.80​dB35.80~\mathrm{dB}).
+All reconstructions use the same appearance-fitting procedure; only the
+frozen geometry differs.
+We use two additional checks to make sure that the small reconstruction difference is not caused by other changes in the representation. At seed 0, four scenes contain more Gaussians after luminance-only training than after RGB training. When the lowest-opacity Gaussians are removed until the primitive counts match and A∗A^{*} is run again, held-out PSNR changes by only 0.0000.000–0.0050.005 dB. The RGB-versus-YY difference changes by at most 0.0060.006 dB. The result therefore does not depend on luminance-trained models having more Gaussians.
+We also compare rendered expected depth between independently trained models. On the replicated in-band scenes, the depth differences between RGB- and luminance-trained models are similar to the differences between repeated runs of the same condition. kitchen and dr. johnson, the two scenes replicated in this analysis, do not share the same depth discrepancy, and depth difference does not track the reconstruction difference across the benchmark (ρSpearman=0.064\rho_{\mathrm{Spearman}}=0.064, n=11n=11). These results support the narrower conclusion measured by A∗A^{*}: luminance- and RGB-trained geometries usually support very similar held-out reconstruction, even though the individual Gaussian parameters need not be identical.
+5 Chroma Is Recoverable on Fixed Geometry and Uses Little Higher-Order Capacity
+We next ask how much chromatic appearance can be recovered once geometry has been fixed. Starting from RGB-trained models, we remove the C​b​C​rCbCr appearance while retaining geometry and luminance, then re-estimate chroma from the training images. Mean recovery across the eleven benchmark scenes increases from
+0.300→0.914→0.991→1.0170.300\rightarrow 0.914\rightarrow 0.991\rightarrow 1.017
+as more appearance capacity is added to the solve (Fig. 2B). The denominators of these ratios are not small: removing chroma costs between 3.13.1 dB (bicycle) and 16.516.5 dB (playroom) of held-out PSNR, 8.28.2 dB on average, so no scene’s ratio rests on a small difference; per-scene values and the MSE-domain denominators are in the supplement (Table 6).
+The first solve assigns a single chromatic value to the entire scene. The second gives each Gaussian its own view-independent DC chroma but estimates each Gaussian independently. Coupled DC uses the same degree-0 appearance representation but updates the Gaussians together through the rendered image residual, accounting for overlap between their contributions. The final solve adds SH degrees 1–3 and therefore allows chromatic appearance to change with viewing direction. Recovery increases at every step on every scene.
+The large improvement from a scene-wide tint to per-Gaussian DC shows that chroma varies spatially across the scene. The improvement from independent to coupled DC shows that overlapping Gaussians need to be considered together when appearance is re-estimated. Adding higher-order SH closes the remaining difference. Values slightly above RC​b​C​r=1R_{CbCr}=1 mean that the new appearance solve reconstructs the held-out images slightly better than the appearance stored in the original trained model, which is possible because the solve minimizes squared error directly and fits more views than training used.
+This experiment does not predict chroma from geometry. Every solve has access to the target chromatic training images. Recovery near one means that the fixed geometry can support the removed chromatic appearance once that appearance is re-estimated. It does not mean that chroma is stored in luminance or can be inferred from geometry alone. The same result holds across additional checkpoints and independently trained reference models; those results are reported in the supplement.
+We then measure how much higher-order SH contributes to luminance and chroma. Using the notation defined in Sec. 3, the average contributions across the eleven benchmark scenes are
+HY=1.441​dB,HC​b​C​r=0.187​dB.H_{Y}=1.441~\mathrm{dB},\qquad H_{CbCr}=0.187~\mathrm{dB}.
+The ordering HY>HC​b​C​rH_{Y}>H_{CbCr} holds on every benchmark scene. In linear terms, removing SH degrees 1–3 raises held-out MSE by 35.0%35.0\% for luminance but by 3.6%3.6\% for chroma, as arithmetic means over scenes (medians 23.9%23.9\% and 1.9%1.9\%); these are means of pooled per-scene MSE ratios, whereas the decibel values are means of per-image PSNR, so the two do not convert into each other exactly. The luminance values are skewed, from 1.7%1.7\% on playroom to 97.5%97.5\% on bonsai. The asymmetry holds in every metric: degrees 1–3 add +0.028+0.028 SSIM and improve LPIPS by 0.0170.017 for luminance, against +0.004+0.004 and 0.0040.004 for chroma (Table 4). The same difference appears in the recovery ratios. With degree-0 appearance alone, chroma already reaches RC​b​C​r(0)=0.994R_{CbCr}^{(0)}=0.994, while luminance reaches RY(0)=0.924R_{Y}^{(0)}=0.924.22
+2
+The operator ladder gives 0.9910.991 for coupled DC because it uses earlier ridge and tolerance settings; see the supplement. By degree 3, both are approximately 1.0171.017. The MSE-domain ratio of Sec. 3 gives the same ordering: 0.9900.990 for luminance and 1.0001.000 for chroma at degree 0, and 1.0021.002 and 1.0071.007 at degree 3 (Table 7). Both groups reach approximately the trained-reference quality at degree 3 under this solver, so neither group is left with a recovery deficit. Most of the chromatic reconstruction quality is therefore available from view-independent per-Gaussian color, while luminance gains substantially more from higher-order directional appearance.
+Figure 4:
+Higher-order SH contributes far more held-out reconstruction quality to luminance than to chroma.
+(A) Recovery as the SH degree cap increases across the eleven benchmark scenes, measured by re-solving at each cap. Chroma is already close to its full recovery at degree 0, while luminance gains substantially more from higher-order SH.
+(B) Held-out PSNR loss after removing SH degrees 1–3 from luminance or chroma on diffuse, synthetic-shiny, and real-shiny scenes, measured by the collapse test of Sec. 3, which zeroes the trained coefficients without re-solving. Higher-order luminance is more important in every case, although shiny scenes also show measurable chromatic losses.
+(C) Two ground-truth views of the chrome ball separated by approximately 90∘90^{\circ}. Reflected colors move substantially across the surface with viewpoint, motivating the fixed-surface-point chromaticity analysis.
+Strongly specular scenes show the limit of this pattern. Higher-order chroma still contributes less reconstruction quality than higher-order luminance, but its contribution is not negligible. Removing higher-order chroma costs about 0.90.9 dB on teapot and 0.610.61 dB on the chrome ball, against about 4.44.4 and 5.75.7 dB for luminance. The ordering also holds when each channel group’s higher-order gain is divided by its total recoverable PSNR gain. This compares the higher-order benefit relative to what each group can recover. SH degrees 1–3 account for 0.1160.116 of luminance’s recoverable span over nine specular scenes, against 0.0340.034 for chroma over eight; gardenspheres chroma is excluded because its recoverable span is below 11 dB, which makes the ratio unstable. On the same eight scenes the luminance share is 0.1340.134. The chrome ball gives 0.4280.428 against 0.1250.125.
+Two real captures, gardenspheres and toycar, disagree in sign with the collapse test (Sec. 3), which zeroes the trained higher-order coefficients. On both, the degree-0 luminance solve already exceeds the trained model (RY(0)=1.079R_{Y}^{(0)}=1.079 and 1.0301.030), and adding degrees 1–3 to the solve lowers held-out PSNR by 0.1520.152 and 0.0460.046 dB. This is consistent with overfitting of higher-order coefficients when the least-squares solve has few training views. The collapse test avoids this additional fitting by measuring the coefficients learned during training. The two tests agree in sign on the other seven scenes.
+A direct measurement on the chrome ball shows how much color at a fixed surface point changes across views, relative to how much color varies across the surface in one view. At fixed surface points, the across-view standard deviations of C​bCb and C​rCr (0.0190.019 and 0.0110.011) are 57%57\% and 62%62\% of their spatial spread within a view, compared with 47%47\% for YY (across-view 0.1030.103). Chroma therefore varies substantially with viewpoint relative to its own spatial spread. Removing higher-order chroma has a smaller reconstruction cost because the chromatic channels have lower amplitude and view-independent per-Gaussian color captures most of their recoverable quality.
+6 Geometry Formation Is Luminance-Dominated
+The matched-appearance comparison shows that luminance-only training often forms enough support for reconstruction, but it does not establish whether chroma could do the same job. We therefore train matched YY-only and C​b​C​rCbCr-only models and evaluate both through A∗A^{*}. The RGB and luminance-only reference arms in this section were retrained with the logging needed for the densification analysis; their A∗A^{*} values differ from the corresponding Table 5 rows by at most 0.1290.129 dB, and the Table 5 rows are unchanged. On garden, counter, and kitchen, chroma-only geometry is 4.0354.035, 3.8653.865, and 5.5405.540 dB below luminance-only geometry, respectively. Because appearance is re-estimated identically, this multi-decibel gap reflects the representation formed during training rather than the chromatic appearance stored by the model.
+Raw chroma-only training also exposes an optimization confound: under the stock absolute densification threshold, the chroma arms finish with only 7.0%7.0\%–15.3%15.3\% as many Gaussians as their YY counterparts. Lowering the chroma threshold to match the initial threshold-crossing fraction moves chroma into a comparable growth regime and improves reconstruction substantially. Yet the corrected models remain 2.3302.330, 2.4722.472, and 3.1603.160 dB below YY on the three scenes, closing only 36%36\%–43%43\% of the original gap. Scaling the chroma-only loss by ss instead of lowering the threshold recovers less, +1.005+1.005 dB on counter and +0.539+0.539 dB on kitchen over raw chroma-only; on garden the frozen factor fell below one, so that arm down-weights chroma and is not a valid control there (Fig. 5a). Removing the densifier entirely gives the same answer. Starting both arms from the dense point set of a stock RGB run at 15k iterations and training for 30k iterations with densification, pruning, and opacity resets disabled, so that both arms keep the same set of 4,218,0694{,}218{,}069, 1,050,8901{,}050{,}890, and 1,530,2471{,}530{,}247 primitives (same count and identities, separately evolving parameters), chroma-only geometry remains 1.5191.519, 1.3631.363, and 2.5192.519 dB below luminance-only geometry after A∗A^{*}. The dense initialization helps the chroma arm far more than the luminance arm (+0.91+0.91 to +1.20+1.20 dB against +0.09+0.09 to +0.27+0.27 dB), consistent with too few Gaussians explaining part, but not all, of the gap. The stock densifier therefore amplifies the asymmetry but does not create it. The step from the threshold-matched to the densification-free comparison also changes the initialization, so its further 0.60.6–1.11.1 dB cannot be assigned to the densifier alone. Because the dense set was placed under RGB supervision, which includes luminance, the chroma arm starts from support it did not form itself. We therefore read the remaining deficit as holding under this shared RGB-placed initialization, rather than as a bound on chroma-only training in general (Fig. 5b).
+(a)
+(b)
+Figure 5:
+Chromatic supervision does not substitute for luminance when
+learning reconstruction-supporting geometry.
+(a) Held-out reconstruction after the identical canonical
+full-appearance solve A∗A^{*}. Luminance-trained geometry remains close
+to RGB-trained geometry, whereas raw chroma-only geometry loses
+3.93.9–5.5​dB5.5~\mathrm{dB}. The five bars per scene are, in legend order, A∗​(GRGB)A^{*}(G_{\mathrm{RGB}}) and A∗​(GY)A^{*}(G_{Y}) from the reruns of this section, raw chroma-only A∗​(GC​b​C​r)A^{*}(G_{CbCr}), chroma-only with the loss multiplied by ss (A∗​(GC​b​C​rs)A^{*}(G^{s}_{CbCr})), and luminance-only with the loss multiplied by 1/s1/s (A∗​(GY1/s)A^{*}(G^{1/s}_{Y})), the reduced-luminance control of Sec. 3; on garden the two loss-scaled arms are not valid controls (supplement).
+(b) Reconstruction quality versus Gaussian count for the
+channel interventions and capacity controls, including the
+threshold-matched and densification-free chroma conditions. Lowering chroma’s densification
+threshold increases both primitive count and reconstruction quality but
+does not close the gap to luminance. On counter and
+kitchen, luminance-supervised models remain substantially better
+even when they contain fewer primitives. Dashed lines join the
+densification-free pairs, which keep the same set of primitives; chroma-only
+geometry still trails by 1.41.4–2.5​dB2.5~\mathrm{dB}. “Y-only, down-weighted” is the reduced-luminance control of Sec. 3.
+Chroma nevertheless participates in geometry formation. In the adversarial condition, luminance is preserved to within uint8 rounding while each view receives spatially and multi-view inconsistent chroma from another optimization view, under a derangement drawn afresh for each seed. Across four seeds per arm on every scene, adversarial chroma lowers common-A∗A^{*} reconstruction relative to the luminance-only reference by 0.145±0.0200.145\pm 0.020, 0.248±0.0370.248\pm 0.037, and 0.665±0.0970.665\pm 0.097 dB on garden, counter, and kitchen, with complete separation: every adversarial seed scores below every reference seed. Because each seed carries its own mapping, these standard errors include the variation between mappings.
+The smaller Gaussian count does not explain this effect in the tested pruning control. The adversarial arms end with fewer Gaussians, but pruning the RGB reference to the adversarial count costs only 0.0020.002 dB on counter and 0.0160.016 dB on kitchen. These perturbations are much smaller than the 3.93.9–5.55.5 dB loss from removing luminance, but they reject the stronger claim that chroma is geometrically inert. Under the tested 3DGS objective, geometry formation is therefore luminance-dominated rather than luminance-exclusive.
+We next test whether low chromatic contrast explains the remaining deficit. Two parts of the training loop respond to contrast differently. To the extent the Adam optimizer normalizes gradient scale, rescaling a channel by a constant would change its update steps very little. The densifier does not normalize: it thresholds the raw accumulated positional gradient, which is why low chroma contrast acts mainly through densification and why the threshold-matched arm recovers as much as it does. What remains scale-dependent in the loss is the D-SSIM term, whose constants are fixed in image units, together with the relative weighting of C​bCb and C​rCr. The contrast-stretched arm tests that remaining part. It does not change the information content or the signal-to-noise ratio of the chromatic channels, so it cannot tell us whether the relevant variable is luminance itself or spatial contrast. A chroma-only arm with C​bCb and C​rCr stretched to the standard deviation of luminance inside the loss, with the densification threshold re-matched on the stretched statistic, recovers +0.206+0.206, +0.072+0.072, and +0.091+0.091 dB on the three scenes (mean +0.123+0.123 dB), at most 9%9\% of the residual; 2.12.1–3.13.1 dB remain. Equalizing chromatic contrast therefore accounts for a small, nonzero part of the deficit, and the remainder is a property of the chromatic signal as captured in these datasets, under the tested loss and optimizer (Sec. 8 discusses the capture pipeline).
+A synthetic scene tests a boundary visible only through chroma. It contains a plate in front of a backdrop: the upper rim has only a chroma step, while the lower rim has both chroma and luminance steps. The prespecified criterion counts a pixel as failed when its estimated depth is nearer the wrong surface. The difference-in-differences between the isoluminant and luminance rims is +0.028+0.028, just below the 0.030.03 cutoff, so this criterion does not confirm failure. Post hoc, luminance-only training pulls depth 19%19\%–30%30\% toward the backdrop across the isoluminant rim against 4.5%4.5\% across the luminance rim, whereas RGB and chroma-only training stay at 2%2\%; the boundary is blurred rather than misplaced.
+7 Delayed Chroma Is Consistent with the Measured Asymmetry
+The delayed-chroma observation that motivated the study becomes easier to interpret after the geometry and appearance tests. On replicated runs, withholding chroma for the first half of training largely preserves final quality on garden (+0.084+0.084 dB, SD 0.0810.081) and stump (+0.029+0.029 dB, SD 0.1480.148), while bonsai retains a −0.268-0.268 dB deficit (SD 0.0730.073). These SDs describe the paired differences over three runs per arm. Thus the robust result is preservation on some scenes, not a general improvement over RGB training.
+When chroma is released, held-out PSNR rises by about 1.81.8 dB over the next 2k iterations. Moving release from 10k to 20k moves the jump with it, whereas 2,000-iteration windows around the end of densification show changes of only 0.100.10–0.130.13 dB. An independent FastGS implementation reproduces the pattern at a different scale (release step 1.2551.255 dB, SD 0.0570.057 over its runs), and repeating Delayed Chroma in BT.601, BT.709, YCoCg, and YIQ meets both the prespecified final-quality and release-jump criteria in 36 of 44 scene–color-space combinations. The release jump is expected because previously unsupervised channels begin to improve, so it is not itself evidence for geometry equivalence. Chroma can be fitted rapidly even while geometry and luminance appearance continue to change. Freezing both at the release and training only chromatic appearance to 30k costs 0.8090.809 dB on average over the eleven scenes when only the chromatic DC term trains, and 0.6020.602 dB when all chromatic SH train (from +0.12+0.12 on stump to −1.72-1.72 dB on room), showing that continued updates to geometry and luminance appearance together improve reconstruction after release.
+Continuing one luminance-only checkpoint from 15k to 30k twice, once without and once with chromatic supervision, with the same set of primitives in both branches because densification has ended, changes A∗A^{*}-supported reconstruction by +0.113+0.113, +0.060+0.060, and +0.118+0.118 dB (mean +0.097+0.097 dB), and the three-scene mean of the chroma branch is 0.0010.001 dB above the three-scene mean of the four-run RGB arm (Table 2), with per-scene differences of +0.014+0.014, +0.077+0.077, and −0.087-0.087 dB. In these forks, adding chroma improves reconstruction after the common appearance solve by about 0.10.1 dB, close to the RGB advantage of Sec. 4. All three changes are positive, but each comes from a single checkpoint, so these estimates are suggestive. Full boundary controls and release-time sweeps are in the supplement.
+8 Discussion
+The experiments identify two distinct luminance–chroma asymmetries in trained 3DGS. Along the geometry axis, luminance-only supervision usually forms a non-appearance representation that supports nearly the same reconstruction as RGB after SH appearance is re-estimated identically, whereas chroma-only supervision forms a substantially weaker representation. Along the appearance axis, higher-order SH contributes far more reconstruction quality to luminance than to chroma. These axes are related but should not be collapsed into the claim that luminance is “geometry” and chroma is “color.” RGB retains reproducible scene-specific geometry advantages, conflicting chroma can perturb optimization, and view-dependent chromatic reflection can require higher-order SH. With four runs per condition on every scene, the eleven-scene gap is −0.085±0.037-0.085\pm 0.037 dB. At seed 0, SSIM moves with it by only 0.0010.001 and LPIPS favors luminance-trained geometry on average; the gap does not depend on the appearance basis in the mean, and extending the solver budget changes the gap little on the two tested scenes.
+The fixed-geometry recovery experiments are important because they change what a failed colorization result means. An independent per-Gaussian fit initially leaves a visible chromatic deficit, but most of that deficit disappears once residuals are attributed jointly across overlapping Gaussians. A weak inverse operator can therefore make a fixed spatial representation look less capable than it is. Conversely, recovery above the trained checkpoint does not imply hidden chroma in geometry; it reflects a quadratic post-hoc appearance objective, closer to the PSNR metric than the training loss, and access to the target training images, including views that training withheld.
+The densification intervention shows that part of the geometry asymmetry is algorithmic. Chroma produces weaker values of the stock absolute densification statistic, so it receives fewer primitives under the default threshold. Correcting that gate at the first event recovers about 40%40\% of the loss. Densification driven by a fixed gradient threshold is known to be sensitive to gradient magnitude [22, 32, 14]; our result shows that the channel content of the loss moves that operating point. Starting both arms from the same RGB-placed dense set with densification off recovers a further 0.60.6–1.11.1 dB, a step that changes the initialization and the densifier together, and leaves 1.41.4–2.52.5 dB with identical primitives. That set was placed under RGB supervision, so this remainder holds under a shared RGB-placed initialization; it is a property of the chromatic signal under the tested loss and optimizer rather than of the densifier. Separately, equalizing chromatic contrast in the loss recovers at most 9%9\% of the threshold-matched residual; the two controls were not combined. The channel hierarchy is therefore a property of image statistics interacting with the 3DGS objective, not of the densifier alone.
+These findings suggest three possible changes to 3DGS, which we have not evaluated. Geometry-oriented operations such as densification could use luminance-weighted signals; chromatic appearance could be fitted or replaced after spatial support is established; and chromatic SH degree or precision could be allocated more aggressively than luminance. These observations are consistent with existing monochromatic reconstruction [3, 5, 29], fixed-geometry colorization [12], and YUV-domain compression methods [15, 19, 26]. Our experiments measure the conditions that make this division of labor possible and show that the asymmetry also appears during training. This motivates training procedures that treat luminance and chroma differently.
+First, luminance is not universally sufficient: RGB-trained geometry keeps replicated advantages on kitchen, dr. johnson, and playroom, and where a boundary is carried only by chroma, luminance-only training blurs its depth. Second, chroma is not geometrically irrelevant: conflicting chroma costs 0.150.15–0.670.67 dB of geometry-supported reconstruction, replicated across seeds that each carry their own donor mapping. Third, chromatic appearance is not inherently view independent; on the chrome ball its relative view dependence matches that of luminance, even though its higher-order share of the recoverable span is smaller. Fourth, the RGB-versus-YY comparison changes the color basis of the training loss together with the channel content; the basis control bounds this in the mean, but a loss-basis change cannot be removed without moving the densification operating point. Fifth, the causal channel study covers three scenes, with four seeds for the adversarial arm (each with its own donor mapping) and one seed for the chroma-only, threshold-matched, densification-free, contrast-stretched, and fork arms, and the opponent-basis sweep uses one seed per cell.
+Sixth, the direct visible-geometry analysis is relative to retraining variation rather than ground-truth surfaces. In the object region of an analytic room with exact depth, luminance-only depth error matches RGB within 2%2\% on diffuse and colored-specular materials, but is much larger where luminance is flat. The prespecified criterion uses the whole image, where grazing-angle walls dominate and RGB itself fails the criterion. The object-region results are therefore descriptive. Testing a criterion fixed in advance for that region, with fresh seeds, is left to future work. Seventh, all conclusions remain specific to the tested 3DGS regimes; sparse-view settings, NeRFs, and other primitive families are natural next tests.
+Eighth, capture and image processing can alter chroma before training. Demosaicing and in-camera processing can smooth chromatic detail. The inspected benchmark JPEGs use 4:2:0 chroma subsampling, which stores chroma at half the luminance resolution in each dimension. Their near-lossless quantization tables do not establish that subsampling was the only loss of chromatic detail, or reveal earlier processing and compression. Training loads the Mip-NeRF 360 images downscaled by 1.951.95–3.24×3.24\times (Sec. 3), which brings the stored chroma grid close to the training grid but cannot restore detail already lost, whereas the Tanks and Temples and Deep Blending scenes train at native resolution, with chroma at half the training resolution; the three scenes of the channel study are Mip-NeRF 360 scenes. The chroma-only deficit is therefore a property of captured chroma under this pipeline; a controlled capture or render without chroma subsampling could reduce it, and we have not tested that. Saving the existing JPEGs in a lossless format would not restore the lost detail.
+Ninth, every model starts from SfM points recovered from grayscale features, and opacity is frozen inside GG. The conclusions concern the reconstruction a representation supports after standard optimization and densification from that initialization, and opacity can retain photometric structure that the appearance solve does not reset; re-solving opacity would require a nonlinear solve, which we do not attempt.
+9 Conclusion
+Standard RGB 3DGS training entangles the signals that build spatial support with the coefficients that color it. Separating those roles reveals a consistent but non-absolute asymmetry. Within standard SfM-initialized 3DGS, luminance provides the dominant signal for forming geometry that enables reconstruction and carries most of the benefit of higher-order directional appearance. Chroma contributes a weaker geometry signal, can measurably perturb optimization, and sometimes matters early, but much of its appearance can be re-estimated later on fixed support with low angular capacity. This division of labor explains why delayed chroma can often preserve final quality and suggests that future 3DGS systems need not allocate identical training and representation capacity to luminance and chroma.
+Appendix A Supplementary Material
+A.1 Appearance-Solver Validation
+The coupled solver uses visibility-weighted per-Gaussian normal equations followed by repeated render–residual–projection refinement. The ridge profile multiplies SH degrees 0,1,2,30,1,2,3 by 1,10,100,10001,10,100,1000, respectively. A pre-primary sweep on garden and kitchen selected base ridge 10−610^{-6}; recovery decreased with stronger regularization. That sweep, and the choice of iteration budgets from the quality curves, scored candidates on the benchmark test views of those two scenes; the settings were then fixed for the main geometry comparisons; the operator ladder and the capacity sweep use the separate settings reported below. The appearance fit itself never uses test images. The selection targeted chroma recovery on RGB-trained geometry and was never applied to luminance-trained geometry, so it can make the RGB arm’s absolute recovery values optimistic; in expectation this works against luminance-trained geometry in the between-arm comparison, but the realized effect of the selection on that comparison was not measured. Both arms use identical settings. Production full-appearance solves use tolerance 3×10−43\times 10^{-4} and a 60-iteration cap. All 22 base two-arm solves reach the cap symmetrically. Running the canonical solve to 200 iterations with every stopping test disabled, on kitchen and counter, moves the gap from −0.4519-0.4519 to −0.4657-0.4657 dB and from +0.0352+0.0352 to +0.0251+0.0251 dB; each arm gains 0.050.05–0.070.07 dB over the extra 140 iterations, and they gain together, so the drift is 1111–15×15\times smaller than the decision band. Iteration 60 reproduces the published rows to 4×10−64\times 10^{-6} dB. An earlier bound of 0.00350.0035 dB, extrapolated from training residuals, understated this drift by about 4×4\times; we quote the measurement. The operator-ladder figure used the earlier validation defaults for its coupled solves (ridge 10−510^{-5}, tolerance 2×10−32\times 10^{-3}, 30-iteration cap); changing the ridge to 10−610^{-6} changes recovery by 0.00040.0004 on garden and 0.0050.005 on kitchen, so it does not alter the interpretation; these settings are why the ladder’s coupled-DC value (0.9910.991) and the capacity sweep’s degree-0 chroma value (0.9940.994) differ.
+The working-space transform is not exactly render-invariant because the reference rasterizer clamps evaluated colors before compositing. Across validation scenes, the RGB-render/transform path and direct-YCbCr-render path differ by less than 0.110.11 dB. Every fixed-geometry comparison uses the same direct working-space path for both arms. This standardizes evaluation, but geometry-dependent clamping effects have not been ruled out.
+A.2 Geometry Replication, Basis Control, and Direct Diagnostics
+The main comparison was first run at seed 0, which gave an eleven-scene mean of −0.098±0.042-0.098\pm 0.042 dB with nine scenes inside the ±0.15\pm 0.15 dB band. The two seed-0 scenes outside the band, the three scenes within 0.030.03 dB of its edge, and counter as an in-band control were then replicated with four independent training realizations per condition, and the remaining scenes were brought to four realizations afterward. The intermediate mixed-replication value, with four runs on six scenes, three on garden and truck, and one on bicycle, room, and stump, was −0.094±0.033-0.094\pm 0.033 dB; completing the replication moved it by 0.0090.009 dB. The replicated condition-mean differences are −0.284±0.103-0.284\pm 0.103 dB on kitchen, −0.215±0.041-0.215\pm 0.041 dB on dr. johnson, −0.226±0.054-0.226\pm 0.054 dB on playroom, −0.110±0.035-0.110\pm 0.035 dB on bonsai, −0.102±0.051-0.102\pm 0.051 dB on train, and +0.013±0.014+0.013\pm 0.014 dB on counter, and +0.023±0.008+0.023\pm 0.008 dB on bicycle, −0.060±0.009-0.060\pm 0.009 dB on garden, −0.003±0.059-0.003\pm 0.059 dB on room, +0.119±0.042+0.119\pm 0.042 dB on stump, and −0.085±0.027-0.085\pm 0.027 dB on truck (Table 2). playroom moves from −0.115-0.115 dB at one seed to outside the band; bonsai and train stay inside. The eleven-scene mean with four runs on every scene is −0.085-0.085 dB (SE 0.0370.037; 95% CI [−0.166,−0.003][-0.166,-0.003]). Equivalence at ±0.15\pm 0.15 dB is not established post hoc, because the 90% interval misses the band by 0.0010.001 dB, and the band was not widened. Runs with the same seed label share the camera order, so a paired analysis is also available; GPU rasterization is nondeterministic, so the pairing is partial. Treating the four same-seed-label differences per scene as paired gives per-scene standard errors of 0.0060.006–0.1170.117 dB (median 0.0290.029) against 0.0080.008–0.1030.103 dB for the unpaired calculation in Table 2, and leaves the eleven-scene mean, its between-scene interval, and the three departures unchanged.
+Table 2: Four-run main comparison per scene. Condition means of held-out PSNR after A∗A^{*} over four independent training runs per condition. Δgeom\Delta_{\mathrm{geom}} is YY minus RGB; its standard error is sRGB2/4+sY2/4\sqrt{s^{2}_{\mathrm{RGB}}/4+s^{2}_{Y}/4} from the per-run values. A scene is a departure when |Δgeom|>0.15|\Delta_{\mathrm{geom}}|>0.15 dB; all three departures also exceed twice their standard error. The standard error in the mean row is the between-scene standard deviation divided by 11\sqrt{11}.
+Scene
+A∗​(GRGB)A^{*}(G_{\mathrm{RGB}})
+A∗​(GY)A^{*}(G_{Y})
+Δgeom\Delta_{\mathrm{geom}}
+SE
+Status
+bicycle
+25.409
+25.432
++0.023+0.023
+0.008
+in band
+bonsai
+33.133
+33.023
+−0.110-0.110
+0.035
+in band
+counter
+29.621
+29.634
++0.013+0.013
+0.014
+in band
+garden
+27.660
+27.600
+−0.060-0.060
+0.009
+in band
+kitchen
+32.056
+31.772
+−0.284-0.284
+0.103
+departure
+room
+32.185
+32.182
+−0.003-0.003
+0.059
+in band
+stump
+26.515
+26.635
++0.119+0.119
+0.042
+in band
+train
+22.395
+22.293
+−0.102-0.102
+0.051
+in band
+truck
+25.860
+25.775
+−0.085-0.085
+0.027
+in band
+playroom
+29.832
+29.606
+−0.226-0.226
+0.054
+departure
+drjohnson
+29.359
+29.144
+−0.215-0.215
+0.041
+departure
+Mean
+28.548
+28.463
+−0.085-0.085
+0.037
+8 of 11 in band
+The basis control trains the YCbCr SH parameterization under the stock RGB loss. Its Gaussian counts are 0.9670.967–1.0201.020 of the RGB count on all eleven scenes, and its matched-appearance difference from RGB training is −0.018-0.018 dB (SE 0.0410.041; 95% CI [−0.109,+0.073][-0.109,+0.073]), with eight of eleven scenes inside the band at a single seed (kitchen moves in; train and playroom move out, playroom by 0.0070.007 dB). A naive full-YCbCr loss arm, which averages the stock loss over the three transformed channels, densified to 14%14\%–40%40\% of the RGB count on all eleven scenes and was retained only as a diagnostic; on counter its reconstruction (29.12129.121 dB) matches the reduced-luminance control (29.03729.037 dB) within 0.150.15 dB, consistent with a deficit caused partly by fewer Gaussians. The mechanism is that averaging the three transformed channels changes both the scale and the structure of the image-space gradients, so the fixed densification threshold no longer represents the same operating point.
+Four scenes trigger the primitive-count control at seed 0. The YY surplus relative to the RGB count is 6.1%6.1\% on counter, 6.6%6.6\% on garden, 9.7%9.7\% on stump, and 6.3%6.3\% on playroom. After removing the lowest-opacity YY Gaussians to match the RGB count and re-solving A∗A^{*}, held-out PSNR changes by at most 0.0050.005 dB and the RGB-vs-YY gap by at most 0.0060.006 dB.
+Rendered expected depth uses front-to-back weights wi,p=αi,p​Ti,pw_{i,p}=\alpha_{i,p}T_{i,p} and is compared through median absolute log-depth difference on common visible support. On replicated in-band scenes counter and truck, cross-condition differences are on the same scale as within-RGB and within-YY seed variation. kitchen has a modest but elevated shift relative to its own seed null, while dr. johnson differs more clearly in visible support. Across the eleven seed-0 scenes, expected-depth discrepancy does not rank with the common-appearance reconstruction deficit (ρ=0.064\rho=0.064). These diagnostics therefore bound the claim: A∗A^{*} measures reconstruction support, not physical-surface identity.
+A.3 Protocol Amendments
+Three departures from the prespecified protocol were made before the results were finalized, and we record them here. First, the original rule excluded solves that reached the iteration cap without meeting the stopping tolerance. Every solve of the main RGB-versus-YY comparison reached the cap, in both arms alike, so the rule was amended to retain capped solves and the 200-iteration convergence check of Sec. A was added in its place. Second, the Gaussian-count control was planned as retraining at a matched count. It was replaced by the opacity-pruning diagnostic reported above, which removes the lowest-opacity Gaussians from the larger model and re-solves A∗A^{*}; this is cheaper and holds the trained geometry fixed, but it does not test what training would have produced at the matched count. Third, the adversarial-chroma arm was first run with donor views drawn from all views of each scene, including benchmark test views and validation views, and with one mapping shared by all seeds. It was rerun with donors restricted to the optimization views and a fresh mapping per seed, and only the rerun is reported. The per-scene deficits moved by at most 0.100.10 dB between the two runs and every gate outcome was unchanged.
+A.4 SSIM and LPIPS Companion Tables
+Tables 3 and 4 give SSIM and LPIPS for the main geometry comparison, per scene, and for the SH-capacity sweep. Both come from the same solves and evaluation path as the PSNR values in the main text.
+Table 3: SSIM and LPIPS per scene for the main comparison. Seed 0, with the same rows and evaluation path as Table 1; Q0Q_{0} is evaluated through the common YCbCr render-to-RGB path. SSIM is higher-better and LPIPS lower-better, so a positive LPIPS Q2−Q1Q_{2}-Q_{1} favors RGB geometry.
+SSIM ↑\uparrow
+LPIPS ↓\downarrow
+Scene
+Q0Q_{0}
+Q1Q_{1}
+Q2Q_{2}
+Q2−Q1Q_{2}-Q_{1}
+Q0Q_{0}
+Q1Q_{1}
+Q2Q_{2}
+Q2−Q1Q_{2}-Q_{1}
+bicycle
+0.7427
+0.7429
+0.7449
++0.0020+0.0020
+0.2094
+0.2113
+0.2079
+−0.0034-0.0034
+bonsai
+0.9427
+0.9459
+0.9447
+−0.0011-0.0011
+0.1262
+0.1225
+0.1221
+−0.0005-0.0005
+counter
+0.9068
+0.9130
+0.9129
+−0.0000-0.0000
+0.1516
+0.1463
+0.1444
+−0.0020-0.0020
+garden
+0.8554
+0.8546
+0.8536
+−0.0009-0.0009
+0.0903
+0.0946
+0.0932
+−0.0013-0.0013
+kitchen
+0.9300
+0.9329
+0.9310
+−0.0020-0.0020
+0.0885
+0.0893
+0.0893
+−0.0001-0.0001
+room
+0.9214
+0.9272
+0.9274
++0.0002+0.0002
+0.1607
+0.1593
+0.1585
+−0.0008-0.0008
+stump
+0.7567
+0.7619
+0.7643
++0.0024+0.0024
+0.1922
+0.1899
+0.1809
+−0.0090-0.0090
+train
+0.8186
+0.8173
+0.8140
+−0.0033-0.0033
+0.1586
+0.1587
+0.1602
++0.0015+0.0015
+truck
+0.8829
+0.8824
+0.8810
+−0.0014-0.0014
+0.0987
+0.0993
+0.0985
+−0.0008-0.0008
+playroom
+0.9045
+0.9070
+0.9016
+−0.0054-0.0054
+0.1624
+0.1663
+0.1684
++0.0021+0.0021
+drjohnson
+0.9020
+0.9035
+0.9009
+−0.0026-0.0026
+0.1774
+0.1787
+0.1803
++0.0016+0.0016
+Mean
+0.8694
+0.8717
+0.8706
+−0.0011-0.0011
+0.1469
+0.1469
+0.1458
+−0.0011-0.0011
+Table 4: Channel capacity in PSNR, SSIM, and LPIPS. Eleven-scene means of the full-appearance solve restricted to SH degree ≤\leq cap for one channel group; the other channel group keeps its trained appearance, and this sweep uses tolerance 5×10−45\times 10^{-4} and a 70-iteration cap, so its degree-3 rows are not the A∗A^{*} rows of Table 1.
+Group
+Cap
+PSNR ↑\uparrow
+SSIM ↑\uparrow
+LPIPS ↓\downarrow
+Y
+0
+26.925
+0.8392
+0.1683
+1
+28.059
+0.8615
+0.1541
+2
+28.291
+0.8661
+0.1518
+3
+28.366
+0.8673
+0.1514
+CbCr
+0
+28.049
+0.8679
+0.1484
+1
+28.206
+0.8711
+0.1445
+2
+28.229
+0.8717
+0.1441
+3
+28.236
+0.8718
+0.1440
+A.5 Per-Scene Solver Comparison and MSE-Domain Recovery
+Table 5 gives Q0Q_{0}, Q1Q_{1}, and Q2Q_{2} per scene at seed 0, with the pooled held-out MSE of the trained reference; pooled MSE was not recorded for the seed-0 A∗A^{*} solves. Table 6 gives the per-scene PSNR-domain recovery of the four operator-ladder solves with the denominators of both ratios. The ladder solves predate per-view logging, so their MSE-domain ratios are not available; their trained-reference and chroma-removed states are identical to those of the capacity sweep (to 10−610^{-6} dB on every scene), so the MSE denominators are exact. Table 7 gives both ratios for the capacity sweep. In the MSE domain the ordering of the two channel groups is unchanged at every cap, and mean recovery is non-decreasing in the cap for both groups.
+Table 5: Per-scene Q0Q_{0}, Q1Q_{1}, and Q2Q_{2} at seed 0. PSNR in dB on the benchmark test views. Q0Q_{0} is the trained RGB appearance evaluated through the common YCbCr render-to-RGB path; Q1Q_{1} and Q2Q_{2} are A∗A^{*} on GRGBG_{\mathrm{RGB}} and GYG_{Y}. The last column is the pooled held-out MSE of the trained reference; pooled MSE was not recorded for the seed-0 A∗A^{*} solves.
+Scene
+Q0Q_{0}
+Q1Q_{1}
+Q2Q_{2}
+Q1−Q0Q_{1}-Q_{0}
+Q2−Q1Q_{2}-Q_{1}
+MSE(Q0Q_{0}) ×10−3\times 10^{-3}
+bicycle
+25.070
+25.411
+25.448
++0.341+0.341
++0.037+0.037
+3.836
+bonsai
+32.376
+33.192
+33.070
++0.817+0.817
+−0.123-0.123
+0.7725
+counter
+28.752
+29.628
+29.663
++0.876+0.876
++0.035+0.035
+1.486
+garden
+27.261
+27.649
+27.609
++0.387+0.387
+−0.039-0.039
+2.254
+kitchen
+31.542
+32.166
+31.714
++0.624+0.624
+−0.452-0.452
+0.7777
+room
+31.673
+32.156
+32.089
++0.482+0.482
+−0.067-0.067
+0.8860
+stump
+26.389
+26.574
+26.614
++0.185+0.185
++0.040+0.040
+2.605
+train
+21.834
+22.346
+22.225
++0.513+0.513
+−0.121-0.121
+7.763
+truck
+25.348
+25.864
+25.771
++0.516+0.516
+−0.093-0.093
+3.020
+playroom
+29.851
+29.810
+29.695
+−0.041-0.041
+−0.115-0.115
+1.315
+drjohnson
+29.136
+29.311
+29.130
++0.175+0.175
+−0.181-0.181
+1.733
+Mean
+28.112
+28.555
+28.457
++0.443+0.443
+−0.098-0.098
+2.404
+Table 6: Operator ladder per scene, with the denominators of both recovery ratios. RC​b​C​rR_{CbCr} is the PSNR-domain ratio of Eq. (5) for the four solves of Fig. 2B. The PSNR denominator is Q⁡(Aref)−Q⁡(AC​b​C​r∅)Q(A_{\mathrm{ref}})-Q(A^{\varnothing}_{CbCr}). The MSE columns give the pooled held-out MSE of the trained reference and of the chroma-removed state, and their difference, which is the denominator of RMSER^{\mathrm{MSE}}.
+RC​b​C​rR_{CbCr} (PSNR domain)
+PSNR den.
+MSE (×10−3\times 10^{-3})
+Scene
+tint
+indep. DC
+coupled DC
+coupled d3
+(dB)
+ref.
+removed
+den.
+bicycle
+0.427
+0.956
+0.990
+1.009
+3.096
+3.836
+6.741
+2.906
+bonsai
+0.007
+0.858
+0.971
+1.022
+7.884
+0.7725
+3.703
+2.931
+counter
+0.231
+0.942
+1.007
+1.036
+9.860
+1.486
+13.28
+11.79
+garden
+0.458
+0.920
+0.986
+1.007
+8.051
+2.254
+12.14
+9.885
+kitchen
+0.137
+0.814
+0.946
+1.010
+12.993
+0.7777
+14.13
+13.36
+room
+0.272
+0.912
+0.994
+1.009
+11.745
+0.8860
+10.78
+9.893
+stump
+0.695
+0.944
+0.996
+1.011
+5.228
+2.605
+7.781
+5.177
+train
+0.042
+0.856
+1.001
+1.042
+3.220
+7.763
+14.94
+7.173
+truck
+0.218
+0.949
+1.004
+1.019
+5.725
+3.020
+11.39
+8.374
+playroom
+0.495
+0.965
+1.003
+1.008
+16.473
+1.315
+48.06
+46.75
+drjohnson
+0.322
+0.940
+1.001
+1.010
+5.607
+1.733
+4.751
+3.018
+Mean
+0.300
+0.914
+0.991
+1.017
+8.171
+2.404
+13.43
+11.02
+Table 7: Capacity sweep in both domains. Recovery when one channel group is re-solved through SH degree ≤\leq cap while the other keeps its trained appearance. RR is the PSNR-domain ratio of Eq. (5) and RMSER^{\mathrm{MSE}} its MSE-domain counterpart (Sec. 3), each with its denominator. Solver settings: ridge 10−610^{-6}, tolerance 5×10−45\times 10^{-4}, 70-iteration cap.
+RR at cap
+RMSER^{\mathrm{MSE}} at cap
+PSNR den.
+MSE den.
+Scene
+0
+1
+2
+3
+0
+1
+2
+3
+(dB)
+(×10−3\times 10^{-3})
+Luminance (YY)
+bicycle
+0.928
+1.009
+1.024
+1.027
+0.987
+1.003
+1.005
+1.006
+11.635
+42.71
+bonsai
+0.872
+0.985
+1.014
+1.024
+0.994
+1.000
+1.001
+1.002
+21.478
+82.30
+counter
+0.882
+0.988
+1.015
+1.023
+0.989
+0.999
+1.001
+1.002
+17.554
+74.97
+garden
+0.900
+0.998
+1.018
+1.024
+0.983
+1.000
+1.003
+1.004
+12.432
+31.23
+kitchen
+0.875
+0.991
+1.016
+1.022
+0.986
+0.999
+1.001
+1.002
+16.100
+28.43
+room
+0.956
+1.006
+1.012
+1.014
+0.998
+1.000
+1.000
+1.000
+20.364
+76.79
+stump
+0.946
+0.995
+1.004
+1.007
+0.993
+0.999
+1.000
+1.000
+13.845
+54.04
+train
+0.931
+1.004
+1.018
+1.025
+0.980
+0.998
+1.004
+1.006
+10.396
+66.94
+truck
+0.938
+1.008
+1.023
+1.027
+0.989
+1.002
+1.004
+1.005
+12.481
+49.86
+playroom
+0.959
+0.982
+0.985
+0.987
+0.996
+0.997
+0.996
+0.997
+15.955
+43.42
+drjohnson
+0.976
+1.007
+1.008
+1.009
+0.999
+1.002
+1.002
+1.002
+15.754
+49.52
+Mean
+0.924
+0.998
+1.012
+1.017
+0.990
+1.000
+1.002
+1.002
+15.272
+54.56
+Chroma (C​b​C​rCbCr)
+bicycle
+0.993
+1.007
+1.007
+1.008
+0.995
+1.004
+1.004
+1.004
+3.096
+2.906
+bonsai
+0.978
+1.018
+1.027
+1.030
+0.997
+1.010
+1.014
+1.015
+7.884
+2.931
+counter
+1.011
+1.034
+1.038
+1.039
+1.007
+1.012
+1.013
+1.013
+9.860
+11.79
+garden
+0.989
+1.006
+1.008
+1.008
+0.997
+1.001
+1.002
+1.002
+8.051
+9.885
+kitchen
+0.954
+1.003
+1.014
+1.017
+0.992
+1.001
+1.002
+1.003
+12.993
+13.36
+room
+0.997
+1.008
+1.010
+1.011
+0.999
+1.001
+1.001
+1.001
+11.745
+9.893
+stump
+0.998
+1.005
+1.008
+1.008
+0.999
+1.000
+1.002
+1.003
+5.228
+5.177
+train
+1.006
+1.040
+1.040
+1.039
+1.003
+1.024
+1.021
+1.020
+3.220
+7.173
+truck
+1.007
+1.019
+1.021
+1.021
+1.003
+1.008
+1.009
+1.009
+5.725
+8.374
+playroom
+1.003
+1.005
+1.002
+1.001
+1.000
+1.000
+1.000
+1.000
+16.473
+46.75
+drjohnson
+1.002
+1.000
+1.000
+1.000
+1.004
+1.000
+1.000
+1.001
+5.607
+3.018
+Mean
+0.994
+1.013
+1.016
+1.017
+1.000
+1.006
+1.006
+1.007
+8.171
+11.02
+A.6 Recovery Robustness, Specularity, and Generality
+Coupled degree-3 chroma recovery remains near the trained reference across post-release checkpoints and independent official Inria checkpoints. At 30k, delayed-chroma checkpoints average approximately 1.0021.002 recovery; official reference checkpoints average approximately 1.0121.012. Extending kitchen from 30k to 60k changes recovery from 1.0051.005 to 1.0021.002. These tests show that near-complete recoverability is not specific to one checkpoint time or our training pipeline.
+The SH-capacity result is also tested on shiny scenes. Higher-order luminance remains more valuable in every tested case, while chromatic higher-order cost becomes measurable when reflected chromaticity changes with viewpoint. On the chrome ball, removing higher-order chroma costs about 0.610.61 dB and removing higher-order luminance about 5.75.7 dB. In span-normalized terms, degrees 1–3 account for a mean 0.1160.116 of luminance’s recoverable span over nine specular scenes against 0.0340.034 for chroma over eight (gardenspheres chroma excluded because its recoverable span is below 11 dB), a gap of +0.082+0.082 against a frozen threshold of 0.03550.0355; on the matched eight scenes the luminance share is 0.1340.134 and the gap +0.100+0.100; the gap is +0.115+0.115 without the two scenes that disagree with the collapse test and +0.056+0.056 without the chrome ball. A fixed-surface-point analysis of ground-truth views shows that the across-view spread of C​bCb and C​rCr is roughly 57%57\% and 62%62\% of their spatial spread within a view, against 47%47\% for YY, confirming that the small absolute chromatic cost does not imply absence of directional chromatic structure.
+Delayed-chroma training transfers qualitatively to FastGS. Alternative affine opponent bases (BT.601, BT.709, YCoCg, and YIQ) also preserve the same broad release-and-recovery pattern: final parity and release-jump gates pass in 40 of 44 scene/basis cells, with both passing in 36 of 44. These controls argue against an effect tied only to one 3DGS implementation or one luminance matrix. Nonlinear perceptual spaces were tested only post hoc and are not treated as equivalent training bases.
+A.7 Delayed-Chroma Boundary Controls
+Figure 6:
+Delayed-chroma training dynamics and boundary controls in stock
+3DGS.
+(A) Training begins with luminance-only supervision and switches
+to full YCbCr supervision at 15k iterations. Chroma release produces a
+1.84​dB1.84~\mathrm{dB} increase in held-out PSNR over the
+following 2k iterations, after which the delayed schedule converges near
+the RGB reference.
+(B) Moving chroma release moves the reconstruction jump with it:
+releases at 10k, 15k, and 20k produce approximately
+1.771.77, 1.841.84, and 1.79​dB1.79~\mathrm{dB} steps, respectively,
+despite the fixed densification boundary at 15k.
+(C) Boundary controls separate chroma release from coincident
+optimization events. Chroma release produces
+1.741.74–1.84​dB1.84~\mathrm{dB} changes across release times, whereas
+stopping densification produces only 0.100.10–0.13​dB0.13~\mathrm{dB}
+changes. Each bar spans 2,000 iterations from its boundary, except the
+25k release, which spans 2,500. Releasing higher-order SH without changing
+chromatic supervision produces smaller and non-systematic effects. Black
+horizontal marks show the change in an RGB run from the same boundary;
+the RGB run was logged at 2,500-iteration spacing beyond 5k, so its
+marks span 2,500 iterations where the bars span 2,000.
+(D) The four delayed-release schedules finish within
+0.074​dB0.074~\mathrm{dB} of one another. Including the standard RGB
+reference, the full five-condition spread is 0.122​dB0.122~\mathrm{dB}.
+All panels use the stock 3DGS implementation; the independent FastGS
+transfer is reported in Sec. A.6.
+The stock-3DGS release sweep produces approximately 1.741.74–1.841.84 dB steps when chroma is introduced between 10k and 25k iterations. Windows of 2,000 iterations around the end of densification show changes of only 0.100.10–0.130.13 dB, and releasing higher-order SH without changing supervised channels produces smaller, non-systematic effects. On the garden release sweep, RGB training ends at 27.48827.488 dB and releases at 10k, 15k, 20k, and 25k end at 27.56427.564, 27.61027.610, 27.54427.544, and 27.53627.536 dB, respectively. The delayed schedules span only 0.0740.074 dB. Two early-freeze controls freeze the representation at the 15k release and train only chromatic appearance to 30k: one trains only the chromatic DC term, the other all chromatic SH. Relative to the delayed schedule that keeps everything trainable, scored on the eight validation views, they reduce final quality by 0.8090.809 and 0.6020.602 dB on average over the eleven scenes; per scene the costs run from +0.096+0.096 and +0.124+0.124 dB on stump, the only positive case, to −1.721-1.721 and −1.561-1.561 dB on room. Geometry and luminance appearance therefore continue to improve after chroma release, and the release experiment does not imply that geometry is complete at the boundary. The shared-checkpoint fork continues one luminance-only checkpoint per scene from 15k to 30k twice, without and with chromatic supervision; both branches carry the same set of primitives at every evaluation. The chroma branch changes A∗A^{*}-supported reconstruction by +0.113+0.113, +0.060+0.060, and +0.118+0.118 dB on garden, counter, and kitchen, and its three-scene mean is 0.0010.001 dB above the three-scene mean of the four-run RGB arm, a difference of means rather than a per-scene bound (per scene +0.014+0.014, +0.077+0.077, and −0.087-0.087 dB). The mean change of +0.097+0.097 dB matches the RGB advantage of the main comparison. All three values are positive, but each comes from a single checkpoint, so these estimates are suggestive.
+A.8 Causal-Intervention Details
+At the first densification event, the chroma threshold is chosen so the fraction of C​b​C​rCbCr Gaussians exceeding it matches the YY fraction above the stock threshold on the identical SfM population. The threshold is frozen before observing final outcome. Over the full densification window, cumulative chroma clone/split proposals increase from only a few percent of the YY totals under the stock threshold to approximately 61%61\%–81%81\% under threshold matching, with no compensating pruning increase. Despite this large correction, the final common-A∗A^{*} deficit remains 2.32.3–3.23.2 dB. The densification-free comparison starts both arms from a stock RGB run’s point set at 15k and trains 30k iterations with densification, pruning, and opacity resets disabled; both arms end with exactly the initial count on every scene (4,218,0694{,}218{,}069, 1,050,8901{,}050{,}890, and 1,530,2471{,}530{,}247), and the chroma-only deficit is 1.5191.519, 1.3631.363, and 2.5192.519 dB (mean 1.8001.800 dB). The raw, threshold-matched, and densification-free deficits are therefore 4.0354.035, 2.3302.330, and 1.5191.519 dB on garden; 3.8653.865, 2.4722.472, and 1.3631.363 dB on counter; and 5.5405.540, 3.1603.160, and 2.5192.519 dB on kitchen.
+The contrast-stretched arm scales C​bCb and C​rCr to the standard deviation of luminance inside the loss, with factors frozen from the ground-truth images (4.09/6.264.09/6.26 on garden, 3.54/3.423.54/3.42 on counter, 2.46/3.002.46/3.00 on kitchen), and re-matches the densification threshold on a stretched calibration run because the stretch also scales the densification statistic. The statistic was amplified 6.1×6.1\times, 4.7×4.7\times, and 3.3×3.3\times, and first-event crossing matched luminance’s rate to within 0.2%0.2\%. The gains over the threshold-matched arm are +0.206+0.206, +0.072+0.072, and +0.091+0.091 dB, closing 9%9\%, 3%3\%, and 3%3\% of the residual.
+The loss-scaled arms of Fig. 5a use a per-scene factor ss, the ratio of the luminance-only to the chroma-only densification statistic (the median, over densification events between iterations 500 and 15k, of the per-event median accumulated view-space positional-gradient norm), frozen before this arm’s outcome was inspected, with pilot results from earlier arms already available: 1/s=1.4961/s=1.496, 0.4110.411, and 0.6530.653 on garden, counter, and kitchen. Chroma-only with the loss multiplied by ss reaches 23.11123.111, 26.78126.781, and 26.83326.833 dB after A∗A^{*}, against 23.53523.535, 25.77625.776, and 26.29426.294 dB raw. Luminance-only with the loss multiplied by 1/s1/s reaches 27.70627.706, 29.03729.037, and 31.40031.400 dB, against 27.57027.570, 29.64129.641, and 31.83331.833 dB unscaled, and on counter ends with 357,252357{,}252 Gaussians against 1,113,8011{,}113{,}801; the densification threshold is unchanged in both arms, so the scaling acts through the densification statistic. On garden the frozen factor fell on the wrong side of one, so both loss-scaled arms move away from the intended operating point and are not valid controls for that scene.
+The adversarial-chroma condition replaces each optimization view’s chroma with that of another optimization view under a derangement, so no view keeps its own chroma and no benchmark test view or validation view contributes any; each seed draws its own derangement from its training seed, and the mappings are stored with the experiment record. Luminance is preserved to floating-point precision before quantization; the recorded uint8 conversion changes it by at most 0.5/2550.5/255, with no clipping. The swap reduces the Pearson correlation between luminance- and chroma-gradient magnitudes from 0.500.50–0.550.55 to 0.170.17–0.220.22. Across four seeds per arm on every scene, the common-A∗A^{*} deficits relative to the luminance-only reference are −0.145±0.020-0.145\pm 0.020, −0.248±0.037-0.248\pm 0.037, and −0.665±0.097-0.665\pm 0.097 dB on garden, counter, and kitchen, and relative to the RGB reference −0.206±0.021-0.206\pm 0.021, −0.233±0.035-0.233\pm 0.035, and −0.933±0.047-0.933\pm 0.047 dB, the last two at matched Gaussian count (raw: −0.235±0.035-0.235\pm 0.035 and −0.949±0.046-0.949\pm 0.046 dB; on garden the count ratio of 0.9760.976 was within the 5% gate, so no matching was applied). Every adversarial seed scores below every reference seed of either arm; the smallest margins are 0.0940.094 dB on garden, 0.1510.151 dB on counter, and 0.4070.407 dB on kitchen.
+Pruning the RGB reference by lowest opacity to the adversarial count costs 0.0020.002 dB on counter (about 10%10\% pruned) and 0.0160.016 dB on kitchen (about 20%20\%), so matched and raw comparisons agree within 0.0160.016 dB. Because each seed carries its own mapping, the adversarial arm’s seed standard deviations (0.0390.039, 0.0690.069, and 0.0450.045 dB) include variation between mappings. The references vary less on garden and counter (0.0100.010–0.0270.027 dB) and more on kitchen, where the luminance-only reference has a seed standard deviation of 0.1900.190 dB, so a pooled noise scale should not be applied per scene. These effects are much smaller than chroma-only failure but establish that chromatic supervision can alter geometry optimization.
+The isoluminant-boundary scene is a procedural plate in front of a backdrop, unlit, whose rim is a pure chroma step on its upper half and a chroma-plus-luminance step on its lower half as a within-scene control; luminance across the isoluminant rim stays within 0.11/2550.11/255 in every view. RGB, luminance-only, and chroma-only arms were trained with two seeds each. Under the prespecified criterion the difference-in-differences is +0.028+0.028 against a 0.030.03 cutoff, so the failure is not confirmed on that rule; post hoc, luminance-only depth is pulled 19%19\%–30%30\% toward the backdrop across the isoluminant rim against 4.5%4.5\% across the luminance rim, RGB and chroma-only stay near 2%2\%, and chroma-only localizes the rim with about 79k Gaussians. The backdrop side of the rim is unidentifiable for every arm by construction. The ground-truth geometry suite is an analytic room rendered under three material cases (diffuse, colored-specular, and flat-luminance with isoluminant chroma patches), RGB and luminance-only with two seeds each; its prespecified gate, written on all pixels, is failed by RGB itself (5.6%5.6\%–7.0%7.0\% depth error against a 5%5\% gate) because the room walls dominate at grazing incidence. On the objects region, post hoc, luminance-only depth error is 1.00×1.00\times and 1.02×1.02\times RGB’s on the diffuse and specular cases and 15.6×15.6\times on the chroma case, where the luminance-only model densifies to about a quarter of RGB’s primitives and reaches 22.022.0 against 39.939.9 dB after A∗A^{*}.
+Acknowledgements
+The authors used Anthropic Claude to assist with drafting and editing the manuscript, writing and reviewing analysis code, and conducting literature and consistency checks. The authors designed and conducted the experiments, verified all results, and take full responsibility for the content.
+References
+[1]
+J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, and P. Hedman (2022)
+Mip-NeRF 360: unbounded anti-aliased neural radiance fields.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 5470–5479.
+Cited by: §3.1.
+[2]
+C. T. Chao and Y. Gingold (2026)
+Reparametrizing 3D Gaussian splatting for real-time palette-based color and luminance editing.
+arXiv preprint arXiv:2609.03897.
+Cited by: §1,
+§2.3.
+[3]
+Y. Cheng, R. Wan, S. Weng, C. Zhu, Y. Chang, and B. Shi (2024)
+Colorizing monochromatic radiance fields.
+In Proceedings of the AAAI Conference on Artificial Intelligence,
+Vol. 38, pp. 1317–1325.
+Cited by: §1,
+§2.1,
+§8.
+[4]
+Z. Cui, X. Chu, and T. Harada (2025)
+Luminance-GS: adapting 3D Gaussian splatting to challenging lighting conditions with view-adaptive curve adjustment.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 26472–26482.
+Cited by: §2.2.
+[5]
+A. Dhiman, R. Srinath, S. Sarkar, L. R. Boregowda, and R. V. Babu (2025)
+ChromaDistill: colorizing monochrome radiance fields with knowledge distillation.
+In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV),
+pp. 2400–2410.
+Cited by: §1,
+§2.1,
+§2.4,
+§8.
+[6]
+U. Farooq, J. Guillemaut, G. Thomas, A. Hilton, and M. Volino (2025)
+Optimized 3D Gaussian splatting using coarse-to-fine image frequency modulation.
+In Proceedings of the 22nd ACM SIGGRAPH European Conference on Visual Media Production (CVMP),
+pp. 1–10.
+Cited by: §2.4.
+[7]
+P. Hedman, J. Philip, T. Price, J. Frahm, G. Drettakis, and G. Brostow (2018)
+Deep blending for free-viewpoint image-based rendering.
+ACM Transactions on Graphics 37 (6), pp. 257:1–257:15.
+Cited by: §3.1.
+[8]
+Y. Huang, J. Pang, F. Zhu, and D. Tian (2026)
+EntropyGS: an efficient entropy coding on 3D Gaussian splatting.
+In Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP),
+pp. 11732–11736.
+Cited by: §2.5.
+[9]
+B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis (2023)
+3D Gaussian splatting for real-time radiance field rendering.
+ACM Transactions on Graphics 42 (4), pp. 139:1–139:14.
+Cited by: §1.
+[10]
+A. Knapitsch, J. Park, Q. Zhou, and V. Koltun (2017)
+Tanks and temples: benchmarking large-scale scene reconstruction.
+ACM Transactions on Graphics 36 (4), pp. 78:1–78:13.
+Cited by: §3.1.
+[11]
+J. C. Lee, D. Rho, X. Sun, J. H. Ko, and E. Park (2024)
+Compact 3D Gaussian representation for radiance field.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 21719–21728.
+Cited by: §2.5.
+[12]
+D. Lieber, A. Mock, and N. Wandel (2026)
+Instant colorization of Gaussian splats.
+arXiv preprint arXiv:2604.17155.
+Note: CVPR 2026 Findings track
+Cited by: §1,
+§2.3,
+§8.
+[13]
+D. G. Lowe (2004)
+Distinctive image features from scale-invariant keypoints.
+International Journal of Computer Vision 60 (2), pp. 91–110.
+Cited by: §1.
+[14]
+S. S. Mallick, R. Goel, B. Kerbl, F. V. Carrasco, M. Steinberger, and F. De La Torre (2024)
+Taming 3DGS: high-quality radiance fields with limited resources.
+In SIGGRAPH Asia 2024 Conference Papers,
+pp. 1–11.
+Cited by: §8.
+[15]
+P. Martin, A. Rodrigues, J. Ascenso, and M. P. Queluz (2026)
+Structured image-based coding for efficient Gaussian splatting compression.
+arXiv preprint arXiv:2601.14510.
+Cited by: §1,
+§2.5,
+§8.
+[16]
+K. T. Mullen (1985)
+The contrast sensitivity of human colour vision to red-green and blue-yellow chromatic gratings.
+The Journal of Physiology 359 (1), pp. 381–400.
+Cited by: §1.
+[17]
+H. Nguyen, A. Le, B. R. Li, and T. Nguyen (2025)
+From coarse to fine: learnable discrete wavelet transforms for efficient 3D Gaussian splatting.
+In Proceedings of the IEEE/CVF International Conference on Computer Vision Workshops (ICCVW),
+pp. 3170–3179.
+Cited by: §2.4.
+[18]
+S. Niedermayr, J. Stumpfegger, and R. Westermann (2024)
+Compressed 3D Gaussian splatting for accelerated novel view synthesis.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 10349–10358.
+Cited by: §2.5.
+[19]
+D. Pająk, M. Bisson, and R. Lima (2026)
+HiGS: a hierarchical rendering architecture for real-time 3D Gaussian splatting.
+arXiv preprint arXiv:2606.00352.
+Cited by: §1,
+§2.5,
+§8.
+[20]
+P. Papantonakis, G. Kopanas, B. Kerbl, A. Lanvin, and G. Drettakis (2024)
+Reducing the memory footprint of 3D Gaussian splatting.
+Proceedings of the ACM on Computer Graphics and Interactive Techniques 7 (1), pp. 1–17.
+Cited by: §2.5.
+[21]
+S. Ren, T. Wen, Y. Fang, and B. Lu (2026)
+FastGS: training 3D Gaussian splatting in 100 seconds.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 26094–26103.
+Cited by: §3.1.
+[22]
+S. Rota Bulò, L. Porzi, and P. Kontschieder (2024)
+Revising densification in Gaussian splatting.
+In European Conference on Computer Vision (ECCV),
+pp. 347–362.
+Cited by: §8.
+[23]
+D. L. Ruderman, T. W. Cronin, and C. Chiao (1998)
+Statistics of cone responses to natural images: implications for visual coding.
+Journal of the Optical Society of America A 15 (8), pp. 2036–2045.
+Cited by: §1.
+[24]
+J. L. Schönberger and J. Frahm (2016)
+Structure-from-Motion revisited.
+In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 4104–4113.
+Cited by: §1,
+§3.1.
+[25]
+K. Seo, M. Lee, T. Kim, B. Lee, J. An, and J. Heo (2026)
+PDF-GS: progressive distractor filtering for robust 3D Gaussian splatting.
+arXiv preprint arXiv:2604.12580.
+Cited by: §2.4.
+[26]
+S. N. Sridhara, A. Zaghetto, D. Graziosi, and A. Tabatabai (2026)
+Decorrelation of spherical harmonic coefficients towards efficient compression of 3D Gaussian splats.
+Note: U.S. Patent Application Publication No. 2026/0011036 A1Sony Group Corporation; published January 8, 2026. First circulated as ISO/IEC JTC 1/SC 29/WG 7 input document m69039, Sapporo, July 2024
+Cited by: §1,
+§2.5,
+§8.
+[27]
+D. Verbin, P. Hedman, B. Mildenhall, T. Zickler, J. T. Barron, and P. P. Srinivasan (2022)
+Ref-NeRF: structured view-dependent appearance for neural radiance fields.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 5481–5490.
+Cited by: §3.1.
+[28]
+G. K. Wallace (1991)
+The JPEG still picture compression standard.
+Communications of the ACM 34 (4), pp. 30–44.
+Cited by: §1.
+[29]
+Y. Wan, M. Shao, R. Wu, and W. Zuo (2026)
+Color3D: controllable and consistent 3D colorization with personalized colorizer.
+In International Conference on Learning Representations (ICLR),
+Cited by: §1,
+§2.1,
+§8.
+[30]
+S. Wang and D. J. Miller (2026)
+When 3D Gaussian splatting recovers real surfaces.
+arXiv preprint arXiv:2608.30054.
+Cited by: §2.3.
+[31]
+Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli (2004)
+Image quality assessment: from error visibility to structural similarity.
+IEEE Transactions on Image Processing 13 (4), pp. 600–612.
+Cited by: §3.1.
+[32]
+Z. Ye, W. Li, S. Liu, P. Qiao, and Y. Dou (2024)
+AbsGS: recovering fine details in 3D Gaussian splatting.
+In Proceedings of the 32nd ACM International Conference on Multimedia (MM),
+pp. 1053–1061.
+Cited by: §8.
+[33]
+J. Zhang, F. Zhan, M. Xu, S. Lu, and E. Xing (2024)
+FreGS: 3D Gaussian splatting with progressive frequency regularization.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 21424–21433.
+Cited by: §2.4.
+[34]
+K. Zhang, M. Li, M. Ren, J. Deng, and X. Zhu (2025)
+High dynamic range 3D Gaussian splatting via luminance-chromaticity decomposition.
+arXiv preprint arXiv:2511.12895.
+Cited by: §1,
+§2.2.
+[35]
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang (2018)
+The unreasonable effectiveness of deep features as a perceptual metric.
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+pp. 586–595.
+Cited by: §3.1.
+[36]
+L. Zhou, J. Xiao, Z. Wang, J. Wang, R. Han, N. Ling, and C. Ruan (2026)
+Thinking like Van Gogh: structure-aware style transfer via flow-guided 3D Gaussian splatting.
+arXiv preprint arXiv:2601.10075.
+Cited by: §2.2.
+[37]
+Q. Zhou (2026)
+Efficient color representation for 3D Gaussian splatting via structured spherical harmonics.
+Note: Paper 14217-32, SPIE Optics + Photonics
+External Links: Link
+Cited by: §2.3.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

@@ -1,0 +1,9 @@
+# B2 complete-configuration serialization audit candidate
+
+CPU Slurm preparation only; no submission, scientific release, fitting, quality results, checkpoint deserialization, model setup, or GPU work is authorized by this artifact. Twenty-four separate processes cover both captures, both seeds and six arms. Source and previous successful selected-field evidence are SHA-256 pinned. Each row records the canonical serialization of each top-level field and its errors, then attempts the whole config, which additionally catches cross-field aliasing. A successful result does not establish a complete source/input/runtime lock or B1/B2 release readiness.
+
+The pinned factory performs a hard-block self-test by calling the local paused Trainer override with `None`; this call is permitted. The audit blocks real Trainer initialization and base setup while the factory runs and restores the methods before serialization. It does not instantiate a real Trainer or run actual model setup. It retains the existing factory's other hard-block self-tests.
+
+Matrix events and row journals are append/fsync records; each row gets exclusive stdout/stderr files. Failures and timeouts do not stop later rows, and an existing job output directory is never overwritten. A missing final record means interruption, not success. Pinned source changes, selected-field differences, serialization exceptions, and lack of Slurm or hidden CUDA fail closed. Audit tests use synthetic stand-ins and do not verify actual configs or GPU behavior.
+
+Before any submission, independently inspect the script, source pins, partition and accounting, active queue, and prior jobs. The master owns submission and interpretation. Expected runtime is uncertain; an exhausted timeout is an infrastructure failure, not a scientific outcome.

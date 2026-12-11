@@ -1,0 +1,154 @@
+GlassGS — Beyond the reflection | ECCV 2026
+Skip to content
+◇ GlassGSRESEARCH
+DemoMethodResultsBenchmarkDatasetCitation
+View code ↗
+ECCV 2026  /  Research project ↗
+LOOK THROUGH. RECONSTRUCT BEYOND.
+Beyond thereflection.
+Geometry and Concept-Aware 3D Gaussian Splatting for Reflective Enclosures
+We introduce GlassGS, a geometry- and concept-aware framework that reconstructs objects behind reflective glass while preserving their geometry and appearance.
+Read the paper ↗Explore the code ↗
+↓ A clearer perspective on 3D reconstruction
+REFLECTIVE ENCLOSUREFIG. 01
+↗
+Recover the object.Leave the reflections behind.
+REAL-WORLD SCENEGEOMETRY × CONCEPT
+Mingxuan Cui · Yunrui Zhu · Wuqi Wang · Di Lin · Jianhua ZhangJie Zhang · Ming-Ming Cheng · Shengyong Chen · Qing GuoEuropean Conference on Computer VisionECCV 2026 · pp. 109–127 ↗
+Reconstruct. Reveal.
+Watch the reconstruction demo.
+TomCatVase · Full-image test PSNR · 20 views · Mean over 3 seeds
+About the plot
+Cycle 0 is shown through 105 seconds. After the axis break, the horizontal axis shows cumulative edited views, added in groups of 8. Dots mark measured checkpoints; intermediate values are interpolated. The dashed 3DGS line is its final measured reference, with later baseline training and image-generation waiting time omitted. Rendered images use seed 1; PSNR is averaged over all 20 test views and 3 seeds.
+01 / THE CHALLENGE
+Glass protects objects.Reflections hide them.
+We study the reconstruction of objects inside reflective glass enclosures, as commonly found in museums and exhibitions. Specular reflections change across viewpoints, violate multi-view consistency, and can be reconstructed as false geometry by 3D Gaussian Splatting.
+We identify two complementary properties of these reflections—geometry inconsistency and concept preservation—and use them together to recover a more faithful representation of the enclosed object.
+↗
+Geometry changes.
+We measure appearance variations across views to identify regions affected by reflections through geometry-consistency maps.
+◇
+Concepts remain.
+We leverage the preserved object concept to guide restoration in reflection-contaminated regions.
+02 / A CLEARER VIEW
+The object comesback into focus.
+Move the slider to compare a captured inputwith the GlassGS reconstruction.
+01 View 102 View 203 View 304 View 4
+CAPTURED INPUTGLASSGS
+‹   ›
+01 — View 1 / real-world reflective enclosureCaptured input and our reconstructed view
+MORE REAL-WORLD SCENES
+We reconstruct real-world objects across diverse materials, from plush textiles and plastics to porcelain.Captured inputs (top) and our reconstructed views (bottom).
+Explore the complete visual comparison +
+Captured input
+Vanilla 3DGS
+SpotLess
+GlassGS
+03 / MEASURED ON GLASSFLASH3D
+Better reconstruction.Where the object matters.
+Full-image quality and object-masked metricstell complementary parts of the story.
+18.94 dBObject-masked PSNR
++1.77 dB over vanilla 3DGS
+0.71Object-masked SSIM
+vs. 0.65 for vanilla 3DGS
+24.3%Lower object-masked MAE
+32.59 → 24.68 vs. vanilla 3DGS
+3D reconstructionAdditional baselines2D restoration
+Reconstruction quality on GlassFlash3D
+MethodPSNR ↑SSIM ↑MAE ↓Mask PSNR ↑Mask SSIM ↑Mask MAE ↓
+Vanilla 3DGS15.380.6236.0517.170.6532.59
+DSRNet + 3DGS15.900.6533.3016.910.6832.67
+YTMT + 3DGS15.890.6433.3217.100.6633.21
+SpotLessSplats15.900.6633.9217.750.6930.82
+GlassGS OURS15.900.6831.9918.940.7124.68
+We report full-image and object-masked metrics to evaluate both scene reconstruction and target-object fidelity. Our method ties the best full-image PSNR and achieves the best values on the remaining metrics shown here. Bold marks the best value in each column.
+Comparison with additional reflection-removal baselines
+MethodPSNR ↑SSIM ↑MAE ↓
+IBCLN + 3DGS14.810.5636.84
+ERRNet + 3DGS14.770.5637.02
+RRW + 3DGS14.560.5538.38
+GlassGS15.900.6831.99
+We additionally compare against IBCLN, ERRNet, and RRW by applying each reflection-removal method to individual views before 3DGS reconstruction. We report full-image PSNR, SSIM, and MAE.
+Independent evaluation of our reflection-restoration module
+MethodPSNR ↑SSIM ↑MAE ↓
+YTMT20.920.8521.45
+DSRNet21.710.8719.01
+Consistency-guided diffusion22.560.8918.07
+We evaluate our consistency-guided diffusion module independently against single-image reflection-removal methods on our test images. This 2D restoration evaluation uses a different setting from the 3D reconstruction benchmark.
+04 / THE METHOD
+Two perspectives.One faithful reconstruction.Dive into the paper ↗
+01
+Perceive consistency
+We initialize 3D Gaussians and calculate per-view geometry-consistency maps to identify reflection-contaminated regions.02
+Learn the object
+We use geometry cues to guide object concept learning and restore regions affected by high specular reflections.03
+Refine together
+We reoptimize the reconstruction and recompute consistency maps, allowing the two stages to reinforce each other through iteration.
+THE GLASSGS FRAMEWORK Open figure in full resolution ↗
+THE REFINEMENT LOOP
+Trust the reliable regions.
+We use the consistency map as a soft reliability weight. We retain high-consistency regions of the original images as anchors and use restored content to guide unreliable regions, recomputing the maps after each refinement cycle.
+We learn the object concept once, during the first iteration. In the example shown here, mean consistency increases from 0.89 to 0.91 over three iterations.Geometry-consistency maps across three refinement iterations in an example scene.
+What does each component contribute? +
+We ablate geometry-consistency perception (GCP), reflection-free concept learning (RFCL), and consistency weighting to examine how each component contributes to object reconstruction. Higher object-masked PSNR indicates better recovery.
+Without GCP17.86 dB
+Without RFCL17.62 dB
+Without consistency in Eq. 217.44 dB
+Full GlassGS18.94 dB
+Object-masked PSNR on GlassFlash3D. Bar scale: 16–19 dB (truncated); numerical values are shown explicitly.
+05 / THE DATA BEHIND THE METHOD
+Real reflections.Authentic reference views.
+We build two complementary datasets forrestoration learning and reconstruction evaluation.
+REAL-WORLD / EVALUATION
+GlassFlash3D
+We collect 23 real-world object scenes covering porcelain, plush textiles, smooth and coarse plastics, and other materials.
+80glass-obstructed trainingviews per scene
+20clean test views withobject masks per scene
+We physically remove the glass to capture clean reference views.SYNTHETIC / TRAINING
+GlassFlash2D
+We synthesize 100,000 clean / contaminated image pairs to train our geometry-guided restoration module.
+Background+Reflective foreground+Specular flare
+We combine backgrounds, reflective foregrounds, and specular flares to diversify training. Unseen real reflections can still introduce a domain gap.Our GlassFlash3D dataset: material diversity, clean reference views, and glass-obstructed inputs. Open full figure ↗
+We also evaluate qualitatively on NeuS-HSR, where reflection-free ground-truth images are unavailable.
+06 / EVIDENCE & OPEN QUESTIONS
+Understandingthe boundaries.
+We examine challenging cases and the limitsof our current reconstruction framework.
+How does it behave with two different objects? +
+We investigate concept interference by concatenating images from two separate object scenes to simulate a two-object setting. Joint concept learning can mix their identities, so we recommend learning each object's concept separately. This experiment uses concatenated images rather than a physical capture of two objects in one enclosure.
+Why can a method for driving scenes struggle here? +
+We evaluate DC-Gaussian on a GlassFlash3D scene to examine transfer from driving-scene reconstruction to glass-enclosed objects. The example below shows its reconstructed views alongside the clean reference views. We present this as a qualitative case study, not an aggregate quantitative comparison.
+Ground truth
+DC-Gaussian
+Which cases remain challenging? +
+View-dependent materials
+Our consistency measure may confuse legitimate view-dependent object highlights with glass-reflection artifacts.
+Strong refraction
+Our framework remains sensitive to strong refraction from curved or thick glass, which can violate the assumptions of camera and point-cloud initialization and 3DGS reconstruction.
+Unseen reflections & fine detail
+Our restoration module can leave artifacts under unfamiliar reflections or alter fine details during diffusion editing. We retain reliable source-image regions to constrain this drift.
+07 / BUILD WITH GLASSGS
+A new perspectivestarts here.
+Generate geometry-consistency maps from your own multi-view scene. Find environment setup and the full refinement workflow in the repository.Getting started ↗
+QUICK STARTCopy commandpython train_with_mask.py \
+-s [DATA_PATH] \
+-m [OUTPUT_PATH]
+↳ Maps are saved in view_30000_confidence/
+Requires the base 3DGS environment and the repository's custom rasterizer. See the setup guide before training.
+08 / CITATION
+Inspired by this work?
+If you find our work useful, please consider citing our paper.DOI: 10.1007/978-3-032-37432-5_7 ↗
+BIBTEXCopy citation@inproceedings{cui2026glassgs,
+title = {GlassGS: Geometry and Concept-Aware 3D
+Gaussian Splatting for Reflective Enclosures},
+author = {Cui, Mingxuan and Zhu, Yunrui and
+Wang, Wuqi and Lin, Di and Zhang, Jianhua and
+Zhang, Jie and Cheng, Ming-Ming and
+Chen, Shengyong and Guo, Qing},
+booktitle = {Computer Vision -- ECCV 2026},
+year = {2026},
+pages = {109--127},
+publisher = {Springer Nature Switzerland},
+doi = {10.1007/978-3-032-37432-5_7}
+}
+◇ GlassGS
+Seeing beyond the surface.GitHub ↗Paper ↗Back to top ↑

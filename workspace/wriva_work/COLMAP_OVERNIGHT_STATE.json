@@ -1,0 +1,22 @@
+{
+  "stage": "train_metrics_dreamsim",
+  "jobs": [
+    {
+      "id": "17161985",
+      "name": "train",
+      "required": true
+    },
+    {
+      "id": "17161986",
+      "name": "metrics",
+      "required": true
+    },
+    {
+      "id": "17161987",
+      "name": "dreamsim",
+      "required": true
+    }
+  ],
+  "poll_seconds": 120,
+  "last_failure": null
+}

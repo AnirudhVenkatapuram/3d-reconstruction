@@ -1,0 +1,45 @@
+{
+  "status": "CONVENTION_CHOSEN_INPUT_LOCK_INCOMPLETE",
+  "decision": "use zero-origin proportional camera scaling in the existing probe for paired arms if remaining camera/input and actual trainer checks pass",
+  "reasons": [
+    "dimensions demonstrably mismatch; same explicit deterministic transform applies to every paired arm",
+    "the choice is prospective, image-quality blind, and yields approximately one quarter pixel difference against the half-pixel alternative"
+  ],
+  "limitations": [
+    "upstream resize, crop, undistortion and pixel-origin provenance not established; a half-pixel comparison is not an exhaustive uncertainty bound",
+    "metadata loader passes do not establish camera-image reprojection accuracy",
+    "SfM uses held-out images for calibration; report target-assisted",
+    "no geometry-accuracy or camera-convention recovery claim"
+  ],
+  "probe_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/CAMERA_SCALE_PROBE.json",
+  "probe_sha256": "5b2ef55789772e756df9688002c386cfe716bfab12b6834190c4cb0b2ecb04c1",
+  "scene_checks": {
+    "tanks_temples_train": {
+      "camera_file": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_train/sparse/0/cameras.bin",
+      "actual_sha256": "2c5e9c93df99974a064e09dea5f8faaaa6e644ea07721b250af8e6f00f8bb97a",
+      "expected_sha256": "2c5e9c93df99974a064e09dea5f8faaaa6e644ea07721b250af8e6f00f8bb97a",
+      "match": true,
+      "half_pixel_difference_abs": [
+        0.2498723838693211,
+        0.25
+      ]
+    },
+    "tanks_temples_truck": {
+      "camera_file": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/data_worker/acquisition_v1/camera_scale_probe_v1/tanks_temples_truck/sparse/0/cameras.bin",
+      "actual_sha256": "73c5d017506289508f5048db73210c0ba1c916aceb31bdd7a78ea59c683d4b9b",
+      "expected_sha256": "73c5d017506289508f5048db73210c0ba1c916aceb31bdd7a78ea59c683d4b9b",
+      "match": true,
+      "half_pixel_difference_abs": [
+        0.24987225344915687,
+        0.24977085242896424
+      ]
+    }
+  },
+  "remaining_gates": [
+    "all image/camera/point and split hashes frozen",
+    "actual trainer mapping, downscale and masks verified",
+    "teacher contexts train only",
+    "camera uncertainty disclosed"
+  ],
+  "quality_outcomes_examined": false
+}

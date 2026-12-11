@@ -1,0 +1,3 @@
+
+
+> **Completed attention audit, 15 November 2026:** Recovery22956570 and audit22956640 completed; publication_revision_20261113_v1/RECOVERED_ATTENTION_AUDIT.json validates all16 endpoints. C11-C00 mean effects for aligned are +.04235,+.01787 at seeds42/43 (harm), contradicting original core44 aligned benefits. Permuted interactions versus aligned are -.06572,-.01179; uniform -.01126,-.09931. These two-seed descriptive policy interactions require execution-repeat/source reconciliation and independent confirmation; no attention-uselessness or general benefit claim. Independent prefix restoration array22967151 failed all12 tasks; inspect logs before recovery or B4 release. Original failure/parity evidence remains preserved.

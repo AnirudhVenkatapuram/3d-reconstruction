@@ -1,0 +1,1 @@
+Independent reconstruction of all 12 native step1000 prefixes. No optimization or heldout outcomes. Compare component and first-forward digests, buffers. Failed exact digests are gaps for review. Source is derived from frozen prefix worker; original immutable. Two GPUs plus active recovery stays below global16.

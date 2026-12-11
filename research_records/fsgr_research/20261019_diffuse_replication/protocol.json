@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-10-19T19:35:28.602212+00:00",
+  "steps": 600,
+  "seeds": [
+    42,
+    17,
+    43
+  ],
+  "scenes": [
+    "t02",
+    "t04"
+  ],
+  "cells": [
+    {
+      "scene": "t02",
+      "seed": 42,
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/t02_seed42",
+      "reused": {
+        "full_native_reference": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/stock_fixed_background",
+        "anchored_reference": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training/anchored_all",
+        "native_7_warm": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/native_7_warm"
+      }
+    },
+    {
+      "scene": "t02",
+      "seed": 17,
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/t02_seed17",
+      "reused": {}
+    },
+    {
+      "scene": "t02",
+      "seed": 43,
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/t02_seed43",
+      "reused": {}
+    },
+    {
+      "scene": "t04",
+      "seed": 42,
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/t04_seed42",
+      "reused": {}
+    },
+    {
+      "scene": "t04",
+      "seed": 17,
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/t04_seed17",
+      "reused": {}
+    },
+    {
+      "scene": "t04",
+      "seed": 43,
+      "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/t04_seed43",
+      "reused": {}
+    }
+  ],
+  "interpretation": "Seeds vary continuation camera order, not the base training. One fixed base per scene. t02 seed42 is reused discovery evidence; t04 is an independent scene.",
+  "selection": "Frozen candidate and settings. Validation only; test reporting only. Original train/eval overlaps retained.",
+  "gate": "Per scene, mean candidate validation DS <=1.01 times the strongest mean reference and >=95% of its improvement over frozen base; >=80% improving validation views and no regression >5%+.001 in every seed. Report all paired differences and leave-one-view-out sensitivity. No significance claim from three seeds.",
+  "cost_note": "Reduced active variables do not imply scene compression, measured speedup, or architectural novelty.",
+  "variants": {
+    "full_native_reference": {
+      "bank": "native_stock",
+      "fixed_background": true,
+      "feature": false
+    },
+    "anchored_reference": {
+      "bank": "native_stock",
+      "fixed_background": true,
+      "feature": false,
+      "active_groups": [
+        "color",
+        "opacity",
+        "shape"
+      ]
+    },
+    "native_7_warm": {
+      "bank": "native_stock",
+      "fixed_background": true,
+      "feature": false,
+      "active_groups": [
+        "dc_color",
+        "opacity",
+        "axis_scales"
+      ]
+    }
+  }
+}

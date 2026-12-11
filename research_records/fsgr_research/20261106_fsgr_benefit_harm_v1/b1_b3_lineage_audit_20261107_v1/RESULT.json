@@ -1,0 +1,90 @@
+{
+  "status": "PASS_METADATA_ONLY_NOT_RELEASE",
+  "problems": [],
+  "expected_rows": 40,
+  "sources": {
+    "provider_c": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_reconciled_20261107_v1/provider_c.py",
+      "expected": "9ed79e4c8f674ba52ab61510790781cc8bc0da0c316aa286631917d0e01a04c3",
+      "actual": "9ed79e4c8f674ba52ab61510790781cc8bc0da0c316aa286631917d0e01a04c3"
+    },
+    "fit_core": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_reconciled_20261107_v1/fit_core.py",
+      "expected": "920c0bd841540f6dd01a09eaef079ecbbb73879418f3d850d35c602cea44fbe1",
+      "actual": "920c0bd841540f6dd01a09eaef079ecbbb73879418f3d850d35c602cea44fbe1"
+    },
+    "driver": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_driver_candidate_20261107_v1/driver.py",
+      "expected": "9a48872cdb673cc33ed90220ede7d09b4f4b04920b216c7f7022c0efefb1a8b1",
+      "actual": "9a48872cdb673cc33ed90220ede7d09b4f4b04920b216c7f7022c0efefb1a8b1"
+    },
+    "resource": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_resource_guard_20261107_v1/resource_guard.py",
+      "expected": "a8d0497408d92c52815bfdfdbe32657bd10b85df94b4d33068b2d057df1608f3",
+      "actual": "a8d0497408d92c52815bfdfdbe32657bd10b85df94b4d33068b2d057df1608f3"
+    },
+    "half_shift": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_half_shift_20261107_v1/half_shift_binding.py",
+      "expected": "aad734c5e531e5b54be71657cd3afc6d2d69fd2885c6f0fbb7d26af5cd9081a4",
+      "actual": "aad734c5e531e5b54be71657cd3afc6d2d69fd2885c6f0fbb7d26af5cd9081a4"
+    },
+    "map_training": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_half_shift_20261107_v1/map_training.py",
+      "expected": "befcebcfa75e4a613d3fe8b05123aaf19ed96f32513427a3437ceec05c21c5c7",
+      "actual": "befcebcfa75e4a613d3fe8b05123aaf19ed96f32513427a3437ceec05c21c5c7"
+    },
+    "route_contract": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/route_contract.py",
+      "expected": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c",
+      "actual": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c"
+    },
+    "route_adapter": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/route_adapter.py",
+      "expected": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335",
+      "actual": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335"
+    },
+    "catalog": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_binding_20261107_v1/catalog.py",
+      "expected": "e39baf1374cc78c665158ada912b72fda592f1633df37338f40f8a4b351cb983",
+      "actual": "e39baf1374cc78c665158ada912b72fda592f1633df37338f40f8a4b351cb983"
+    },
+    "runtime_binding": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_reconciled_20261107_v1/runtime_binding.py",
+      "expected": "e965a662990686f66163b72d4af70064511211a52fee89d9464cc4e8bbe6faa4",
+      "actual": "e965a662990686f66163b72d4af70064511211a52fee89d9464cc4e8bbe6faa4"
+    },
+    "teacher_guard": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_subprocess_provider_20261107_v4/teacher_data_guard.py",
+      "expected": "87c843ed4fe2e91d804fc95e9d27c648d3a842eaf5f3c4b1bfe3566c8d5044e0",
+      "actual": "87c843ed4fe2e91d804fc95e9d27c648d3a842eaf5f3c4b1bfe3566c8d5044e0"
+    },
+    "priority": {
+      "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/source/python/fsgr/research/attention_priority.py",
+      "expected": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410",
+      "actual": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410"
+    },
+    "attestation": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_reconciled_20261107_v1/attestation.py",
+      "expected": "ac0a391c148eb8910b651aad22fbb94f40f5bce7aaeb2ca6bdedd12b50260e20",
+      "actual": "ac0a391c148eb8910b651aad22fbb94f40f5bce7aaeb2ca6bdedd12b50260e20"
+    },
+    "teacher_attest": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b2_v7_pure_reconciled_20261107_v1/teacher_attest.py",
+      "expected": "e3fc956696ac14abb90a1aa8ac5c3273ebe0097518e7b73e9f1096e4350ceb9c",
+      "actual": "e3fc956696ac14abb90a1aa8ac5c3273ebe0097518e7b73e9f1096e4350ceb9c"
+    }
+  },
+  "limitations": [
+    "B3 config receipt validates a prior constructor and synthetic strategy; it does not validate this provider.",
+    "No live source/import composition, actual teacher/geometry, restored trainer, CUDA, metric or timing was tested.",
+    "All B3 source/input/spec row hashes and master release remain unset."
+  ],
+  "input_sha256": {
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_child_spec_draft_20261107_v1/B3_CHILD_SPEC_DRAFT.json": "6271cae0a9dd40360a025549b72f8403d89028af9e8559ea3f380cfb718de7a0",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/PLANNED_TASKS_v1.json": "c0b67b5501f632499511cbc1fdf3ca78e0fb8f7cfd317b18ff17cc04838d212b",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_master_20261107_v2/B3_CONFIG_RECEIPT_22613581.json": "bfd36ab457447543bbf4f1e966b536f135db7aa1cb39e3d2752143cdd6159cf0",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_reconciled_provider_20261107_v2/SOURCE_SPEC.json": "b9f2d3dd72d759bc2fd961a02206100cc85e1b021b196a474447ef2539668aa5",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_master_20261107_v2/DISCOVERY_AUDIT_RECEIPT_22611991.json": "2aae835ddb97544f3716999b18f4ffb63c4021ea80a68df7a121e74f0f22ea5c",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_master_20261107_v2/GUIDE_RECEIPT_22611778.json": "56d1f28088428a1f496c6f64614772f70cda68d4745d066876e68caf81d6922a"
+  }
+}

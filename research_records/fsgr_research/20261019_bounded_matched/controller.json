@@ -1,0 +1,18 @@
+{
+  "job": "21571086",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:10:00",
+    "--dependency=afterany:21571081",
+    "--job-name=bounded_decision",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_matched/logs/%x_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_matched/logs/%x_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_matched/advance_bounded_study.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_matched"
+  ],
+  "source_sha256": "add8e5154b3ae12c5c15c8b920d5c08f5886bdb130a3eb04ec2b2ae4e65d3b85"
+}

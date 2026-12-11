@@ -1,0 +1,42 @@
+{
+  "jobs": {
+    "reconstruction": {
+      "job_id": "22092040",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:05:00",
+        "--dependency=afterany:22091630",
+        "--job-name=fsgr_free_space_report",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_free_space_coordinator_v1/reconstruction_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_free_space_coordinator_v1/reconstruction_%j.err",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_free_space_coordinator_v1/collect_free_space_control.py /sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_free_space_reconstruction_v1"
+      ]
+    },
+    "heldout": {
+      "job_id": "22092041",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:05:00",
+        "--dependency=afterany:22091633",
+        "--job-name=fsgr_free_space_report",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_free_space_coordinator_v1/heldout_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_free_space_coordinator_v1/heldout_%j.err",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_free_space_coordinator_v1/collect_free_space_control.py /sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_free_space_heldout_v1"
+      ]
+    }
+  },
+  "source_sha256": {
+    "collect_evidence_revision.py": "0fbc12c3643e20fba08152a87a4a33ec2ff7046beb8735967d13b55dab37e8b5",
+    "collect_free_space_control.py": "5e5cd83660067fae0d628360d48ed317dc9383b67880c871af9d983b09df6efe"
+  }
+}

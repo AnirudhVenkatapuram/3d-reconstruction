@@ -1,0 +1,1285 @@
+Untitled Document
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1 Introduction
+2 Related Work
+Neural Radiance Fields
+Recent progress on NeRF models
+Modeling non-static scenes
+3 Method
+3.1 Sensitivity to outliers
+3.2 Robustness to outliers
+Robustness via semantic segmentation
+Robust estimators
+3.3 Robustness via Trimmed Least Squares
+Iteratively Reweighted least Squares
+Trimmed Robust Kernels
+4 Experiments
+4.1 Baselines
+4.2 Datasets –
+Natural scenes
+Synthetic scenes
+4.3 Evaluation
+Comparison to mip-NeRF 360 –
+Comparison to D2NeRF –
+Ablations –
+Sensitivity –
+5 Conclusions
+Limitations
+References
+6.1 Dataset Description
+6.1.1 Natural Scenes
+Apartment (Statue & Android)
+Robotics Lab (Crab & BabyYoda)
+6.1.2 Synthetic Scenes
+6.2 Training Details
+RobustNeRF
+mip-NeRF 360 [4]
+D2NeRF [53]
+6.3 Experiments
+6.3.1 Comparison to mip-NeRF 360
+6.3.2 Comparison to D2NeRF
+6.3.3 Sensitivity to Hyperparameters
+6.3.4 View-dependent effects
+6.3.5 More Qualitative Results
+License: CC BY 4.0
+arXiv:2302.00833v2 [cs.CV] 26 Jul 2024
+Sara Sabour
+Suhani Vora
+Daniel Duckworth
+Ivan Krasin
+David J. Fleet
+Andrea Tagliasacchi
+Affiliation:
+Affiliation: Google Research, Brain Team
+University of Toronto
+Simon Fraser University
+Abstract
+Neural radiance fields (NeRF) excel at synthesizing new views given multi-view, calibrated images of a static scene.
+When scenes include distractors, which are not persistent during image capture (moving objects, lighting variations, shadows), artifacts appear as view-dependent effects or ’floaters’.
+To cope with distractors, we advocate a form of robust estimation for NeRF training, modeling distractors in training data as outliers of an optimization problem.
+Our method successfully removes outliers from a scene and improves upon our baselines, on synthetic and real-world scenes.
+Our technique is simple to incorporate in modern NeRF frameworks, with
+few hyper-parameters.
+It does not assume a priori knowledge of the types of distractors, and is instead focused on the optimization problem rather than pre-processing or modeling transient objects.
+More results at https://robustnerf.github.io.
+44footnotetext: Work done at Google Research.
+1 Introduction
+The ability to understand the structure of a static 3D scene from 2D images alone is a fundamental problem is computer vision [44]. It finds applications in AR/VR for mapping virtual environments [6, 61, 36], in autonomous robotics for action planning [1], and in photogrammetry to create digital copies of real-world objects [34].
+Neural fields [55] have recently revolutionized this classical task, by storing 3D representations within the weights of a neural network [39].
+These representations are optimized by back-propagating image differences.
+When the fields store view-dependent radiance and volumetric rendering is employed [21], we can capture 3D scenes with photo-realistic accuracy, and we refer to the generated representation as Neural Radiance Fields, or NeRF [25]).
+Training of NeRF models generally requires a large collection of images equipped with accurate camera calibration, which can often be recovered via structure-from-motion [37].
+Behind its simplicity, NeRF hides several assumptions.
+As models are typically trained to minimize error in RGB color space, it is of paramount importance that images are photometrically consistent – two photos taken from the same vantage point should be identical up to noise.
+Unless one employs a method explicitly accounting for it [35], one should manually hold a camera’s focus, exposure, white-balance, and ISO fixed.
+Figure 1:
+NeRF assumes photometric consistency in the observed images of a scene.
+Violations of this assumption,
+as with the images in the top row, yield reconstructed scenes with inconsistent content in the form of “floaters” (highlighted with ellipses).
+We introduce a simple technique that produces clean reconstruction by automatically ignoring distractors without explicit supervision.
+However, properly configuring one’s camera is not all that is required to capture high-quality NeRFs – it is also important to avoid distractors: anything that isn’t persistent throughout the entire capture session.
+Distractors come in many shapes and forms, from the hard-shadows cast by the operators as they explore the scene to a pet or child casually walking within the camera’s field of view.
+Distractors are tedious to remove manually, as this would require pixel-by-pixel labeling.
+They are also tedious to detect, as typical NeRF scenes are trained from hundreds of input images, and the types of distractors are not known a priori.
+If distractors are ignored, the quality of the reconstruction scene suffers significantly; see .
+In a typical capture session, it is difficult to
+to capture multiple images of the same scene from the same viewpoint, rendering distractors challenging to model mathematically.
+As such, while view-dependent effects are what give NeRF their realistic look, how can the model tell the difference between a distractor and a view-dependent effect?
+Despite the challenges, the research community has devised several approaches to overcome this issue:
+•
+If distractors are known to belong to a specific class (e.g., people), one can remove them with a pre-trained semantic segmentation model [35, 43] – this process does not generalize to “unexpected” distractors such as shadows.
+•
+One can model distractors as per-image transient phenomena, and control the balance of transient/persistent modeling [23] – however, it is difficult to tune the losses that control this Pareto-optimal objective.
+•
+One can model data in time (i.e., high-framerate video) and decompose
+the scene into static and dynamic (i.e., distractor) components [53] – but this clearly only applies to video rather than photo collection captures.
+Conversely, we approach the problem of distractors by modeling them as outliers in NeRF optimization.
+We analyze the aforementioned techniques through the lens of robust estimation,
+allowing us to understand their behavior, and to design a method that is not only simpler to implement but also more effective (see ).
+As a result, we obtain a method that is straightforward to implement, requires minimal-to-no hyper-parameter tuning, and achieves state-of-the-art performance.
+We evaluate our method:
+•
+quantitatively, in terms of reconstruction with synthetically, yet photo-realistically, rendered data;
+•
+qualitatively on publicly available datasets
+(often fine-tuned to work effectively with previous methods);
+•
+on a new collection of natural and synthetic scenes, including those autonomously acquired by a robot, allowing us to demonstrate the sensitivity of previous methods to hyper-parameter tuning.
+2 Related Work
+We briefly review the basics and notation of Neural Radiance Fields.
+We then
+describe recent progress in NeRF research, paying particular attention to techniques for modeling of static/dynamic scenes.
+Neural Radiance Fields
+A neural radiance field (NeRF) is a continuous volumetric representation of a 3D scene, stored within the parameters of a neural network 𝜽\boldsymbol{\theta}.
+The representation maps a position 𝐱\mathbf{x} and view direction 𝐝\mathbf{d} to a view-dependent RGB color and view-independent density:
+𝐜⁡(𝐱,𝐝)σ⁡(𝐱)}​f​(𝐱,𝐝,𝜽)\begin{cases}\mathbf{c}(\mathbf{x},\mathbf{d})\\
+\sigma(\mathbf{x})\end{cases}f(\mathbf{x},\mathbf{d};\boldsymbol{\theta})
+(1)
+This representation is trained from a collection, {(𝐂i,𝐓i)}\{(\mathbf{C}_{i},\mathbf{T}_{i})\}, of images 𝐂i\mathbf{C}_{i} with corresponding calibration parameters 𝐓i\mathbf{T}_{i} (camera extrinsics and intrinsics).
+During training the calibration information is employed to convert each pixel of the image into a ray 𝐫=(𝐨,𝐝)\mathbf{r}{=}(\mathbf{o},\mathbf{d}), and rays are drawn randomly from input images to form a training mini-batch (𝐫∼𝐂i\mathbf{r}{\sim}\mathbf{C}_{i}).
+The parameters 𝜽\boldsymbol{\theta} are optimized to correctly predict the colors of the pixels in the batch via the L2 photometric-reconstruction loss:
+ℒrgb​(𝜽)\displaystyle\mathcal{L}_{\text{rgb}}(\boldsymbol{\theta})
+=∑i𝔼𝐫∼𝐂i​[ℒrgb𝐫,i​(𝜽)]\displaystyle=\sum_{i}\mathbb{E}_{\mathbf{r}\sim\mathbf{C}_{i}}\left[\mathcal{L}_{\text{rgb}}^{\mathbf{r},i}(\boldsymbol{\theta})\right]
+(2)
+ℒrgb𝐫,i​(𝜽)\displaystyle\mathcal{L}_{\text{rgb}}^{\mathbf{r},i}(\boldsymbol{\theta})
+=‖𝐂⁡(𝐫,𝜽)−𝐂i​(𝐫)‖22\displaystyle=||\mathbf{C}(\mathbf{r};\boldsymbol{\theta})-\mathbf{C}_{i}(\mathbf{r})||_{2}^{2}
+(3)
+Parameterizing the ray as 𝐫⁡(t)=𝐨+t​𝐝\mathbf{r}(t)=\mathbf{o}+t\mathbf{d}, the NeRF model image 𝐂⁡(𝐫,𝜽)\mathbf{C}(\mathbf{r};\boldsymbol{\theta}) is generated pixel-by-pixel volumetric rendering based on σ⁡(⋅)\sigma(\cdot) and 𝐜⁡(⋅)\mathbf{c}(\cdot) (e.g., see [42, 25]).
+Recent progress on NeRF models
+NeRF models have recently been extended
+in several ways.
+A major thread has been the speedup of training [27, 15] and inference  [13, 6], enabling today’s models to be trained in minutes [27], and rendered on mobile in real-time [6].
+While initially restricted to forward-facing scenes, researchers quickly found ways to model real-world 360∘360^{\circ} scenes [4, 59], and to reduce the required number of images, via sensor fusion [35] or hand-designed priors [28].
+We can now deal with image artifacts such as motion blur [22], exposure [24], and lens distortion [14].
+And the requirement of (precise) camera calibrations is quickly being relaxed with the introduction of techniques for local camera refinement [19, 8], or direct inference [58].
+While a NeRF typically represents geometry via volumetric density, there exist models custom-tailored to predict surfaces [51, 29], which can be extended to use predicted normals to significantly improve reconstruction quality [57, 50].
+Given high-quality normals [47], inferring the (rendering) structure of a scene becomes a possibility [5].
+We also note recent papers about additional applications to generalization [56], semantic understanding [48], generative modeling [33], robotics [1], and text-to-3D [31].
+Modeling non-static scenes
+Figure 2:
+Ambiguity –
+A simple 2D scene where a static object (blue) is captured by three cameras.
+During the first and third capture the scene is not photo-consistent as a distractor was within the field of view.
+Not photo-consistent portions of the scene can end up being encoded as view-dependent effects – even when we assume ground truth geometry.
+For unstructured scenes like those considered here, the community has focused on reconstructing both static and non-static elements from video.
+The most direct approach, treating time as an auxiliary input, leads to cloudy geometry and a lack of fine detail [54, 11].
+Directly optimizing per-frame latent codes as an auxiliary input has proved more effective [17, 30, 53].
+The most widely-adopted approach is to fit a time-conditioned deformation field mapping 3D points between pairs of frames [18, 49] or to a canonical coordinate frame [9, 32, 45, 10, 20].
+Given how sparsely space-time is sampled, all methods require careful regularization, optimization, or additional training signals to achieve acceptable results.
+Relatively little attention has been given to removing non-static elements.
+One common approach is to segment and ignore pixels which are likely to be distractors [43, 35].
+While this eliminates larger objects, it fails to account for secondary effects like shadows.
+Prior attempts to model distractors as outliers still leave residual cloudy geometry [23].
+3 Method
+The classical NeRF training losses (3) are effective for capturing scenes that are photometrically consistent, leading to the photo-realistic novel-view synthesis that we are now accustomed to seeing in recent research.
+However, “what happens when there are elements of the scene that are not persistent throughout the entire capture session?”
+Simple examples of such scenes include those in which an object is only present in some fraction of the observed images, or may not remain in the same position in all observed images.
+For example,
+depicts a 2D scene comprising a persistent object (the truck), along with several transient objects (e.g., people and a dog).
+While rays in blue from the three cameras intersect the truck, the green and orange rays from cameras 1 and 3 intersect transient objects.
+For video capture and spatio-temporal NeRF models, the persistent objects comprise the “static” portion of the scene, while the rest would be called the “dynamic”.
+3.1 Sensitivity to outliers
+For Lambertian scenes, photo-consistent structure is view independent, as scene radiance only depends on the incident light [16].
+For such scenes, view-dependent NeRF models like (1), trained by minimizing (3), admit local optima in which transient objects are explained by view-dependent terms.
+depicts this,
+with the outgoing color corresponding to the memorized color of the outlier – i.e. view-dependent radiance.
+Such models exploit the view-dependent capacity of the model to over-fit observations, effectively memorizing the transient objects.
+One can alter the model to remove dependence on 𝐝\mathbf{d}, but the L2 loss remains problematic as least-squares (LS) estimators are sensitive to outliers, or heavy-tailed noise distributions.
+Under more natural conditions, dropping the Lambertian assumption, the problem becomes more complex as both non-Lambertian reflectance phenomena and outliers can be explained as view-dependent radiance.
+While we want the models to capture photo-consistent view-dependent radiance,
+outliers and other transient phenomena should ideally be ignored.
+And in such cases, optimization with an L2 loss (3) yields significant errors in reconstruction; see .
+Problems like these are pervasive in NeRF model fitting, especially in uncontrolled environments with complex reflectance, non-rigidity, or independently moving objects.
+3.2 Robustness to outliers
+Robustness via semantic segmentation
+One way to reduce outlier contamination during NeRF model optimization is to rely on an oracle 𝐒\mathbf{S} that specifies whether a given pixel 𝐫\mathbf{r} from image ii is an outlier, and should therefore be excluded from the empirical loss, replacing (3) with:
+ℒoracle𝐫,i​(𝜽)=𝐒i​(𝐫)⋅‖𝐂⁡(𝐫,𝜽)−𝐂i​(𝐫)‖22\mathcal{L}_{\text{oracle}}^{\mathbf{r},i}(\boldsymbol{\theta})=\mathbf{S}_{i}(\mathbf{r})\cdot||\mathbf{C}(\mathbf{r};\boldsymbol{\theta})-\mathbf{C}_{i}(\mathbf{r})||_{2}^{2}
+(4)
+In practice, a pre-trained (semantic) segmentation network 𝒮\mathcal{S} might serve as an oracle, 𝐒i=𝒮⁡(𝐂i)\mathbf{S}_{i}{=}\mathcal{S}(\mathbf{C}_{i}).
+E.g., Nerf-in-the-wild [23] employed a semantic segmenter to remove pixels occupied by people, as they are outliers in the context of photo-tourism.
+Urban Radiance Fields [35] segmented out sky pixels, while LOL-NeRF [33] ignored pixels not belonging to faces.
+The obvious problem with this approach is the need for an oracle to detect arbitrary distractors.
+Robust estimators
+Another way to reduce sensitivity to outliers is to replace the conventional L2 loss (3) with a robust loss (e.g., [41, 2]), so that photometrically-inconsistent observations can be down-weighted during optimization.
+Given a robust kernel κ⁡(⋅)\kappa(\cdot), we rewrite our training loss as:
+ℒrobust𝐫,i​(𝜽)=κ⁡(‖𝐂⁡(𝐫,𝜽)−𝐂i​(𝐫)‖2)\mathcal{L}_{\text{robust}}^{\mathbf{r},i}(\boldsymbol{\theta})=\kappa(||\mathbf{C}(\mathbf{r};\boldsymbol{\theta})-\mathbf{C}_{i}(\mathbf{r})||_{2})
+(5)
+where κ⁡(⋅)\kappa(\cdot) is positive and monotonically increasing.
+MipNeRF [3], for example, employs an L1 loss κ⁡(ϵ)=|ϵ|\kappa(\epsilon){=}|\epsilon|, which provides some degree of robustness to outliers during NeRF training.
+Given our analysis, a valid question is whether we can straightforwardly employ a robust kernel to approach our problem, and if so, given the large variety of robust kernels [2], which is the kernel of choice.
+Figure 3: Histograms –
+Robust estimators perform well when the distribution of residuals agrees with the one implied by the estimator (e.g., Gaussian for L2, Laplacian for L1).
+Here we visualize the ground-truth distribution of residuals (bottom-left), which is hardly a good match with any simple parametric distribution.
+Unfortunately, as discussed above, outliers and non-Lambertian effects can both be modelled as view-dependent effects (see Figure 3).
+As a consequence, with simple application of robust estimators it can be difficult to separate signal from noise.
+shows examples in which outliers are removed, but fine-grained texture and view-dependent details are also lost, or conversely, fine-grained details are preserved, but outliers cause artifacts in the reconstructed scene.
+One can also observe mixtures of these cases in which details are not captured well, nor are outliers fully removed.
+We find that this behaviour occurs consistently for many different robust estimators and parameter settings.
+Training time can also be problematic. The robust estimator gradient w.r.t. model parameters can be expressed using the chain rule as
+∂κ⁡(ϵ⁡(𝜽))∂𝜽|𝜽(t)=∂κ⁡(ϵ)∂ϵ|ϵ⁡(𝜽(t))⋅∂ϵ⁡(𝜽)∂𝜽|𝜽(t)\left.\frac{\partial\kappa(\epsilon(\boldsymbol{\theta}))}{\partial\boldsymbol{\theta}}\right|_{\boldsymbol{\theta}^{(t)}}=\left.\frac{\partial\kappa(\epsilon)}{\partial\epsilon}\right|_{\epsilon(\boldsymbol{\theta}^{(t)})}\cdot\left.\frac{\partial\epsilon(\boldsymbol{\theta})}{\partial\boldsymbol{\theta}}\right|_{\boldsymbol{\theta}^{(t)}}
+(6)
+The second factor is the classical NeRF gradient.
+The first factor is the kernel gradient evaluated at the current error residual ϵ⁡(𝜽(t))\epsilon(\boldsymbol{\theta}^{(t)}).
+During training, large residuals can equivalently come from high-frequency details that have not yet been learnt, or they may arise from outliers (see  (bottom)).
+This explain why robust optimization, implemented as (5), should not be expected to decouple high-frequency details from outliers.
+Further, when strongly robust kernels are employed, like redescending estimators, this also explains the loss of visual fidelity. That is, because the gradient of (large) residuals get down-weighted by the (small) gradients of the kernel, slowing down the learning of these fine-grained details (see  (top)).
+Figure 4:
+Kernels –
+(top-left) Family of robust kernels [2], including L2 (α=2\alpha{=}{2}), Charbonnier (α=1\alpha{=}{1}) and Geman-McClure (α=−2\alpha{=}{-2}).
+(top-right)
+Mid-training, residual magnitudes are similar for distractors and fine-grained details, and pixels with large residuals are learned more slowly, as the gradient of re-descending kernels flattens out.
+(bottom-right)
+A too aggressive Geman-McClure in down-weighting large residuals
+removes both outliers and high-frequency detail.
+(bottom-left)
+A less aggressive Geman-McClure does not effectively remove outliers.
+3.3 Robustness via Trimmed Least Squares
+In what follows we advocate a form of iteratively reweighted least-squares (IRLS) with a Trimmed least squares (LS) loss for NeRF model fitting.
+Iteratively Reweighted least Squares
+Figure 5: Algorithm –
+We visualize our weight function computed by residuals on two examples:
+(top) the residuals of a (mid-training) NeRF rendered from a training viewpoint,
+(bottom) a toy residual image containing residual of small spatial extent (dot, line) and residuals of large spatial extent (squares).
+Notice residuals with large magnitude but small spatial extent (texture of the box, dot, line) are included in the optimization, while weaker residuals with larger spatial extent are excluded.
+Note that while we operate on patches, we visualize the weight function on the whole image to facilitate visualization.
+IRLS is a widely used method for robust estimation that involves solving a sequence of weighted LS problems, the weights of which are adapted to reduce the influence of outliers.
+To that end, at iteration tt, one can write the loss as
+ℒrobust𝐫,i​(𝜽(t))\displaystyle\mathcal{L}_{\text{robust}}^{\mathbf{r},i}(\boldsymbol{\theta}^{(t)})
+=ω⁡(ϵ(t−1)​(𝐫))⋅‖𝐂⁡(𝐫,𝜽(t))−𝐂i​(𝐫)‖22\displaystyle=\omega(\boldsymbol{\epsilon}^{(t-1)}(\mathbf{r}))\cdot||\mathbf{C}(\mathbf{r};\boldsymbol{\theta}^{(t)})-\mathbf{C}_{i}(\mathbf{r})||_{2}^{2}
+ϵ(t−1)​(𝐫)\displaystyle\boldsymbol{\epsilon}^{(t-1)}(\mathbf{r})
+=‖𝐂⁡(𝐫,𝜽(t−1))−𝐂i​(𝐫)‖2\displaystyle=||\mathbf{C}(\mathbf{r};\boldsymbol{\theta}^{(t-1)})-\mathbf{C}_{i}(\mathbf{r})||_{2}
+(7)
+For weight functions given by
+ω⁡(ϵ)=ϵ−1⋅∂κ⁡(ϵ)/∂ϵ\omega(\epsilon){=}\epsilon^{-1}\cdot\partial\kappa(\epsilon)/\partial\epsilon
+one can show that, under suitable conditions, the iteration converges to a local minima of (5) (see [41, Sec. 3]).
+This framework admits a broad family of losses, including maximum likelihood estimators for heavy-tailed noise processes. Examples in  include  the Charbonnier loss
+(smoothed L1), and more aggressive redescending estimators such as the Lorentzian or Geman-McClure [2].
+The objective in (4) can also be viewed as a weighted LS objective, the binary weights of which are provided by an oracle.
+And, as discussed at length below, one can also view several recent methods like NeRFW [23] and D2NeRF [53] through the lens of IRLS and weighted LS.
+Nevertheless, choosing a suitable weight function ω⁡(ϵ)\omega(\epsilon) for NeRF optimization is non-trivial, due in large part to the intrinsic ambiguity between view-dependent radiance phenomena and outliers.
+One might try to solve this problem by learning a neural weight function [40], although generating enough annotated training data might be prohibitive.
+Instead, the approach taken below is to exploit inductive biases in the structure of outliers, combined with the simplicity of a robust, trimmed LS estimator.
+Trimmed Robust Kernels
+Our goal is to develop a weight function for use in iteratively weighted LS optimization that is simple and captures useful inductive biases for NeRF optimization.
+For simplicity we opt for a binary weight function with intuitive parameters that adapts naturally through model fitting so that fine-grained image details that are not outliers can be learned quickly.
+It is also important to capture the structured nature of typical outliers, contrary to the typical i.i.d. assumption in most robust estimator formulations.
+To this end, the weight function should capture spatial smoothness of the outlier process, recognizing that objects typically have continuous local support, and hence outliers are expected to occupy large, connected regions of an image (e.g., the silhouette of a person to be segmented out from a photo-tourism dataset).
+Surprisingly, a relatively simple weight function embodies these properties and performs extremely well in practice.
+The weight function is based on so-called trimmed estimators that are used in trimmed least-squares, like that used in trimmed ICP [7].
+We first sort residuals, and assume that residuals below a certain percentile are inliers.
+Picking the 50% percentile for convenience (i.e., median), we define
+ω~​(𝐫)=ϵ⁡(𝐫)≤𝒯ϵ,𝒯ϵ=Median𝐫​{ϵ⁡(𝐫)}.\tilde{\omega}(\mathbf{r})=\epsilon(\mathbf{r})\leq\mathcal{T}_{\epsilon}\penalty\ ,\penalty\ \penalty\ \penalty\ \mathcal{T}_{\epsilon}=\text{Median}_{\mathbf{r}}\{\epsilon(\mathbf{r})\}\penalty\ .
+(8)
+To capture spatial smoothness of outliers we spatially diffuse inlier/outlier labels ω\omega with a 3×33{\times}3 box kernel ℬ×3\mathcal{B}_{3\!\times\!3}.
+Formally, we define
+𝒲(𝐫)=ω~(𝐫)|(ω~(𝐫)⊛ℬ3×3)≥𝒯⊛,𝒯⊛=0.5.\displaystyle\mathcal{W}(\mathbf{r})=\tilde{\omega}(\mathbf{r})|(\tilde{\omega}(\mathbf{r})\circledast\mathcal{B}_{3\times 3})\geq\mathcal{T}_{\circledast}\penalty\ ,\penalty\ \penalty\ \penalty\ \mathcal{T}_{\circledast}=0.5\penalty\ .
+(9)
+This helps to avoid classifying high-frequency details as outliers, allowing them to be captured by the NeRF model during optimization (see ).
+While the trimmed weight function (9) improves the robustness of model fitting, it sometimes misclassifies fine-grained image details early in training where the NeRF model first captures coarse-grained structure. These localized texture elements may emerge but only after very long training times.
+We find that stronger inductive bias to spatially coherence allows fine-grained details to be learned more quickly.
+To that end, we aggregate the detection of outliers on ×1616\!{\times}\!16 neighborhoods;
+i.e., we label entire ×88\!\times\!8 patches as outliers or inliers based on the behavior of 𝒲\mathcal{W} in the 16×1616{\times}16 neighborhood of the patch .
+Denoting the N×NN{\times}N neighborhood of pixels around 𝐫\mathbf{r} as ℛN​(𝐫)\mathcal{R}_{N}(\mathbf{r}), we define
+ω​(ℛ8​(𝐫))\displaystyle\omega(\mathcal{R}_{8}(\mathbf{r}))
+=𝒲(𝐫)|𝔼𝐬∼ℛ16​(𝐫)[𝒲(𝐬)]≥𝒯ℛ,𝒯ℛ=0.6.\displaystyle=\mathcal{W}(\mathbf{r})|\mathbb{E}_{\mathbf{s}\sim\mathcal{R}_{16}(\mathbf{r})}\left[\mathcal{W}(\mathbf{s})\right]\geq\mathcal{T}_{\mathcal{R}}\,,\penalty\ \penalty\ \penalty\ \mathcal{T}_{\mathcal{R}}=0.6\,.
+(10)
+This robust weight function
+evolves during optimization, as one expects with IRLS where the weights are a function of the residuals at the previous iteration.
+That is, the labeling of pixels as inliers/outliers changes during training, and settles around masks similar to the one an oracle would provide as training converges (see ).
+Figure 6:
+Residuals –
+For the dataset shown in the top row, we visualize the dynamics of the RobustNeRF training residuals, which show how over time the estimated distractor weights go from being random ((t/T)=0.5%(t/T){=}0.5\%) to identify distractor pixels ((t/T)=100%(t/T){=}100\%) without any explicit supervision.
+4 Experiments
+We implement our robust loss function in the MultiNeRF codebase [26] and apply it to mip-NeRF 360 [4].
+We dub this method “RobustNeRF”.
+To evaluate RobustNeRF, we compare against baselines on several scenes containing different types of distractors.
+Where possible, we quantitatively compare reconstructions to held-out, distraction-free images;
+we report three metrics, averaged across held-out frames, namely,
+PSNR, SSIM [52], and LPIPS [60].
+We compare different methods on two collections of scenes, i.e., those provided by the authors of D2NeRF, and novel datasets described below.
+We also present a series of illustrative experiments on synthetic scenes, shedding light on RobustNeRF’s efficacy and inner workings.
+4.1 Baselines
+We compare RobustNeRF to variants of mip-NeRF 360 optimized with different loss functions (L2L_{2}, L1L_{1}, and Charbonnier).
+These variants serve as natural baselines for models
+with limited or no robustness to outliers.We also compare to D2NeRF, a recent method for reconstructing dynamic scenes from monocular video. Unlike our method, D2NeRF is designed to reconstruct distractors rather than discard them.
+While D2NeRF is presented as a method for monocular video, it does not presuppose temporal continuity, and can be directly applied to unordered images.
+We omit additional comparisons to NeRF-W as its performance falls short of D2NeRF [53].
+For more details on model training, see the supplementary material.
+4.2 Datasets –
+In addition to scenes from D2NeRF, we introduce a set of natural and synthetic scenes. They facilitate the evaluation of RobustNeRF’s effectiveness on illustrative use cases, and they enable empirical analysis under controlled conditions.
+Figure 7: Dataset –
+Sample training images showing the distractors in each scene.
+Statue and Android were acquired manually, and the others with a robotic arm.
+In the robotic setting we have pixel-perfect alignment of distractor vs. distractor-free images.
+Statue
+Android
+Crab
+BabyYoda
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+mip-NeRF 360 (L2L_{2})
+0.36
+0.66
+19.09
+0.40
+0.65
+19.35
+0.27
+0.77
+25.73
+0.31
+0.75
+22.97
+mip-NeRF 360 (L1L_{1})
+0.30
+0.72
+19.55
+0.40
+0.66
+19.38
+0.22
+0.79
+26.69
+0.22
+0.80
+26.15
+mip-NeRF 360 (Ch.)
+0.30
+0.73
+19.64
+0.40
+0.66
+19.53
+0.21
+0.80
+27.72
+0.23
+0.80
+25.22
+D2NeRF
+0.48
+0.49
+19.09
+0.43
+0.57
+20.61
+0.42
+0.68
+21.18
+0.44
+0.65
+17.32
+RobustNeRF
+0.28
+0.75
+20.89
+0.31
+0.65
+21.72
+0.21
+0.81
+30.75
+0.20
+0.83
+30.87
+mip-NeRF 360 (clean)
+0.19
+0.80
+23.57
+0.31
+0.71
+23.10
+0.16
+0.84
+32.55
+0.16
+0.84
+32.63
+Figure 8:
+Evaluation on Natural Scenes –
+RobustNeRF outperforms baselines and
+D2NeRF [53] on novel view synthesis with real-world captures.
+The table provides a quantitative comparison of
+RobustNeRF, D2NeRF and mip-NeRF 360 using different reconstruction losses.
+The last row reports mip-NeRF 360 trained on a distractor-free version of each dataset, giving an upperbound for RobustNeRF performance.
+We also visualize samples from each scene rendered with each of the methods. See Supplementary Material for more samples.
+Natural scenes
+We capture seven natural scenes exemplifying different types of distractors.
+Scenes are captured in three settings, on the street, in an apartment and in a robotics lab.
+Distractor objects are moved, or are allowed to move, between frames to simulate capture over extended periods of time.
+We vary the number of unique distractors from 1 (Statue) to 150 (BabyYoda),
+and their movements.
+Unlike prior work on monocular video, frames are captured without a clear temporal ordering (see ).
+The other three (i.e., Street1, Street2, and Gloss) include view-dependence effects, the results of which are shown in the supplementary material.
+We also capture additional frames without distractors to enable quantitative evaluations.
+Camera poses are estimated using COLMAP [38].
+A full description of each scene in the supplementary material.
+Synthetic scenes
+To further evaluate RobustNeRF, we generate synthetic scenes using the Kubric dataset generator [12].
+Each scene is constructed by placing a set of simple geometries in an empty, texture-less room.
+In each scene, a subset of objects remain fixed while the other objects (i.e., distractors) change position from frame to frame.
+By varying the number of objects, their size, and the way they move, we control the level of distraction in each scene.
+We use these scenes to examine RobustNeRF’s sensitivity to its hyperparameters, see supplementary material.
+4.3 Evaluation
+Car
+Cars
+Bag
+Chairs
+Pillow
+LPIPS↓\downarrow
+MS-SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+MS-SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+MS-SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+MS-SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+MS-SSIM↑\uparrow
+PSNR↑\uparrow
+NeRF-W [23]
+.218
+.814
+24.23
+.243
+.873
+24.51
+.139
+.791
+20.65
+.150
+.681
+23.77
+.088
+.935
+28.24
+NSFF [18]
+.200
+.806
+24.90
+.620
+.376
+10.29
+.108
+.892
+25.62
+.682
+.284
+12.82
+.782
+.343
+4.55
+NeuralDiff [46]
+.065
+.952
+31.89
+.098
+.921
+25.93
+.117
+.910
+29.02
+.112
+.722
+24.42
+.565
+.652
+20.09
+D2NeRF [53]
+.062
+.975
+34.27
+.090
+.953
+26.27
+.076
+.979
+34.14
+.095
+.707
+24.63
+.076
+.979
+36.58
+RobustNeRF
+.013
+.988
+37.73
+.063
+.957
+26.31
+.006
+.995
+41.82
+.007
+.992
+41.23
+.018
+.990
+38.95
+Figure 9:
+Evaluations on D2NeRF Synthetic Scenes –
+Quantitative and qualitative evaluations on the Kubric synthetic dataset introduced by D2NeRF, consisting of 200 training frames (with distractor) and 100 novel views for evaluation (without distractor).
+We evaluate RobustNeRF on its ability to ignore distractors while accurately reconstructing the static elements of a scene.
+We train RobustNeRF, D2NeRF, and variants of mip-NeRF 360 on scenes where distraction-free frames are available.
+Models are trained on frames with distractors and evaluated on distractor-free frames.
+Comparison to mip-NeRF 360 –
+On natural scenes, RobustNeRF generally outperforms variants of mip-NeRF 360 by 1.3 to 4.7 dB in PSNR.
+As L2L_{2}, L1L_{1}, and Charbonnier losses weigh all pixels equally, the model is forced to represent, rather than ignore, distractors as “clouds” with view-dependent appearance.
+We find clouds to be most apparent when distractors remain stationary for multiple frames.
+In contrast, RobustNeRF’s loss isolates distractor pixels and assigns them a weight of zero (see ).
+To establish an upper bound on reconstruction accuracy, we train mip-NeRF 360 with Charbonnier loss on distraction-free versions of each scene,
+the images for which are taken from (approximately) the same viewpoints.
+Reassuringly, RobustNeRF when trained on distraction-free frames, achieves nearly identical accuracy; see .
+While RobustNeRF consistently outperforms mip-NeRF 360, the gap is smaller in the Apartment scenes (Statue, Android) than the Robotics Lab scenes (Crab, BabyYoda).
+This can be explained by challenging background geometry, errors in camera parameter estimation, and imperceptible changes to scene appearance.
+For further discussion, see the supplementary material.
+Comparison to D2NeRF –
+Quantitatively, RobustNeRF matches or outperforms D2NeRF by as much as 12 dB PSNR depending on the number of unique outlier objects in the capture. Results on
+D2NeRF real scenes are provided in the supplementary material for qualitative comparison.
+In Statue and Android, 1 and 3 non-rigid objects are moved around the scene, respectively.
+D2NeRF is able to model these objects and thus separate them from the scenes’ static content.
+In the remaining scenes, a much larger pool of 100 to 150 unique, non-static objects are used – too many for D2NeRF to model effectively.
+As a result, “cloud” artifacts appear in its static representation, similar to those produced by mip-NeRF 360.
+In contrast, RobustNeRF identifies non-static content as outliers and omits it during reconstruction.
+Although both methods use a similar number of parameters, D2NeRF’s peak memory usage is 2.3x higher than RobustNeRF and 37x higher when normalizing for batch size.
+This is a direct consequence of model architecture: D2NeRF is tailored to simultaneously modeling static and dynamic content and thus merits higher complexity.
+To remain comparable, we limit image resolution to 0.2 megapixels for all experiments.
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+Updates to PSNR=30
+mip-NeRF 360 (L2L_{2})
+0.31
+0.75
+22.97
+–
++ robust (8)
+0.39
+0.60
+18.21
+–
++ smoothing (9)
+0.22
+0.81
+30.01
+250K
++ patching (10)
+0.21
+0.81
+30.75
+70K
+oracle (clean)
+0.16
+0.84
+32.55
+25K
+Figure 10: Ablations –
+Blindly trimming the loss causes details to be lost.
+Smoothing recovers fine-grained detail, while patch-based evaluation speeds up training and adds more detail.
+Patching enables the model to reach PSNR of 3030, almost 4×4\times faster.
+Ablations –
+We ablate elements of the RobustNeRF loss on the crab scene, comparing to an upper bound on the reconstruction accuracy of mip-NeRF 360 trained on distractor-free (clean) images from identical viewpoints.
+Our trimmed estimator
+(8)
+successfully eliminates distractors at the expense of high frequency texture and a lower PSNR.
+With smoothing
+(9),
+fine details are recovered, at the cost of longer training times.
+With the spatial window
+(10),
+RobustNeRF training time is on-par with mip-NeRF 360.
+We also ablate patch size and the trimming threshold (see Supplementary Material); we find that RobustNeRF is
+insensitive to trimming threshold, and that
+reducing the patch size offsets the gains from smoothing and patching.
+Sensitivity –
+We find that RobustNeRF is remarkably robust to the amount of clutter in a dataset.
+We define an image as “cluttered” if it contains some number of distractor pixels.
+The figure shows how the reconstruction accuracy of RobustNeRF and mip-NeRF 360 depends on the fraction of training images with distractors, keeping the training set size constant.
+As the fraction increases, mip-NeRF 360’s accuracy steadily drops from 33 to 25 dB, while RobustNeRF’s remains steadily above 31 dB throughout.
+In the distraction-free regime, we find that RobustNeRF mildly under-performs mip-NeRF 360, both in reconstruction quality and the time needed for training.
+This follows from the statistical inefficiency induced by the trimmed estimator (8), for which a percentage of pixels will be discarded even if they do not correspond to distractors.
+5 Conclusions
+We address a central problem in training NeRF models, namely, optimization in the presence of distractors, such as transient or moving objects and photometric phenomena that are not persistent throughout the capture session.
+Figure 11:
+Sensitivity and Limitations –
+(left) Reconstruction accuracy for BabyYoda as we increase the fraction of train images with distractors.
+(right) Accuracy vs training time on clean BabyYoda images (distractor-free).
+Viewed through the lens of robust estimation,
+we formulate training as a form of iteratively re-weighted least squares, with
+a variant of trimmed LS, and an inductive bias on the smoothness of the outlier process.
+RobustNeRF is surprisingly simple, yet effective on a wide range of datasets.
+RobustNeRF is shown to outperform recent state-of-the-art methods [4, 53], qualitatively and quantitatively, on a suite of synthetic datasets, common benchmark datasets, and new datasets captured by a robot, allowing fine-grained control over distractors for comparison with previous methods.
+While our experiments explore robust estimation in the context of mip-NeRF 360, the RobustNeRF loss can be incorporated within other NeRF models.
+Limitations
+While RobustNeRF performs well on scenes with distractors, the loss entails some statistical inefficiency.
+On clean data, this yields somewhat poorer reconstructions, often taking longer to train (see ).
+Future work will consider very small distractors,
+which may require adaptation of the spatial support used for outlier/inlier decisions.
+It would also be interesting to learn a neural weight function, further improving RobustNeRF; active learning may be useful in this context.
+Finally, it would be interesting to include our robust loss in other NeRF frameworks.
+Acknowledgements
+We thank Pete Florence and Konstantinos Rematas for helpful feedback, and Tianhao Wu for help with D2NeRF experiments.
+References
+[1]
+Michal Adamkiewicz, Timothy Chen, Adam Caccavale, Rachel Gardner, Preston
+Culbertson, Jeannette Bohg, and Mac Schwager.
+Vision-only robot navigation in a neural radiance world.
+IEEE Robotics and Automation Letters, 2022.
+[2]
+Jonathan T. Barron.
+A general and adaptive robust loss function.
+Proc. CVPR, 2019.
+[3]
+Jonathan T. Barron, Ben Mildenhall, Matthew Tancik, Peter Hedman, Ricardo
+Martin-Brualla, and Pratul P. Srinivasan.
+Mip-nerf: A multiscale representation for anti-aliasing neural
+radiance fields.
+ICCV, 2021.
+[4]
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter
+Hedman.
+Mip-nerf 360: Unbounded anti-aliased neural radiance fields.
+In Proc. CVPR, 2022.
+[5]
+Mark Boss, Andreas Engelhardt, Abhishek Kar, Yuanzhen Li, Deqing Sun,
+Jonathan T. Barron, Hendrik P.A. Lensch, and Varun Jampani.
+SAMURAI: Shape And Material from Unconstrained Real-world
+Arbitrary Image collections.
+In Proc. NeurIPS, 2022.
+[6]
+Zhiqin Chen, Thomas Funkhouser, Peter Hedman, and Andrea Tagliasacchi.
+Mobilenerf: Exploiting the polygon rasterization pipeline for
+efficient neural field rendering on mobile architectures.
+arXiv preprint arXiv:2208.00277, 2022.
+[7]
+Dmitry Chetverikov, Dmitry Svirko, Dmitry Stepanov, and Pavel Krsek.
+The trimmed iterative closest point algorithm.
+In International Conference on Pattern Recognition, 2002.
+[8]
+Shin-Fang Chng, Sameera Ramasinghe, Jamie Sherrah, and Simon Lucey.
+Garf: Gaussian activated radiance fields for high fidelity
+reconstruction and pose estimation.
+arXiv e-prints, 2022.
+[9]
+Yilun Du, Yinan Zhang, Hong-Xing Yu, Joshua B Tenenbaum, and Jiajun Wu.
+Neural radiance flow for 4d view synthesis and video processing.
+In Proc. ICCV. IEEE Computer Society, 2021.
+[10]
+Jiemin Fang, Taoran Yi, Xinggang Wang, Lingxi Xie, Xiaopeng Zhang, Wenyu Liu,
+Matthias Nießner, and Qi Tian.
+Fast dynamic radiance fields with time-aware neural voxels.
+arXiv preprint arXiv:2205.15285, 2022.
+[11]
+Chen Gao, Ayush Saraf, Johannes Kopf, and Jia-Bin Huang.
+Dynamic view synthesis from dynamic monocular video.
+In Proc. ICCV, 2021.
+[12]
+Klaus Greff, Francois Belletti, Lucas Beyer, Carl Doersch, Yilun Du, Daniel
+Duckworth, David J Fleet, Dan Gnanapragasam, Florian Golemo, Charles
+Herrmann, Thomas Kipf, Abhijit Kundu, Dmitry Lagun, Issam Laradji,
+Hsueh-Ti (Derek) Liu, Henning Meyer, Yishu Miao, Derek Nowrouzezahrai, Cengiz
+Oztireli, Etienne Pot, Noha Radwan, Daniel Rebain, Sara Sabour, Mehdi S. M.
+Sajjadi, Matan Sela, Vincent Sitzmann, Austin Stone, Deqing Sun, Suhani Vora,
+Ziyu Wang, Tianhao Wu, Kwang Moo Yi, Fangcheng Zhong, and Andrea
+Tagliasacchi.
+Kubric: a scalable dataset generator.
+In Proc. CVPR, 2022.
+[13]
+Peter Hedman, Pratul P. Srinivasan, Ben Mildenhall, Jonathan T. Barron, and
+Paul Debevec.
+Baking neural radiance fields for real-time view synthesis.
+Proc. ICCV, 2021.
+[14]
+Yoonwoo Jeong, Seokjun Ahn, Christopher Choy, Anima Anandkumar, Minsu Cho, and
+Jaesik Park.
+Self-calibrating neural radiance fields.
+In Proc. ICCV, 2021.
+[15]
+Animesh Karnewar, Tobias Ritschel, Oliver Wang, and Niloy Mitra.
+Relu fields: The little non-linearity that could.
+TOG (Proc. SIGGRAPH), 2022.
+[16]
+KN Kutulakos and SM Seitz.
+A theory of shape by space carving.
+IJCV, 2000.
+[17]
+Tianye Li, Mira Slavcheva, Michael Zollhoefer, Simon Green, Christoph Lassner,
+Changil Kim, Tanner Schmidt, Steven Lovegrove, Michael Goesele, Richard
+Newcombe, et al.
+Neural 3d video synthesis from multi-view video.
+In Proc. CVPR, 2022.
+[18]
+Zhengqi Li, Simon Niklaus, Noah Snavely, and Oliver Wang.
+Neural scene flow fields for space-time view synthesis of dynamic
+scenes.
+In Proc. CVPR, 2021.
+[19]
+Chen-Hsuan Lin, Wei-Chiu Ma, Antonio Torralba, and Simon Lucey.
+Barf: Bundle-adjusting neural radiance fields.
+In Proc. CVPR, 2021.
+[20]
+Jia-Wei Liu, Yan-Pei Cao, Weijia Mao, Wenqiao Zhang, David Junhao Zhang, Jussi
+Keppo, Ying Shan, Xiaohu Qie, and Mike Zheng Shou.
+Devrf: Fast deformable voxel radiance fields for dynamic scenes.
+arXiv preprint arXiv:2205.15723, 2022.
+[21]
+Stephen Lombardi, Tomas Simon, Jason Saragih, Gabriel Schwartz, Andreas
+Lehrmann, and Yaser Sheikh.
+Neural volumes: Learning dynamic renderable volumes from images.
+ACM TOG, 2019.
+[22]
+Li Ma, Xiaoyu Li, Jing Liao, Qi Zhang, Xuan Wang, Jue Wang, and Pedro V.
+Sander.
+Deblur-nerf: Neural radiance fields from blurry images.
+In Proc. CVPR, 2022.
+[23]
+Ricardo Martin-Brualla, Noha Radwan, Mehdi SM Sajjadi, Jonathan T Barron,
+Alexey Dosovitskiy, and Daniel Duckworth.
+Nerf in the wild: Neural radiance fields for unconstrained photo
+collections.
+In Proc. CVPR, 2021.
+[24]
+Ben Mildenhall, Peter Hedman, Ricardo Martin-Brualla, Pratul P. Srinivasan, and
+Jonathan T. Barron.
+NeRF in the dark: High dynamic range view synthesis from noisy raw
+images.
+In Proc. CVPR, 2021.
+[25]
+Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Ravi Ramamoorthi, and Ren
+Ng.
+Nerf: Representing scenes as neural radiance fields for view
+synthesis.
+In Proc. ECCV, 2020.
+[26]
+Ben Mildenhall, Dor Verbin, Pratul P. Srinivasan, Peter Hedman, Ricardo
+Martin-Brualla, and Jonathan T. Barron.
+Multinerf: a code release for Mip-NeRF 360, Ref-NeRF, and
+RawNeRF, 2022.
+[27]
+Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller.
+Instant neural graphics primitives with a multiresolution hash
+encoding.
+TOG (Proc. SIGGRAPH), 2022.
+[28]
+Michael Niemeyer, Jonathan T. Barron, Ben Mildenhall, Mehdi S. M. Sajjadi,
+Andreas Geiger, and Noha Radwan.
+Regnerf: Regularizing neural radiance fields for view synthesis from
+sparse inputs.
+In Proc. CVPR, 2022.
+[29]
+Michael Oechsle, Songyou Peng, and Andreas Geiger.
+Unisurf: Unifying neural implicit surfaces and radiance fields for
+multi-view reconstruction.
+In Proc. ICCV, 2021.
+[30]
+Keunhong Park, Utkarsh Sinha, Peter Hedman, Jonathan T Barron, Sofien Bouaziz,
+Dan B Goldman, Ricardo Martin-Brualla, and Steven M Seitz.
+Hypernerf: a higher-dimensional representation for topologically
+varying neural radiance fields.
+ACM Transactions on Graphics (TOG), 2021.
+[31]
+Ben Poole, Ajay Jain, Jonathan T. Barron, and Ben Mildenhall.
+Dreamfusion: Text-to-3d using 2d diffusion.
+arXiv preprint 2209.14988, 2022.
+[32]
+Albert Pumarola, Enric Corona, Gerard Pons-Moll, and Francesc Moreno-Noguer.
+D-nerf: Neural radiance fields for dynamic scenes.
+In Proc. CVPR, 2021.
+[33]
+Daniel Rebain, Mark Matthews, Kwang Moo Yi, Dmitry Lagun, and Andrea
+Tagliasacchi.
+LOLNeRF: Learn from One Look.
+In Proc. CVPR, 2022.
+[34]
+Jeremy Reizenstein, Roman Shapovalov, Philipp Henzler, Luca Sbordone, Patrick
+Labatut, and David Novotny.
+Common objects in 3d: Large-scale learning and evaluation of
+real-life 3d category reconstruction.
+In Proc. ICCV, 2021.
+[35]
+Konstantinos Rematas, Andrew Liu, Pratul P. Srinivasan, Jonathan T. Barron,
+Andrea Tagliasacchi, Tom Funkhouser, and Vittorio Ferrari.
+Urban radiance fields.
+Proc. CVPR, 2022.
+[36]
+Antoni Rosinol, John J Leonard, and Luca Carlone.
+Nerf-slam: Real-time dense monocular slam with neural radiance
+fields.
+arXiv preprint arXiv:2210.13641, 2022.
+[37]
+Johannes L Schonberger and Jan-Michael Frahm.
+Structure-from-motion revisited.
+In Proc. CVPR, 2016.
+[38]
+Johannes Lutz Schönberger, Enliang Zheng, Marc Pollefeys, and Jan-Michael
+Frahm.
+Pixelwise view selection for unstructured multi-view stereo.
+In Proc. ECCV, 2016.
+[39]
+Vincent Sitzmann, Michael Zollhöfer, and Gordon Wetzstein.
+Scene representation networks: Continuous 3d-structure-aware neural
+scene representations.
+In Proc. NeurIPs, 2019.
+[40]
+Weiwei Sun, Wei Jiang, Andrea Tagliasacchi, Eduard Trulls, and Kwang Moo Yi.
+ACNe: Attentive Context Normalization for Robust
+Permutation-Equivariant Learning.
+Proc. CVPR, 2020.
+[41]
+Andrea Tagliasacchi and Hao Li.
+Modern techniques and applications for real-time non-rigid
+registration.
+In Proc. SIGGRAPH Asia (Technical Course Notes), 2016.
+[42]
+Andrea Tagliasacchi and Ben Mildenhall.
+Volume Rendering Digest (for NeRF), 2022.
+[43]
+Matthew Tancik, Vincent Casser, Xinchen Yan, Sabeek Pradhan, Ben Mildenhall,
+Pratul P Srinivasan, Jonathan T Barron, and Henrik Kretzschmar.
+Block-nerf: Scalable large scene neural view synthesis.
+In Proc. CVPR, 2022.
+[44]
+Ayush Tewari, Justus Thies, Ben Mildenhall, Pratul Srinivasan, Edgar Tretschk,
+W Yifan, Christoph Lassner, Vincent Sitzmann, Ricardo Martin-Brualla, Stephen
+Lombardi, et al.
+Advances in neural rendering.
+In Computer Graphics Forum, 2022.
+[45]
+Edgar Tretschk, Ayush Tewari, Vladislav Golyanik, Michael Zollhöfer,
+Christoph Lassner, and Christian Theobalt.
+Non-rigid neural radiance fields: Reconstruction and novel view
+synthesis of a dynamic scene from monocular video.
+In Proc. ICCV, 2021.
+[46]
+Vadim Tschernezki, Diane Larlus, and Andrea Vedaldi.
+NeuralDiff: Segmenting 3D objects that move in egocentric videos.
+In Proc. 3DV, 2021.
+[47]
+Dor Verbin, Peter Hedman, Ben Mildenhall, Todd Zickler, Jonathan T. Barron, and
+Pratul P. Srinivasan.
+Ref-NeRF: Structured view-dependent appearance for neural radiance
+fields.
+Proc. CVPR, 2022.
+[48]
+Suhani Vora, Noha Radwan, Klaus Greff, Henning Meyer, Kyle Genova, Mehdi SM
+Sajjadi, Etienne Pot, Andrea Tagliasacchi, and Daniel Duckworth.
+Nesf: Neural semantic fields for generalizable semantic segmentation
+of 3d scenes.
+TMLR, 2021.
+[49]
+Chaoyang Wang, Ben Eckart, Simon Lucey, and Orazio Gallo.
+Neural trajectory fields for dynamic novel view synthesis.
+arXiv preprint arXiv:2105.05994, 2021.
+[50]
+Jiepeng Wang, Peng Wang, Xiaoxiao Long, Christian Theobalt, Taku Komura,
+Lingjie Liu, and Wenping Wang.
+Neuris: Neural reconstruction of indoor scenes using normal priors.
+arXiv preprint, 2022.
+[51]
+Peng Wang, Lingjie Liu, Yuan Liu, Christian Theobalt, Taku Komura, and Wenping
+Wang.
+Neus: Learning neural implicit surfaces by volume rendering for
+multi-view reconstruction.
+Proc. NeurIPS, 2021.
+[52]
+Z. Wang, A.C. Bovik, H.R. Sheikh, and E.P. Simoncelli.
+Image quality assessment: From error visibility to structural
+similarity.
+IEEE Transactions on Image Processing, 2004.
+[53]
+Tianhao Wu, Fangcheng Zhong, Forrester Cole, Andrea Tagliasacchi, and Cengiz
+Oztireli.
+D2nerf: Self-supervised decoupling of dynamic and static objects from
+a monocular video.
+In Proc. NeurIPS, 2022.
+[54]
+Wenqi Xian, Jia-Bin Huang, Johannes Kopf, and Changil Kim.
+Space-time neural irradiance fields for free-viewpoint video.
+In Proc. CVPR, 2021.
+[55]
+Yiheng Xie, Towaki Takikawa, Shunsuke Saito, Or Litany, Shiqin Yan, Numair
+Khan, Federico Tombari, James Tompkin, Vincent Sitzmann, and Srinath Sridhar.
+Neural fields in visual computing and beyond.
+Comput. Graph. Forum, 2022.
+[56]
+Alex Yu, Vickie Ye, Matthew Tancik, and Angjoo Kanazawa.
+pixelnerf: Neural radiance fields from one or few images.
+In Proc. CVPR, 2021.
+[57]
+Zehao Yu, Songyou Peng, Michael Niemeyer, Torsten Sattler, and Andreas Geiger.
+Monosdf: Exploring monocular geometric cues for neural implicit
+surface reconstruction.
+In Proc. NeurIPS, 2022.
+[58]
+Jason Y Zhang, Deva Ramanan, and Shubham Tulsiani.
+Relpose: Predicting probabilistic relative rotation for single
+objects in the wild.
+In Proc. ECCV, 2022.
+[59]
+Kai Zhang, Gernot Riegler, Noah Snavely, and Vladlen Koltun.
+Nerf++: Analyzing and improving neural radiance fields.
+arXiv preprint arXiv:2010.07492, 2020.
+[60]
+Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang.
+The unreasonable effectiveness of deep features as a perceptual
+metric.
+In Proc. CVPR, 2018.
+[61]
+Zihan Zhu, Songyou Peng, Viktor Larsson, Weiwei Xu, Hujun Bao, Zhaopeng Cui,
+Martin R Oswald, and Marc Pollefeys.
+Nice-slam: Neural implicit scalable encoding for slam.
+In Proc. CVPR, 2022.
+(Supplementary Material)
+6.1 Dataset Description
+To investigate RobustNeRF and its baselines, we capture and generate a collection of natural and synthetic scenes.
+With the goal of reconstructing the static elements of a scene, we capture frames both with and without distractors present.
+We describe the details of the capture below.
+6.1.1 Natural Scenes
+We introduce four natural scenes, two captured in an apartment setting, and two in a robotics lab. See  for key details.
+Apartment (Statue & Android)
+To mimic a casual home scenario, we capture two tabletop scenes in an apartment using a commodity smartphone.
+Both captures focus on one or more objects on a table top, with photos taken from different viewpoints from a hemisphere of directions around the objects of interest.
+A subset of objects on the table move from photo to photo as described below.
+The photos within each scene do not have a clear temporal order.
+The capture setup is as follows.
+We employ an iPhone 12 mini and use ProCamera v15 to control camera exposure settings.
+We use a fixed shutter speed of 1/60, 0.0 exposure bias, and a fixed ISO of 80 or 200 for the Statue and Android scenes, respectively.
+We use the iPhone’s standard wide lens with an aperture of f/1.6 and resolution of 4032x3024.
+A tripod is used to reduce the effects of the rolling shutter.
+The Android dataset comprises 122 cluttered photos and 10 clean photos
+(i.e., with no distractors).
+This scene depicts two Android robot figures standing on a board game box, which in turn is sitting on a table with a patterned table cloth.
+We pose three small wooden robots atop the table in various ways in each cluttered photo to serve as distractors.
+For the Statue scene, we capture 255 cluttered photos and 19 clean photos.
+The scene depicts a small statue on top of a highly-detailed decorative box on a wooden kitchen table.
+To simulate a somewhat persistent distractor, we float a balloon over the table which, throughout the capture, naturally changes its position slightly with each photo.
+Unlike the Android scene, where distractors move to entirely new poses in each frame, the balloon frequently inhabits the same volume of space for multiple photos.
+The decorative box and kitchen table both exhibit fine grained texture details.
+# Clut.
+# Clean
+# Extra
+Paired?
+Res.
+Setting
+Android
+122
+122
+10
+No
+4032x3024
+Apartment
+Statue
+255
+132
+19
+No
+4032x3024
+Apartment
+Crab
+109
+109
+194
+Yes
+3456x3456
+Robotics Lab
+BabyYoda
+109
+109
+202
+Yes
+3456x3456
+Robotics Lab
+Figure 12:
+Natural Scenes –
+Key facts about natural scenes introduced in this work.
+Includes number of paired photos with (# Clut.) and without (# Clean) distractors.
+Extra photos (# Extra) do not contain distractors and are taken from unpaired camera poses.
+We run COLMAP’s [37] Structure-from-Motion pipeline using the SIMPLE_RADIAL camera model.
+While COLMAP’s camera parameter estimates are only approximate, we find that they are sufficient for training NeRF models with remarkable detail.
+The apartment scenes are considerably more challenging to reconstruct than the robotics lab scenes (described below).
+An accurate NeRF reconstruction must model not only the static, foreground content but also the scene’s background.
+Unlike the foreground, each object in the background is partially over- or underexposed and appears in a limited number of photos.
+We further found it challenging to maintain a controlled, static scene during capture.
+As a result, some objects in the background move by a small, unintended amount between photos (e.g., see ).
+Robotics Lab (Crab & BabyYoda)
+In an effort to control confounding factors in data acquisition, we capture two scenes in a Robotics Lab setting.
+In these scenes, we employ a robotic arm to randomly position a camera within 1/4 of the hemisphere over a table.
+The table is placed in a closed booth with constant, indoor lighting.
+A series of toys are placed on the table, a subset of which are glued to the table’s surface to prevent them from moving.
+Between photos, distractor toys on the table are removed and/or new distractor toys are introduced.
+For capture, we use a Blackfly S GigE camera with a TECHSPEC 8.5mm C Series fixed length lens.
+Photos are center-cropped from their original resolution of 5472x3648 to 3456x3456 to eliminate lens distortion.
+We capture 12-bit raw photos with an aperture of f/8 and exposure time of 650 ms.
+Raw photos are automatically color-calibrated afterwards according to a reference color palette.
+In each scene, we capture 109 pairs of photos from identical camera poses, one with distractors present and another without.
+This results in a large number of unique distractors which are challenging to model directly.
+This further allows us to investigate the counterfactual: What if distractors were not present?
+We further capture an additional ∼\sim200 photos from random viewpoints, not aligned with those for training and without distractors, for the purposes of evaluation.
+In total, because the placement of objects is done manually, one capture session often takes several hours.
+6.1.2 Synthetic Scenes
+Figure 13:
+Synthetic Kubric Scenes –
+Example Kubric synthetic images for three datasets with different ratio of outlier pixels. The sofa, lamp, and bookcase are static objects in all three setups. The easy setup has 1 small distractor, the medium setup has 3 medium distractors, and the hard setup has 6 large distractors.
+We generate three Kubric [12] scenes similar to the D2NeRF synthetic scenes with different difficulty levels: easy, medium, and hard. These datasets are used to ablate our method with control on the proportion of outlier occupancy (see Sec.  6.3.3).
+Each dataset contains 200 cluttered images for training and 100 clean images for evaluation. In all three scenes the static objects include a sofa, a lamp and a bookshelf.  shows one example image from the training set for each dataset. The easy scene contains only one small distractor object (a bag). This dataset is similar to Kubric Bag dataset of D2NeRF. The medium scene has three distractors (a bag, a chair, and a car) which are larger in size and hence the outlier occupancy is 4×4\times the outlier occupancy of the easy scene. The hard scene has six large distractors (a bag, a chair, and four cars). They occupy on average 10×10\times more pixels than the easy setup, covering roughly half of each image.
+6.2 Training Details
+While camera parameters are estimated on the full-resolution imagery, we downsample images by 8x for each natural scene dataset.
+While mip-NeRF 360 and RobustNeRF are capable of training on high resolution photos, we limit the resolution to accommodate D2NeRF.
+Unless otherwise stated, we train on all available cluttered images, and evaluate on a holdout set; i.e., 10 images for Android; 19 for the Statue dataset; 194 for Crab; and 202 for the BabyYoda dataset
+(see ).
+RobustNeRF
+We implement RobustNeRF by incorporating our proposed loss function into the MultiNeRF codebase [26], replacing mip-NeRF 360’s [4] reconstruction loss.
+All other terms in the loss function, such as regularizers, are included as originally published in mip-NeRF 360.
+We train RobustNeRF for 250,000 steps with the Adam optimizer, using a batch size of 64 image patches randomly sampled from training images.
+Each pixel within a 16x16 patch contributes to the loss function, except those identified as outliers
+(see  for a visualization).
+The learning rate is exponentially decayed from 0.002 to 0.00002 over the course of training with a warmup period of 512 steps.
+Our model architecture comprises a proposal Multilayer Perceptron (MLP) with 4 hidden layers and 256 units per layer, and a NeRF MLP with 8 hidden layers, each with 1024 units.
+We assign each training image a 4-dimensional GLO vector to account for unintended appearance variation.
+Unless otherwise stated, we use the robust loss hyperparameters given in the main body of the paper.
+All models are trained on 16 TPUv3 chips over the course of 9 hours.
+mip-NeRF 360 [4]
+We use the reference implementation of mip-NeRF 360 from the MultiNeRF codebase.
+Similar to RobustNeRF, we train each variant of mip-NeRF 360 with the Adam optimizer, using the same number of steps, batch size, and learning rate schedule.
+mip-NeRF 360 uses a random sample of 16384 rays per minibatch.
+Proposal and NeRF MLP depth and width are identical to those for RobustNeRF.
+Training hardware and duration are also the same as RobustNeRF.
+D2NeRF [53]
+We use the reference implementation of D2NeRF [53] provided by the authors.
+Model architecture, hierarchical volume sampling density, and learning rate are the same as published in [53].
+As in the original work, we train the model for 100,000 iterations with a batch size of 1024 rays, though over the course of 3 hours. Due to hardware availability, we employ four NVIDIA V100 GPUs in place of the A100 GPUs used in the original work.
+Images are kept in the order of provided by the file system (i.e., ordered by position information alphanumerically). However, this image order is not guaranteed to represent a continuous path in space since the images were not captured along a continuous path, but rather at random locations. Below we discuss the effects of random ordering versus ordering the views along a heuristically identified path.
+Figure 14:
+Challenges in Apartment Scenes –
+Each row, from left to right, shows a ground truth photo, a RobustNeRF render, and the difference between the two. Best viewed in PDF.
+(Top) Note the fold in the table cloth in ground truth image and the lack of fine-grained
+detail on the covered chair in the background.
+The table cloth moved during capture, and the background was not captured thoroughly enough for a high-fidelity reconstruction.
+(Bottom) The ground truth image for the Statue dataset exhibits overexposure and color calibration issues, and hence do not exactly match the RobustNeRF render.
+D2NeRF training is controlled by five key hyperparameters, namely, skewness (OPENk)k), which encourages a binarization loss to favor static explanations, and four regularization weights that scale the skewed binarization loss (λs\lambda_{s}), ray regularization loss (λr\lambda_{r}), static regularization loss (λσs\lambda_{\sigma^{s}}), and the view-correlated shadow field loss (λρ\lambda_{\rho}). A hyperparameter search is performed in D2NeRF for 16 real world scenes to identify combinations best suited for each scene, and four primary configurations of these parameters are identified as optimal. In particular, the first configuration (i.e., k=1.75k=1.75, λs=1​e−4→1​e−2\lambda_{s}=1e^{-4}\rightarrow 1e^{-2}, λr=1​e−3\lambda_{r}=1e^{-3}, λσs=0\lambda_{\sigma^{s}}=0, and λρ=1​e−1\lambda_{\rho}=1e^{-1}) was reported to be most effective across the largest number of scenes real world (10 of 16). We additionally conduct a tuning experiment (see ) and confirm the first configuration as best suited. We apply this configuration in all additional D2NeRF experiments.
+6.3 Experiments
+6.3.1 Comparison to mip-NeRF 360
+In experiments on natural scenes, as reported in , the performance gap between mip-NeRF 360 (Ch.) and RobustNeRF is markedly higher for the two scenes captured in the robotics lab (i.e., Crab, BabyYoda), compared to those in the apartment (i.e., Statue, Android).
+We attribute this to the difficulty in reconstructing the apartment scenes, regardless of the presence of distractors.
+This statement is supported by metrics for reconstruction quality of a mip-NeRF 360 model trained on clean, distractor-free photos.
+In particular, while mip-NeRF 360 achieves over 32 dB PSNR on Crab and BabyYoda scenes, its PSNR is nearly 10 dB lower on Statue and Android.
+Upon closer inspection of the photos and our reconstructions, we identified several reasons for this.
+First, the apartment scenes contain non-trivial background content with 3D structure.
+As the background was not the focus of these captures, background content is poorly reconstructed by all models considered.
+Second, background content illuminated by sunlight is overexposed in some test images (see ).
+While this challenge has already been addressed by RawNeRF [24], we do not address it here as it is not a focus of this work.
+Lastly, we find that some static objects were unintentionally moved during our capture.
+The most challenging form of this is the movement of a table cloth prominently featured in the Android scene which lead to perturbed camera parameter estimates (e.g., see ).
+6.3.2 Comparison to D2NeRF
+Crab
+BabyYoda
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+Order 1
+0.43
+0.66
+20.19
+0.44
+0.66
+18.17
+Order 2
+0.42
+0.68
+20.95
+0.44
+0.66
+17.13
+Figure 15:
+Effect of Image Order on D2NeRF –
+As this model is based on space-time NeRFs [30], to make it compatible with our setting we create a ’temporal’ indexing of the photos.
+Here, we visualize:
+(left) with our heuristic ordering;
+(right) with another random order. We observe similar distractor-related artifacts in both cases.
+Statue
+Crab
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+LPIPS↓\downarrow
+SSIM↑\uparrow
+PSNR↑\uparrow
+Config 1
+0.48
+0.49
+19.09
+0.42
+0.68
+21.18
+Config 2
+0.49
+0.48
+18.20
+0.51
+0.59
+17.02
+Config 3
+0.51
+0.47
+18.28
+0.46
+0.63
+19.01
+Config 4
+0.49
+0.48
+18.18
+0.49
+0.58
+16.77
+Config #\#
+kk
+λs\lambda_{s}
+λr\lambda_{r}
+λσs\lambda_{\sigma^{s}}
+λρ\lambda_{\rho}
+Config 1
+1.75
+1e-4 →\rightarrow 1e-2
+1e-3
+0
+1e-1
+Config 2
+3
+1e-4 ⇒\Rightarrow 1
+1e-3
+0
+1e-1
+Config 3
+2.75
+1e-5 ⇒\Rightarrow 1
+1e-3
+0
+-
+Config 4
+2.875
+5e-4 ⇒\Rightarrow 1
+0
+0
+-
+Figure 16: D2NeRF HParam Tuning –
+The performance of D2NeRF is heavily influenced by the choice of hyperparameters. In particular, optimal choices of hyperparameters are noted to be strongly influenced by the amount of object and camera motion, as well as video length. We tune by applying four recommended configurations, and identify the first as optimal across the Statue and Crab datasets. Please note that →\rightarrow indicates linear increase in value and ⇒\Rightarrow indicates exponential increase in value.
+Unlike RobustNeRF, D2NeRF makes use of a time signal in the form of provided appearance and warp IDs to generate a code as additional input to the HyperNeRF model.
+This explicitly models dynamic content alongside the static component of the scene. Two assumptions of D2NeRF are broken in our datasets: 1) the objects sporadically appear (by design); and 2) the views are not necessarily captured in a video-like order. Sporadic object appearance is central to our task, so we do not ablate this property.
+However, we do evaluate the effect of heuristically reordering camera views according to z position and radial angle of the robotic arm, thereby producing an image order for an imagined ”continuous” path.
+As a control, we pseudorandomly scramble the view order, and train D2NeRF in both settings. The results for BabyYoda and Crab can be seen in . We observe no consistent discernable improvement in performance as a result of view reordering and hypothesize that the major hurdle for D2NeRF is rather the modeling of sporadic artifacts.
+We also evaluate the effect of applying the four hyperparameter configurations provided by D2NeRF [53].
+We observe, as expected, that the first configuration performs best across our datasets.
+Due to limited access to appropriate compute architecture for D2NeRF, we were not able to tune every scene, but selected configuration 1 for all experiments as it performed best in 10/16 real world scenes for D2NeRF as well as tuning experiments on two of our example datasets as see in in .
+6.3.3 Sensitivity to Hyperparameters
+Figure 17:
+Sensitivity to 𝒯ϵ\mathcal{T}_{\epsilon} –
+RobustNeRF’s reconstruction quality as a function of 𝒯ϵ\mathcal{T}_{\epsilon} on scenes with different inlier/outlier proportions.
+Overestimating 𝒯ϵ\mathcal{T}_{\epsilon} increases training time without affecting final reconstruction accuracy.
+We find that the choice of thresholds and filter sizes, described in Section 3, suffices for a wide range of datasets.
+As long as the threshold 𝒯ϵ\mathcal{T}_{\epsilon} is greater than the proportion of outlier pixels in a dataset, RobustNeRF will reliably identify and ignore outlier pixels; see . Easy has less than 10%10\% outlier pixels so any 𝒯ϵ\mathcal{T}_{\epsilon} less than 80%80\% works. In the medium case at least a 𝒯ϵ\mathcal{T}_{\epsilon} of 60%60\% is required to remove the outliers. In the hard case 44%44\% of pixels are on average occupied so any 𝒯ϵ\mathcal{T}_{\epsilon} above 50%50\% has worse results. Training with less than 50%50\% of the loss slows down training significantly. Therefore, we observe that after the 250k iterations the model has not converged yet. On average training with 30%30\% of loss requires twice the number of training iterations to catch up.
+In contrast, D2NeRF requires careful, manual hyperparameter tuning for each scene (e.g., see ) for several hyperparameters.
+In our experiments, we found that a single setting of neighborhood and patch sizes works well across all scenes.
+We present model performance as a function of both hyperparameters on Crab in .
+Larger neighborhood sizes are better regularizers, and we are bounded by the amount of device memory available.
+Neigh./Patch
+4/2
+8/4
+16/2
+16/4
+16/8
+𝒯ℛ=0.6\mathcal{T}_{\mathcal{R}}=0.6
+18.3
+23.08
+30.22
+30.35
+30.75
+𝒯ℛ=0.8\mathcal{T}_{\mathcal{R}}=0.8
+28.28
+30.7
+30.72
+30.69
+30.72
+Figure 18:
+Sensitivity to hyper-parameters.
+PSNR on distractor-free frames on the Crab dataset as a function of RobustNeRF’s neighborhood size, patch size, and 𝒯ℛ\mathcal{T}_{\mathcal{R}}.
+6.3.4 View-dependent effects
+We experimentally observed that RobustNeRF performs similarly to mip-NeRF 360 in reconstructing scenes with non-Lambertian materials, semi-transparent objects, and soft shadows.
+These phenomena are present in the Statue scene (tabletop is glossy), and the toys in the Crab and BabyYoda scenes which cast soft shadows.
+To further emphasize these qualities, we include results for additional scenes with glass, metallic, and reflective objects in . The first scene is captured with our Robotic rig, similar to Crab and BabyYoda scenes. It contains a mirror, a shiny cylinder, a transparent vase and a glossy ceramic mug. The other two datasets are captured in the wild. One is with a mirror while pedestrians are moving (as distractions). The last scene contains a transparent pitcher as the object of interest, while the photographer’s body parts appear in the photos as the distractors.
+Figure 19:
+Qualitative results on scenes with view-dependent effects.
+RobustNeRF naturally captures view-dependent effects in scenes with (3rd-6th rows) and without (1st and 2nd row) distractors.
+6.3.5 More Qualitative Results
+We render images from different NerF models from more viewpoints from each of our datasets to further expand the comparison with baselines, D2NeRF, and RobustNeRF. Looking at Figures  through
+one can see that D2NeRF is only able to remove the outliers when there is a single distractor object (Statue dataset) and it fails on the other three datasets. The Android dataset has three wooden robots with articulated joints as distractors, and even in this setup where the texture of the distractor objects are similar to one another, D2NeRF fails to fully remove the outliers. In comparison, RobustNeRF is able to remove the outliers irrespective of their number and diversity.
+For all four datasets mip-NeRF 360, with either L1, L2, or Charbonnier loss, fails to detect the outliers;
+one can see ’clouds’ or even distinct floaters for these methods. The worst performing loss is L2, as expected. L1 and Charbonnier behave similarly in terms of outlier removal. Changing the loss to RobustNeRF eliminates the floaters and artifacts in all datasets. Video renderings for these scenes are also included in the zipfile with the supplementary material. The floaters in mip-NeRF 360 are easier to resolve in the videos.
+We have also experimented on the D2NeRF natural scenes in  [53].
+The qualitative samples are shown in .
+We find that RobustNeRF produces plausible, distraction-free models.
+Figure 20:
+Qualitative results on D2NeRF Pick scene.
+Renders of static model components.
+Results for NeRF-W and D2NeRF are provided by [53]. Note how RobustNeRF naturally captures specular reflections and shadows (green, right).
+Figure 21:
+Statue –
+Qualitative results on Statue.
+It is helpful to zoom in to see details.
+Figure 22:
+Android –
+Qualitative results on Android.
+It is helpful to zoom in to see details.
+Figure 23:
+Crab –
+Qualitative results on Crab.
+It is helpful to zoom in to see details.
+Figure 24:
+BabyYoda –
+Qualitative results on BabyYoda.
+It is helpful to zoom in to see details.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

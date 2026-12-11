@@ -1,0 +1,21 @@
+{
+  "job_id": "22088141",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterany:22088003:22088006:22088010:22088013",
+    "--job-name=fsgr_depth_joint_report",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_confirmation_coordinator_v1/%x_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_confirmation_coordinator_v1/%x_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_confirmation_coordinator_v1/collect_depth_confirmation.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research"
+  ],
+  "source_sha256": {
+    "collect_evidence_revision.py": "0fbc12c3643e20fba08152a87a4a33ec2ff7046beb8735967d13b55dab37e8b5",
+    "collect_depth_confirmation.py": "61608f10024083bf10bf02a5ba99c1bfc676fc4cec77bc7fc3e395f3d9abf4a7"
+  }
+}

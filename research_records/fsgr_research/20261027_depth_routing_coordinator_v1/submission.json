@@ -1,0 +1,21 @@
+{
+  "job_id": "22088757",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterany:22088641:22088644:22088657:22088661",
+    "--job-name=fsgr_routing_joint",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_routing_coordinator_v1/%x_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_routing_coordinator_v1/%x_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_routing_coordinator_v1/collect_depth_routing_confirmation.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research"
+  ],
+  "source_sha256": {
+    "collect_depth_routing_confirmation.py": "87337fc312d2cf8a4991a19976c8c202517b19c5cfb33815e50653d8ec8583b0",
+    "collect_evidence_revision.py": "0fbc12c3643e20fba08152a87a4a33ec2ff7046beb8735967d13b55dab37e8b5"
+  }
+}

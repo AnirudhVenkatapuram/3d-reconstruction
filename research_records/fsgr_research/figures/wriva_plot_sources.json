@@ -1,0 +1,31 @@
+{
+  "metrics_sha256": {
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/saliency_05/final_validation/metrics_dreamsim.json": "b3fa5dea9a5046d3871fa16bf36c54dec0623fc05b286eaea6926007fe7ec517",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/saliency_10/final_validation/metrics_dreamsim.json": "387539a67c6bd352b4bf4e8ab0879fe1cd8fb833ab9c8eab9546ab67a41e54f3",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/saliency_rank/final_validation/metrics_dreamsim.json": "4c9290192f43ee3e5b8f51b3568153aa2831f161a35d2478aeb1f67f923e653f",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/feature_contrast/final_validation/metrics_dreamsim.json": "34ff0124ce5c2cb784a2b310a79385a0d961d3f75d2c27fdcf85063089934499",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/rgb_edges/final_validation/metrics_dreamsim.json": "4f848cbbcbd7db9f023377da14b499cfd1f0c29506654b9add7a87e3a1d93ef0",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/saliency_05/final_validation/metrics_dreamsim.json": "c98cad61409c73de652a912d0ab2de0a8dab960dc5cff32cd271bac0e593964f",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/saliency_10/final_validation/metrics_dreamsim.json": "e586b000bb9ebef2f36183596e348ca4c1d96cece1a01b9c980aa7756403d0f8",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2/saliency_rank/final_validation/metrics_dreamsim.json": "879e36a90b144d7605e7c6a94e26474f6153a6e458b407a2d6c79d85bb8d1f5b",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2/feature_contrast/final_validation/metrics_dreamsim.json": "2b6a569bd7ab45cd454bac9d16083aaf7be94e7d053bf622dbe4417cb8375a06",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2/rgb_edges/final_validation/metrics_dreamsim.json": "f4b159edb8709e5c066273f2ff7820498fba349a60613862705d7be0a67ca21b"
+  },
+  "scope": "Five paired validation views, one base and continuation-order seed. Descriptive plots, not confidence intervals or reporting-test results.",
+  "relative_changes": {
+    "reconstruction": {
+      "saliency_05": -0.2221806324298914,
+      "saliency_10": -0.4385392177337244,
+      "saliency_rank": -0.8472610686072857,
+      "feature_contrast": 0.41591101837739064,
+      "rgb_edges": 0.1446319075524949
+    },
+    "heldout": {
+      "saliency_05": 0.007421127714568598,
+      "saliency_10": 0.06685015855010246,
+      "saliency_rank": 0.04725918150521036,
+      "feature_contrast": -0.15964826014961409,
+      "rgb_edges": -0.16661331855989392
+    }
+  }
+}

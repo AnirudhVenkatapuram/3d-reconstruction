@@ -1,0 +1,93 @@
+{
+  "status": "CPU_CONFIGURATION_AUDIT_ONLY_NOT_RELEASED",
+  "source_pins": {
+    "b3_driver": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_driver_candidate_20261107_v1/driver.py",
+      "sha256": "9a48872cdb673cc33ed90220ede7d09b4f4b04920b216c7f7022c0efefb1a8b1"
+    },
+    "b3_child_draft": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_child_spec_draft_20261107_v1/B3_CHILD_SPEC_DRAFT.json",
+      "sha256": "6271cae0a9dd40360a025549b72f8403d89028af9e8559ea3f380cfb718de7a0"
+    },
+    "b2_constructor": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/prepare_b2.py",
+      "sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8"
+    },
+    "b2_inspector": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_config_matrix_20261107_v1/row.py",
+      "sha256": "3295719bbd5305fc1e05ae5c67c345896b8f1088872da74463d556de2b11df18"
+    },
+    "b2_inspection_spec": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_config_matrix_20261107_v1/SPEC.json",
+      "sha256": "96790509e309ee221c91345a27cdf812611198b1036bd0beb38ca50aa9dcfea6"
+    },
+    "route_contract": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/route_contract.py",
+      "sha256": "f7eb2ab51a1102eb3ccefd0d82c4765ef924cb1ecd7a8c5d7725380ec50a216c"
+    },
+    "route_adapter": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/route_adapter.py",
+      "sha256": "6eb7f94946a6d95f7358606952d0a06f830d68b587af3df32cfd928bb66a1335"
+    },
+    "teacher_guard": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_route_contract_v1/teacher_data_guard.py",
+      "sha256": "87c843ed4fe2e91d804fc95e9d27c648d3a842eaf5f3c4b1bfe3566c8d5044e0"
+    },
+    "teacher_binding": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_binding_20261107_v1/runtime_binding.py",
+      "sha256": "c9beee3d86ea83d3c9daa2ca93df341101f0d8739e97dd7adef63269c28da6dd"
+    },
+    "half_shift_map": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_half_shift_20261107_v1/half_shift_binding.py",
+      "sha256": "aad734c5e531e5b54be71657cd3afc6d2d69fd2885c6f0fbb7d26af5cd9081a4"
+    },
+    "half_shift_hook": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_half_shift_20261107_v1/map_training.py",
+      "sha256": "befcebcfa75e4a613d3fe8b05123aaf19ed96f32513427a3437ceec05c21c5c7"
+    },
+    "resource_guard": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b3_resource_guard_20261107_v1/resource_guard.py",
+      "sha256": "a8d0497408d92c52815bfdfdbe32657bd10b85df94b4d33068b2d057df1608f3"
+    }
+  },
+  "b2_inspection": {
+    "status": "CONFIG_AUDIT_ONLY_NOT_RELEASED",
+    "constructor": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_prepared_harness_20261107_v1/prepare_b2.py",
+    "constructor_sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8",
+    "native_target": "nerfstudio.models.splatfacto.SplatfactoModel",
+    "wrapper_target": "fsgr.model.FsgrModel",
+    "native_source_dir": "/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/models",
+    "teacher_checkpoint": "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9",
+    "captures": {
+      "t02": {
+        "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100",
+        "token_cache": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_saliency_heldout_v1/cache",
+        "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/source/python/fsgr",
+        "wrapper_source_sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+      },
+      "t04": {
+        "pack": "/scratch/qzf7nj/wriva/paper1_v2/splits/t04/heldout/100",
+        "token_cache": "/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t04_heldout_v1/cache",
+        "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/source/python/fsgr",
+        "wrapper_source_sha256": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64"
+      }
+    },
+    "native_source_sha256": "85aa04d985e970955a2d9fff1a70daf7bf2ef7273885a92a54b9ae2c96faa070"
+  },
+  "captures": {
+    "t02": {
+      "train_count": 85,
+      "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t02_paired_growth_attribution_v1/source/python/fsgr"
+    },
+    "t04": {
+      "train_count": 255,
+      "frozen_source_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/source/python/fsgr"
+    }
+  },
+  "feature_strategy_sha256": "425487fc9f286037e04cfb843508717d91b711763f9b3aeb67d2020c935d047b",
+  "map_contexts": {
+    "aligned": "full-frame bilinear aligned attention times current-error rank priority",
+    "shifted": "resize aligned map then cyclic roll by (H//2,W//2), histogram preserved, before current-error priority; discovery null only"
+  },
+  "scope": "40 B3 row config constructions; separate synthetic strategy and route selector; no trainer setup, deserialization or GPU"
+}

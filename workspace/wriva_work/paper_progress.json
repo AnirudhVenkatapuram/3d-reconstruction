@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "title": "WRIVA reconstruction paper (NeRF vs VGGT+COLMAP+3DGS)",
+    "paper_angle": "Failure modes and operating regime — where and when each pipeline breaks, with aligned eval protocol (not a leaderboard-only comparison).",
+    "last_updated": "2026-04-08",
+    "target": "Publish (venue TBD — arXiv / workshop / applied ML)",
+    "dataset": {
+      "name": "WRIVA Public Data",
+      "url": "https://ieee-dataport.org/open-access/wriva-public-data",
+      "doi": "10.21227/cjk5-gf33",
+      "scene_focus": "Johns Hopkins University Applied Physics Laboratory building (real outdoor capture; not synthetic e.g. Lego).",
+      "scratch_tier1": "/scratch/qzf7nj/wriva/tier1",
+      "scratch_tier1_note": "IEEE DataPort tier-1 / challenge material and zips; processed Nerfstudio packs live under wriva_work_exports/ on scratch.",
+      "scratch_exports_example": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input"
+    }
+  },
+  "status_legend": {
+    "done": "Completed or in usable form",
+    "in_progress": "Started; needs finish or verification",
+    "todo": "Not done",
+    "blocked": "Blocked on external factor (HPC, data, tools)"
+  },
+  "done": [
+    {
+      "id": "pipeline-nerf-baseline",
+      "item": "NeRF (Nerfacto) training on WRIVA packs (e.g. 100% / 75%, ds8 and ds4 quality runs)",
+      "status": "done",
+      "notes": "outputs_ds8, outputs_ds4_qlt on 75%; 100% metrics run exists (job 11378999)."
+    },
+    {
+      "id": "pipeline-vggt-3dgs",
+      "item": "VGGT bundles + COLMAP SfM + splatfacto (v2, v3, quality ds2, repath flythroughs)",
+      "status": "done",
+      "notes": "100pct/75pct under /scratch/.../vggt_bundles/; multiple MP4s and gs_outputs_colmap_*."
+    },
+    {
+      "id": "metrics-nerf-per-view",
+      "item": "Per-image PSNR/SSIM/LPIPS for NeRF (run_nerf_metrics.py + Slurm)",
+      "status": "done",
+      "notes": "wriva_work/scripts/run_nerf_metrics.py; sbatch_nerf_metrics.slurm; compare JSON helper."
+    },
+    {
+      "id": "metrics-nerf-75-compare",
+      "item": "NeRF 75% ds8 vs ds4_qlt metrics + delta CSV (cross-resolution caveat documented)",
+      "status": "done",
+      "notes": "Job 11505744 under t02_v01_s00_input_75pct/metrics_eval/."
+    },
+    {
+      "id": "metrics-nerf-fair-slurm",
+      "item": "Fair same-resolution NeRF comparison scaffolding (ds4 i30k vs qlt)",
+      "status": "done",
+      "notes": "sbatch_nerf_train_75pct_ds4_matched.slurm; sbatch_nerf_metrics_compare_75pct_fair.slurm; fix: metrics compare must cd to NERF_PACK."
+    },
+    {
+      "id": "metrics-3dgs-100-vs-75",
+      "item": "Slurm job to compute splatfacto metrics 100% vs 75% (same OUTPUT_SUBDIR)",
+      "status": "done",
+      "notes": "Job 11505769 complete. Aggregates in PROGRESS_STATUS.md; JSON under metrics_3dgs/ on scratch."
+    },
+    {
+      "id": "nerf-ds4-i30k-train",
+      "item": "NeRF 75% ds4 i30k matched baseline training",
+      "status": "done",
+      "notes": "step-000029999.ckpt under outputs_ds4_i30k/.../2026-04-11_093405/"
+    },
+    {
+      "id": "paper-protocol-md",
+      "item": "Frozen protocol table + paths (PAPER_PROTOCOL.md)",
+      "status": "done",
+      "notes": "wriva_work/PAPER_PROTOCOL.md — update when checkpoints change."
+    },
+    {
+      "id": "github-issues-script",
+      "item": "GitHub issue tracker script for project (create_github_issues.py)",
+      "status": "done",
+      "notes": "github/jhapl-nerf/create_github_issues.py — broad roadmap; paper scope narrower."
+    },
+    {
+      "id": "viewer-rivanna-notes",
+      "item": "Documented Rivanna ns-viewer + SSH tunnel options; helper rivanna_ns_viewer.sh",
+      "status": "done",
+      "notes": "Live viewer often blocked on HPC; fallback = renders/MP4 (accepted)."
+    },
+    {
+      "id": "metrics-nerf-fair-complete",
+      "item": "Fair NeRF ds4 i30k vs ds4 qlt metrics (same GT resolution)",
+      "status": "done",
+      "notes": "Job 11507981 — metrics_eval/*11507981*.csv/json; duplicate job 11511702 cancelled."
+    },
+    {
+      "id": "overlap-worst-k-stems",
+      "item": "Worst-k stem overlap (NeRF vs splatfacto metrics JSONs)",
+      "status": "done",
+      "notes": "worst_k_overlap.py + wriva_work/worst_k_overlap.md — NeRF∩100%={image_000083,image_000099}; NeRF∩75%=∅; 3-way ∅."
+    },
+    {
+      "id": "paper-scope-v1-doc",
+      "item": "PAPER_SCOPE.md — v1 hypothesis, capture budgets, 100 vs 75 phrasing",
+      "status": "done",
+      "notes": "Optional extras (DreamSim, extra %) only with explicit hypothesis."
+    },
+    {
+      "id": "paired-stems-metrics-script",
+      "item": "paired_stems_metrics.py + CSV for splatfacto 100 vs 75 intersection",
+      "status": "done",
+      "notes": "1 common stem (image_000001); paired_splatfacto_100_vs_75_stems.csv in wriva_work/."
+    },
+    {
+      "id": "related-work-skeleton-md",
+      "item": "RELATED_WORK.md skeleton (3DGS surveys, sparse-view, robustness, gap)",
+      "status": "done",
+      "notes": "Updated with arXiv/venue links; differentiation paragraph at top."
+    },
+    {
+      "id": "failure-taxonomy-tsv",
+      "item": "Failure taxonomy: eval views tagged (NeRF ds4 i30k + splat 100% + 75%)",
+      "status": "done",
+      "notes": "failure_taxonomy_template.tsv (capture_bundle, cross_pipeline_compare); TAG_DEFINITIONS.md; SEVERITY_CALIBRATION.md; TAXONOMY_COMPARISON_CAVEATS.md; stills paper_worst_stills_11511706/"
+    },
+    {
+      "id": "eval-worst-view-stills",
+      "item": "GT|pred composites: NeRF 75% ds4 i30k + splatfacto 100% + 75%",
+      "status": "done",
+      "notes": "Job 11511706 → paper_worst_stills_11511706/"
+    },
+    {
+      "id": "practitioner-manuscript-drafts",
+      "item": "Practitioner-facing draft bits (pitch, takeaways, figures, methods, repro, limits, outline)",
+      "status": "done",
+      "notes": "ELEVATOR_AND_CLAIMS.md, PRACTITIONER_TAKEAWAYS.md, FIGURE_PLAN.md, METHODS_PRACTITIONER.md, REPRODUCIBILITY_APPENDIX.md, LIMITATIONS_AND_VENUE.md, PAPER_OUTLINE.md"
+    },
+    {
+      "id": "reproducibility-appendix-draft",
+      "item": "Reproducibility appendix draft (conda, scripts, paths)",
+      "status": "done",
+      "notes": "wriva_work/REPRODUCIBILITY_APPENDIX.md"
+    },
+    {
+      "id": "split-protocol-v2-tooling",
+      "item": "Protocol v2: locked train/val/test JSON + manifest script + Slurm prep + docs",
+      "status": "done",
+      "notes": "generate_locked_splits.py, SPLIT_PROTOCOL_V2.md, sbatch_locked_splits_prep.slurm; PAPER_PROTOCOL/METHODS/ELEVATOR/TAXONOMY_CAVEATS updated"
+    },
+    {
+      "id": "metrics-locked-v2-job",
+      "item": "Locked v2 metrics + renders + paired CSV + worst_k (Slurm 11534663)",
+      "status": "done",
+      "notes": "METRICS_LOCKED_V2.md, worst_k_overlap_locked_v2.md; see dataparser eval caveat in METRICS_LOCKED_V2.md"
+    },
+    {
+      "id": "nerf-dataparser-eval-alignment",
+      "item": "Align Nerfstudio eval with transforms_test.json (train/val/test_filenames in transforms.json); retrain + metrics",
+      "status": "done",
+      "notes": "Slurm 11586728 (array 0-3) + 11586729 COMPLETED ExitCode 0:0; metrics_eval_locked_v2_explicit_split; paired 10 stems image_000091-100"
+    },
+    {
+      "id": "paper-sync-v2-pre-pipeline-b",
+      "item": "Docs + presentation brief for protocol v2 Pipeline A (explicit eval, pose parity); stop before COLMAP Pipeline B",
+      "status": "done",
+      "notes": "PRESENTATION_LOCKED_V2.md, worst_k_overlap_locked_v2_explicit.md; PAPER_PROTOCOL, PAPER_SCOPE, ELEVATOR_AND_CLAIMS, METHODS_PRACTITIONER, FIGURE_PLAN, TAXONOMY_COMPARISON_CAVEATS, REPRODUCIBILITY_APPENDIX, METRICS_LOCKED_V2"
+    },
+    {
+      "id": "fsgr-100-metrics",
+      "item": "FSGR 100% locked pack — train + metrics (paper row 7)",
+      "status": "done",
+      "notes": "Job 12807846; PSNR 12.66 / SSIM 0.293 / LPIPS 0.649 on 10 test stems; config under fsgr_locked_v2/2026-05-10_235428"
+    },
+    {
+      "id": "paper-matrix-rows-1-2",
+      "item": "7-row factorial rows 1–2 (WRIVA poses + NeRF / 3DGS) at 100% and 75%",
+      "status": "done",
+      "notes": "Slurm 11586728/11586729; see PRESENTATION_LOCKED_V2.md Table A/B"
+    }
+  ],
+  "in_progress": [
+    {
+      "id": "paper-matrix-rows-3-6",
+      "item": "7-row factorial rows 3–6 (COLMAP and VGGT pose sources × NeRF / 3DGS)",
+      "status": "in_progress",
+      "notes": "Submitted via submit_paper_matrix_pipeline.sh — jobs 16835996–16836002; see PAPER_MATRIX_JOBS.md"
+    },
+    {
+      "id": "fsgr-75-metrics",
+      "item": "FSGR 75% locked pack — capture stress for row 7",
+      "status": "in_progress",
+      "notes": "Jobs 16835993–16835995 (submit_paper_matrix_pipeline.sh)"
+    },
+    {
+      "id": "merge-manuscript",
+      "item": "Merge wriva_work/*.md drafts into LaTeX/Markdown paper; edit for venue",
+      "status": "in_progress",
+      "notes": "See PROGRESS_STATUS.md Key files and PAPER_OUTLINE.md"
+    }
+  ],
+  "todo": [
+    {
+      "id": "freeze-protocol",
+      "item": "Keep PAPER_PROTOCOL.md in sync when checkpoints change",
+      "status": "todo",
+      "notes": "v2 primary = explicit-split dirs (Apr 2026); rerun if you change MAX_ITER or OUTPUT_TAG"
+    },
+    {
+      "id": "stress-75",
+      "item": "Repeat failure tagging for 75% capture vs 100% (what breaks first)",
+      "status": "todo",
+      "notes": "Optional second table; same taxonomy."
+    },
+    {
+      "id": "writing-intro-methods",
+      "item": "Draft intro + methods: contribution = failure taxonomy + protocol, not SOTA",
+      "status": "todo",
+      "notes": "Start from ELEVATOR_AND_CLAIMS.md, METHODS_PRACTITIONER.md, RELATED_WORK.md"
+    },
+    {
+      "id": "writing-results",
+      "item": "Results: taxonomy table + figure grid + aggregate metrics as supporting",
+      "status": "todo",
+      "notes": "FIGURE_PLAN.md + PRACTITIONER_TAKEAWAYS.md; DreamSim only if hypothesis stated."
+    },
+    {
+      "id": "venue-choice",
+      "item": "Choose venue class (arXiv vs workshop) and trim length",
+      "status": "todo",
+      "notes": "See LIMITATIONS_AND_VENUE.md; trim figures per FIGURE_PLAN.md"
+    },
+    {
+      "id": "optional-dreamsim",
+      "item": "Optional: DreamSim on aligned pairs with stated rationale",
+      "status": "todo",
+      "notes": "Secondary metric; not required for core failure-mode story."
+    },
+    {
+      "id": "internal-review",
+      "item": "Colleague read for clarity of claims and fair comparison wording",
+      "status": "todo",
+      "notes": "Especially resolution-matched vs cross-resolution sentences."
+    }
+  ],
+  "blocked": [
+    {
+      "id": "live-ns-viewer",
+      "item": "Interactive ns-viewer on Rivanna from personal laptop",
+      "status": "blocked",
+      "notes": "SSH to compute / OOD issues; use MP4 + stills for paper instead."
+    }
+  ],
+  "artifact_paths": {
+    "scripts_dir": "/home/qzf7nj/nerf/wriva_work/scripts",
+    "paper_scope_md": "/home/qzf7nj/nerf/wriva_work/PAPER_SCOPE.md",
+    "related_work_md": "/home/qzf7nj/nerf/wriva_work/RELATED_WORK.md",
+    "paired_splatfacto_100_vs_75_csv": "/home/qzf7nj/nerf/wriva_work/paired_splatfacto_100_vs_75_stems.csv",
+    "scratch_wriva_tier1": "/scratch/qzf7nj/wriva/tier1",
+    "scratch_wriva_pack_example": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input",
+    "scratch_vggt_bundles": "/scratch/qzf7nj/wriva/vggt_bundles",
+    "metrics_eval_75_nerf_example": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_75pct/metrics_eval",
+    "elevator_and_claims_md": "/home/qzf7nj/nerf/wriva_work/ELEVATOR_AND_CLAIMS.md",
+    "practitioner_takeaways_md": "/home/qzf7nj/nerf/wriva_work/PRACTITIONER_TAKEAWAYS.md",
+    "figure_plan_md": "/home/qzf7nj/nerf/wriva_work/FIGURE_PLAN.md",
+    "paper_outline_md": "/home/qzf7nj/nerf/wriva_work/PAPER_OUTLINE.md",
+    "reproducibility_appendix_md": "/home/qzf7nj/nerf/wriva_work/REPRODUCIBILITY_APPENDIX.md",
+    "split_protocol_v2_md": "/home/qzf7nj/nerf/wriva_work/SPLIT_PROTOCOL_V2.md"
+  }
+}

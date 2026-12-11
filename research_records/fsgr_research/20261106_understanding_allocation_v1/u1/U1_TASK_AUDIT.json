@@ -1,0 +1,20 @@
+{
+  "status": "PLANNING_ROWS_AUDITED_NOT_RUNNABLE",
+  "source": "local_artifacts/fsgr_research/20261106_understanding_allocation_v1/PLANNED_TASKS.jsonl",
+  "source_sha256": "72e5527aa66fe4c00fc4aafa61050f2885a37f64667dd2f0666ce5e226013061",
+  "row_count": 340,
+  "unique_task_ids": 340,
+  "counts": {
+    "U2/full/NOT_RELEASED": 64,
+    "U3/full/NOT_RELEASED": 32,
+    "U3/short/NOT_RELEASED": 40,
+    "U4/full/NOT_RELEASED": 144,
+    "U5/full/NOT_RELEASED": 60
+  },
+  "all_status_not_released": true,
+  "missing_source_hash_rows": 340,
+  "missing_input_hash_rows": 340,
+  "missing_job_id_rows": 340,
+  "reason_not_runnable": "Rows are historical planning rows; source/input/spec hashes and scheduler resources were not frozen. Candidate source hashes do not authenticate the input/data/exposure bundle or unresolved U3 worker.",
+  "no_submission_authorized_by_this_file": true
+}

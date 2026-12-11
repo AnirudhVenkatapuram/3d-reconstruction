@@ -1,0 +1,55 @@
+{
+  "ready_for_final_release": false,
+  "expected_cells": 216,
+  "represented_cells": 216,
+  "complete_scored_cells": 0,
+  "documented_calibration_failures": 0,
+  "unresolved_cells": 216,
+  "status_counts": {
+    "pending": 216
+  },
+  "blockers": [
+    "216 canonical cells remain pending, interrupted, runtime-failed or otherwise unresolved",
+    "Human author names and affiliations are incomplete",
+    "Human author review pending: claims_verified",
+    "Human author review pending: references_verified",
+    "Human author review pending: qualitative_evidence_verified",
+    "Human author review pending: reproducibility_verified",
+    "Human author review pending: image_release_rights_verified",
+    "Human review does not identify the current manuscript SHA-256",
+    "Canonical human-verification ratings are absent"
+  ],
+  "missing_cells": [],
+  "raw_metric_checks": [],
+  "expected_dimensions": {
+    "scene": [
+      "t02",
+      "t04"
+    ],
+    "budget": [
+      100,
+      90,
+      75
+    ],
+    "track": [
+      "reconstruction",
+      "heldout"
+    ],
+    "pose_source": [
+      "wriva",
+      "colmap",
+      "vggt"
+    ],
+    "renderer": [
+      "nerfacto",
+      "splatfacto"
+    ],
+    "seed": [
+      42,
+      43,
+      44
+    ]
+  },
+  "scientific_scope": "Two captures of one site; no independent-site replication",
+  "note": "A passed mechanical gate does not establish scientific validity or imply arXiv acceptance."
+}

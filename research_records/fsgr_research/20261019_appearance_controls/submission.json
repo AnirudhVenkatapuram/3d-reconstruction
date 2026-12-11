@@ -1,0 +1,137 @@
+{
+  "jobs": {
+    "audit": "21571462",
+    "dense_photo": "21571463",
+    "dense_dc_photo": "21582719",
+    "dense_linear_photo": "21582720",
+    "native_sh_photo": "21582721",
+    "stock_continue": "21582722",
+    "stock_fixed_background": "21582723",
+    "summary": "21582724"
+  },
+  "attempts": [
+    {
+      "key": "dense_dc_photo",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=dense_dc_photo",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_dense_dc_photo",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21582719\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "dense_linear_photo",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=dense_linear_photo",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_dense_linear_photo",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21582720\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "native_sh_photo",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=native_sh_photo",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_native_sh_photo",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21582721\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "stock_continue",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=stock_continue",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_stock_continue",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21582722\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "stock_fixed_background",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=stock_fixed_background",
+        "--kill-on-invalid-dep=yes",
+        "--mem=32G",
+        "--time=00:10:00",
+        "--job-name=bounded_stock_fixed_background",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21582723\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "summary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/logs/%x_%j.err",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:10:00",
+        "--dependency=afterany:21582719:21582720:21582721:21582722:21582723",
+        "--job-name=bounded_summary",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls/source/scripts/collect_bounded_pilot.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls"
+      ],
+      "stdout": "21582724\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ],
+  "reused_artifacts": {
+    "from": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_spatial_haar_v2",
+    "branches": [
+      "audit",
+      "dense_photo"
+    ],
+    "reason": "Unchanged completed baseline/calibration and bounded dense residual control; original source/job provenance retained."
+  }
+}

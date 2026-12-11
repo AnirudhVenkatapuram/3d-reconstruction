@@ -1,0 +1,14 @@
+{
+  "job": "21585448",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--dependency=afterany:21585393",
+    "--job-name=footprint_parameters",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/parameters_slurm.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/parameters_slurm.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint/run_parameter_analysis.slurm"
+  ],
+  "analysis_sha256": "0d855621963fb83546b9bbbec90d42f3239a7d77642f44c36d346023bf0b0f2e",
+  "stderr": ""
+}

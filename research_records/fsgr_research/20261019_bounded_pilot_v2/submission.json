@@ -1,0 +1,139 @@
+{
+  "jobs": {
+    "audit": "21570928",
+    "dense_photo": "21570929",
+    "dense_guided": "21570930",
+    "random_sparse": "21570931",
+    "utility_sparse": "21570932",
+    "utility_sparse_photo": "21570933",
+    "summary": "21570934"
+  },
+  "attempts": [
+    {
+      "key": "audit",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2,RESEARCH_STAGE=audit",
+        "--job-name=bounded_audit",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21570928\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "dense_photo",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=dense_photo",
+        "--dependency=afterok:21570928",
+        "--kill-on-invalid-dep=yes",
+        "--job-name=bounded_dense_photo",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21570929\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "dense_guided",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=dense_guided",
+        "--dependency=afterok:21570928",
+        "--kill-on-invalid-dep=yes",
+        "--job-name=bounded_dense_guided",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21570930\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "random_sparse",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=random_sparse",
+        "--dependency=afterok:21570928",
+        "--kill-on-invalid-dep=yes",
+        "--job-name=bounded_random_sparse",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21570931\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "utility_sparse",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=utility_sparse",
+        "--dependency=afterok:21570928",
+        "--kill-on-invalid-dep=yes",
+        "--job-name=bounded_utility_sparse",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21570932\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "utility_sparse_photo",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--export=ALL,RESEARCH_RUN=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2,RESEARCH_STAGE=pilot,RESEARCH_VARIANT=utility_sparse_photo",
+        "--dependency=afterok:21570928",
+        "--kill-on-invalid-dep=yes",
+        "--job-name=bounded_utility_sparse_photo",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/sbatch_bounded_pilot.slurm"
+      ],
+      "stdout": "21570933\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "summary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/logs/%x_%j.err",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:10:00",
+        "--dependency=afterany:21570928:21570929:21570930:21570931:21570932:21570933",
+        "--job-name=bounded_summary",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2/source/scripts/collect_bounded_pilot.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_pilot_v2"
+      ],
+      "stdout": "21570934\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# U2 integrated guard v2: initial and per-iteration precheck candidate
+
+Status: CPU-only preparation. This is a new versioned copy; v1 was not changed. `SOURCE_PIN.json` enumerates 44 candidate Python files, SHA-256 `d33e246a781c4c8f9076c2af6b950a4c1e2a2cdafa263196914fab5c371efb29`. It is a candidate identity for master review, not a frozen child spec or a correctness release. No job, GPU, real Trainer setup or training was run; launch and training hard stops remain.
+
+`iteration_guard.py:automatic_guarded_recording` enters the existing source-pinned resource/tape scope, which checks initial population before any tape is created, then installs a per-iteration callback. `bind_precheck` requires the actual source-pinned Nerfstudio `TrainingCallback` class and `BEFORE_TRAIN_ITERATION` enum, finds exactly one model `step_cb` scheduled every iteration, and appends the check **after the entire existing callback list**. Given the inspected Trainer loop, this runs after all existing BEFORE callbacks—including `step_cb`, which assigns `model.step`—and before `train_iteration` performs gradient zeroing, forward, backward or optimizer step. The check rejects stale/repeated steps, model-step mismatch or callback list/order changes. The bound callback is removed on scope exit. Initial or boundary >5M triggers the existing no-overwrite resource-abort marker; topology growth within an iteration remains protected by the scoped operation guard. Actual growth callbacks are AFTER_TRAIN_ITERATION, i.e. after optimizer/scaler action; blocking an over-cap growth does not roll back that action.
+
+Four CUDA-hidden CPU tests pass with the actual pinned Nerfstudio callback class and synthetic model/trainer/task-owner fixtures: initial >5M abort before callback/tape; iteration >5M abort before the simulated train method; exact `model_step → other BEFORE callback → check` order and no duplicate step; missing step callback or callback list mutation fails, with the added callback removed afterward. Command:
+
+```bash
+cd /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/source_worker/u2_integrated_guard_v2
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/qzf7nj/.conda/envs/ns2/bin/python -m unittest -v test_iteration_guard
+```
+
+## Essential scope and timing limits
+
+- **The eventual caller must actually enter `automatic_guarded_recording` around the full relevant Trainer execution.** This candidate has no runnable caller/launch path; a callback is installed only while that explicit context is active. If later integration omits or exits the scope early, there is no automatic protection. This design therefore does not establish continuous enforcement in a real run.
+- The true `Trainer.setup`, actual callback list and camera/model strategy, full event schedule, process-global topology wrappers, sidecar/RNG/optimizer/scaler, A donor tape, feature teacher/ADC/AMP and A6000 execution have not been tested. Source/identity checks cover the inspected callback file, not all transitive runtime or CUDA binaries. A full source/data lock, exact real callback ordering and a correctness-only GPU probe are still required after U1 and child-spec prerequisites.
+- Appending after existing callbacks is valid only if that list is stable and no other out-of-band code mutates topology between this check and the iteration. Runtime list mutation fails closed, but unregistered external workers or bypassed operations are outside this scope. Process-global wrapper composition is not proven thread/distributed safe.
+- A 5M representation bound is not a memory guarantee: rasterizer, teacher, optimizer and temporary split allocations can fail below it. Preserve such failures independently. A marker is not actual Slurm accounting or a valid scientific endpoint; the real collector must reconcile IDs, state, cost and all task outcomes.
+- Historical U3 replay directly calls captured tape wrappers and is **not** protected by this record-mode alias scope. No replay, scientific phase or parked alternative is released here.
+
+Principal SHA-256: `iteration_guard.py` `3fdf1cfff77478b3f1e3bb34c9e316537bacc8210848b5936ab881fd553ae048`; `integrated_driver.py` `d402c5ddc966e5bc1fddad26a2c9327f424e287c00b0e8f82ddd1bb5e9b40af0`; `test_iteration_guard.py` `e0c216ed88fdc901f536e7afc788aa0613cb0ff283e95dea725830a74cc7447f`; installed Nerfstudio `callbacks.py` `01652982518e383359450f43a1f20cef85e5e33d70b0ef94562b5b5ce5b121d2`. All candidate Python hashes are in SOURCE_PIN.json.

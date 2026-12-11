@@ -1,0 +1,18 @@
+{
+  "job_id": "22153078",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterok:22152025",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=fsgr_conditional_crop_route",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_consistency_crop_release_v1/route_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_consistency_crop_release_v1/route_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_consistency_crop_release_v1/release.sh"
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "training_images_only": true,
+  "reporting_test_scored": false,
+  "purpose": "Spatial-dependence diagnostic; not a saliency-ground-truth test or reconstruction metric.",
+  "rotation": "180 degrees, maps rotated back before correlation; matched single-image context and fp32 guide forwards",
+  "records": [
+    {
+      "name": "image_000001",
+      "identity": {
+        "source": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100/images/image_000001.png",
+        "source_sha256": "0231a26f337a702feba73442a421ce9eba6393eff4b64d5cfda8ca551e146e7f"
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 119.61260223388672,
+        "token_norm_std": 10.110207557678223,
+        "token_norm_min": 90.91981506347656,
+        "token_norm_max": 130.92071533203125,
+        "feature_contrast_mean": 0.007848969660699368,
+        "feature_contrast_std": 0.005897441413253546
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 103.34352111816406,
+        "token_norm_std": 5.078017234802246,
+        "token_norm_min": 84.83414459228516,
+        "token_norm_max": 114.28173828125,
+        "feature_contrast_mean": 0.013257312588393688,
+        "feature_contrast_std": 0.009273248724639416
+      },
+      "magnitude_rotation_correlation": 0.8064873218536377,
+      "contrast_rotation_correlation": 0.49390503764152527,
+      "magnitude_height_correlation": 0.8529992699623108,
+      "rotated_back_magnitude_height_correlation": 0.4452294409275055
+    },
+    {
+      "name": "image_000023",
+      "identity": {
+        "source": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100/images/image_000023.png",
+        "source_sha256": "27427ab6ccadddac4e83d78ff24381a75922a89aef49718923c3293f611e22bc"
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 111.23101806640625,
+        "token_norm_std": 12.065016746520996,
+        "token_norm_min": 81.3498764038086,
+        "token_norm_max": 124.03072357177734,
+        "feature_contrast_mean": 0.008640646934509277,
+        "feature_contrast_std": 0.007092861924320459
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 85.86698150634766,
+        "token_norm_std": 6.544319152832031,
+        "token_norm_min": 67.9976806640625,
+        "token_norm_max": 98.33426666259766,
+        "feature_contrast_mean": 0.024931835010647774,
+        "feature_contrast_std": 0.018623072654008865
+      },
+      "magnitude_rotation_correlation": 0.8697850108146667,
+      "contrast_rotation_correlation": 0.6198606491088867,
+      "magnitude_height_correlation": 0.8446202278137207,
+      "rotated_back_magnitude_height_correlation": 0.5657477378845215
+    },
+    {
+      "name": "image_000051",
+      "identity": {
+        "source": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100/images/image_000051.png",
+        "source_sha256": "0b430f51bb2f9745125eb8d168ef6aa6d3fbbb6f3788d3b153fec04e28d1704d"
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 111.29682159423828,
+        "token_norm_std": 7.271543979644775,
+        "token_norm_min": 85.21009826660156,
+        "token_norm_max": 123.31754302978516,
+        "feature_contrast_mean": 0.012519976124167442,
+        "feature_contrast_std": 0.009704229421913624
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 85.74372100830078,
+        "token_norm_std": 3.8568270206451416,
+        "token_norm_min": 76.18596649169922,
+        "token_norm_max": 95.97708892822266,
+        "feature_contrast_mean": 0.02549228072166443,
+        "feature_contrast_std": 0.014407264068722725
+      },
+      "magnitude_rotation_correlation": 0.7176867723464966,
+      "contrast_rotation_correlation": 0.5002114772796631,
+      "magnitude_height_correlation": 0.847491979598999,
+      "rotated_back_magnitude_height_correlation": 0.3821762800216675
+    },
+    {
+      "name": "image_000077",
+      "identity": {
+        "source": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100/images/image_000077.png",
+        "source_sha256": "e8ea8d4e910f588bc0ce939968118c1e606b05d8bec0f7e4aeab87d422994f7a"
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 115.81487274169922,
+        "token_norm_std": 13.207235336303711,
+        "token_norm_min": 82.3424301147461,
+        "token_norm_max": 130.92759704589844,
+        "feature_contrast_mean": 0.009104442782700062,
+        "feature_contrast_std": 0.00682724779471755
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 101.27625274658203,
+        "token_norm_std": 8.222182273864746,
+        "token_norm_min": 79.05894470214844,
+        "token_norm_max": 112.22611999511719,
+        "feature_contrast_mean": 0.014245391823351383,
+        "feature_contrast_std": 0.010194811969995499
+      },
+      "magnitude_rotation_correlation": 0.9613744616508484,
+      "contrast_rotation_correlation": 0.7346522808074951,
+      "magnitude_height_correlation": 0.8992928862571716,
+      "rotated_back_magnitude_height_correlation": 0.7826817035675049
+    },
+    {
+      "name": "image_000100",
+      "identity": {
+        "source": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/splits/t02/heldout/100/images/image_000100.png",
+        "source_sha256": "5d3b83a1734c64ac1e69e9cdf2322ef79261f924a8983ebca291d65e52e810d5"
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 122.60442352294922,
+        "token_norm_std": 10.127199172973633,
+        "token_norm_min": 94.72380065917969,
+        "token_norm_max": 136.70672607421875,
+        "feature_contrast_mean": 0.00818165298551321,
+        "feature_contrast_std": 0.006360694300383329
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 94.69498443603516,
+        "token_norm_std": 6.0065226554870605,
+        "token_norm_min": 77.38125610351562,
+        "token_norm_max": 106.45570373535156,
+        "feature_contrast_mean": 0.01951991394162178,
+        "feature_contrast_std": 0.01160782016813755
+      },
+      "magnitude_rotation_correlation": 0.8338714838027954,
+      "contrast_rotation_correlation": 0.49421048164367676,
+      "magnitude_height_correlation": 0.915302574634552,
+      "rotated_back_magnitude_height_correlation": 0.6712252497673035
+    },
+    {
+      "name": "uniform_grey",
+      "identity": {
+        "uniform_value": 0.5
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 77.37042999267578,
+        "token_norm_std": 1.7005906105041504,
+        "token_norm_min": 71.89279174804688,
+        "token_norm_max": 81.98040008544922,
+        "feature_contrast_mean": 0.00455594202503562,
+        "feature_contrast_std": 0.0031597097404301167
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 77.37042999267578,
+        "token_norm_std": 1.7005906105041504,
+        "token_norm_min": 71.89279174804688,
+        "token_norm_max": 81.98040008544922,
+        "feature_contrast_mean": 0.00455594202503562,
+        "feature_contrast_std": 0.0031597097404301167
+      },
+      "magnitude_rotation_correlation": -0.611916184425354,
+      "contrast_rotation_correlation": 0.12263621389865875,
+      "magnitude_height_correlation": 0.8123168349266052,
+      "rotated_back_magnitude_height_correlation": -0.8123178482055664
+    },
+    {
+      "name": "uniform_black",
+      "identity": {
+        "uniform_value": 0.0
+      },
+      "original_raw_statistics": {
+        "token_norm_mean": 83.0232925415039,
+        "token_norm_std": 1.124068260192871,
+        "token_norm_min": 80.25508880615234,
+        "token_norm_max": 86.63270568847656,
+        "feature_contrast_mean": 0.0030918829143047333,
+        "feature_contrast_std": 0.0024774749763309956
+      },
+      "rotated_raw_statistics": {
+        "token_norm_mean": 83.0232925415039,
+        "token_norm_std": 1.124068260192871,
+        "token_norm_min": 80.25508880615234,
+        "token_norm_max": 86.63270568847656,
+        "feature_contrast_mean": 0.0030918829143047333,
+        "feature_contrast_std": 0.0024774749763309956
+      },
+      "magnitude_rotation_correlation": 0.3963741064071655,
+      "contrast_rotation_correlation": 0.09547726064920425,
+      "magnitude_height_correlation": 0.037140268832445145,
+      "rotated_back_magnitude_height_correlation": -0.037140291184186935
+    }
+  ]
+}

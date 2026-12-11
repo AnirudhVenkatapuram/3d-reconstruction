@@ -1,0 +1,28 @@
+scene	view	region_id	symptom	region	repair_criterion	split	baseline
+t02	image_000020	t02_000020_r0	blur	Foreground grass and planting bed lose fine structure	Recover reference-aligned plant detail without high-contrast streaks.	validation	t02_s42_r0_N_off
+t02	image_000020	t02_000020_r1	blur	Building lettering loses stroke detail	Recover actual letter strokes; invented sharp text is not repair.	validation	t02_s42_r0_N_off
+t02	image_000050	t02_000050_r0	dynamic_ghost	Reference pedestrian is absent in prediction	Report target conflict: static-background recovery need not reconstruct a transient person.	validation	t02_s42_r0_N_off
+t02	image_000050	t02_000050_r1	floaters	Planting bed and walkway contain fragments and smear	Reduce fragments and preserve bed/walkway boundary.	validation	t02_s42_r0_N_off
+t02	image_000055	t02_000055_r0	floaters	Directional asphalt streaks and fragments below/left of foreground person	Recover asphalt without erasing person or curb.	validation	t02_s42_r0_N_off
+t02	image_000061	t02_000061_r0	sky_ground	Bright shards contaminate sky above roof	Remove false sky fragments while preserving roof edge and clouds.	validation	t02_s42_r0_N_off
+t02	image_000061	t02_000061_r1	foreground_hard	Parking surface becomes crystalline texture	Recover asphalt and parking markings, not just smooth the crop.	validation	t02_s42_r0_N_off
+t02	image_000076	t02_000076_r0	blur	Entrance lettering and bicycle structure lose detail	Recover text/bicycle edges without spurious texture.	validation	t02_s42_r0_N_off
+t04	image_000006	t04_000006_r0	floaters	Dense shards obscure tree, sky and facade	Expose correct tree/facade contours with fewer spurious fragments.	validation	t04_s42_r0_N_off
+t04	image_000043	t04_000043_r0	blur	Entrance door frames and facade edges are smeared	Recover door/column positions and sharp edges.	validation	t04_s42_r0_N_off
+t04	image_000043	t04_000043_r1	sky_ground	Dark band and debris above roof	Restore sky without moving roofline.	validation	t04_s42_r0_N_off
+t04	image_000045	t04_000045_r0	foreground_hard	MP4 plaque and facade/window/roof boundaries displaced or lost	Recover plaque and straight building edges at reference locations.	validation	t04_s42_r0_N_off
+t04	image_000078	t04_000078_r0	opacity_artifacts	Dark blob and broad bright haze in sky	Reduce false blob; preserve sun/sky. Opacity cause is unverified.	validation	t04_s42_r0_N_off
+t04	image_000087	t04_000087_r0	floaters	Shards/bands cross tree and building	Recover tree trunk/branches and facade without occluding bands.	validation	t04_s42_r0_N_off
+t04	image_000089	t04_000089_r0	foreground_hard	Roof and facade smear into broad slanted streaks	Restore straight roof/window boundaries at reference positions.	validation	t04_s42_r0_N_off
+t04	image_000156	t04_000156_r0	foreground_hard	Yellow bollard row and loading-area boundaries break into fragments	Recover reference bollards and pavement layout; deletion is not repair.	validation	t04_s42_r0_N_off
+t04	image_000159	t04_000159_r0	control	Pole and much of parking geometry remain recognizable	Preserve pole continuity and parking lines; lower-damage, not artifact-free.	validation	t04_s42_r0_N_off
+t04	image_000159	t04_000159_r1	sky_ground	Dark band crosses clear sky	Remove false band while preserving distant building outline.	validation	t04_s42_r0_N_off
+t04	image_000170	t04_000170_r0	foreground_hard	Foliage-like content replaces reference bare-tree structure	Recover reference-visible branches and car/facade contours; audit temporal consistency separately.	validation	t04_s42_r0_N_off
+t04	image_000184	t04_000184_r0	opacity_artifacts	Broad translucent-looking blobs obscure parking lot/markings	Recover parking-line positions and asphalt; transmittance cause is unverified.	validation	t04_s42_r0_N_off
+t04	image_000190	t04_000190_r0	foreground_hard	Facade/windows smear; foreground becomes obscured	Recover window/roof/curb positions with less smear.	validation	t04_s42_r0_N_off
+t04	image_000221	t04_000221_r0	floaters	Fragments/smear obscure tree, curved curb and pavement	Recover trunk, curb and pavement layout without false texture.	validation	t04_s42_r0_N_off
+t04	image_000222	t04_000222_r0	control	Facade/window row relatively preserved	Preserve window/column edges; lower-damage, not artifact-free.	validation	t04_s42_r0_N_off
+t04	image_000222	t04_000222_r1	sky_ground	Spurious bright patches in sky	Suppress false patches while retaining clouds and roof.	validation	t04_s42_r0_N_off
+t04	image_000244	t04_000244_r0	floaters	Dense high-contrast shards obscure wall/windows/foreground	Recover correct wall/window outlines and foreground content.	validation	t04_s42_r0_N_off
+t04	image_000296	t04_000296_r0	control	Parking stripes and long facade remain recognizable	Retain straight lines and thin structure; lower-damage control.	validation	t04_s42_r0_N_off
+t04	image_000296	t04_000296_r1	blur	Near door/window framing is softened	Improve reference-aligned frame detail without degrading parking stripes.	validation	t04_s42_r0_N_off

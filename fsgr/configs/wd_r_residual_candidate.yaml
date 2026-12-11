@@ -1,0 +1,20 @@
+# Experimental combination. Compare against BOTH single options and native.
+# Native L1+SSIM remains the reference for the VGGT RGB-gradient budget.
+guidance_mode: residual
+reconstruction_objective: wd_r
+perceptual_target_source: matched_gt
+residual_token_layers: [0, -1]
+beta: 1.0
+feature_gradient_ratio: 0.1
+guidance_warmup_steps: 3000
+guidance_ramp_steps: 1000
+perceptual_every_n_steps: 1
+wd_sigma: 4.0
+wd_gamma: 0.028
+wd_original_weight: 11.11111111111111
+wd_warmup_steps: 3000
+alpha: 1.0
+ssim_lambda: 0.2
+saliency_weighted_l1: false
+densify_saliency_lambda: 0.0
+max_gaussians: 0

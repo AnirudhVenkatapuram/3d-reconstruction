@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-10-30T00:07:54.999059+00:00",
+  "user_authorization": "alright, let us proceed to running the other tests; also provide human review content/folder",
+  "stages": {
+    "paired_shift": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t02_paired_shift_v2",
+      "plan_sha256": "58721ba8bc7c4a3e204f59dc1e8b5d3bf62c612f200ed527fa9d7d0256f9c12a",
+      "full_fits": 33,
+      "jobs_at_declaration": {
+        "prefix42": "22173246",
+        "prefix43": "22173247",
+        "prefix44": "22173248",
+        "canary": "22173249",
+        "verify": "22173250",
+        "full": "22173633",
+        "collect": "22173634"
+      }
+    },
+    "t04_replication": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t04_dropout_diagnostic_replication_v1",
+      "plan_sha256": "5f6eaae0f386413cc4a3a0c9ea173f8cec37613a5ea6f055189e495ce2293fd7",
+      "full_fits": 21,
+      "jobs_at_declaration": {
+        "canary": "22173037",
+        "verify": "22173329",
+        "canary_timeout_retry": "22173328",
+        "full": "22173475",
+        "collect": "22173476"
+      }
+    },
+    "feature_budget": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t02_feature_budget_completion_v1",
+      "plan_sha256": "2218532a5b7d017747ded483d5227d0f94ce07c54201878f96006b4a141630de",
+      "full_fits": 20,
+      "jobs_at_declaration": {
+        "canary": "22173212",
+        "verify": "22173213"
+      }
+    },
+    "feature_zero_control": {
+      "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t02_feature_budget_zero_control_v1",
+      "plan_sha256": "2d1e61ece1871a9e51d74a40f962ca893b96f58ff77ecfef4834f8260fead7d1",
+      "full_fits": 4,
+      "jobs_at_declaration": {
+        "canary": "22173288",
+        "verify": "22173289",
+        "full": "22173478",
+        "collect": "22173479"
+      }
+    }
+  },
+  "planned_full_fits": 78,
+  "report_source_sha256": "04e999c14cec49f97bbf5490135998a8746e2c2aaf041f9107aaf61094f17d5e",
+  "protocol_sha256": "fc8f9f2cc09e9e8651074c41ef046beecb1be056194b866ae0246fed29973fb9",
+  "reporting_test_scored": false,
+  "independent_scene_evidence_pending": true,
+  "feature_block_seed42_discovery_only": true,
+  "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_paper2_human_review_v1/index.html"
+}

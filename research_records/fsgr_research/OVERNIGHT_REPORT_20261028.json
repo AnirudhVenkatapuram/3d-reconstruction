@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-10-28T13:22:28.764607+00:00",
+  "account": "ml_at_uva",
+  "hardware": "A6000",
+  "paired": {
+    "job": "22092589",
+    "full_length_branches": 16,
+    "status": "complete",
+    "result": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/RESULTS.json"
+  },
+  "components": {
+    "canary_job": "22092881",
+    "canaries_passed": 12,
+    "full_job": "22094198",
+    "full_cheap_runs_completed": 8,
+    "feature_only_and_full_30k_complete": false,
+    "result": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/CHEAP_FULL_RESULTS.json"
+  },
+  "cleanup": {
+    "render_job": "22092568",
+    "render_status": "all4fields_rendered_then_wrong_metric_environment_failed",
+    "score_recovery": "22092803",
+    "status": "complete_4gates_failed",
+    "result": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_camera_clearance_confirmation_v1/RESULTS.json"
+  },
+  "paper1": {
+    "job": "22092492",
+    "completed": 103,
+    "running": 2,
+    "collector": "22092493",
+    "collector_status": "pending"
+  },
+  "reduced_image_FSGR_grid_run": false
+}

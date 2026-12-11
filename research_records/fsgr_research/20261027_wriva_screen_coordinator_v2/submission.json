@@ -1,0 +1,17 @@
+{
+  "job_id": "22082029",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--job-name=fsgr_wriva_joint",
+    "--dependency=afterany:22081910:22081913",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v2/joint_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v2/joint_%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_screen_coordinator_v2/source/collect_wriva_saliency.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research --family guide_placement --run-suffix v2"
+  ]
+}

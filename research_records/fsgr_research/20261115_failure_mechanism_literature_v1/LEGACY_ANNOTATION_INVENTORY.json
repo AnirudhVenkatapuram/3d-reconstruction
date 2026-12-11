@@ -1,0 +1,46 @@
+{
+  "source": "github/jhapl-nerf/results/failure_taxonomy_sample.tsv",
+  "source_sha256": "732d9f45933e15810cc035c8d847848fcafa53df2de5a0d482433932dd7e1d5a",
+  "rows": 40,
+  "counts": {
+    "primary_tag": {
+      "dynamic_ghost": 10,
+      "blur": 14,
+      "floaters": 16
+    },
+    "secondary_tag": {
+      "blur": 21,
+      "dynamic_ghost": 8,
+      "specular_glass": 2,
+      "edge_depth": 1,
+      "foreground_hard": 4,
+      "floaters": 1,
+      "opacity_artifacts": 3
+    },
+    "protocol": {
+      "nested_100": 21,
+      "topology_interleaved": 19
+    },
+    "pipeline": {
+      "nerfacto_100pct": 4,
+      "splatfacto_100pct": 5,
+      "colmap_splat_100pct": 1,
+      "fsgr_100pct": 2,
+      "nerfacto_interleaved": 4,
+      "splatfacto_interleaved": 5,
+      "colmap_splat_interleaved": 2,
+      "fsgr_interleaved": 2,
+      "vggt_nerf_100pct": 3,
+      "vggt_splat_100pct": 3,
+      "colmap_nerf_100pct": 3,
+      "vggt_nerf_interleaved": 2,
+      "vggt_splat_interleaved": 2,
+      "colmap_nerf_interleaved": 2
+    },
+    "severity_1_to_3": {
+      "3": 33,
+      "2": 7
+    }
+  },
+  "interpretation": "Retrospective curated sample, not prevalence or independent replication. Tags are historical observations, not causal labels. No new image inspection performed."
+}

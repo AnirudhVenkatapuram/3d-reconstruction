@@ -1,0 +1,14 @@
+# U2 correctness-only control plane, 2026-11-06
+
+Status: CPU candidate only; U2 NOT RELEASED. No jobs, GPU, Trainer construction, model setup or scientific training. The prior source snapshot and its launch/training hard stops are unchanged. This is not a complete real correctness runner.
+
+`runner.py` validates pinned JSON files representing a frozen correctness child spec, its finite manifest, and a written master release binding both hashes. It rejects modes other than correctness, more than eight probes, duplicate IDs, unlisted scene/seed, arbitrary fields including step horizons, and per-probe time allocations totaling over four GPU-hours. Its only entry point ends unconditionally in `RuntimeUnavailable`; it has no probe executor, dynamic callbacks, subprocesses or scheduler submission. Validation is a preliminary contract, not a release decision. Sample data in tests are synthetic and do not freeze or authorize a spec.
+
+The release hash and issuer are supplied by the caller: this mechanism establishes consistency, not independent authority or authenticity. A production implementation must bind the real master-approved release path and hash through an independently trusted control channel, validate its provenance and current U1 decision, and account for all shared preparation GPU seconds. The proposed JSON fields are candidate schema, not a replacement for a frozen specification. Spec/source/data/checkpoint/teacher/environment pin enforcement, real Slurm accounting, global inventory/cooperative lease, device identity, task ownership/receipts and collection are not implemented. The cap checks requested allocations, not actual consumption or enforcement.
+
+Before any bounded real execution, a separately reviewed version must wire the prescribed scoped 5M guard and donor tape, actual Trainer/native prefix and complete restore checks, teacher and camera exposure validation, all F/R/S/FA gradients and CUDA absgrad/scaler checks, actual A/T transforms and guided masks, restore on failure, and reconciled per-task accounting. It must remain unable to launch scientific fits. None of those correctness claims follows from these tests. Existing unconditional stops should remain until a reviewed, released, fully bounded probe implementation replaces them in a distinct version; no user approval is implied by this receipt.
+
+CPU test: `cd local_artifacts/fsgr_research/20261106_understanding_allocation_v1/u1/source_worker/u2_correctness_runner_v1 && python -m unittest -v` — 6 tests passed. Tests cover changed pinned files, release mismatch, rejected full-fit mode, duplicated/too many probes, excessive declared allocation, arbitrary horizon/scene and mandatory runtime stop.
+
+SHA-256 `runner.py`: b7af7137463992f34200e04f8a1332a53eeff4e12301920ed30274355212e13d
+SHA-256 `test_runner.py`: 921f204728780a33e2fd48c4daeed5c2f32fea32b2c7343680c84254019e3bb6

@@ -1,0 +1,19 @@
+{
+  "accounting": "JobID|State|ExitCode|Elapsed\n22635010|COMPLETED|0:0|00:08:40\n",
+  "collector_job": "22635199",
+  "end": [
+    {
+      "base_rows": 24,
+      "event": "END",
+      "failures": 0,
+      "planned_repeat_checks": 48,
+      "status": "AUDIT_ONLY_NOT_RELEASE"
+    }
+  ],
+  "events_sha256": "1c1d76c9a8a5c0d8797e788a827c105662f5e2a6203ae9bba6552aac16a181dc",
+  "failed_rows": [],
+  "repeat_comparisons_passed": 48,
+  "rows_completed": 24,
+  "scope": "old C01 matrix and old sources only, not current CS or centered-map integration",
+  "status": "PASS_OLD_MATRIX_ONLY"
+}

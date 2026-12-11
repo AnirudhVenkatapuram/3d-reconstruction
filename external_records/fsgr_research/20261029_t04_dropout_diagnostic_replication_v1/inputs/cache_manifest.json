@@ -1,0 +1,21 @@
+{
+  "parent_manifest": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_attention_transport_v1/inputs/cache_manifest.json",
+  "parent_manifest_sha256": "433921a3b20e2c100a5133538eff3a242a60943e79b584bbf0e4e1ba8deddae8",
+  "map_paths": {
+    "magnitude": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/magnitude",
+    "attention": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/attention",
+    "shuffled_attention": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_heldout_attention_cache_v1/shuffled_attention",
+    "uniform": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t04_dropout_diagnostic_replication_v1/guides/uniform",
+    "leave_one_map_out_template": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t04_dropout_diagnostic_replication_v1/guides/leave_one_map_out_template"
+  },
+  "map_provenance_sha256": {
+    "magnitude": "02e01f5b9a7d632109c55becc543e55d9a0aa08f3058b78d3e59e107d07afb75",
+    "attention": "f6bf3cff3818c75d1d4cffdbdbef73df071686cc4e9046ba514a6695ee81ed34",
+    "shuffled_attention": "58d76df9e457979c4d85c7fde59432b6549af0180a373ef71d544f0d465af36e",
+    "uniform": "d1a844354e46229f3750365259dd9a719c7c336dccaead82f604efe5007e31cd",
+    "leave_one_map_out_template": "c4719bc8a424f433e09aa5af423c66bd0e7bcd38c5077e0b2cb7f16870b34723"
+  },
+  "training_count": 255,
+  "reporting_test_scored": false,
+  "evaluation_images_intentionally_in_training": false
+}

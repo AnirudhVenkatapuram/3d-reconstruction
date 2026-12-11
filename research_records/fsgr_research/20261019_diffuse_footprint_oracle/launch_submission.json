@@ -1,0 +1,30 @@
+{
+  "job": "21590269",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:05:00",
+    "--dependency=afterok:21590138",
+    "--kill-on-invalid-dep=yes",
+    "--job-name=diffuse_footprint_launch",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/launch_slurm.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/launch_slurm.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/launch_after_tests.py"
+  ],
+  "stderr": "",
+  "launcher_sha256": "a8121f53d62ef79890d89420f6726b95f799ba683a71fd6e34d3ac03b165cd7d",
+  "submitter_sha256": "ebc4e9006772785c8178d907e54595be5adf07b4b502fbd85eef8686f1dccd15",
+  "local_execution": {
+    "reason": "Full tests passed; canceled the pending submission-only CPU launcher and executed the identical pinned script locally to avoid additional queue delay.",
+    "command": [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle/launch_after_tests.py"
+    ],
+    "returncode": 0,
+    "tests_sacct": "COMPLETED|0:0\n"
+  }
+}

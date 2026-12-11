@@ -1,0 +1,18 @@
+{
+  "job_id": "22083358",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=gpu",
+    "--constraint=a6000|a40",
+    "--gres=gpu:1",
+    "--cpus-per-task=4",
+    "--mem=32G",
+    "--time=00:10:00",
+    "--job-name=fsgr_guide_rotation",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_guide_rotation_probe_v1/logs/%x_%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_guide_rotation_probe_v1/logs/%x_%j.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_guide_rotation_probe_v1/source/probe.sh"
+  ]
+}

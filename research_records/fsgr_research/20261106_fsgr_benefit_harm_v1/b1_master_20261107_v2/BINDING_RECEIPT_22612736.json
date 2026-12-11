@@ -1,0 +1,24 @@
+{
+  "phase": "B1",
+  "job_id": "22612736",
+  "status": "PASS_BYTES_ONLY_NOT_B1_RELEASE",
+  "scenes": {
+    "t02": {
+      "catalog": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_binding_20261107_v1/cpu_rehash_22612736/CATALOG_t02_VERIFIED.json",
+      "catalog_sha256": "1b6e7d3c0e6830f16152079de3356040a1a0a80252998d90db77d6144e7eed99",
+      "files_checked": 172,
+      "status": "PASS_BYTES"
+    },
+    "t04": {
+      "catalog": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_binding_20261107_v1/cpu_rehash_22612736/CATALOG_t04_VERIFIED.json",
+      "catalog_sha256": "63d5ec07dac88b35224e2e64f02726a78a4d8c0157319d5e99ed08407f591b2f",
+      "files_checked": 512,
+      "status": "PASS_BYTES"
+    }
+  },
+  "result": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_teacher_binding_20261107_v1/cpu_rehash_22612736/RESULT.json",
+  "result_sha256": "5026c16bfc0f8bd45889d28e34e851dff9dcf832cdb335b8576da493d9b963d8",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22612736|b1-binding-hash|COMPLETED|0:0|00:00:37|billing=2,cpu=1,mem=2G,node=1\n",
+  "gpu_hours": 0,
+  "scope": "Exact catalog input-byte and before/after stat checks only; no actual trainer camera mapping, teacher residency, restore, GPU or release."
+}

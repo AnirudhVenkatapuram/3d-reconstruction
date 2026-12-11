@@ -1,0 +1,22 @@
+{
+  "authorization": "user-directed auto-launch after 1-step end-to-end test",
+  "core_manifest_sha256": "646ee7e67b1d5f668c3beb94ea986163f2168dea32b3298a33459074e8cef97f",
+  "full_script_sha256": "b1cdbb5626e3efc81ee2729fb82264f697feea2db20f027233f718fdce69ae64",
+  "gpu_limit": 16,
+  "input_lock_sha256": "9be5363ec5604633a2b2da2fbeabb124e786a002748cbd2c389360d2b6c0b130",
+  "limitations": [
+    "target-assisted WRIVA calibration",
+    "historical map includes threshold shift",
+    "step1001 tests do not guarantee final performance",
+    "two repeats for N and C00 only"
+  ],
+  "parity_receipt_sha256": "a1ff43f90f83806ed906b3ae93d2fca4bc89a5052b8b4d1a3732b9593b223937",
+  "scheduler_preflight": "22636958|ood_vscode|RUNNING|N/A\n22644515|core44_auto_release|RUNNING|N/A\n",
+  "smoke_job": 22644348,
+  "smoke_summary_sha256": "51c1090ba1bbf9bd39728e9f979a03e6e996e3e6adcf9f05eea58d5409911a60",
+  "smoke_training_receipt_sha256": "fba3ea65b6adbf10c1c7e0b508ba68fe3c13a480c595fd44cfbfd6be7e42d08a",
+  "source_lock_sha256": "f19776d565d4919c5b9c9e239836b8fc29603f7cc7cdaa31497117b50d5e7351",
+  "status": "RELEASED_44",
+  "teacher_hash_job": 22644419,
+  "worker_sha256": "4386dbf6e6a77520720e85090a69d8fa0254249acb86c4c648046f5582eeb8f9"
+}

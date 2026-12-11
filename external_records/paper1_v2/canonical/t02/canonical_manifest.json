@@ -1,0 +1,5021 @@
+{
+  "schema_version": 2,
+  "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/transforms.json",
+  "source_sha256": "8fb7be2b4a63ca1becf7bb94ddc2dd668cab6af9460ea8834302efe05ec43bf5",
+  "opencv_version": "4.10.0",
+  "downscale": 4,
+  "processing": "OpenCV INTER_AREA resize; WRIVA Brown undistortion; alpha=0 optimal K; full output grid; PNG",
+  "transforms_sha256": "b1069d2686923118bdd941d628d8d07ef2ff40d24fb2b34cb3272b7d1bd76770",
+  "images": [
+    {
+      "image_stem": "image_000001",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000001.jpg",
+      "source_sha256": "3136944f3a0958a4715eef6aa791bad14f6cc62cc053bdf597e6ef9a02636596",
+      "image": "images/image_000001.png",
+      "image_sha256": "0231a26f337a702feba73442a421ce9eba6393eff4b64d5cfda8ca551e146e7f",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000002",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000002.jpg",
+      "source_sha256": "64d5bfc16a443a6b75ea5fcf8a7cfd3699fdf17d5bd1a0f1ec03c2a91ff6ad4a",
+      "image": "images/image_000002.png",
+      "image_sha256": "bee8cdc737ecb2eb07ecd7efed934579aac375a15e2b2ae60899a1c5ade1cdab",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000003",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000003.jpg",
+      "source_sha256": "222599af81fda7fc44e5fa4dc79753e1f756db686bb0e4633569b0a7b80ac505",
+      "image": "images/image_000003.png",
+      "image_sha256": "84b4dfd7a77c1057dda2f9df99ca0473ff25576d338f61a39974658ed949c560",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000004",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000004.jpg",
+      "source_sha256": "41e0757313c4bf28aea99e5e1e407dd44606516674800ffebf1ea48c007f2487",
+      "image": "images/image_000004.png",
+      "image_sha256": "befff13642b674d23f59ce11d399fbbc94a25dd75b2a7028bd012c3880f94db9",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000005",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000005.jpg",
+      "source_sha256": "03e31fe8b6d18ea61b9c898ca69c688756ab94cf28350b3a7692e688471beaa7",
+      "image": "images/image_000005.png",
+      "image_sha256": "3ef9db124f050ae6eeb0f6caec6cf93a0424d48d275990ba895352353c507319",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000006",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000006.jpg",
+      "source_sha256": "2163949d5155451048d4be6cda4e4e988876f9085ddbff26c2e9fb8eb9835dd6",
+      "image": "images/image_000006.png",
+      "image_sha256": "802a331e0d7a766d72e9d3262d91948f82a8257ddf01ca1bc25c00e052139a8b",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000007",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000007.jpg",
+      "source_sha256": "5934e7c119e9b74e343b822d76c045fb38b56526969631d75c57f4f6798c6693",
+      "image": "images/image_000007.png",
+      "image_sha256": "4d7265e5e9a53c7f89227a8724a14ec7c1268b66b50e663bcd89401026f9f71e",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000008",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000008.jpg",
+      "source_sha256": "55a563350d3ad67aeeae39f43496e16e0abe48ad439888a98ada13d6a89b0b32",
+      "image": "images/image_000008.png",
+      "image_sha256": "073d2cad78e3350f603046b78b083664713f0ddcbaa230ae720b8c1edc2978bc",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000009",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000009.jpg",
+      "source_sha256": "b2c4fb384ffec0a3c53dbb370d2abd2e4de7fe3fe2814a38cfb488cb4bec3d22",
+      "image": "images/image_000009.png",
+      "image_sha256": "51973558c8551d7450dfb9b9e39fd98fef7d305d90120819c2b233d33009b491",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000010",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000010.jpg",
+      "source_sha256": "b553762961dddd2cb0e7bae4676d7cd205aee17191e0a0807cbf80949435e502",
+      "image": "images/image_000010.png",
+      "image_sha256": "0099696825f97fac756e024fb2fed74d96e37574d773aff3cae2b182ba06cf51",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          827.0987947699708,
+          0.0,
+          505.000062414932
+        ],
+        [
+          0.0,
+          827.0987947699708,
+          379.0141388958009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          814.7125646693348,
+          0.0,
+          506.3471541534567
+        ],
+        [
+          0.0,
+          835.7644730240972,
+          379.17461958082316
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15518931751412746,
+        -0.5087370972846049,
+        0.0002470184801243578,
+        0.0008781180062662889,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000011",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000011.jpg",
+      "source_sha256": "b510c5351632ba8166379c0ba748341f587ec2ccf4c6a258e1502f58d39d6a2e",
+      "image": "images/image_000011.png",
+      "image_sha256": "7de6fe1c2e8961d003f575159cde9a21239093aeee5554e63fec8c5bcdb85ad5",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000012",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000012.jpg",
+      "source_sha256": "aaebdf16b1e28f55780e08f259b88cea1ecf999acb086b0cb47980fa4dfbfcff",
+      "image": "images/image_000012.png",
+      "image_sha256": "0956df7b827a28ee8bba354e6a3c97c8d4b3d541a2e3dbe268fd58502e54b995",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000013",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000013.jpg",
+      "source_sha256": "aa3a3b435d43a779dfce989655be818bef5c1eac9a9a1284ce11c446999443cd",
+      "image": "images/image_000013.png",
+      "image_sha256": "fbd5c679e5acd7edea5f5af1bb06777824aa46633ca9ba30618c7f3cd882c3d4",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000014",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000014.jpg",
+      "source_sha256": "1f88eef6f81b31f7448ea71a58ba620def61e6a552441f196822bad3b746dbc1",
+      "image": "images/image_000014.png",
+      "image_sha256": "d3abc1880c35b1989370339ad920c7206fad1d13759fa10a1fc07dff70f510c8",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000015",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000015.jpg",
+      "source_sha256": "e5130d2363e5a14f1657da73422268f0572c61de65c90166c876f1508f2304d1",
+      "image": "images/image_000015.png",
+      "image_sha256": "ab09ea72fb7654cdfaf87f4309adb8912905ae15972f802ca5e727d3fc3de789",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000016",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000016.jpg",
+      "source_sha256": "40bb7bd4159d66cca0ec725a750618172b5b6e61a32d97c5843566f2a76ff2d2",
+      "image": "images/image_000016.png",
+      "image_sha256": "4b70b2ec632fe751937f12914613101b2d195539ffa67b0dd233976607e40306",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000017",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000017.jpg",
+      "source_sha256": "fd1fc36ad21e6a4b966dd6dda126d62a9469643fda4857b52c2e836257f2e923",
+      "image": "images/image_000017.png",
+      "image_sha256": "293f8972fbc49a39e600d26eccfe6cd7bae633e6ed53db10eace32453cf88349",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000018",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000018.jpg",
+      "source_sha256": "97f1fd1e88669bfd824379679dd7fe38c32692cd4229ce96dd95291a03324834",
+      "image": "images/image_000018.png",
+      "image_sha256": "7d770514c45b8d7eb5c85d4836ad9d32dcdc37b1dd80ef5cdbf18414bdf61459",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000019",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000019.jpg",
+      "source_sha256": "b09453c5ad8489324fc8f674afa707c192779a1efce0974a90985b7b782f8448",
+      "image": "images/image_000019.png",
+      "image_sha256": "6e4e4cac94c37b6b4368623e5b572c7f2897f0753b73e1b0480d7d4efea31d41",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000020",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000020.jpg",
+      "source_sha256": "08ef0b258424c4f8339e60fb80d48f252ddae935ae61b493e3aa8ceb13fec73e",
+      "image": "images/image_000020.png",
+      "image_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000021",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000021.jpg",
+      "source_sha256": "c1625f68237cb842adbd6d0bf6598420b05b60fc3b0f45ba5445d7067ac7faf0",
+      "image": "images/image_000021.png",
+      "image_sha256": "39534506dd7947682a248c669a161681f98545c6e2e387c9b6c2a9d0be44bf72",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000022",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000022.jpg",
+      "source_sha256": "eaf41c51b59cebc4a7c96a9aac06154203bbb702b2e680b04669afd9fd3dc884",
+      "image": "images/image_000022.png",
+      "image_sha256": "c8126f75c50269c0bf1f1cc833afe4a11c52b2acfb00c08da641d1bc2a407555",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000023",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000023.jpg",
+      "source_sha256": "9a198615e85a21f02a74bb6068069cf781e72c0db0bae1d31b0b7d6f7fcc1aad",
+      "image": "images/image_000023.png",
+      "image_sha256": "27427ab6ccadddac4e83d78ff24381a75922a89aef49718923c3293f611e22bc",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          826.5098054080414,
+          0.0,
+          502.3799983715748
+        ],
+        [
+          0.0,
+          826.5098054080414,
+          381.26215222873844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          813.0946409335754,
+          0.0,
+          502.33153626133543
+        ],
+        [
+          0.0,
+          835.5751531256149,
+          381.6648715133916
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.16338031267931402,
+        -0.5363893162693987,
+        0.0006110361878920934,
+        0.00018654794045172305,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000024",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000024.jpg",
+      "source_sha256": "d0c5547f02ee72b33ba63167becdd8a3e393148960a0898a28c3eb939f5fb642",
+      "image": "images/image_000024.png",
+      "image_sha256": "fbcc1de0bc4e9ea818b3d20224bd1316c09e48303a228197c8f6a8a8fae432c1",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000025",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000025.jpg",
+      "source_sha256": "bf25890328dd13c4b696f0dced582fda75bd41d67c3d3a3b58637292e9c6075b",
+      "image": "images/image_000025.png",
+      "image_sha256": "f832161fe993a1c022f0fbc7f5c580d51898d9fdea3916983bd75b6997b16300",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000026",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000026.jpg",
+      "source_sha256": "ac81c58e10e73d0eb0964d3dd5d4499707f87e0189f5d0b34914142ccf02c75f",
+      "image": "images/image_000026.png",
+      "image_sha256": "377f7399e86a0b6ebff8f5c7828c3678e559009054c76cb1d861c2053c2ba492",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000027",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000027.jpg",
+      "source_sha256": "3fafe838b2f03ff7194446d0f4f555a8e58291ceb6b4344d5c723f0b85ab80fc",
+      "image": "images/image_000027.png",
+      "image_sha256": "f0cf578c642f7364457816e8741ccd41217d82dbb31fdc10a1807c935c781793",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000028",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000028.jpg",
+      "source_sha256": "fd77e6bdcbf4db3a7cf9a1ce5697dede540dd4e06d678c504d11e34b06e600f7",
+      "image": "images/image_000028.png",
+      "image_sha256": "140bffb255f9bbce4d4e5f27ca493e13d6553a6f08c492536579859c39d60117",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000029",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000029.jpg",
+      "source_sha256": "1296b72b2d339ec77b604139e500d8a6994423f0dad279c6f624027166e3d157",
+      "image": "images/image_000029.png",
+      "image_sha256": "dd375a2ad0f53aadf749ef8db3d958a2ab0010eb1eed8b33de41ea4047b25c7c",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000030",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000030.jpg",
+      "source_sha256": "af4d51cf83be935a8f24d1e95bc2595bdc5c20d62df2b980ff38f3086add1088",
+      "image": "images/image_000030.png",
+      "image_sha256": "a9d8eda6e1966a6e94426d445c41efea878256c2982de0207c92597ca2aa8866",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000031",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000031.jpg",
+      "source_sha256": "a5f66b31dcdb8cecd6b9039d1e7259022f3433de0d4503b6d843eba4bf40c07b",
+      "image": "images/image_000031.png",
+      "image_sha256": "d9ec3d535b93b17851d709678db1da9884d88cad61b67da6a79f49720b3277ce",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          826.5098054080414,
+          0.0,
+          502.3799983715748
+        ],
+        [
+          0.0,
+          826.5098054080414,
+          381.26215222873844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          813.0946409335754,
+          0.0,
+          502.33153626133543
+        ],
+        [
+          0.0,
+          835.5751531256149,
+          381.6648715133916
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.16338031267931402,
+        -0.5363893162693987,
+        0.0006110361878920934,
+        0.00018654794045172305,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000032",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000032.jpg",
+      "source_sha256": "2fa5c1f313981ef05b6287f3e94b5866d9d6153aecff9ae7e1b45e239d45750d",
+      "image": "images/image_000032.png",
+      "image_sha256": "c0a7dc65404df9db4ba21cc2df33925dfebcd4741855f77c1dfe8483db766a42",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000033",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000033.jpg",
+      "source_sha256": "ece102decdd39bdeff2212ae0ff90dbae40fdb8731bd70fff24030a6d74e57d6",
+      "image": "images/image_000033.png",
+      "image_sha256": "ba6822eddbb5572cb09e4b3c1326916483be3424c51fcdfa5bd748f387706efc",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000034",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000034.jpg",
+      "source_sha256": "803f8ffbad2250fccb89064398a14ca3ba6f820e0ff8617e27fdfaabd2095430",
+      "image": "images/image_000034.png",
+      "image_sha256": "9aee15fc83e61c9101478e79c75b7f6100a133a249c6e156a30d2bbd968cdb92",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000035",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000035.jpg",
+      "source_sha256": "98a3e4ef510286cb792975fc239a7ef2a71bbeafc60259cf1912c8aeba0837a9",
+      "image": "images/image_000035.png",
+      "image_sha256": "6bd3a5d1d6437859a598e408262ed081ae6ca768ea08d39f20eb41df07e1b1c1",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000036",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000036.jpg",
+      "source_sha256": "4b00177d36f8799250f9cfb628acb437d1909a086f00f3656bc56417bc21cfb1",
+      "image": "images/image_000036.png",
+      "image_sha256": "2473be446ea021079cb4e0a6b261f822ef7f7ed65263d5d3936c23dec3c04ae4",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000037",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000037.jpg",
+      "source_sha256": "3a9404c52b232b98f426e5c95e8ae0ffd6326f9df22c6c4aa79acccb1761050d",
+      "image": "images/image_000037.png",
+      "image_sha256": "c6ff0d1cc2c3d71063dd8ca98a2263e94d563eb2c31ebbf8e796272afcdc644e",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000038",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000038.jpg",
+      "source_sha256": "618a58ad339310d04846b4fae107b038d08c0895d5ccf6d1d2104e5aa25416ff",
+      "image": "images/image_000038.png",
+      "image_sha256": "aa4ea98fa43a04103bc8e802d93e2c62e8e4ceb2979aa3e60b4dd2ed8be20a60",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000039",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000039.jpg",
+      "source_sha256": "556f8958de8e83ee0e47d43a23031f3ede97d1bc662ec7c80a7228f68b276b9e",
+      "image": "images/image_000039.png",
+      "image_sha256": "cbcb65784b07ae18910ca91bd9923c050778c0d1366590ee4bb9da723dacbf81",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000040",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000040.jpg",
+      "source_sha256": "d30cd129eb03a72e160c7ff63861f991d272a84686fc2d90f5108474e8732c8f",
+      "image": "images/image_000040.png",
+      "image_sha256": "095ad8464e5b55a31c33ca6dc223145490828f4683752500d51593bcdbf12ead",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000041",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000041.jpg",
+      "source_sha256": "f0c689f37000ef0c7ac60a919dfe3e371b15a5ec9bece57f49cdb6f4925f9887",
+      "image": "images/image_000041.png",
+      "image_sha256": "14456c02a31004f76344a3e817ae10bc207053ef7ac3345f4a3c37ea35d87dd6",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000042",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000042.jpg",
+      "source_sha256": "f1185d422e8ea4ae6132cc353e56a615f88de5897f37921c117a593085afbb78",
+      "image": "images/image_000042.png",
+      "image_sha256": "962c876559efc0af38f237751aebe56a5161afa632656540ed9bad18a04ce22f",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000043",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000043.jpg",
+      "source_sha256": "0ada536ed283d403b3526b641c47b1f2f92a13d28ff107898b16affee17f3d4c",
+      "image": "images/image_000043.png",
+      "image_sha256": "20ab6baf35c4818c36bea214f943e4fcaa12f8147665633e7109e95f1f66c80a",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000044",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000044.jpg",
+      "source_sha256": "14167f110a73d92e617025884fb0f801427b3672d026ca6637f9d1943c947aa8",
+      "image": "images/image_000044.png",
+      "image_sha256": "75ae2dd2cd1826e855475082bfd08b548b11da42ed81e592b889a48856a561f3",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000045",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000045.jpg",
+      "source_sha256": "2c75ba1d88ca17fcb4d399145c96233258c14e026fcb7eeaf4bd7707d83b1111",
+      "image": "images/image_000045.png",
+      "image_sha256": "d2ff71be0c031d6c64fc683162f87baa839fade9407941a1ccd8b75f3760d602",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000046",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000046.jpg",
+      "source_sha256": "c5e4784a5a95c4093fc03af3cf66604cbdbf1b3254fcc0d454d6a76c1bf0fe0e",
+      "image": "images/image_000046.png",
+      "image_sha256": "13ee23e2910102e344a05b2e01eae3ca90b58a5d0a2bb45f160fce4b95f68ddb",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000047",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000047.jpg",
+      "source_sha256": "c0b8179c0e4ea7b5556f3468ff0c4051201665cff69fb147128c5a99436f731b",
+      "image": "images/image_000047.png",
+      "image_sha256": "c28f3f42a26ec08a67728de4e91ecc671269a1740deddd274da275b9fe8e979b",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000048",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000048.jpg",
+      "source_sha256": "48996f28f043ad3de0f2f6d9e9da767e670560f6597570bfb82e37ee66eb06ac",
+      "image": "images/image_000048.png",
+      "image_sha256": "ead196540bc746e6e93149d6df0f2f63bce2b0ca05f05ed54fdc6bedf6987d4f",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000049",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000049.jpg",
+      "source_sha256": "6b9258368324190246e438ca5f97a9404e89299bfe380a2ecb15dbffe4446250",
+      "image": "images/image_000049.png",
+      "image_sha256": "58bc46c4d28ac9183b38652b9aad58aa8be43fc25bc000baac3fb8ec6f03a95a",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000050",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000050.jpg",
+      "source_sha256": "0e31dbdd91c7130d30077c38df0daaf102fc747ca58d796e04a63fb9a77f3d0d",
+      "image": "images/image_000050.png",
+      "image_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000051",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000051.jpg",
+      "source_sha256": "5ab7a1c7fb184542580224f420c6f70ea0b5d0c249159e6d452a4399dcda1a72",
+      "image": "images/image_000051.png",
+      "image_sha256": "0b430f51bb2f9745125eb8d168ef6aa6d3fbbb6f3788d3b153fec04e28d1704d",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000052",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000052.jpg",
+      "source_sha256": "915f2cda00d2af3ed2c0d87b4a1347c5cdf3625e0c1cb8f75cd3907f6e626be5",
+      "image": "images/image_000052.png",
+      "image_sha256": "a3b79aaa3238a27658238f11c2e3bba920461bc721d2a34ff77274027efd6f57",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000053",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000053.jpg",
+      "source_sha256": "405b512c409c0d1fd2440d7f1ef9c6649e8860484197ed43e448cef8e51a1fa0",
+      "image": "images/image_000053.png",
+      "image_sha256": "e11c5654244c5e3d8986970053231d154c49a9ba0c886c934e45deade38c3d98",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000054",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000054.jpg",
+      "source_sha256": "c9e360a58720d199efee6fe4b075186f47916931d17606aed43f948785a7f44b",
+      "image": "images/image_000054.png",
+      "image_sha256": "cacb7c48bad402ffe3087b718afcf54599335061a1e237750f6b83a9cc92a3a3",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          826.5098054080414,
+          0.0,
+          502.3799983715748
+        ],
+        [
+          0.0,
+          826.5098054080414,
+          381.26215222873844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          813.0946409335754,
+          0.0,
+          502.33153626133543
+        ],
+        [
+          0.0,
+          835.5751531256149,
+          381.6648715133916
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.16338031267931402,
+        -0.5363893162693987,
+        0.0006110361878920934,
+        0.00018654794045172305,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000055",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000055.jpg",
+      "source_sha256": "aa48d3f1dc5cffb0040ae11f8f5a8a207ab0b953d84f044e69806073f44ba368",
+      "image": "images/image_000055.png",
+      "image_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000056",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000056.jpg",
+      "source_sha256": "de596f3460c50f781388ef723f02b9d42829b6f235c60c4c910f50a33c3064aa",
+      "image": "images/image_000056.png",
+      "image_sha256": "0a1fcfe4c421937714f0e7c345a6c20d3c401a789c81270a55d353bd06fab466",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000057",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000057.jpg",
+      "source_sha256": "8abe998f93dc668f0ac93e4da1479218aac312c166d88e46143f895dd7346058",
+      "image": "images/image_000057.png",
+      "image_sha256": "07c286439ceb8e4eace8b448984a55c9a00130a2527ce3d3ec1611e434a30795",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000058",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000058.jpg",
+      "source_sha256": "554ba98ec1b73931e4b4ba817c4550e5c60f2dd08637f6d6f392834309a31a39",
+      "image": "images/image_000058.png",
+      "image_sha256": "8ae6d21eec3ca90330efcc62343c2e9329f736c070f6efb16100c82e350ee1af",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000059",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000059.jpg",
+      "source_sha256": "0344645b632500501afcacebe736fc0947094be3a10b52a1709b57e4e955525a",
+      "image": "images/image_000059.png",
+      "image_sha256": "23c23f1c47264918c5a1912348f8bb1d21570048ba56dbf05d3980ee1eac4ed6",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000060",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000060.jpg",
+      "source_sha256": "d8d22bb0d768599035e6a4ec917efd38429b47152f4822cb33342c199b58ebc4",
+      "image": "images/image_000060.png",
+      "image_sha256": "6b0b24d56d727eb1d04130d88badc5ad5b7d6bd3c9263e93c9ab9122d42b555a",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000061",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000061.jpg",
+      "source_sha256": "062abc88d6ab973e057644ed4eb4a35b443b142b1f40fba1724da0e07835ccc3",
+      "image": "images/image_000061.png",
+      "image_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000062",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000062.jpg",
+      "source_sha256": "8b2016e75046bfa34237088cd49e0edb323e80a68847a80ed1325d92ad80623c",
+      "image": "images/image_000062.png",
+      "image_sha256": "f2e31bfd58b83427dc5258d15617c22e9c7b320694e7e0429b407990c0289fe5",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000063",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000063.jpg",
+      "source_sha256": "8348c141b318ce79fd4f57f43a0ba6efbed529dcd4069068cf8cae2a7a5f7ed6",
+      "image": "images/image_000063.png",
+      "image_sha256": "2d555e387871f4715849ea1e5ceb928e04928ebfc55ac74b605a07626f8e0732",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000064",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000064.jpg",
+      "source_sha256": "e41116f7af737361625132c81fd321af4d6e6269787bea78c94b762da2178b16",
+      "image": "images/image_000064.png",
+      "image_sha256": "d9276c2871c27aa1e355781987532fddeaaf358c7aee0dcd1d8f13fe95935001",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000065",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000065.jpg",
+      "source_sha256": "21afbc2554210d977e358f3d13b73823e1b3c36e8733e4dd68cd1e01cba31a76",
+      "image": "images/image_000065.png",
+      "image_sha256": "f8ce5797b869010848b1eb428cb8bba630a96770e2e134dd9540160d111739e0",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          827.0987947699708,
+          0.0,
+          505.000062414932
+        ],
+        [
+          0.0,
+          827.0987947699708,
+          379.0141388958009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          814.7125646693348,
+          0.0,
+          506.3471541534567
+        ],
+        [
+          0.0,
+          835.7644730240972,
+          379.17461958082316
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15518931751412746,
+        -0.5087370972846049,
+        0.0002470184801243578,
+        0.0008781180062662889,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000066",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000066.jpg",
+      "source_sha256": "7b175e67a8d4d75e8be388831f1932f71d7e6c8f14ec16b56ffb41a79bf38c1d",
+      "image": "images/image_000066.png",
+      "image_sha256": "cd335539f9679748649cde563d43aff95cf41870aabfbbd8c6157d49cdd94997",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000067",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000067.jpg",
+      "source_sha256": "04478a17f55360c66c357b9f81118851062b27a6651cae08c1b7e74acf42acb2",
+      "image": "images/image_000067.png",
+      "image_sha256": "105a771dac8de28caa4a71f18e3ef827ba55655f3e915da4ee95da64659b1832",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000068",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000068.jpg",
+      "source_sha256": "cef087b778af9845dfc8407d0443b864efaef6ceb6cb87101f9512a43f2703ab",
+      "image": "images/image_000068.png",
+      "image_sha256": "f06767078c0972541f34c47bc132eda2f06245472f854efb6d692e6725d36330",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000069",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000069.jpg",
+      "source_sha256": "99a630a56c741b82de80226153929fe6fa1726fafa38cd4c4e3ccb3ce42cea85",
+      "image": "images/image_000069.png",
+      "image_sha256": "de6ea37e96c81d132b87cf7f0c7051c91edae5370bad98f6a97bf313a5e6b9f6",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          827.0987947699708,
+          0.0,
+          505.000062414932
+        ],
+        [
+          0.0,
+          827.0987947699708,
+          379.0141388958009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          814.7125646693348,
+          0.0,
+          506.3471541534567
+        ],
+        [
+          0.0,
+          835.7644730240972,
+          379.17461958082316
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15518931751412746,
+        -0.5087370972846049,
+        0.0002470184801243578,
+        0.0008781180062662889,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000070",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000070.jpg",
+      "source_sha256": "46eb5f51d034cf815aaa3f1da87f0f95800e8fefeeac25c929b322984931e1d3",
+      "image": "images/image_000070.png",
+      "image_sha256": "2359437f61b22eccb793acc8d4ce869e358aafb846c48611e59ce23e4e5f60d9",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000071",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000071.jpg",
+      "source_sha256": "5459ade3d8e5eae7d26d8c0dc53e701b9ee4b4687e025b14ec6a39f80bf6e646",
+      "image": "images/image_000071.png",
+      "image_sha256": "f65433fde0df1375079de5bb58589bf348e533de8e3e8cee8f87a52028973778",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          826.5098054080414,
+          0.0,
+          502.3799983715748
+        ],
+        [
+          0.0,
+          826.5098054080414,
+          381.26215222873844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          813.0946409335754,
+          0.0,
+          502.33153626133543
+        ],
+        [
+          0.0,
+          835.5751531256149,
+          381.6648715133916
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.16338031267931402,
+        -0.5363893162693987,
+        0.0006110361878920934,
+        0.00018654794045172305,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000072",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000072.jpg",
+      "source_sha256": "383e63fef6bcec9f37d5978803b75c20d2db9871cba40ca3fe1daf21b82eb6a6",
+      "image": "images/image_000072.png",
+      "image_sha256": "c528f8dceb2375dfe999137a2e342e8823135c5a24929901b32c73482bee7f8b",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          821.6012588619113,
+          0.0,
+          502.3674468025709
+        ],
+        [
+          0.0,
+          821.6012588619113,
+          380.0039630974027
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          808.2728911367864,
+          0.0,
+          502.33537860655787
+        ],
+        [
+          0.0,
+          829.9974234509589,
+          380.2467625766265
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15365915928359036,
+        -0.5036930766509493,
+        0.0003554421451953406,
+        0.00019431664453866215,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000073",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000073.jpg",
+      "source_sha256": "1e0eaa23282fcb2c44fa07b445c4ae71cb1c323f5964d07ef452e3fa70471d15",
+      "image": "images/image_000073.png",
+      "image_sha256": "53c043c50db6966705a42252839288672996ef1db87166baaab524229343c160",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000074",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000074.jpg",
+      "source_sha256": "185060d103fbdbd93bc4f1bf77ee559e4138177a6f545bab090000d91a0b90df",
+      "image": "images/image_000074.png",
+      "image_sha256": "85b37e909bd2a384e731c964d6f1cd1b268fbd2efb499019c17a3924c6456ed8",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000075",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000075.jpg",
+      "source_sha256": "870d26a05fd5aa5c8966000b7c837b305beff2a5c7f207ff342c0809187d8a9e",
+      "image": "images/image_000075.png",
+      "image_sha256": "a25259efc966332ccb2d3e80020845715d6152b65a85f3fb617a269a7df3044c",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000076",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000076.jpg",
+      "source_sha256": "8ec3b0fd9f0c41655bd2aafea958e9de2df8a40a910b0698f3638bd9e4d847c8",
+      "image": "images/image_000076.png",
+      "image_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000077",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000077.jpg",
+      "source_sha256": "cc91cf49b2d1e0450a843b167367363673c313575a5997f022281c5fd15d5427",
+      "image": "images/image_000077.png",
+      "image_sha256": "e8ea8d4e910f588bc0ce939968118c1e606b05d8bec0f7e4aeab87d422994f7a",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000078",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000078.jpg",
+      "source_sha256": "791a23d71f34edd661e85edc8c89bdc7f0c4ee8ac1fb70d240c9075564c32890",
+      "image": "images/image_000078.png",
+      "image_sha256": "79904756c2f6153635a8379f735429f4725b9b2f0b75594bf22d5d00cb42228d",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000079",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000079.jpg",
+      "source_sha256": "53895e2cc055df7ca2413cd5a9d01138f81471975fdb139b3b3de45fc0206a1e",
+      "image": "images/image_000079.png",
+      "image_sha256": "d1e8866ed8802c28d227e74024f4d2db968e8546f0d3bcb19f757d4995432c35",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          827.0987947699708,
+          0.0,
+          505.000062414932
+        ],
+        [
+          0.0,
+          827.0987947699708,
+          379.0141388958009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          814.7125646693348,
+          0.0,
+          506.3471541534567
+        ],
+        [
+          0.0,
+          835.7644730240972,
+          379.17461958082316
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15518931751412746,
+        -0.5087370972846049,
+        0.0002470184801243578,
+        0.0008781180062662889,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000080",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000080.jpg",
+      "source_sha256": "b839d527eab4a83776c2e8362dcf414aae99188b208b446480d1504153a1234f",
+      "image": "images/image_000080.png",
+      "image_sha256": "1c1c3984785957f74df546aaa20f3516371dd39a300ed373677d276ece71248b",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000081",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000081.jpg",
+      "source_sha256": "45bee11673269124324ce0136e027e783e187342cb8037085c24afb4762abe8c",
+      "image": "images/image_000081.png",
+      "image_sha256": "656fdc41c07fb7b05bd6fc229097fdbd8b2a95b1beabf430d0ef63f0c05c7cb5",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000082",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000082.jpg",
+      "source_sha256": "c4190d823560e700c010ea9f5c3c5a1ab9509d811eaf18226114916e3700e181",
+      "image": "images/image_000082.png",
+      "image_sha256": "cfc8a61349bc1f06f303bb73f80a114e9f38ddcf55485ca48a5fbf43414b93eb",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000083",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000083.jpg",
+      "source_sha256": "1a51c94fc0ea37d57fd703985402834b13a3edf231c130f188f4533779a37069",
+      "image": "images/image_000083.png",
+      "image_sha256": "2fc1a8cc9686be9ce4931dc5aa1a859cd329899bd6ba26c9c9dc5b58d0ca4720",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000084",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000084.jpg",
+      "source_sha256": "aaa0957bb335d47b372e6f523afaaf5a3736eac07284a8621e7ee191a49941f7",
+      "image": "images/image_000084.png",
+      "image_sha256": "6a7fb2d4f41a653202bcb6b06bd6d974a9bfd6e7e2319c22526a23d72ecd47c7",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          826.5098054080414,
+          0.0,
+          502.3799983715748
+        ],
+        [
+          0.0,
+          826.5098054080414,
+          381.26215222873844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          813.0946409335754,
+          0.0,
+          502.33153626133543
+        ],
+        [
+          0.0,
+          835.5751531256149,
+          381.6648715133916
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.16338031267931402,
+        -0.5363893162693987,
+        0.0006110361878920934,
+        0.00018654794045172305,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000085",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000085.jpg",
+      "source_sha256": "611fd547d6039b68a6af5888309372083441af675ccbdfa985b2a875ec4a5527",
+      "image": "images/image_000085.png",
+      "image_sha256": "00550ba2fcf089b6d92c4dd623fa7b002109982f452d74d972d8a742ce3f3606",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000086",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000086.jpg",
+      "source_sha256": "6d370d00bbad6148e9204e8f3f2ba2597cc46bc54b050ab45c7c1fbfac7c2dba",
+      "image": "images/image_000086.png",
+      "image_sha256": "2f7a77233e998bea015dc6c9dff86c08ba16471f9213ddf76dab3be2a9d1fb79",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000087",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000087.jpg",
+      "source_sha256": "36b8515566d5978547d0f69c5ffd2de5d3d0c049961ac0513739bc3a4e18b564",
+      "image": "images/image_000087.png",
+      "image_sha256": "1558abd6a7acbb1e23a32902d04b0e005176509305f28d693f8ddd49eaab200e",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000088",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000088.jpg",
+      "source_sha256": "e2b3afd1bcfe1f627e223e91611f4561f72f452dccca2e562685e5e24ef7317c",
+      "image": "images/image_000088.png",
+      "image_sha256": "00c0ccc0db9425ce7e6e0b33a79e83da39b88d02dbb4826a046eed89accd7227",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000089",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000089.jpg",
+      "source_sha256": "bb616ed025d9d9fc1a98b8c8abcea997cb5ab7637736465e528cd9cd393c1e11",
+      "image": "images/image_000089.png",
+      "image_sha256": "fbf74e0704d3ebf098ed009bfc715c6362e3fadd46d6056fc5c6218b2384c6fe",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000090",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000090.jpg",
+      "source_sha256": "23947cb9034b495c12c673cc0fd0089ba82c63fca4602110f573f8c5d7a6b45b",
+      "image": "images/image_000090.png",
+      "image_sha256": "6e0b3ac7b44b3d7c2b4e9a156bc99e24b7bc82ffbb469b8a589b99a65fc200ce",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000091",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000091.jpg",
+      "source_sha256": "85ca3170c07028b3984ea22e5d3f6aed4de1f9640b854dfee24f3cc721f8598a",
+      "image": "images/image_000091.png",
+      "image_sha256": "e044e4eec977e99f1e3c7bbac5a2d92148d345cc861b9d9c928555554d03b5b1",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000092",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000092.jpg",
+      "source_sha256": "42b6528ac35ec097f70b0b0f7e01bd13ca53883d5b3932a0043e84f4d8fb1c04",
+      "image": "images/image_000092.png",
+      "image_sha256": "6bd125c478e65c0360578d9220bf34b5e353d44de798846c8728f4a44c141ce7",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000093",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000093.jpg",
+      "source_sha256": "87abda84b89609d45d72c16bdb768a9feec3f5eaa05631c5c4abcea57f5891a8",
+      "image": "images/image_000093.png",
+      "image_sha256": "c42a36d6359c859778fb8d214b89c9f03f330c172eedba37a631ea8514f5d154",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000094",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000094.jpg",
+      "source_sha256": "ca13cc4606be56b4506c6e0dbd49cd2eb34dee25d6bb6233d4b1312534654254",
+      "image": "images/image_000094.png",
+      "image_sha256": "3683fd0fa6e31105c74b03d3fa0c8ab5da1437bd3ba5ba2f80723d998e0ecb32",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000095",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000095.jpg",
+      "source_sha256": "605776998194a4915f67e696cfb88b82f0e9f5d94a40a22cb6efb1b8f2bd7708",
+      "image": "images/image_000095.png",
+      "image_sha256": "f351d23e6416d3c1e68d665336ab79263261241c7412c57f78f6623c328cae15",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000096",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000096.jpg",
+      "source_sha256": "b45f8911d3a8a46405de6a980c9445d2d7ef67b0c04eb590ae5e1f81904897ef",
+      "image": "images/image_000096.png",
+      "image_sha256": "033a55e001b8a1ead929e75aae643a5380f9ee95173e1807a841c2cdc802ad91",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          814.3683480190205,
+          0.0,
+          500.3329614417968
+        ],
+        [
+          0.0,
+          814.3683480190205,
+          383.31896400194205
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          799.5682892355009,
+          0.0,
+          498.8556307773198
+        ],
+        [
+          0.0,
+          821.4624382994671,
+          383.5252911517334
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14065133524880663,
+        -0.4697552381459503,
+        0.0001172492495734749,
+        -0.0006274171876556348,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000097",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000097.jpg",
+      "source_sha256": "b0703f0054c5b99c8a5be726012fcb315ac95fb443840afca9ce64e9168eb91f",
+      "image": "images/image_000097.png",
+      "image_sha256": "7c8774968346d429aff603a803244479423d4f1224e6785ea397a61bcbe26109",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000098",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000098.jpg",
+      "source_sha256": "ae42eee233bbfbb8f5447eac0ad0f432e4b29712546fee4d82b8f9dd1874ff36",
+      "image": "images/image_000098.png",
+      "image_sha256": "20825793275017181ba8b7e7b73a61a956ce27be95461d134b6c38d9ad568b8a",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000099",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000099.jpg",
+      "source_sha256": "06a799649285cb1c5329c10b201397029d710f135b96fd66fb0eb47f31dcc353",
+      "image": "images/image_000099.png",
+      "image_sha256": "b43cb5791380e5ccdb943760f20c870e01902fa96c03323ef6875e6b00a2874b",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          823.8497537695479,
+          0.0,
+          504.5164005657212
+        ],
+        [
+          0.0,
+          823.8497537695479,
+          380.3801355206923
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          810.6245302710299,
+          0.0,
+          505.7824335954309
+        ],
+        [
+          0.0,
+          832.4525757655729,
+          380.39890705223365
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.15624177556848523,
+        -0.5126620777289045,
+        -8.988217308300766e-05,
+        0.0008790260991181391,
+        0.0
+      ]
+    },
+    {
+      "image_stem": "image_000100",
+      "source": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_locked_v2_100/images/image_000100.jpg",
+      "source_sha256": "bceccbfdb4726591f1c53d5feab71a2dc4c97fc9cb5dde06eddac58c1b8be76a",
+      "image": "images/image_000100.png",
+      "image_sha256": "5d3b83a1734c64ac1e69e9cdf2322ef79261f924a8983ebca291d65e52e810d5",
+      "width": 1008,
+      "height": 756,
+      "source_intrinsics": [
+        [
+          820.4079728099771,
+          0.0,
+          504.1633353019108
+        ],
+        [
+          0.0,
+          820.4079728099771,
+          378.51513074469017
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canonical_intrinsics": [
+        [
+          805.4570524598952,
+          0.0,
+          505.0962522525078
+        ],
+        [
+          0.0,
+          828.0641271566093,
+          378.12954667901806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_distortion": [
+        0.14885365844060913,
+        -0.5002199124883652,
+        -0.0007837491611850374,
+        0.0006506416557780302,
+        0.0
+      ]
+    }
+  ],
+  "normalization": {
+    "center": [
+      -4.282774961357206e-06,
+      3.3190695683904537e-06,
+      -1.1983146790093546e-05
+    ],
+    "scale": 0.04092520181950112,
+    "orientation": "original_WRIVA_axes",
+    "reference": "all master capture cameras, frozen before budgets"
+  }
+}

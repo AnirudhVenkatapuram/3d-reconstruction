@@ -1,0 +1,25 @@
+{
+  "spec_sha256": "f8349d4b4e584ec08d9ff46da5d2bfd0ec5c3e3333f0fe8fb4c1455f0348ae1b",
+  "slurm_job_id": "22611952",
+  "scenes": {},
+  "status": "ERROR",
+  "limitations": [
+    "metadata identity only; no actual live trainer, loader, checkpoint restore, camera queue or teacher invocation",
+    "recorded attention contexts and current checkpoint bytes do not prove historic token-extractor weight identity",
+    "test image IDs and transform metadata audited; no test image content or quality outcomes inspected",
+    "prefix checkpoint and sidecar recorded hashes not freshly rehashed by this task; separate receipt 22608646 exists",
+    "camera calibration and historical target-image exposure require separate disclosure"
+  ],
+  "b2_draft_sha256": "cc787e40f8011700f52f751ce0ccf4d5b2c894bcac9b1a04c96b1485af5b84ee",
+  "teacher": {
+    "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9/model.safetensors": {
+      "expected": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+      "actual": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e"
+    },
+    "/home/qzf7nj/.cache/huggingface/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9/config.json": {
+      "expected": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855",
+      "actual": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+    }
+  },
+  "error": "ValueError: path escapes input root: images/image_000001.png"
+}

@@ -1,0 +1,28 @@
+{
+  "buffers": {
+    "count": 0,
+    "grad2d": 0
+  },
+  "components": {
+    "camera_queue": true,
+    "camera_sampler": true,
+    "optimizers": true,
+    "pipeline": true,
+    "rng": true,
+    "scaler": true,
+    "schedulers": true,
+    "strategy": true,
+    "train_cameras": true
+  },
+  "first_forward": {
+    "camera": true,
+    "losses": true,
+    "rgb": true,
+    "stem": true
+  },
+  "job": "23021645",
+  "limits": "First forward only; not step1001 optimizer continuation or teacher validation. Hash mismatches require inspection, not automatic tolerance waiver.",
+  "scene": "tanks_temples_truck",
+  "seed": 42,
+  "status": "PASS_EXACT_RESTORE_FORWARD"
+}

@@ -1,0 +1,69 @@
+{
+  "dreamsim_mean": 0.6016019344329834,
+  "dreamsim_variant": "open_clip_vitb32",
+  "gaussian_count": 81487,
+  "lpips": 0.8407990097999573,
+  "per_view": [
+    {
+      "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/000_gt.png",
+      "id": "image_000020",
+      "metrics": {
+        "dreamsim": 0.5440739989280701,
+        "lpips": 0.9077597856521606,
+        "psnr": 15.157958984375,
+        "ssim": 0.2673368752002716
+      },
+      "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/000_pred.png"
+    },
+    {
+      "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/001_gt.png",
+      "id": "image_000050",
+      "metrics": {
+        "dreamsim": 0.6413136720657349,
+        "lpips": 0.8884626626968384,
+        "psnr": 13.35377025604248,
+        "ssim": 0.3591405749320984
+      },
+      "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/001_pred.png"
+    },
+    {
+      "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/002_gt.png",
+      "id": "image_000055",
+      "metrics": {
+        "dreamsim": 0.7152704000473022,
+        "lpips": 0.7776060700416565,
+        "psnr": 16.544382095336914,
+        "ssim": 0.5990051031112671
+      },
+      "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/002_pred.png"
+    },
+    {
+      "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/003_gt.png",
+      "id": "image_000061",
+      "metrics": {
+        "dreamsim": 0.5313136577606201,
+        "lpips": 0.7527750730514526,
+        "psnr": 18.40298080444336,
+        "ssim": 0.5533013343811035
+      },
+      "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/003_pred.png"
+    },
+    {
+      "gt": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/004_gt.png",
+      "id": "image_000076",
+      "metrics": {
+        "dreamsim": 0.5760379433631897,
+        "lpips": 0.8773914575576782,
+        "psnr": 12.968406677246094,
+        "ssim": 0.20966151356697083
+      },
+      "pred": "/scratch/qzf7nj/wriva/fsgr_research/20261107_core44_worker_smoke_v1/t02_s42_r0_C10_aligned/evaluation/004_pred.png"
+    }
+  ],
+  "psnr": 15.285499763488769,
+  "split": "validation",
+  "ssim": 0.39768908023834226,
+  "status": "VALIDATED_ONE_STEP_DIAGNOSTIC",
+  "step": 1001,
+  "worst_20_percent_dreamsim": 0.7152704000473022
+}

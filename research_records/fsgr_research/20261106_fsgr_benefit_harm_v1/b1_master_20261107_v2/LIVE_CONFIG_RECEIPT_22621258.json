@@ -1,0 +1,26 @@
+{
+  "phase": "B1",
+  "job_id": "22621258",
+  "status": "FAILED_PRESERVED",
+  "row_counts": {
+    "total": 24,
+    "passed": 16,
+    "failed": 8
+  },
+  "failed_tasks": [
+    "t02_s42_N",
+    "t02_s42_Z",
+    "t02_s43_N",
+    "t02_s43_Z",
+    "t04_s42_N",
+    "t04_s42_Z",
+    "t04_s43_N",
+    "t04_s43_Z"
+  ],
+  "failure": "N/Z pure provider import could not find release_gate; see individual journals.",
+  "events_path": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_b2_live_config_cpu_audit_20261107_v3/AUDIT_22621258/events.jsonl",
+  "events_sha256": "95ed536773336c3fd6812f20da51ac21c45511db532db3c3b00fcb6c5c23a76b",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22621258|b2_live_config_audit|FAILED|1:0|00:13:11|billing=2,cpu=1,mem=8G,node=1\n",
+  "gpu_hours": 0,
+  "scope": "CPU-derived v5 config comparison; no trainer setup/GPU/scientific results"
+}

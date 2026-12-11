@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "job_id": "22082794",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--account=ml_at_uva",
+      "--job-name=fsgr_fresh_s43",
+      "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1/logs/%x_%j.out",
+      "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1/logs/%x_%j.err",
+      "--partition=gpu",
+      "--constraint=a6000|a40",
+      "--gres=gpu:1",
+      "--cpus-per-task=4",
+      "--mem=32G",
+      "--time=00:20:00",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1/source/baseline.sh"
+    ]
+  },
+  "launcher": {
+    "job_id": "22082795",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--account=ml_at_uva",
+      "--job-name=fsgr_s43_launch",
+      "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1/logs/%x_%j.out",
+      "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1/logs/%x_%j.err",
+      "--partition=standard",
+      "--cpus-per-task=1",
+      "--mem=8G",
+      "--time=00:10:00",
+      "--dependency=afterok:22082794",
+      "--kill-on-invalid-dep=yes",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1/source/continue.sh"
+    ]
+  }
+}

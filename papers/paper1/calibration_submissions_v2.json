@@ -1,0 +1,149 @@
+{
+  "submitted_utc": "2026-10-19T21:33:15.390795+00:00",
+  "colmap_array_job_id": "21607332",
+  "array_index_to_capture_budget": [
+    {
+      "task": 0,
+      "scene": "t02",
+      "budget": 100
+    },
+    {
+      "task": 1,
+      "scene": "t02",
+      "budget": 90
+    },
+    {
+      "task": 2,
+      "scene": "t02",
+      "budget": 75
+    },
+    {
+      "task": 3,
+      "scene": "t04",
+      "budget": 100
+    },
+    {
+      "task": 4,
+      "scene": "t04",
+      "budget": 90
+    },
+    {
+      "task": 5,
+      "scene": "t04",
+      "budget": 75
+    }
+  ],
+  "resources": {
+    "colmap": {
+      "account": "ml_at_uva",
+      "partition": "standard",
+      "cpus": 8,
+      "memory_gb": 64,
+      "time_limit": "04:00:00",
+      "concurrency": 2
+    },
+    "vggt": {
+      "account": "ml_at_uva",
+      "allocation_details": "See vggt_arrays for current per-array resources; initial A10080-only allocation was superseded."
+    }
+  },
+  "calibrator_sha256": "5f689f640fbbda116ead086d5a387ab4ee4e4f53278c21395402d607a8f2aa3a",
+  "logs": "/scratch/qzf7nj/wriva/paper1_v2/logs/calibration_{pose_source}_{array_job_id}_{task}.{out,err,status.json}",
+  "numerical_tests": "4/4 passed; known Sim3, target exclusion, degeneracy rejection, pixel-grid inverse, coverage export",
+  "superseded_vggt_array_job_id": "21606512",
+  "superseded_vggt_status": "cancelled before execution to broaden supported Ampere scheduling",
+  "vggt_dependency_job_ids": [
+    "21607333",
+    "21607334",
+    "21607335",
+    "21607336",
+    "21607337"
+  ],
+  "vggt_arrays": [
+    {
+      "job_id": "21607333",
+      "tasks": [
+        0,
+        1,
+        2
+      ],
+      "account": "ml_at_uva"
+    },
+    {
+      "job_id": "21607334",
+      "tasks": [
+        3
+      ],
+      "account": "ml_at_uva"
+    },
+    {
+      "job_id": "21607335",
+      "tasks": [
+        4,
+        5
+      ],
+      "account": "ml_at_uva",
+      "dependency": "afterany:21607334"
+    }
+  ],
+  "gpu_recovery_policy": "No frame chunking or resolution changes; capture OOM/timeout and preserve failed output, then submit A10080 retry explicitly.",
+  "calibration_collector_job_id": "21607338",
+  "calibration_collector_dependency": "afterany:21607332:21607333:21607334:21607335:21607336:21607337",
+  "vggt_recovery_array_job_id": "21607336",
+  "vggt_recovery_guard_job_id": "21607337",
+  "vggt_recovery_policy": {
+    "trigger": "OOM/TIMEOUT/NODE_FAIL only; never arbitrary model/source bugs",
+    "output": "/scratch/qzf7nj/wriva/paper1_v2/calibration/{scene}/{budget}/vggt_a10080_retry",
+    "hardware": "A10080GB",
+    "host_memory_gb": 64,
+    "time_limit": "00:45:00",
+    "concurrency": 1,
+    "dependency": "afterany:21607333:21607334:21607335",
+    "guard": "CPU guard cancels unnecessary retry tasks after primary jobs terminate",
+    "pointer_schema": {
+      "selected_output": "absolute retry calibration root"
+    },
+    "selected_registry": "/scratch/qzf7nj/wriva/paper1_v2/calibration_selected_paths.json"
+  },
+  "account": "ml_at_uva",
+  "previous_receipt": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/account_migrations/20261019T213114Z/calibration_submissions_v2.json",
+  "reused_completed_calibrations": [
+    {
+      "scene": "t02",
+      "budget": 100,
+      "output": "/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/100/colmap",
+      "original_account": "torrey-group"
+    },
+    {
+      "scene": "t02",
+      "budget": 90,
+      "output": "/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/90/colmap",
+      "original_account": "torrey-group"
+    },
+    {
+      "scene": "t02",
+      "budget": 75,
+      "output": "/scratch/qzf7nj/wriva/paper1_v2/calibration/t02/75/colmap",
+      "original_account": "torrey-group"
+    },
+    {
+      "scene": "t04",
+      "budget": 100,
+      "output": "/scratch/qzf7nj/wriva/paper1_v2/calibration/t04/100/colmap",
+      "original_account": "torrey-group"
+    },
+    {
+      "scene": "t04",
+      "budget": 90,
+      "output": "/scratch/qzf7nj/wriva/paper1_v2/calibration/t04/90/colmap",
+      "original_account": "torrey-group"
+    }
+  ],
+  "colmap_dependency_job_ids": [
+    "21607332"
+  ],
+  "colmap_resubmitted_tasks": [
+    5
+  ],
+  "vggt_array_job_id": "21607333"
+}

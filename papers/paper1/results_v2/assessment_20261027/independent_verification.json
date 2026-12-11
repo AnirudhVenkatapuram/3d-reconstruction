@@ -1,0 +1,1976 @@
+{
+  "date": "2026-10-27",
+  "scope": "Current canonical Nerfacto only; two captures, one site; no rendering-representation inference",
+  "summary_sha256": "eca15192ce4f57019ab50b6d7b7bc32260d44ba5d773050f2357d82b76e40149",
+  "completed_metric_files_checked": 90,
+  "complete_nerfacto_cells": 90,
+  "other_complete_renderers": [],
+  "all_raw_metric_means_and_view_sd_reproduced": true,
+  "all_config_hashes_matched": true,
+  "previous_common_support_rows_reproduced": 15,
+  "common_support": {
+    "t02": [
+      "image_000030",
+      "image_000031",
+      "image_000035",
+      "image_000045",
+      "image_000047",
+      "image_000057",
+      "image_000065",
+      "image_000090"
+    ],
+    "t04": [
+      "image_000007",
+      "image_000009",
+      "image_000029",
+      "image_000030",
+      "image_000038",
+      "image_000044",
+      "image_000049",
+      "image_000055",
+      "image_000056",
+      "image_000067",
+      "image_000118",
+      "image_000127",
+      "image_000147",
+      "image_000157",
+      "image_000169",
+      "image_000178",
+      "image_000196",
+      "image_000199",
+      "image_000200",
+      "image_000201",
+      "image_000210",
+      "image_000213",
+      "image_000224",
+      "image_000236",
+      "image_000241",
+      "image_000246",
+      "image_000257",
+      "image_000278",
+      "image_000282",
+      "image_000291"
+    ]
+  },
+  "comparisons": [
+    {
+      "scene": "t02",
+      "pose_source": "colmap",
+      "budget": 75,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.2474073568979899,
+          "reconstruction_seed_sd": 0.007510430974392597,
+          "heldout_mean": 0.40210067480802536,
+          "heldout_seed_sd": 0.003967128454613039,
+          "heldout_minus_reconstruction_mean": 0.15469331791003546,
+          "heldout_minus_reconstruction_seed_sd": 0.007662065828405781,
+          "paired_seed_gaps": {
+            "42": 0.15041396021842957,
+            "43": 0.1501268371939659,
+            "44": 0.16353915631771088
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 18.612271785736084,
+          "reconstruction_seed_sd": 0.1701350876722848,
+          "heldout_mean": 14.839269399642944,
+          "heldout_seed_sd": 0.07731535645010601,
+          "heldout_minus_reconstruction_mean": -3.7730023860931396,
+          "heldout_minus_reconstruction_seed_sd": 0.09291999231928544,
+          "paired_seed_gaps": {
+            "42": -3.817474126815796,
+            "43": -3.6662039756774902,
+            "44": -3.835329055786133
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.5215647965669632,
+          "reconstruction_seed_sd": 0.004883293838412636,
+          "heldout_mean": 0.4113015259305636,
+          "heldout_seed_sd": 0.00366285988618276,
+          "heldout_minus_reconstruction_mean": -0.11026327063639958,
+          "heldout_minus_reconstruction_seed_sd": 0.003539745861020599,
+          "paired_seed_gaps": {
+            "42": -0.11384591087698936,
+            "43": -0.10676803812384605,
+            "44": -0.11017586290836334
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.536072738468647,
+          "reconstruction_seed_sd": 0.014870526868247441,
+          "heldout_mean": 0.6304755831758181,
+          "heldout_seed_sd": 0.003386984778772579,
+          "heldout_minus_reconstruction_mean": 0.09440284470717113,
+          "heldout_minus_reconstruction_seed_sd": 0.011732190804804454,
+          "paired_seed_gaps": {
+            "42": 0.08095324039459229,
+            "43": 0.09972215443849564,
+            "44": 0.10253313928842545
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "colmap",
+      "budget": 90,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.2191891074180603,
+          "reconstruction_seed_sd": 0.03142084552900432,
+          "heldout_mean": 0.3538254350423813,
+          "heldout_seed_sd": 0.023704524822793626,
+          "heldout_minus_reconstruction_mean": 0.13463632762432098,
+          "heldout_minus_reconstruction_seed_sd": 0.03526133451305992,
+          "paired_seed_gaps": {
+            "42": 0.09586361795663834,
+            "43": 0.1647869497537613,
+            "44": 0.14325841516256332
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 19.23791519800822,
+          "reconstruction_seed_sd": 0.3936262304192109,
+          "heldout_mean": 14.914630691210428,
+          "heldout_seed_sd": 0.2575936280543627,
+          "heldout_minus_reconstruction_mean": -4.3232845067977905,
+          "heldout_minus_reconstruction_seed_sd": 0.4778932616326328,
+          "paired_seed_gaps": {
+            "42": -3.9178508520126343,
+            "43": -4.201810598373413,
+            "44": -4.850192070007324
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.5321291374663512,
+          "reconstruction_seed_sd": 0.0037807563529660563,
+          "heldout_mean": 0.42000980364779633,
+          "heldout_seed_sd": 0.0013964582012106364,
+          "heldout_minus_reconstruction_mean": -0.11211933381855488,
+          "heldout_minus_reconstruction_seed_sd": 0.0043124609579775364,
+          "paired_seed_gaps": {
+            "42": -0.1104587409645319,
+            "43": -0.10888402536511421,
+            "44": -0.11701523512601852
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5197295856972536,
+          "reconstruction_seed_sd": 0.01785683382771801,
+          "heldout_mean": 0.6084223936001459,
+          "heldout_seed_sd": 0.010538257377235658,
+          "heldout_minus_reconstruction_mean": 0.08869280790289243,
+          "heldout_minus_reconstruction_seed_sd": 0.01874056410104956,
+          "paired_seed_gaps": {
+            "42": 0.06733796373009682,
+            "43": 0.10240118950605392,
+            "44": 0.09633927047252655
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "colmap",
+      "budget": 100,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.19292155901590982,
+          "reconstruction_seed_sd": 0.032326351044766236,
+          "heldout_mean": 0.34388530751069385,
+          "heldout_seed_sd": 0.014457390862945327,
+          "heldout_minus_reconstruction_mean": 0.15096374849478403,
+          "heldout_minus_reconstruction_seed_sd": 0.0182096254564851,
+          "paired_seed_gaps": {
+            "42": 0.1635332554578781,
+            "43": 0.1592768058180809,
+            "44": 0.1300811842083931
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 19.423233429590862,
+          "reconstruction_seed_sd": 0.39824470421009495,
+          "heldout_mean": 15.180212259292603,
+          "heldout_seed_sd": 0.33098601963586743,
+          "heldout_minus_reconstruction_mean": -4.243021170298259,
+          "heldout_minus_reconstruction_seed_sd": 0.6696476977234622,
+          "paired_seed_gaps": {
+            "42": -5.002390265464783,
+            "43": -3.989617943763733,
+            "44": -3.7370553016662598
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.5385721524556478,
+          "reconstruction_seed_sd": 0.007888783290360546,
+          "heldout_mean": 0.42172653662661713,
+          "heldout_seed_sd": 0.007069764925587956,
+          "heldout_minus_reconstruction_mean": -0.11684561582903068,
+          "heldout_minus_reconstruction_seed_sd": 0.011673992952026348,
+          "paired_seed_gaps": {
+            "42": -0.13011645339429379,
+            "43": -0.11225855350494385,
+            "44": -0.10816184058785439
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5132646784186363,
+          "reconstruction_seed_sd": 0.007235976694705032,
+          "heldout_mean": 0.6068851128220558,
+          "heldout_seed_sd": 0.016373388644521605,
+          "heldout_minus_reconstruction_mean": 0.0936204344034195,
+          "heldout_minus_reconstruction_seed_sd": 0.01662181655536308,
+          "paired_seed_gaps": {
+            "42": 0.11143164709210396,
+            "43": 0.07852166146039963,
+            "44": 0.0909079946577549
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "vggt",
+      "budget": 75,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.263459046681722,
+          "reconstruction_seed_sd": 0.009566996160777061,
+          "heldout_mean": 0.43721099694569904,
+          "heldout_seed_sd": 0.009387197081586088,
+          "heldout_minus_reconstruction_mean": 0.17375195026397705,
+          "heldout_minus_reconstruction_seed_sd": 0.009146841076224209,
+          "paired_seed_gaps": {
+            "42": 0.17277318984270096,
+            "43": 0.18334881216287613,
+            "44": 0.16513384878635406
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 17.77340813477834,
+          "reconstruction_seed_sd": 0.22138123583579267,
+          "heldout_mean": 14.354840993881226,
+          "heldout_seed_sd": 0.2871694384217617,
+          "heldout_minus_reconstruction_mean": -3.418567140897115,
+          "heldout_minus_reconstruction_seed_sd": 0.2558950389346827,
+          "paired_seed_gaps": {
+            "42": -3.5698853731155396,
+            "43": -3.562701940536499,
+            "44": -3.1231141090393066
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.4906150388220946,
+          "reconstruction_seed_sd": 0.00644339581313746,
+          "heldout_mean": 0.3787350996086995,
+          "heldout_seed_sd": 0.0018679606341512648,
+          "heldout_minus_reconstruction_mean": -0.11187993921339512,
+          "heldout_minus_reconstruction_seed_sd": 0.008303839490586934,
+          "paired_seed_gaps": {
+            "42": -0.1207417044788599,
+            "43": -0.10427800193428993,
+            "44": -0.11062011122703552
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.577508844435215,
+          "reconstruction_seed_sd": 0.010279404294863886,
+          "heldout_mean": 0.6620700632532438,
+          "heldout_seed_sd": 0.008421260859927237,
+          "heldout_minus_reconstruction_mean": 0.08456121881802876,
+          "heldout_minus_reconstruction_seed_sd": 0.0018878557613846395,
+          "paired_seed_gaps": {
+            "42": 0.08262969180941582,
+            "43": 0.08640214055776596,
+            "44": 0.08465182408690453
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "vggt",
+      "budget": 90,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.24548651526371637,
+          "reconstruction_seed_sd": 0.01110405185969977,
+          "heldout_mean": 0.40089473873376846,
+          "heldout_seed_sd": 0.014414475238993694,
+          "heldout_minus_reconstruction_mean": 0.1554082234700521,
+          "heldout_minus_reconstruction_seed_sd": 0.02056275846555475,
+          "paired_seed_gaps": {
+            "42": 0.1729649230837822,
+            "43": 0.16047360002994537,
+            "44": 0.13278614729642868
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 18.522814591725666,
+          "reconstruction_seed_sd": 0.21198623849107073,
+          "heldout_mean": 14.602766513824463,
+          "heldout_seed_sd": 0.18629219062707675,
+          "heldout_minus_reconstruction_mean": -3.9200480779012046,
+          "heldout_minus_reconstruction_seed_sd": 0.35357706423943563,
+          "paired_seed_gaps": {
+            "42": -3.9644484519958496,
+            "43": -3.546367883682251,
+            "44": -4.249327898025513
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.4973531315724055,
+          "reconstruction_seed_sd": 0.0019068663616009153,
+          "heldout_mean": 0.38091097089151543,
+          "heldout_seed_sd": 0.009204740109275062,
+          "heldout_minus_reconstruction_mean": -0.11644216068089008,
+          "heldout_minus_reconstruction_seed_sd": 0.010693757604949217,
+          "paired_seed_gaps": {
+            "42": -0.11548817716538906,
+            "43": -0.1062573567032814,
+            "44": -0.1275809481739998
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5684571030239264,
+          "reconstruction_seed_sd": 0.01145043688650421,
+          "heldout_mean": 0.6546997800469398,
+          "heldout_seed_sd": 0.00606068338913136,
+          "heldout_minus_reconstruction_mean": 0.08624267702301343,
+          "heldout_minus_reconstruction_seed_sd": 0.017117511436262955,
+          "paired_seed_gaps": {
+            "42": 0.06761009246110916,
+            "43": 0.08984676375985146,
+            "44": 0.10127117484807968
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "vggt",
+      "budget": 100,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.2755608757336934,
+          "reconstruction_seed_sd": 0.024190249010079518,
+          "heldout_mean": 0.41269586235284805,
+          "heldout_seed_sd": 0.013664212844225783,
+          "heldout_minus_reconstruction_mean": 0.1371349866191546,
+          "heldout_minus_reconstruction_seed_sd": 0.02052490348932729,
+          "paired_seed_gaps": {
+            "42": 0.16053686290979385,
+            "43": 0.12218815833330154,
+            "44": 0.12867993861436844
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 18.093119462331135,
+          "reconstruction_seed_sd": 0.6512211285283005,
+          "heldout_mean": 14.478814601898193,
+          "heldout_seed_sd": 0.20833331935201946,
+          "heldout_minus_reconstruction_mean": -3.614304860432943,
+          "heldout_minus_reconstruction_seed_sd": 0.6429300649385097,
+          "paired_seed_gaps": {
+            "42": -4.117411017417908,
+            "43": -3.8355331420898438,
+            "44": -2.8899704217910767
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.49313200265169144,
+          "reconstruction_seed_sd": 0.011826982909850963,
+          "heldout_mean": 0.37870540904502076,
+          "heldout_seed_sd": 0.0049792471664003605,
+          "heldout_minus_reconstruction_mean": -0.11442659360667069,
+          "heldout_minus_reconstruction_seed_sd": 0.008744234895487207,
+          "paired_seed_gaps": {
+            "42": -0.12087846733629704,
+            "43": -0.11792684718966484,
+            "44": -0.10447446629405022
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5776157652338346,
+          "reconstruction_seed_sd": 0.015043167629519147,
+          "heldout_mean": 0.6640781139334043,
+          "heldout_seed_sd": 0.002611845893670023,
+          "heldout_minus_reconstruction_mean": 0.0864623486995697,
+          "heldout_minus_reconstruction_seed_sd": 0.012582705052375914,
+          "paired_seed_gaps": {
+            "42": 0.09730703756213188,
+            "43": 0.08941371366381645,
+            "44": 0.07266629487276077
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "wriva",
+      "budget": 75,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.23090098549922308,
+          "reconstruction_seed_sd": 0.018756137352737796,
+          "heldout_mean": 0.4182650297880173,
+          "heldout_seed_sd": 0.002425124945826268,
+          "heldout_minus_reconstruction_mean": 0.1873640442887942,
+          "heldout_minus_reconstruction_seed_sd": 0.018977014171650267,
+          "paired_seed_gaps": {
+            "42": 0.16566715389490128,
+            "43": 0.19555527716875076,
+            "44": 0.20086970180273056
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 18.37027359008789,
+          "reconstruction_seed_sd": 0.6837090801948065,
+          "heldout_mean": 14.516776045163473,
+          "heldout_seed_sd": 0.1975760672465796,
+          "heldout_minus_reconstruction_mean": -3.853497544924418,
+          "heldout_minus_reconstruction_seed_sd": 0.8578310763128112,
+          "paired_seed_gaps": {
+            "42": -3.0131915807724,
+            "43": -4.727840542793274,
+            "44": -3.8194605112075806
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.5026707549889883,
+          "reconstruction_seed_sd": 0.013738167239963286,
+          "heldout_mean": 0.38537828251719475,
+          "heldout_seed_sd": 0.0069431457953016045,
+          "heldout_minus_reconstruction_mean": -0.11729247247179349,
+          "heldout_minus_reconstruction_seed_sd": 0.02033178236970061,
+          "paired_seed_gaps": {
+            "42": -0.09389868378639221,
+            "43": -0.13070090487599373,
+            "44": -0.12727782875299454
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5583555499712626,
+          "reconstruction_seed_sd": 0.014498343460023431,
+          "heldout_mean": 0.6492580970128378,
+          "heldout_seed_sd": 0.007074885822570415,
+          "heldout_minus_reconstruction_mean": 0.09090254704157512,
+          "heldout_minus_reconstruction_seed_sd": 0.020877932950760018,
+          "paired_seed_gaps": {
+            "42": 0.06873035058379173,
+            "43": 0.11018519103527069,
+            "44": 0.09379209950566292
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "wriva",
+      "budget": 90,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.23792265355587006,
+          "reconstruction_seed_sd": 0.020484186993249838,
+          "heldout_mean": 0.3842654724915822,
+          "heldout_seed_sd": 0.026223324846699456,
+          "heldout_minus_reconstruction_mean": 0.1463428189357122,
+          "heldout_minus_reconstruction_seed_sd": 0.007087493800652949,
+          "paired_seed_gaps": {
+            "42": 0.1381668746471405,
+            "43": 0.15011771023273468,
+            "44": 0.15074387192726135
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 18.494797825813293,
+          "reconstruction_seed_sd": 0.586777529688616,
+          "heldout_mean": 14.512338042259216,
+          "heldout_seed_sd": 0.37243878932889213,
+          "heldout_minus_reconstruction_mean": -3.982459783554077,
+          "heldout_minus_reconstruction_seed_sd": 0.24772159750917758,
+          "paired_seed_gaps": {
+            "42": -4.185000777244568,
+            "43": -4.056114554405212,
+            "44": -3.706264019012451
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.49557051435112953,
+          "reconstruction_seed_sd": 0.007583844651329857,
+          "heldout_mean": 0.3826518791417281,
+          "heldout_seed_sd": 0.008287085267807363,
+          "heldout_minus_reconstruction_mean": -0.11291863520940144,
+          "heldout_minus_reconstruction_seed_sd": 0.008162918768354389,
+          "paired_seed_gaps": {
+            "42": -0.10951146855950356,
+            "43": -0.12223317474126816,
+            "44": -0.10701126232743263
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5591474398970604,
+          "reconstruction_seed_sd": 0.014070700506761812,
+          "heldout_mean": 0.652337151269118,
+          "heldout_seed_sd": 0.011292676850873004,
+          "heldout_minus_reconstruction_mean": 0.0931897113720576,
+          "heldout_minus_reconstruction_seed_sd": 0.00974318732217572,
+          "paired_seed_gaps": {
+            "42": 0.09273252263665199,
+            "43": 0.10315344482660294,
+            "44": 0.08368316665291786
+          }
+        }
+      }
+    },
+    {
+      "scene": "t02",
+      "pose_source": "wriva",
+      "budget": 100,
+      "n_common": 8,
+      "n_designated": 10,
+      "common_stems": [
+        "image_000030",
+        "image_000031",
+        "image_000035",
+        "image_000045",
+        "image_000047",
+        "image_000057",
+        "image_000065",
+        "image_000090"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.2401269574960073,
+          "reconstruction_seed_sd": 0.010970252111730692,
+          "heldout_mean": 0.4209471692641576,
+          "heldout_seed_sd": 0.0218372497988993,
+          "heldout_minus_reconstruction_mean": 0.18082021176815033,
+          "heldout_minus_reconstruction_seed_sd": 0.031790002366755665,
+          "paired_seed_gaps": {
+            "42": 0.144511416554451,
+            "43": 0.2036498412489891,
+            "44": 0.1942993775010109
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 18.379529396692913,
+          "reconstruction_seed_sd": 0.17021106810764675,
+          "heldout_mean": 14.646175503730774,
+          "heldout_seed_sd": 0.07301764734242523,
+          "heldout_minus_reconstruction_mean": -3.7333538929621377,
+          "heldout_minus_reconstruction_seed_sd": 0.20091897066464703,
+          "paired_seed_gaps": {
+            "42": -3.7131794691085815,
+            "43": -3.943598985671997,
+            "44": -3.543283224105835
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.4964792802929878,
+          "reconstruction_seed_sd": 0.007048184231974529,
+          "heldout_mean": 0.39033478250106174,
+          "heldout_seed_sd": 0.0034001859154338815,
+          "heldout_minus_reconstruction_mean": -0.10614449779192607,
+          "heldout_minus_reconstruction_seed_sd": 0.010280608970449032,
+          "paired_seed_gaps": {
+            "42": -0.1057598665356636,
+            "43": -0.1166120246052742,
+            "44": -0.0960616022348404
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.5686492435634136,
+          "reconstruction_seed_sd": 0.012594192225106804,
+          "heldout_mean": 0.6596831182638804,
+          "heldout_seed_sd": 0.003374237671777228,
+          "heldout_minus_reconstruction_mean": 0.0910338747004668,
+          "heldout_minus_reconstruction_seed_sd": 0.011590778967216636,
+          "paired_seed_gaps": {
+            "42": 0.08711282163858414,
+            "43": 0.10407660156488419,
+            "44": 0.08191220089793205
+          }
+        }
+      }
+    },
+    {
+      "scene": "t04",
+      "pose_source": "vggt",
+      "budget": 75,
+      "n_common": 30,
+      "n_designated": 30,
+      "common_stems": [
+        "image_000007",
+        "image_000009",
+        "image_000029",
+        "image_000030",
+        "image_000038",
+        "image_000044",
+        "image_000049",
+        "image_000055",
+        "image_000056",
+        "image_000067",
+        "image_000118",
+        "image_000127",
+        "image_000147",
+        "image_000157",
+        "image_000169",
+        "image_000178",
+        "image_000196",
+        "image_000199",
+        "image_000200",
+        "image_000201",
+        "image_000210",
+        "image_000213",
+        "image_000224",
+        "image_000236",
+        "image_000241",
+        "image_000246",
+        "image_000257",
+        "image_000278",
+        "image_000282",
+        "image_000291"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.7125010212262471,
+          "reconstruction_seed_sd": 0.005668824501885892,
+          "heldout_mean": 0.7201562755637698,
+          "heldout_seed_sd": 0.008117709695905926,
+          "heldout_minus_reconstruction_mean": 0.007655254337522714,
+          "heldout_minus_reconstruction_seed_sd": 0.012171527479960635,
+          "paired_seed_gaps": {
+            "42": 0.01113062699635825,
+            "43": 0.01771110097567241,
+            "44": -0.005875964959462521
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 10.565233209398057,
+          "reconstruction_seed_sd": 0.3131533988383554,
+          "heldout_mean": 10.453417046864827,
+          "heldout_seed_sd": 0.5326251076539198,
+          "heldout_minus_reconstruction_mean": -0.11181616253322997,
+          "heldout_minus_reconstruction_seed_sd": 0.8447458218345972,
+          "paired_seed_gaps": {
+            "42": 0.32363527615865095,
+            "43": -1.08544004758199,
+            "44": 0.4263562838236492
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.41266724550061756,
+          "reconstruction_seed_sd": 0.0034131709274763953,
+          "heldout_mean": 0.38086543828248975,
+          "heldout_seed_sd": 0.021362458707795247,
+          "heldout_minus_reconstruction_mean": -0.03180180721812779,
+          "heldout_minus_reconstruction_seed_sd": 0.024774900396614282,
+          "paired_seed_gaps": {
+            "42": -0.026147733132044493,
+            "43": -0.05891503940025966,
+            "44": -0.010342649122079217
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.8253387636608548,
+          "reconstruction_seed_sd": 0.0009110569598394754,
+          "heldout_mean": 0.8293556888898214,
+          "heldout_seed_sd": 0.008040949170310938,
+          "heldout_minus_reconstruction_mean": 0.00401692522896661,
+          "heldout_minus_reconstruction_seed_sd": 0.008451168694549946,
+          "paired_seed_gaps": {
+            "42": -0.0036982297897338867,
+            "43": 0.013049397865931178,
+            "44": 0.002699607610702537
+          }
+        }
+      }
+    },
+    {
+      "scene": "t04",
+      "pose_source": "vggt",
+      "budget": 90,
+      "n_common": 30,
+      "n_designated": 30,
+      "common_stems": [
+        "image_000007",
+        "image_000009",
+        "image_000029",
+        "image_000030",
+        "image_000038",
+        "image_000044",
+        "image_000049",
+        "image_000055",
+        "image_000056",
+        "image_000067",
+        "image_000118",
+        "image_000127",
+        "image_000147",
+        "image_000157",
+        "image_000169",
+        "image_000178",
+        "image_000196",
+        "image_000199",
+        "image_000200",
+        "image_000201",
+        "image_000210",
+        "image_000213",
+        "image_000224",
+        "image_000236",
+        "image_000241",
+        "image_000246",
+        "image_000257",
+        "image_000278",
+        "image_000282",
+        "image_000291"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.7145697189701928,
+          "reconstruction_seed_sd": 0.006446268223272417,
+          "heldout_mean": 0.7234933959113227,
+          "heldout_seed_sd": 0.0027509084660523567,
+          "heldout_minus_reconstruction_mean": 0.008923676941129907,
+          "heldout_minus_reconstruction_seed_sd": 0.008172088930683255,
+          "paired_seed_gaps": {
+            "42": 0.0014777183532714844,
+            "43": 0.01766674717267358,
+            "44": 0.007626565297444654
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 10.363766564263237,
+          "reconstruction_seed_sd": 0.9335904174045944,
+          "heldout_mean": 10.270568535063003,
+          "heldout_seed_sd": 0.5761813301991122,
+          "heldout_minus_reconstruction_mean": -0.09319802920023552,
+          "heldout_minus_reconstruction_seed_sd": 1.3329854619557886,
+          "paired_seed_gaps": {
+            "42": 0.9374107360839847,
+            "43": -1.5985702991485589,
+            "44": 0.38156547546386754
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.399285585184892,
+          "reconstruction_seed_sd": 0.02987834161043099,
+          "heldout_mean": 0.38350717706812754,
+          "heldout_seed_sd": 0.015957347482152672,
+          "heldout_minus_reconstruction_mean": -0.01577840811676447,
+          "heldout_minus_reconstruction_seed_sd": 0.04384942552296803,
+          "paired_seed_gaps": {
+            "42": 0.021423331896464004,
+            "43": -0.06412478238344188,
+            "44": -0.004633773863315538
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.8401822692818112,
+          "reconstruction_seed_sd": 0.01008659034006099,
+          "heldout_mean": 0.8446642531288995,
+          "heldout_seed_sd": 0.006108523480886996,
+          "heldout_minus_reconstruction_mean": 0.004481983847088311,
+          "heldout_minus_reconstruction_seed_sd": 0.014085561794141365,
+          "paired_seed_gaps": {
+            "42": 0.0004955271879831802,
+            "43": 0.02013113300005598,
+            "44": -0.007180708646774225
+          }
+        }
+      }
+    },
+    {
+      "scene": "t04",
+      "pose_source": "vggt",
+      "budget": 100,
+      "n_common": 30,
+      "n_designated": 30,
+      "common_stems": [
+        "image_000007",
+        "image_000009",
+        "image_000029",
+        "image_000030",
+        "image_000038",
+        "image_000044",
+        "image_000049",
+        "image_000055",
+        "image_000056",
+        "image_000067",
+        "image_000118",
+        "image_000127",
+        "image_000147",
+        "image_000157",
+        "image_000169",
+        "image_000178",
+        "image_000196",
+        "image_000199",
+        "image_000200",
+        "image_000201",
+        "image_000210",
+        "image_000213",
+        "image_000224",
+        "image_000236",
+        "image_000241",
+        "image_000246",
+        "image_000257",
+        "image_000278",
+        "image_000282",
+        "image_000291"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.6923885722955068,
+          "reconstruction_seed_sd": 0.004064447948956997,
+          "heldout_mean": 0.7139729566044277,
+          "heldout_seed_sd": 0.009420070078575857,
+          "heldout_minus_reconstruction_mean": 0.021584384308920918,
+          "heldout_minus_reconstruction_seed_sd": 0.010018787985532103,
+          "paired_seed_gaps": {
+            "42": 0.01807957490285239,
+            "43": 0.013788839181264168,
+            "44": 0.0328847388426462
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 10.787636089324952,
+          "reconstruction_seed_sd": 0.2993255328787661,
+          "heldout_mean": 10.470490879482693,
+          "heldout_seed_sd": 0.27813880677861824,
+          "heldout_minus_reconstruction_mean": -0.3171452098422585,
+          "heldout_minus_reconstruction_seed_sd": 0.5624870942432457,
+          "paired_seed_gaps": {
+            "42": -0.5491131623586014,
+            "43": 0.3242289861043286,
+            "44": -0.7265514532725028
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.4100921341114574,
+          "reconstruction_seed_sd": 0.014903245164454652,
+          "heldout_mean": 0.372940862013234,
+          "heldout_seed_sd": 0.013303842357679597,
+          "heldout_minus_reconstruction_mean": -0.03715127209822339,
+          "heldout_minus_reconstruction_seed_sd": 0.026716924403272276,
+          "paired_seed_gaps": {
+            "42": -0.05234800974527998,
+            "43": -0.006302345792452535,
+            "44": -0.05280346075693765
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.8224718325667911,
+          "reconstruction_seed_sd": 0.007251716599812855,
+          "heldout_mean": 0.8462437179353502,
+          "heldout_seed_sd": 0.015621595949538322,
+          "heldout_minus_reconstruction_mean": 0.02377188536855916,
+          "heldout_minus_reconstruction_seed_sd": 0.012718240084458852,
+          "paired_seed_gaps": {
+            "42": 0.017593596378962295,
+            "43": 0.015323040882746386,
+            "44": 0.03839901884396879
+          }
+        }
+      }
+    },
+    {
+      "scene": "t04",
+      "pose_source": "wriva",
+      "budget": 75,
+      "n_common": 30,
+      "n_designated": 30,
+      "common_stems": [
+        "image_000007",
+        "image_000009",
+        "image_000029",
+        "image_000030",
+        "image_000038",
+        "image_000044",
+        "image_000049",
+        "image_000055",
+        "image_000056",
+        "image_000067",
+        "image_000118",
+        "image_000127",
+        "image_000147",
+        "image_000157",
+        "image_000169",
+        "image_000178",
+        "image_000196",
+        "image_000199",
+        "image_000200",
+        "image_000201",
+        "image_000210",
+        "image_000213",
+        "image_000224",
+        "image_000236",
+        "image_000241",
+        "image_000246",
+        "image_000257",
+        "image_000278",
+        "image_000282",
+        "image_000291"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.47260058124860127,
+          "reconstruction_seed_sd": 0.022618524534098326,
+          "heldout_mean": 0.5547495676411522,
+          "heldout_seed_sd": 0.011799118734562354,
+          "heldout_minus_reconstruction_mean": 0.08214898639255101,
+          "heldout_minus_reconstruction_seed_sd": 0.022741094705193175,
+          "paired_seed_gaps": {
+            "42": 0.05685438712437951,
+            "43": 0.08868933717409766,
+            "44": 0.10090323487917585
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 13.789974721272786,
+          "reconstruction_seed_sd": 0.3862635663029552,
+          "heldout_mean": 12.667816098531087,
+          "heldout_seed_sd": 0.20673892758082416,
+          "heldout_minus_reconstruction_mean": -1.1221586227416982,
+          "heldout_minus_reconstruction_seed_sd": 0.31014594014495284,
+          "paired_seed_gaps": {
+            "42": -0.769294675191242,
+            "43": -1.2456209818522126,
+            "44": -1.3515602111816403
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.484815404481358,
+          "reconstruction_seed_sd": 0.006365932020315718,
+          "heldout_mean": 0.41868252986007265,
+          "heldout_seed_sd": 0.007328344159724376,
+          "heldout_minus_reconstruction_mean": -0.06613287462128535,
+          "heldout_minus_reconstruction_seed_sd": 0.00553604545907021,
+          "paired_seed_gaps": {
+            "42": -0.061425885558128335,
+            "43": -0.07223216543595001,
+            "44": -0.06474057286977769
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.7217748214801153,
+          "reconstruction_seed_sd": 0.010770321595699201,
+          "heldout_mean": 0.7802926573488448,
+          "heldout_seed_sd": 0.02102909698100065,
+          "heldout_minus_reconstruction_mean": 0.058517835868729495,
+          "heldout_minus_reconstruction_seed_sd": 0.020316573371973377,
+          "paired_seed_gaps": {
+            "42": 0.0350727836290996,
+            "43": 0.07095471322536473,
+            "44": 0.06952601075172415
+          }
+        }
+      }
+    },
+    {
+      "scene": "t04",
+      "pose_source": "wriva",
+      "budget": 90,
+      "n_common": 30,
+      "n_designated": 30,
+      "common_stems": [
+        "image_000007",
+        "image_000009",
+        "image_000029",
+        "image_000030",
+        "image_000038",
+        "image_000044",
+        "image_000049",
+        "image_000055",
+        "image_000056",
+        "image_000067",
+        "image_000118",
+        "image_000127",
+        "image_000147",
+        "image_000157",
+        "image_000169",
+        "image_000178",
+        "image_000196",
+        "image_000199",
+        "image_000200",
+        "image_000201",
+        "image_000210",
+        "image_000213",
+        "image_000224",
+        "image_000236",
+        "image_000241",
+        "image_000246",
+        "image_000257",
+        "image_000278",
+        "image_000282",
+        "image_000291"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.4785306374231974,
+          "reconstruction_seed_sd": 0.021941823464314596,
+          "heldout_mean": 0.550151158703698,
+          "heldout_seed_sd": 0.012652800117054315,
+          "heldout_minus_reconstruction_mean": 0.07162052128050063,
+          "heldout_minus_reconstruction_seed_sd": 0.032231249278548986,
+          "paired_seed_gaps": {
+            "42": 0.10827535788218184,
+            "43": 0.05887617071469631,
+            "44": 0.04771003524462375
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 13.929808362325033,
+          "reconstruction_seed_sd": 0.35024174555149457,
+          "heldout_mean": 12.596884155273438,
+          "heldout_seed_sd": 0.4512245630637294,
+          "heldout_minus_reconstruction_mean": -1.332924207051595,
+          "heldout_minus_reconstruction_seed_sd": 0.753004049867324,
+          "paired_seed_gaps": {
+            "42": -2.196009127298991,
+            "43": -0.8101215998331703,
+            "44": -0.9926418940226238
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.48421840833293067,
+          "reconstruction_seed_sd": 0.008712175915482165,
+          "heldout_mean": 0.41835091213385267,
+          "heldout_seed_sd": 0.004716857783299545,
+          "heldout_minus_reconstruction_mean": -0.065867496199078,
+          "heldout_minus_reconstruction_seed_sd": 0.012763867464285868,
+          "paired_seed_gaps": {
+            "42": -0.08040490597486494,
+            "43": -0.060699767371018676,
+            "44": -0.05649781525135039
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.7310214135381911,
+          "reconstruction_seed_sd": 0.017188378252352275,
+          "heldout_mean": 0.7671049998866187,
+          "heldout_seed_sd": 0.010419664270036771,
+          "heldout_minus_reconstruction_mean": 0.036083586348427676,
+          "heldout_minus_reconstruction_seed_sd": 0.025807093046878893,
+          "paired_seed_gaps": {
+            "42": 0.06583367089430492,
+            "43": 0.022693604230880737,
+            "44": 0.019723483920097373
+          }
+        }
+      }
+    },
+    {
+      "scene": "t04",
+      "pose_source": "wriva",
+      "budget": 100,
+      "n_common": 30,
+      "n_designated": 30,
+      "common_stems": [
+        "image_000007",
+        "image_000009",
+        "image_000029",
+        "image_000030",
+        "image_000038",
+        "image_000044",
+        "image_000049",
+        "image_000055",
+        "image_000056",
+        "image_000067",
+        "image_000118",
+        "image_000127",
+        "image_000147",
+        "image_000157",
+        "image_000169",
+        "image_000178",
+        "image_000196",
+        "image_000199",
+        "image_000200",
+        "image_000201",
+        "image_000210",
+        "image_000213",
+        "image_000224",
+        "image_000236",
+        "image_000241",
+        "image_000246",
+        "image_000257",
+        "image_000278",
+        "image_000282",
+        "image_000291"
+      ],
+      "metrics": {
+        "dreamsim": {
+          "reconstruction_mean": 0.4865354551209344,
+          "reconstruction_seed_sd": 0.01596588133249737,
+          "heldout_mean": 0.5564172426859538,
+          "heldout_seed_sd": 0.012947172340693211,
+          "heldout_minus_reconstruction_mean": 0.06988178756501941,
+          "heldout_minus_reconstruction_seed_sd": 0.028637357305678672,
+          "paired_seed_gaps": {
+            "42": 0.09249947865804042,
+            "43": 0.037682076295216915,
+            "44": 0.0794638077418009
+          }
+        },
+        "psnr": {
+          "reconstruction_mean": 13.798790232340494,
+          "reconstruction_seed_sd": 0.25024246795011584,
+          "heldout_mean": 12.648136742909749,
+          "heldout_seed_sd": 0.20189985816684547,
+          "heldout_minus_reconstruction_mean": -1.1506534894307456,
+          "heldout_minus_reconstruction_seed_sd": 0.4519308615041427,
+          "paired_seed_gaps": {
+            "42": -1.3305040677388504,
+            "43": -0.6364855448404949,
+            "44": -1.4849708557128913
+          }
+        },
+        "ssim": {
+          "reconstruction_mean": 0.4806527634461721,
+          "reconstruction_seed_sd": 0.008550035949478257,
+          "heldout_mean": 0.4264301177528169,
+          "heldout_seed_sd": 0.001605041273070901,
+          "heldout_minus_reconstruction_mean": -0.054222645693355144,
+          "heldout_minus_reconstruction_seed_sd": 0.009956358938378552,
+          "paired_seed_gaps": {
+            "42": -0.06469882180293401,
+            "43": -0.044883779187997186,
+            "44": -0.05308533608913424
+          }
+        },
+        "lpips": {
+          "reconstruction_mean": 0.7412516431676017,
+          "reconstruction_seed_sd": 0.011963669580628956,
+          "heldout_mean": 0.772481448120541,
+          "heldout_seed_sd": 0.008201008361014804,
+          "heldout_minus_reconstruction_mean": 0.031229804952939328,
+          "heldout_minus_reconstruction_seed_sd": 0.009986944055256899,
+          "paired_seed_gaps": {
+            "42": 0.038378048936525966,
+            "43": 0.03549251953760779,
+            "44": 0.01981884638468423
+          }
+        }
+      }
+    }
+  ],
+  "source_checks": [
+    {
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "6be6e7610d6280458d966c83bcbce347c14cdbd2ad576b495e7198c79462eaca",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "50049dc8d47b8060b62998344afdcf9e29396e5614eac35ed8fcf5e582513b8a"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "62573358bf2367929d82a2252032eff2fc44796c33935b1185cc981a23a78ad8",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed43/training/paper1_v2_wriva_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "cb5478e480d515e6aa93523d7442c8bd8f1b51650cd7eaa6286b5290d8b25334"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "c071d4d340fa9277d377b4b05411273362cef459f1e7513890741f11eb6e1e1d",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_wriva_nerfacto_seed44/training/paper1_v2_wriva_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "849cb53112b7d7797eff0272e24e41ff2e915aa2d7be1a2f17fb35f6311b67cb"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "b8e7f2c3eba7b62a439f9d75b268be79d2ddb38158d674fed93271be91bff6b5",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed42/training/paper1_v2_colmap_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "a7f3d78b56dc81b8d50ac1ae59f3216a4210383dbbef574932e83341f906dde2"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "f3d0eda8278aa38408708a2bbb04dc148ca57381bbb34b70349328b55c08d14a",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed43/training/paper1_v2_colmap_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "76e690fec1d640900f9f3d8e644b46da021b4c1cf531c2222e0a93aa1d82749a"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "c420f15416f4ce93ef7e19a6458775cbbaef7ba6188f03403ac8e23e42d785ac",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_colmap_nerfacto_seed44/training/paper1_v2_colmap_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "6b7acfb60f82bf52b35ab8edd9928814d99aa13f9e50ea67c3f97cccd8f129d4"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "9388e26e319d444e0b69fbf26b524b6e95e5827eb311f2a6accf3f05574d9d22",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "e9630747894b47cea84a69eb299a60a6a2de284c542c0a15ae4f9c681f9b49ea"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "30ed11d953f8634a3603bd1722cb469bef785effcce5bdaa3e065279113adcf0",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed43/training/paper1_v2_vggt_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "0279f9efeabe240a9ac1da6058a462f4cfb71ab45ed9bb73aa92fdd0d1c28422"
+    },
+    {
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "7e27c77e8e874ba6dddad1cbb3816c838c1450e1aea37d98805d5a0928fcc9f3",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_reconstruction_vggt_nerfacto_seed44/training/paper1_v2_vggt_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "67dccd1ebe4e992552840b0f8e2776cbeaf6b9d7e5d0413eaef0720e6e438e28"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "563982511d33347ded207e9bfa0b10316e364172914edb6577b59b451bd535ec",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed42/training/paper1_v2_wriva_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "0e91540b56cc11f67197b325b7a1835e9e5901d1b1f7af6703d5d6ee2f260666"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "8fb52548e0ae929b985da1a89dcb0a96204f9e690a2227b069c50eb458acc185",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed43/training/paper1_v2_wriva_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "dc8efa3eef01a1f7b54737c49bdd43d13e85e6b349c67150dc2c741fa4bfab97"
+    },
+    {
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "958aa5ea1e1e374179c0efd7aac8b035b46bfee2eb1bbbe3579c6021ef9b2a68",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_wriva_nerfacto_seed44/training/paper1_v2_wriva_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "42d046bf8c20da7cfbc73aec0ce0222abeacb477fcedf0712b9940a3327b2e5a"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "eab9ac973e11bf091b2c42357a706566c994ec6bad566676f6bf9b9397312675",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed42/training/paper1_v2_colmap_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "9bb1100305295027cddaf953d92c45b540e1fa0e5294b1d7cf82dd94f25c8864"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "40ffd662339577efc7f69e93477c400518c82598c306719da7a542fbbd49af16",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed43/training/paper1_v2_colmap_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "881adb95e9f85d147b07977fece84aafc67f0bb20c82d21c98e5b3f4295090b6"
+    },
+    {
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "1f59e5421cdbdaa3066be7842efd0c33b5f18d2acbde82e901df9ae8f933bd82",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_colmap_nerfacto_seed44/training/paper1_v2_colmap_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "89ecbb1155e687a70462010c27c03048df2922a2046a20033838ab9ba71c9308"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "089c3c9dc063a90c45e75267f56f79241aa19a22435acdde1d8e721b67f77e05",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed42/training/paper1_v2_vggt_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "e8aa93c08ecbfb944c9a990792d7074838ccf3a405ad5d3bcc5bd275ca8d90aa"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "5eb13cd53589606f3a6cc6f076bc1077b018ba99fcdd53bfcd8963650a30a10c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed43/training/paper1_v2_vggt_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "84df16e3dc04441d5e191f0bc2960a4dc9a3ee055c24962d0cc0aeaefe12b1e7"
+    },
+    {
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "5cfc20106f1864a1db343251f090fc00f2969e1306e4579c2878b92da4535bb2",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_100_heldout_vggt_nerfacto_seed44/training/paper1_v2_vggt_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "4ef6e056ce9aa9823778f9c99e8bf5aea1b1e4dde98da797572a5c59e1fa8584"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "14976182762eda6c537747eaf4bdcff35b2f790025fa80d02280283cfbb3c62d",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "b5d637738dbcc44377ec76b86a8b832fc2c592d3e649876d88f5b01e2e32638f"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "f9069c3baf4762f923f02d2187c5c9174a6c201cc8685b7ea40f0b722034037c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed43/training/paper1_v2_wriva_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "89e2fcaee0c65f1c2105c63d824bf6ff52e0d65f3cdea548a569f805472882b7"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "12a86910b31a2a5d7b013bfd2853250751406ea5c2b3bcf19089ebf51c858c3f",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_wriva_nerfacto_seed44/training/paper1_v2_wriva_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "b2b2d4d8d1acf6228e6f037e55d25fa56c8f5e092b885568e45088d27a288ece"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "2ec91a98b099f2287fc09d5f9c67c6364cd3cc8b7b9d35509302873e39abdc1c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed42/training/paper1_v2_colmap_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "6b8e0d87ce34cf3dc29fd51df457bd237079fa1b6710acb0893f6e5e3a266803"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "ed3175be724659153fa482d48befcdbe5af6cf3f7b155d1dcfa6a5540d82093f",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed43/training/paper1_v2_colmap_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "4af03b0e58d00f6b7b9b6027b171b65754a53fcaf8fbf54064cd321126f99058"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "f8567216a342237ee6f7f13ea02b6697c003749584ff562663fbdd6cd02d4862",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_colmap_nerfacto_seed44/training/paper1_v2_colmap_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "8bb995b20080803f3ca273f91060f78bf4865432b4ce8d5df621ac6324ee5db2"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "a8aa98353947be4f19d9016cc31210d6d9ebdc04faae4f720d0d175ceb8181eb",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "a1753ea8e75376580823f6e0683ee8150310ac2e0beb59dd23acfb98eb9668c8"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "2b6b081b4108ffcd939129b5d4f5c9a9b5806f2cca257477e8931fb838297404",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed43/training/paper1_v2_vggt_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "c2494349fd08d9c769d2e45b104757701f32beb8b6b314309234c8fe83de6458"
+    },
+    {
+      "cell_id": "t02_90_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "19b4cdd32427478d119369f1b12041c1ef890280e8a8cc3447288cf1e5b1bbf4",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_reconstruction_vggt_nerfacto_seed44/training/paper1_v2_vggt_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "9fb85827fc22dcf188beb24c017ae77c3474d3232d2176d07aa8e1e62dada6ef"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "a280ef2df40fc591f5a5a8134f830a44e1843d8e5fc61cd8c84f72630b989d92",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed42/training/paper1_v2_wriva_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "7033bfd281044eb347ac4ad60018db48fb6c97caa0ca13a8a3b0f80733598f3e"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "a68fdf4984e1847ba4ade4c7d6ad07d73df291bfcea7c1755ab5b6f7bf0667ff",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed43/training/paper1_v2_wriva_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "7ce363da39683293f88b5fd32207d24656a01806c44d0a73ff4abd2dd0bbd8e7"
+    },
+    {
+      "cell_id": "t02_90_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "d6f169beedbcee4cb5b8e259d37b7f4fd6ef1ebb1e81c658dfad93113bef4a5c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_wriva_nerfacto_seed44/training/paper1_v2_wriva_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "0bc8d6aac04f8812cbe291c4ca8f9572f64af25a7b24a25838d114ccad119821"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "f5e7c43d460f8176c18498ef1d49ac0299da25e92fb9fa53899c77d95f4b83d6",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed42/training/paper1_v2_colmap_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "2a788db447dcbf32c4a62be9a7b20122d7cbecca1f795ebecbc84de24e23b919"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "69eafd84d13db9bf6e61403fd6133de386d74967d1f83e9135a09972c396dfc9",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed43/training/paper1_v2_colmap_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "95bc3cb892faf8ab5e23630de30e433fff0331d484e9af7e8947ef13d057251c"
+    },
+    {
+      "cell_id": "t02_90_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "cf14b54e5c32381328576dbc45bd4bc7655a3196bf0b45409fe23a6d0d9cb7f4",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_colmap_nerfacto_seed44/training/paper1_v2_colmap_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "1681f3c3f9eec93487bfb3fade41295626108dd5326c812d058b4a081cee2c9a"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "bf8d15af26201b6aa92dc61ac4c937634f75b355fbc8692ba6ae2f3d6e0fe2df",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed42/training/paper1_v2_vggt_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "61d80cb7de0bbe51f4bb71343cbd73771afd198237c034cb6a4255bff3ce8f7a"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "80b88273f63846768f6c7277777baa068fa6cc7184f7ec6c01e99e62d3bcb961",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed43/training/paper1_v2_vggt_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "5ef9771dd2e085029632a5c45dda62fc1bacdcacc2332b4fdcc86b34ecec07cf"
+    },
+    {
+      "cell_id": "t02_90_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "06f590ecb37e1ebb9c99be12ee2e7e2051e1db320a27a049ba32426ff2cf7a59",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_90_heldout_vggt_nerfacto_seed44/training/paper1_v2_vggt_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "54eb5fad4b34c0c14e084a24c07ee0e241db0c06f01d83475b4589d78ddbf559"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "a653cfdd8412b98d846ccc9e734244720a7668320224c4f3d66c0701ead540b9",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "b5fc10c5ac131e15e1cfebeb40a7383030d6c7b18e9edec779975f2e69cfc8de"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "7975edb6ac2083341a2e43e9f9a7706dd099cb230b84fc075f3dd47f5f47a453",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed43/training/paper1_v2_wriva_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "bd636e3271e4906acc8993c33b0a5e581652437793b470bd39c0996148c62d2a"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "3674a4321908eac88276f33e08f6f4129f065e949aff0d5190dded62ebebae06",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_wriva_nerfacto_seed44/training/paper1_v2_wriva_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "cab953a4b24b5b209277e873ba2a62f7398a3dd8df082fccb7572c6f4278c8fe"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "06f25c60153097ab89163f8ad058b123a2279a59414565147e4a805d1f98e7f3",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed42/training/paper1_v2_colmap_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "909cefc42f7e7f49feed192c1269b1a92d70f2d1aa56fae41b958a7d9c753b17"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "0e13352fc6ea4395a6228319d28fe84fafe576e0e8430aa6922cbbf68775ec63",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed43/training/paper1_v2_colmap_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "fba7ca2bb6c70d2f437f7b82ae2fd55b5a5bd16c1567a995fb36573541312ec1"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "907ac4bdcca8df0b2d6d3397a23e340a0d46c8b397ced6335e61c289d20c5fc8",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_colmap_nerfacto_seed44/training/paper1_v2_colmap_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "05c2705478542899ca7a2dcaf0e701a8329b3109f64fc5628ccfd74ed2680c8a"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "10c319938f0284a9e3cfdd12381a54f785b4ad184061c8c745792ac2092e4a6a",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "4120550b53ba898cc51a5479279df512964cf2cc66a6df9759fbbd7d7530f97e"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "389bf31b08913f8977a59ad10e43901ae5d8468921f9460f2e66fbbb02a9d17c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed43/training/paper1_v2_vggt_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "22d74c0e73074a484dfc5cfec83d58e04f60895841f4d5f4c024ebd3c786799d"
+    },
+    {
+      "cell_id": "t02_75_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "33cebe3beefd713fc38dc9a2423e753982c7bf015b35894442d66430ca245b4d",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_reconstruction_vggt_nerfacto_seed44/training/paper1_v2_vggt_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "b324e8b6edb9fcdc810902501912c62ce3565ba339f850106bbd0191f01792b6"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "7ae9150d44b37f102bc70ae5585b63cc9d3895efd371bc4df9b3661d6081f23f",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed42/training/paper1_v2_wriva_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "8020915921647f58e0372704574662330db1e4954054d29a7b161e77688b3411"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "fe0c12c5c5d34179ca79312658ab5245739b9825c92158926e8151f6c383b8ee",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed43/training/paper1_v2_wriva_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "70632a72b73cd0258ef959e8141b0f53fe6ca37eab256c3fa89858e9f253d255"
+    },
+    {
+      "cell_id": "t02_75_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "2db2dd9fe3d2f621f817f91366d478d462f53343c0283775fc51242e45f92f01",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_wriva_nerfacto_seed44/training/paper1_v2_wriva_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "d039cd05a9e98ebd43fc109a26b8ade41b42c112b82bacf73e406aa86e68d2aa"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "69928f162db88f4d4364d045a717c76f7ae5be2ff4b2e72c32b466ff8c5fce33",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed42/training/paper1_v2_colmap_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "707765d086b9c6d1a368dc15d655ab6703843280f8c507b2f9a4aa4beef35f84"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "6cd28f0a515434e7a963b1bc5975e139d4e9daf4761335cd617d86dfce3fed18",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed43/training/paper1_v2_colmap_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "9ab4937848b1891998097c313a39dbb11429423f42fcbbfc9dbdeb29d695feac"
+    },
+    {
+      "cell_id": "t02_75_heldout_colmap_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "d0370502e05a6e9ff35313d1efc46065595e90928f136e2018720afd9970592f",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_colmap_nerfacto_seed44/training/paper1_v2_colmap_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "37ca6972e48ed3ec5357b53f65d98ba0f0cc8e24a1f0dcb7b9701859a7bc01cb"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "353ecf872e29fa8c5b473623cb5eae6d3624d65f33132d1ee6acde1877929c1b",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed42/training/paper1_v2_vggt_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "448587509b12109a9c19d213f63d05812dadcb7c6942f5bfd107d0dbfd4fe660"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "68f915f58b8185bb530ddd905ddc26b48ef0c1e5fd865d323dc6b0e4d8b9c29c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed43/training/paper1_v2_vggt_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "25b494e809f37b0131b48c11d770433b31560ce028a140040c258fff8c544bb1"
+    },
+    {
+      "cell_id": "t02_75_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "bc2dc59c06c5a63c279c4aeb9871efae8cc1ca968b1c301d3320ebd2e572a10b",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t02_75_heldout_vggt_nerfacto_seed44/training/paper1_v2_vggt_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "580dee046f9e5ddee20da0f648bb32e7d2f03a0a684131c6c128f85f756afcc4"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "6e2af6fd7203fd979344b6d983641d991a0f410bd7200e4785aca0d78c67e3fe",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "dc4ed0830931bf148f0e458925f1ecf8e5ecd18d970b7f76372a2f24a5208eb8"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "d444cbbd5a3ab318fc8048bc6a297a1d390935a01d3363927a5656991df9e960",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed43/training/paper1_v2_wriva_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "cdcf67f345c60a5b03cccd94507662e5a4317eec0b9aa0f4587922922083ef0e"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "c08393942d4a160af8f2ea87a183df5c8ef953a94c46405108de6d1b50f786bd",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_wriva_nerfacto_seed44/training/paper1_v2_wriva_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "6c272e62e2386507d7d1feb7c47626cf3926ae4354cea4534ba72a20436061c0"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "d0ee32ce980952498d3347687f1d01d3ebdbe0d2c619a579320bd915c1d89366",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "df9c2f34ef71e6a019e20c80921c2c9cb429088b0af22b312689e3ee519ab993"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "f61b02020e598e906c8329c63ac9d36e39dfe40eaf3da96e036e679310d2e32c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed43/training/paper1_v2_vggt_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "f6f52243a2da50fab768e80350908144fc21bc1b882311c1ed287387f93c5cd7"
+    },
+    {
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "fe86927e82ab8e3ef13afaaf6f62d62ed2e032750da8731df398ccd4f4e6039b",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_reconstruction_vggt_nerfacto_seed44/training/paper1_v2_vggt_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "7cb38602e95d5d125b2b8555d8d8000b2130f7a1b2e62994c077e38fa02351e0"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "62c5a720871b2d490488e3a6fb75fcb7ceaf3d3af2499510413b9e8683c59cb1",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed42/training/paper1_v2_wriva_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "f8cecadd46585278394b59cc3a04c204841a2d1eee469f745f59fc6f964120d4"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "4858e6df7d122cc5d426a6b7f68f0aff3958ad6c21136de398b5eadf5ccbb4f1",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed43/training/paper1_v2_wriva_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "e3065457d76017ca4d52165792bd26f63293aa70b9a69e7b277f4ae660e4a456"
+    },
+    {
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "6c01888400c3b05de930defe181fe862eb033cbb6375b1ded370cc98fe3d358b",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_wriva_nerfacto_seed44/training/paper1_v2_wriva_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "e7c4e70af77cfa0519a6de97c0706f934a9b6dceb852ea28fa207975ade13302"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "e1d84c39d47b0e207f7ee39d6f289836b27ea1bdba58f1003aac1eeeeb6b4ec8",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed42/training/paper1_v2_vggt_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "dc8c5cb49292c23a0e885fd0d95139dccb29daf29ff920e752903439fb96227a"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "2b598016beb5c3a5c54d3d375b54bed828f5a05d93e4841ba8042355a30f341e",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed43/training/paper1_v2_vggt_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "41b0241c535770f8f04366eadc0aeaf5a7d83bf6ecc74c98e9baca3865edbfe5"
+    },
+    {
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "7a66ad9e8f41c2d157a24674cca4f4d0fc3df2b4680eceea0bec7b6c069e7ece",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_100_heldout_vggt_nerfacto_seed44/training/paper1_v2_vggt_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "2f86554d460aca8577161c0f03e2dece2956c3db6be0faec3fadcbc29a9bd2fe"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "6e6dd58793a69f782ca827292296d996d28d237183547c74506f817fe513ae9d",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "1eba8fbfe0b98140b973a36a8d5d909c334ec7714b9d98bfc9b0a75cd17c6a3f"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "3ff028b9bf1aa691ba0c458937c66a134507ecac72e773f4dab21d2e096f7258",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed43/training/paper1_v2_wriva_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "d3b257bf0eb0d960e8fa284fdc0492b7721d6532f9367030695e76c50ea42241"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "cb24674012c866af1a4ee590f570a92d1780d73170b52b151e20bbe2cad1ec91",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_wriva_nerfacto_seed44/training/paper1_v2_wriva_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "d964d8955350fbaadd5bf8c291b9c42a1b063d551c72e15b7e3bbb56eecf4961"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "8f6944913358b1faff19daee9a4ee057f40de8c15d557e41f72538c704c4f7c7",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "610dd3b62f91538d660818c3836c0814797a50bedf2cbd1fb12c45e37d5d0f03"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "3b5be7d44f9ac4bb6277c9e4a02285d5a703b84d10b14527125cfc6316708db9",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed43/training/paper1_v2_vggt_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "999172b8435040a9fe77fb84b144a757bd59a1cfb8510673743f87a6be7c8409"
+    },
+    {
+      "cell_id": "t04_90_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "9374bf2fae1244ccca96abc45a5c025b85fe98c8dc897892c02f1485b8ffddf0",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_reconstruction_vggt_nerfacto_seed44/training/paper1_v2_vggt_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "8d1f975a503081f28c31b36a86c0a69e7408ab5698390ad495962e4608d33156"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "be31a0dca9fc20a1bd2d7bad896ea7c87e1bc95367dcc6fb8344581c11fae7d3",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed42/training/paper1_v2_wriva_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "06f0ba644f6db3748836ee90823e58caebbd360411ca29455fa545f43bf23e15"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "b237be713f2282119d64dd9988c231672fbb1138138be1328dc005ee7aea22af",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed43/training/paper1_v2_wriva_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "b34b17dd82356ada3a8a4ed786e3de0f943b4067adab6b3de111b4be10cda62a"
+    },
+    {
+      "cell_id": "t04_90_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "b917acc6be9125668f278816482e74a09697d055c25d0980ee23737747626c55",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_wriva_nerfacto_seed44/training/paper1_v2_wriva_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "b9169d09b5d4de5ed41b27fa3ae055513e615178e3830def99b79fdc122c93da"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "069b47796055228b5a78b236684d1e3a83a52d546ac16fc9558ca215c52cf6ee",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed42/training/paper1_v2_vggt_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "a4b6f05e1f1a71083092fd655ac306fdf91489c14db654a81cf3a1c281c387f3"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "395a112ed8f661646b655e0fa40b6acac1acb17f7919b3874d33b4e141378fb1",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed43/training/paper1_v2_vggt_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "559d4b389fe2b4b4b9eeaf642175077be178298fa3f6c907a209406329221d8e"
+    },
+    {
+      "cell_id": "t04_90_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "763f2a9c55d4e7ed79a2e8294ec73f1605742e40a5c4c30d1d03309c53c6e8ce",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_90_heldout_vggt_nerfacto_seed44/training/paper1_v2_vggt_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "64330c7a9f7c5b6e7d8766907c93b29ae3d522cd58d8dd89b0267aa022bbf965"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "5538e20e34e1463e86dde16ec00e871079b55c3a72a970ad0518ac5e6c3abc1c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "167de733ad021251cf306f48f6bce5a17e25132559a494218ea59f4a04de185b"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "15706abcbaadf3dff154f3c86ad9ba29ff5faae60e52acdfaaf31f4dc81f792c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed43/training/paper1_v2_wriva_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "338da47aaa5e1f2e642561ac302a0a489f4b2eef409a4f4dc3a78528d0316ed4"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "0f8725760b7e6d0950ba53ac0c9b9a665fe20ad7c1d6b93e0f57773f6fee30d8",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_wriva_nerfacto_seed44/training/paper1_v2_wriva_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "be1a1c7753177dfd1747170b50c96208f18c6a3e92c8488c304064651322df24"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "00b0533acdc6758a1a6a63e5901c038ca15e86c734dfab1d40655a0d33b2d304",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "7cf48395a67ac5ce6ca707f04b7143ed7da90456f8c3adb3c93b930c36334391"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "cc51b6908dd3948fa4a87f82674a07f990cc77af42211e0fc794335e6fc9e0da",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed43/training/paper1_v2_vggt_reconstruction_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "692064a5aaa0073b11133648d5841f3018fd2bbcfbac5a11b6f5b449ea7c7cf9"
+    },
+    {
+      "cell_id": "t04_75_reconstruction_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "46c22308ba3bd623699b55e1bca0ddd82ac4716c65c6f51d65f3535349e45fa7",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_reconstruction_vggt_nerfacto_seed44/training/paper1_v2_vggt_reconstruction_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "caf41e02a0d7d975e76dc6d34de7c7810c8acc3e8a9d12f0cdb1c88a657bb2f3"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "91fa86c45f7e8e8be88e29a63fdfe95d9ed2aeb756ce590b565f2ad91b8acd4b",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed42/training/paper1_v2_wriva_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "1bcdc8a42028df0048593f32185ef2ca3a1ce9e4e2510beefc38541f07f8d6c0"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "c1a7301b70762f29f37e9c0243afc2e70d066e0e27fb1bcc1d407592d70a282c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed43/training/paper1_v2_wriva_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "731c6003f0710a0ae68f2729b118a19a1c4674800155d03b0b54be649fad2ce6"
+    },
+    {
+      "cell_id": "t04_75_heldout_wriva_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "60ab17c9a931de7fa175466ad46e7658510206a66759498e427931a14dacb1bb",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_wriva_nerfacto_seed44/training/paper1_v2_wriva_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "51ce86a2d3b56a5788b470acb9bc4a3ee382d6bceede88a5208ea0d29f9599f7"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_nerfacto_seed42",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed42/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "13c9dd99667a5eb69dca045bce4a8b63fac8157de8d2b38c1c3a978ff92653fb",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed42/training/paper1_v2_vggt_heldout_s42/nerfacto/fixed/config.yml",
+      "config_sha256": "b2a569e4512df1b3349d6850775eac0a7f066f06fe616644f8b5ed4b07984a8d"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_nerfacto_seed43",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed43/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "42c483aa094930a056d9749c7a4d94eaab202b777ea8ff8684e026649c2da5c4",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed43/training/paper1_v2_vggt_heldout_s43/nerfacto/fixed/config.yml",
+      "config_sha256": "98de4bd422ca2da083176e0389427313926be7080542751aaed15fb372ea6600"
+    },
+    {
+      "cell_id": "t04_75_heldout_vggt_nerfacto_seed44",
+      "renderer": "nerfacto",
+      "metric_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed44/evaluation/metrics_dreamsim.json",
+      "metric_sha256": "306e3a7340bea70eda067d8d8cf090e8ad62cc2564b670c5cbe6937a25eb5e1c",
+      "config_path": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/training/canonical_spatial_v2a/t04_75_heldout_vggt_nerfacto_seed44/training/paper1_v2_vggt_heldout_s44/nerfacto/fixed/config.yml",
+      "config_sha256": "7b81111dba81ffc76bfdc8f25db3baa0d950a5256e1cc73777140fa71cd0d2b9"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "status": "complete_frozen_validation_diagnostic",
+  "cases": {
+    "t04_seed42_stock_depth_output": {
+      "variants": {
+        "frozen": {
+          "aggregate": {
+            "psnr": 13.813251368204753,
+            "ssim": 0.4435929795106252,
+            "lpips": 0.6520908296108245,
+            "dreamsim": 0.42439071337382,
+            "dreamsim_std": 0.2307304871520794,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 0,
+          "total_gaussians": 467931,
+          "gate": null
+        },
+        "empty25": {
+          "aggregate": {
+            "psnr": 13.798658625284832,
+            "ssim": 0.43817723194758096,
+            "lpips": 0.6448617239793142,
+            "dreamsim": 0.4144294540087382,
+            "dreamsim_std": 0.23419148519269373,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 22021,
+          "total_gaussians": 467931,
+          "gate": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.6,
+            "large_regressions": [],
+            "pass_gate": false
+          }
+        }
+      },
+      "frozen_integrity": {
+        "parameters_unchanged": true,
+        "parameter_sha256": {
+          "features_dc": "f086aa5904897ec8077ebf5305b78e8a360bf857dcc5260a9b3e80ae1a9c2bde",
+          "features_rest": "95267db02d373e5784082adffd8d746f1fa8acaeccbfa8c173dabba13e9e9a23",
+          "means": "4034180f7e871581abaf064cd02504121e2bf185c36cf2224ed41469fdde5f7e",
+          "opacities": "c0fb91fdcdd8d03d5eea6e80d542790519fddfe5b7f3dbaa75bfe2249a914529",
+          "quats": "ff6a2240524f3a6f03cca9fd95f9a2463c05417224809c01ace2701bb12c791f",
+          "scales": "915d2909cf27cb3ca6f386305ae64f5cd987312f31129905ae338a83215df546"
+        },
+        "optimizer_updates": 0,
+        "training_prior_only": true,
+        "reporting_test_scored": false
+      },
+      "baseline_prediction_pixels_identical": true,
+      "metric_model_identical": true
+    },
+    "t04_seed42_depth_001": {
+      "variants": {
+        "frozen": {
+          "aggregate": {
+            "psnr": 13.836843045552571,
+            "ssim": 0.4374746561050415,
+            "lpips": 0.640287333726883,
+            "dreamsim": 0.3905814369519552,
+            "dreamsim_std": 0.21321069768042433,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 0,
+          "total_gaussians": 452564,
+          "gate": null
+        },
+        "empty25": {
+          "aggregate": {
+            "psnr": 13.932785669962565,
+            "ssim": 0.4321419527133306,
+            "lpips": 0.6315320750077565,
+            "dreamsim": 0.38893479108810425,
+            "dreamsim_std": 0.21243313342137674,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 22797,
+          "total_gaussians": 452564,
+          "gate": {
+            "mean_improved": true,
+            "fraction_not_worse": 0.6,
+            "large_regressions": [],
+            "pass_gate": false
+          }
+        }
+      },
+      "frozen_integrity": {
+        "parameters_unchanged": true,
+        "parameter_sha256": {
+          "features_dc": "cf70f12998b2b0e438488aa00e7c751fbe1d4c9153808d67be139d9a0e0ad749",
+          "features_rest": "b2231b45f3e60d4254865d111e8bd0a543a39788fb314ad6f2133c6f22a3b498",
+          "means": "a0d3d2ea33f78c4cf1a88791fe4338b6a04b324f178fb478d423d4933e25ed13",
+          "opacities": "bdfdb974a7a5134a6fd3e89170ae94665a9b4fffbb88013cfbb46a8ad3f0a1cf",
+          "quats": "89eefa2faacef91e69f36306ced0e082910de559ce5699c2789e284945af9a0b",
+          "scales": "4859de5ddf56e2250433f00c685f39a353821ad64e05a15a1aea70b5a01e6b83"
+        },
+        "optimizer_updates": 0,
+        "training_prior_only": true,
+        "reporting_test_scored": false
+      },
+      "baseline_prediction_pixels_identical": true,
+      "metric_model_identical": true
+    },
+    "t02_seed43_stock_depth_output": {
+      "variants": {
+        "frozen": {
+          "aggregate": {
+            "psnr": 15.355645370483398,
+            "ssim": 0.36738661527633665,
+            "lpips": 0.5330617427825928,
+            "dreamsim": 0.26772183179855347,
+            "dreamsim_std": 0.0858583879846404,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 0,
+          "total_gaussians": 1350115,
+          "gate": null
+        },
+        "empty25": {
+          "aggregate": {
+            "psnr": 15.419926261901855,
+            "ssim": 0.3669845938682556,
+            "lpips": 0.5299099504947662,
+            "dreamsim": 0.2755906581878662,
+            "dreamsim_std": 0.09289292283353037,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 302335,
+          "total_gaussians": 1350115,
+          "gate": {
+            "mean_improved": false,
+            "fraction_not_worse": 0.4,
+            "large_regressions": [
+              {
+                "image": "image_000055",
+                "change": 0.05150651931762695
+              }
+            ],
+            "pass_gate": false
+          }
+        }
+      },
+      "frozen_integrity": {
+        "parameters_unchanged": true,
+        "parameter_sha256": {
+          "features_dc": "6116b327a2614cb9b0749f6d11cb907b4f8b8823e3fffbbca82e175607fb97de",
+          "features_rest": "ae2fb4ddf0c19a2b31526a1795324a9d8fa98e410a9e81ecd37594bdf2846416",
+          "means": "60dad1101ba5bc935421bac64914f5b3579573a15770c5f488f8f023f3e42dda",
+          "opacities": "e3bdc3b1d0e2df9b85fba84af50f587972f014741d6d36d0a0f426f7bb8bc21f",
+          "quats": "fffeb55df23f65e33b3d25d29be1943359879ce9583616d01eeb55e2230771df",
+          "scales": "0cfa023f980236c9ae338d2559f049b2f6d5670a80c672a6e3f4597a911099f5"
+        },
+        "optimizer_updates": 0,
+        "training_prior_only": true,
+        "reporting_test_scored": false
+      },
+      "baseline_prediction_pixels_identical": true,
+      "metric_model_identical": true
+    },
+    "t02_seed43_depth_001": {
+      "variants": {
+        "frozen": {
+          "aggregate": {
+            "psnr": 14.951276206970215,
+            "ssim": 0.36219590306282046,
+            "lpips": 0.5419039249420166,
+            "dreamsim": 0.28189083337783816,
+            "dreamsim_std": 0.08846540136210888,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 0,
+          "total_gaussians": 1281544,
+          "gate": null
+        },
+        "empty25": {
+          "aggregate": {
+            "psnr": 15.012556457519532,
+            "ssim": 0.3609148979187012,
+            "lpips": 0.5420867681503296,
+            "dreamsim": 0.28399723768234253,
+            "dreamsim_std": 0.08649107320715561,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "suppressed_gaussians": 307900,
+          "total_gaussians": 1281544,
+          "gate": {
+            "mean_improved": false,
+            "fraction_not_worse": 0.6,
+            "large_regressions": [
+              {
+                "image": "image_000055",
+                "change": 0.0190238356590271
+              }
+            ],
+            "pass_gate": false
+          }
+        }
+      },
+      "frozen_integrity": {
+        "parameters_unchanged": true,
+        "parameter_sha256": {
+          "features_dc": "073f64948a48c1bac82e72cd7e6b6956fe5b56b8453fce05162f450998562f19",
+          "features_rest": "51b7e8fd654dc8afd0a98b34429e211dce3003bacaff6d3b03eb04c7de99af45",
+          "means": "3aa6ff86c806a3e218925a781fad8b7699e808f1ab0af963ee39b36fed69272f",
+          "opacities": "f405240cc25e225109cdff9bbb788081a0553b121238db2a2ec4d12cfa8e9924",
+          "quats": "0acc7eec0c826a7f0c080d2467e89bbdf9e79e64f1bca4f47e5fc66a092fde61",
+          "scales": "978be7bee7989de0174ee8e65b5fd5030f7b4cf2665a564d928bd9e135daa077"
+        },
+        "optimizer_updates": 0,
+        "training_prior_only": true,
+        "reporting_test_scored": false
+      },
+      "baseline_prediction_pixels_identical": true,
+      "metric_model_identical": true
+    }
+  },
+  "positive_method_claim": false,
+  "reporting_test_scored": false,
+  "inputs_sha256": {
+    "spec.json": "1dc50f729c728946c1a5520c01af3fffef8a1956fd230d8b0a2e1e4025807394",
+    "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_depth_t04_seed42_heldout_confirmation_v1/stock_depth_output/validation/metrics_dreamsim.json": "0cc1d871a90a4a942a5c4f0a735e9d50398d3f50b5a77fd953ee92764e993e5f",
+    "t04_seed42_stock_depth_output/FROZEN_AUDIT.json": "603976c68fd8564dc0c6a5bca6b9d434cfd4911069325ca1457a2f56ae75da51",
+    "t04_seed42_stock_depth_output/frozen/metrics_dreamsim.json": "5b992a22314deba675e7bbfa125e7fb7aa2623144d16de00b22937eada917688",
+    "t04_seed42_stock_depth_output/empty25/metrics_dreamsim.json": "12794c81c3053e9eb46674713a18af011360bf23261e54c70dde024bd29eb520",
+    "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_depth_t04_seed42_heldout_confirmation_v1/depth_001/validation/metrics_dreamsim.json": "213c5345c65e8d8f60ef7da10b4c12942e3ae2f4d1ea9e13715fbc6b30d5fa82",
+    "t04_seed42_depth_001/FROZEN_AUDIT.json": "d599d61beffc3e63cef9d25aa9863ffaa21df9c5fbd5cc379640b612a2d91c94",
+    "t04_seed42_depth_001/frozen/metrics_dreamsim.json": "83569d7de139ac8dc7cbd465cf8bebc74be5b9f9942edff8c94d8092959d95ce",
+    "t04_seed42_depth_001/empty25/metrics_dreamsim.json": "909aece21eac4f3e5089461c7f45a3ce5541a6f539279f1492ec5d6d97a7e148",
+    "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_depth_t02_seed43_heldout_confirmation_v1/stock_depth_output/validation/metrics_dreamsim.json": "0647000e3bbed965f0c7298a3ac25761a94080f4d0684489216d84663e2d4d78",
+    "t02_seed43_stock_depth_output/FROZEN_AUDIT.json": "d1d53e3b0ce5d9aeabc24f47477e81d5f10b19f82dea0b0ff3ebaa21e5f0cf59",
+    "t02_seed43_stock_depth_output/frozen/metrics_dreamsim.json": "c8cac3634ff01f84338958a68c149f28a01fa5937372506df5cb50794b7cade7",
+    "t02_seed43_stock_depth_output/empty25/metrics_dreamsim.json": "500fd3332c88a7e0da651b0420a506e399dd154c055f1df797d2666e47648113",
+    "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_depth_t02_seed43_heldout_confirmation_v1/depth_001/validation/metrics_dreamsim.json": "bae46f7b807208dc461fbf81e78880a6d7e5fcd22fe8e92394b756803db1d884",
+    "t02_seed43_depth_001/FROZEN_AUDIT.json": "f2549ba0506cbeeea43be06fbaa76d485225d88bb375552f51845eedab7aac2a",
+    "t02_seed43_depth_001/frozen/metrics_dreamsim.json": "a48e258f644f53d2a6968171fd1410bba6101678878012efd948574bf046dd82",
+    "t02_seed43_depth_001/empty25/metrics_dreamsim.json": "e81fbb58f68dd7049cb87fcfefb03d5386f8531bd97f0a7a1b05e3296dd2dca0"
+  },
+  "all_field_gate_passes": []
+}

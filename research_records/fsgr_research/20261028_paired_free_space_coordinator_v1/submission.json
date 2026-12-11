@@ -1,0 +1,21 @@
+{
+  "job_id": "22092615",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--partition=standard",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:10:00",
+    "--dependency=afterany:22092589",
+    "--job-name=fsgr_paired_report",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_paired_free_space_coordinator_v1/%j.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_paired_free_space_coordinator_v1/%j.err",
+    "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_paired_free_space_coordinator_v1/collect_paired_free_space.py /scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1"
+  ],
+  "source_sha256": {
+    "collect_evidence_revision.py": "0fbc12c3643e20fba08152a87a4a33ec2ff7046beb8735967d13b55dab37e8b5",
+    "collect_paired_free_space.py": "39e45435e83ecfcc6b4e23234715e070d11152bc1c749fafeee04f77c78b2451"
+  }
+}

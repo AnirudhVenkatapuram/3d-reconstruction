@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-10-27T23:23:50.624322+00:00",
+  "pose_source": "WRIVA",
+  "protocol": "heldout",
+  "motivation": "Four training-only guide visualizations showed raw token-norm importance concentrated on pavement rather than facade detail. This motivates a placement experiment; it is not proof of a register artifact or geometric error.",
+  "literature": [
+    "https://arxiv.org/abs/2309.16588",
+    "https://arxiv.org/abs/2603.25803"
+  ],
+  "arms": {
+    "saliency_rank": "Deepest-token amplitude, pixel midrank after upsampling",
+    "feature_contrast": "Local four-neighbor squared chord contrast of unit-normalized deepest tokens, pixel midrank",
+    "rgb_edges": "Four-neighbor RGB patch-mean contrast on the same patch grid, pixel midrank"
+  },
+  "shared": {
+    "saliency_lambda": 1.0,
+    "saliency_normalization": "Unit-mean weights; same tie-aware midrank transform with mean0.5; ties preserved. Empirical map spread recorded.",
+    "perceptual_beta": 0.0,
+    "densification_lambda": 0.0,
+    "steps": 3000,
+    "learning_rate_factor": 0.1,
+    "source_checkpoint_step": 29999,
+    "source_training_seed": 42,
+    "continuation_order_seed": 42
+  },
+  "controls": "Reuse original four-arm screen under the identical checkpoint, Adam, camera order, update count and LR factor. Pin source spec now; hash queued control outputs when finalized. Reporter waits for both arrays.",
+  "selection": "Validation only. Feature-specific qualification requires the original mean/per-view gate vs native continuation, disabled FSGR, rank magnitude and RGB-edge controls, plus mean improvement vs frozen. Generalization claim requires both protocols and independent confirmation. No reporting-test selection.",
+  "limits": "Continuation discovery only; not a full-from-scratch ablation, significance test, multi-site study, or novel attention mechanism."
+}

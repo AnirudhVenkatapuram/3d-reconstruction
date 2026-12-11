@@ -1,0 +1,20 @@
+# Experimental Nerfstudio model settings; not a validated replacement default.
+# Apply as --pipeline.model.<hyphenated-key> VALUE with ns-train fsgr.
+# This YAML documents settings; ns-train does not load it automatically.
+guidance_mode: residual
+perceptual_target_source: matched_gt
+residual_token_layers: [0, -1]
+beta: 1.0
+feature_gradient_ratio: 0.1
+guidance_warmup_steps: 3000
+guidance_ramp_steps: 1000
+perceptual_every_n_steps: 1
+residual_rgb_scale: 0.05
+residual_feature_scale: 0.1
+densify_saliency_lambda: 1.0
+# Residual mode keeps the stock photometric loss; old activation weighting is
+# intentionally not applied. ADC reads the live residual map instead.
+saliency_weighted_l1: false
+# Set a common ceiling for guided and unguided arms in a training pilot.
+# Zero disables the ceiling and is appropriate for fixed-topology continuation.
+max_gaussians: 0

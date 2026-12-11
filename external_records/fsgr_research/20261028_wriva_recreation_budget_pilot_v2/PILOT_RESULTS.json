@@ -1,0 +1,584 @@
+{
+  "tag": "20261028_wriva_recreation_budget_pilot_v2",
+  "collected_utc": "2026-10-28T14:28:39.627307+00:00",
+  "plan_sha256": "26e1cff94d1192d3376104fffa1dfae5fe71576bb5af923a1556f5c63f719f23",
+  "rows": [
+    {
+      "task": {
+        "case": "budget50",
+        "arm": "native"
+      },
+      "output": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native",
+      "updates": 30000,
+      "capture_budget_percent": 50,
+      "settings": {
+        "weighted": false,
+        "density": 0.0,
+        "beta": 0.0,
+        "native": true
+      },
+      "evaluation_images_intentionally_in_training": true,
+      "status": "complete",
+      "aggregate": {
+        "psnr": 25.821732330322266,
+        "ssim": 0.8113216996192932,
+        "lpips": 0.21994116604328157,
+        "dreamsim": 0.029561114311218262,
+        "dreamsim_std": 0.027518516001344463,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 23.534347534179688,
+          "ssim": 0.7586666941642761,
+          "lpips": 0.24786138534545898,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "259119b96ad2b230e5b1c27c8433efa781280afb33168dd51004748b39671797",
+          "dreamsim": 0.010078668594360352
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 22.625062942504883,
+          "ssim": 0.7888416051864624,
+          "lpips": 0.22197812795639038,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "c8b51a71ead809541787eaf4928ab9ef690c3906eb23fc1ab79c33cdec0d697e",
+          "dreamsim": 0.08332204818725586
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 30.349136352539062,
+          "ssim": 0.8754435181617737,
+          "lpips": 0.20412786304950714,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "842a8d5e09e665c2c74daa120e2be1371d1a633c55ddd420319635ab71c97973",
+          "dreamsim": 0.016065597534179688
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 29.94412612915039,
+          "ssim": 0.8714758157730103,
+          "lpips": 0.18353742361068726,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "985e65596ddbc493cbe5e464e6dbb92db71c93405382fe9a90e40651fa2faf91",
+          "dreamsim": 0.011474013328552246
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 22.655988693237305,
+          "ssim": 0.7621808648109436,
+          "lpips": 0.242201030254364,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "7a9d9c4df0179860dd03ad3eb446919bb1fab59ed204a1ef906201585c6d789e",
+          "dreamsim": 0.026865243911743164
+        }
+      ],
+      "audit_sha256": "e3fd66c5ab9bdecf7b5b0fbf7c1e8ab6521a3d147f5d666d101a294bac5c3a8d",
+      "validation_sha256": "270b9cdd8ccdc127b12b4430357180bad82a5edf3618606670aba8302e8d40df",
+      "final_gaussians": 1063744,
+      "seconds": 764.41299440898,
+      "peak_allocated_bytes": 2759256064,
+      "feature_gradient_audit": null,
+      "initial_state": {
+        "gaussian_parameters_sha256": {
+          "features_dc": "3b9532c2e0055017f4533a0ca9e2d126369efbc2378ad74709de7f0a2391376a",
+          "features_rest": "177ffe9ef4bc54e6880afccabfbdb0273a15b89c0e663eabeeb8e9cda211f21f",
+          "means": "6c1cd497b0d4b7b882de15820e8b3f0dadba4cdab325efa07bd84f2b285a9654",
+          "opacities": "8ef55956261c313a626093eb6156defff47ea10cf598c1b5659fcf28ad308762",
+          "quats": "37d5dd55cb26e57ef14a540d8296c4c79ecd0316c0aa4676cc1777480c34fb0b",
+          "scales": "9f934428ca1c9d6a8750cdbc71027f2f6d752a5a8dddd43866f9ae989c608dc6"
+        },
+        "rng": {
+          "python": "e180fc2aeeccda7aa892d836d05f37addefdad78fa697d70bbacb9ad67826401",
+          "numpy": "a8cfe8077a095f5c0b50117848a0462c59002af0131f2a160b5a538e96d55630",
+          "cpu": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "cuda": [
+            "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+          ]
+        },
+        "training_stems": [
+          "image_000001",
+          "image_000004",
+          "image_000005",
+          "image_000006",
+          "image_000007",
+          "image_000009",
+          "image_000011",
+          "image_000015",
+          "image_000017",
+          "image_000019",
+          "image_000020",
+          "image_000021",
+          "image_000023",
+          "image_000024",
+          "image_000025",
+          "image_000026",
+          "image_000027",
+          "image_000030",
+          "image_000031",
+          "image_000035",
+          "image_000036",
+          "image_000037",
+          "image_000038",
+          "image_000039",
+          "image_000043",
+          "image_000044",
+          "image_000045",
+          "image_000047",
+          "image_000048",
+          "image_000050",
+          "image_000055",
+          "image_000056",
+          "image_000057",
+          "image_000061",
+          "image_000062",
+          "image_000063",
+          "image_000065",
+          "image_000069",
+          "image_000070",
+          "image_000071",
+          "image_000072",
+          "image_000076",
+          "image_000077",
+          "image_000078",
+          "image_000079",
+          "image_000081",
+          "image_000083",
+          "image_000084",
+          "image_000085",
+          "image_000086",
+          "image_000087",
+          "image_000090",
+          "image_000091",
+          "image_000092",
+          "image_000093",
+          "image_000096",
+          "image_000098",
+          "image_000100"
+        ],
+        "sampler_state": "dc7f247f0eb5e0e76f6bc72526180e3fd66914c24069874fd4507b77fb462e15",
+        "sampler_queue": [
+          44,
+          23,
+          52,
+          11,
+          16,
+          20,
+          53,
+          56,
+          33,
+          19,
+          9,
+          46,
+          31,
+          36,
+          30,
+          42,
+          3,
+          21,
+          48,
+          4,
+          29,
+          10,
+          39,
+          22,
+          57,
+          24,
+          0,
+          49,
+          25,
+          50,
+          18,
+          28,
+          38,
+          26,
+          12,
+          35,
+          41,
+          32,
+          51,
+          13,
+          45,
+          55,
+          2,
+          27,
+          37,
+          5,
+          34,
+          43,
+          6,
+          54,
+          8,
+          14,
+          15,
+          17,
+          47,
+          1,
+          7,
+          40
+        ],
+        "optimizer_empty": true,
+        "learning_rates": {
+          "means": [
+            0.00016
+          ],
+          "scales": [
+            0.005
+          ],
+          "quats": [
+            0.001
+          ],
+          "features_dc": [
+            0.0025
+          ],
+          "features_rest": [
+            0.000125
+          ],
+          "opacities": [
+            0.05
+          ]
+        },
+        "scheduler_state": {
+          "means": {
+            "base_lrs": [
+              0.00016
+            ],
+            "last_epoch": 0,
+            "verbose": false,
+            "_step_count": 1,
+            "_get_lr_called_within_step": false,
+            "_last_lr": [
+              0.00016
+            ],
+            "lr_lambdas": [
+              null
+            ]
+          }
+        },
+        "scaler_state": {},
+        "native_strategy_state": {
+          "scene_scale": 1.0,
+          "grad2d": null,
+          "count": null,
+          "radii": null
+        },
+        "native_model_fields": {
+          "enable_collider": "True",
+          "collider_params": "{'near_plane': 2.0, 'far_plane': 6.0}",
+          "loss_coefficients": "{'rgb_loss_coarse': 1.0, 'rgb_loss_fine': 1.0}",
+          "eval_num_rays_per_chunk": "4096",
+          "prompt": "None",
+          "warmup_length": "500",
+          "refine_every": "100",
+          "resolution_schedule": "3000",
+          "background_color": "'black'",
+          "num_downscales": "2",
+          "cull_alpha_thresh": "0.1",
+          "cull_scale_thresh": "0.5",
+          "reset_alpha_every": "30",
+          "densify_grad_thresh": "0.0008",
+          "use_absgrad": "True",
+          "densify_size_thresh": "0.01",
+          "n_split_samples": "2",
+          "sh_degree_interval": "1000",
+          "cull_screen_size": "0.15",
+          "split_screen_size": "0.05",
+          "stop_screen_size_at": "4000",
+          "random_init": "True",
+          "num_random": "50000",
+          "random_scale": "3.0",
+          "ssim_lambda": "0.2",
+          "stop_split_at": "15000",
+          "sh_degree": "3",
+          "use_scale_regularization": "False",
+          "max_gauss_ratio": "10.0",
+          "output_depth_during_training": "False",
+          "rasterize_mode": "'classic'",
+          "camera_optimizer": "CameraOptimizerConfig(_target=<class 'nerfstudio.cameras.camera_optimizers.CameraOptimizer'>, mode='off', trans_l2_penalty=0.01, rot_l2_penalty=0.001, optimizer=None, scheduler=None)",
+          "use_bilateral_grid": "False",
+          "grid_shape": "(16, 16, 8)",
+          "color_corrected_metrics": "False"
+        }
+      }
+    },
+    {
+      "task": {
+        "case": "budget25",
+        "arm": "native"
+      },
+      "output": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native",
+      "updates": 30000,
+      "capture_budget_percent": 25,
+      "settings": {
+        "weighted": false,
+        "density": 0.0,
+        "beta": 0.0,
+        "native": true
+      },
+      "evaluation_images_intentionally_in_training": true,
+      "status": "complete",
+      "aggregate": {
+        "psnr": 27.623990631103517,
+        "ssim": 0.8701754093170166,
+        "lpips": 0.15465400964021683,
+        "dreamsim": 0.0257159948348999,
+        "dreamsim_std": 0.03192036028136307,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 26.257118225097656,
+          "ssim": 0.8367649912834167,
+          "lpips": 0.18548141419887543,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "1eaa7bc8af8bf6f7e3847b144e8f4aae59bccdfd9a4062bb2bc2d670b15aa9c8",
+          "dreamsim": 0.006329536437988281
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 23.686838150024414,
+          "ssim": 0.8325766324996948,
+          "lpips": 0.1748509407043457,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "fccfde5f06f8dec7861d41a38f938e90b5dfc8f66930b25cd2b1d5ba78e6a296",
+          "dreamsim": 0.08911645412445068
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 30.294984817504883,
+          "ssim": 0.9472151398658752,
+          "lpips": 0.0738520696759224,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "38416c1a243a94237ff3ee655a8479d9ef950df78db2d8cd0d17e1d919b31346",
+          "dreamsim": 0.012699246406555176
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 32.479312896728516,
+          "ssim": 0.893926739692688,
+          "lpips": 0.16562265157699585,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "bc0bbbdaca1210323b532d335ada88475d5a3709ffc27d6407161d7caa527c18",
+          "dreamsim": 0.005255341529846191
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 25.40169906616211,
+          "ssim": 0.8403935432434082,
+          "lpips": 0.17346297204494476,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "996106fdbf360aeea8027cf18fc4ad2cd98dc47169e44e74e7cc8feff7b8e84d",
+          "dreamsim": 0.01517939567565918
+        }
+      ],
+      "audit_sha256": "274e13b671006480d1935bf7bb5c008325038f4758c4e5a018851dbfc1bafa9b",
+      "validation_sha256": "0aef5f44e20959ac4750fe60c88d536dc01563d90baf9e9747442b7d31b5b4ca",
+      "final_gaussians": 1034739,
+      "seconds": 755.1579491235316,
+      "peak_allocated_bytes": 2769092608,
+      "feature_gradient_audit": null,
+      "initial_state": {
+        "gaussian_parameters_sha256": {
+          "features_dc": "3b9532c2e0055017f4533a0ca9e2d126369efbc2378ad74709de7f0a2391376a",
+          "features_rest": "177ffe9ef4bc54e6880afccabfbdb0273a15b89c0e663eabeeb8e9cda211f21f",
+          "means": "6c1cd497b0d4b7b882de15820e8b3f0dadba4cdab325efa07bd84f2b285a9654",
+          "opacities": "8ef55956261c313a626093eb6156defff47ea10cf598c1b5659fcf28ad308762",
+          "quats": "37d5dd55cb26e57ef14a540d8296c4c79ecd0316c0aa4676cc1777480c34fb0b",
+          "scales": "9f934428ca1c9d6a8750cdbc71027f2f6d752a5a8dddd43866f9ae989c608dc6"
+        },
+        "rng": {
+          "python": "e180fc2aeeccda7aa892d836d05f37addefdad78fa697d70bbacb9ad67826401",
+          "numpy": "a8cfe8077a095f5c0b50117848a0462c59002af0131f2a160b5a538e96d55630",
+          "cpu": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "cuda": [
+            "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+          ]
+        },
+        "training_stems": [
+          "image_000004",
+          "image_000005",
+          "image_000009",
+          "image_000011",
+          "image_000017",
+          "image_000019",
+          "image_000020",
+          "image_000021",
+          "image_000023",
+          "image_000026",
+          "image_000027",
+          "image_000030",
+          "image_000031",
+          "image_000035",
+          "image_000038",
+          "image_000043",
+          "image_000045",
+          "image_000047",
+          "image_000050",
+          "image_000055",
+          "image_000056",
+          "image_000057",
+          "image_000061",
+          "image_000062",
+          "image_000063",
+          "image_000065",
+          "image_000069",
+          "image_000070",
+          "image_000071",
+          "image_000072",
+          "image_000076",
+          "image_000077",
+          "image_000079",
+          "image_000081",
+          "image_000090",
+          "image_000092",
+          "image_000093"
+        ],
+        "sampler_state": "c1b6b5d25d27e3c78f6457e635e63ef4ff217b5f97a56cf37fed2fdd38cdb915",
+        "sampler_queue": [
+          5,
+          20,
+          12,
+          9,
+          22,
+          26,
+          27,
+          4,
+          24,
+          29,
+          33,
+          31,
+          32,
+          10,
+          11,
+          19,
+          28,
+          16,
+          36,
+          6,
+          25,
+          0,
+          35,
+          13,
+          18,
+          2,
+          34,
+          30,
+          21,
+          3,
+          23,
+          8,
+          14,
+          15,
+          17,
+          1,
+          7
+        ],
+        "optimizer_empty": true,
+        "learning_rates": {
+          "means": [
+            0.00016
+          ],
+          "scales": [
+            0.005
+          ],
+          "quats": [
+            0.001
+          ],
+          "features_dc": [
+            0.0025
+          ],
+          "features_rest": [
+            0.000125
+          ],
+          "opacities": [
+            0.05
+          ]
+        },
+        "scheduler_state": {
+          "means": {
+            "base_lrs": [
+              0.00016
+            ],
+            "last_epoch": 0,
+            "verbose": false,
+            "_step_count": 1,
+            "_get_lr_called_within_step": false,
+            "_last_lr": [
+              0.00016
+            ],
+            "lr_lambdas": [
+              null
+            ]
+          }
+        },
+        "scaler_state": {},
+        "native_strategy_state": {
+          "scene_scale": 1.0,
+          "grad2d": null,
+          "count": null,
+          "radii": null
+        },
+        "native_model_fields": {
+          "enable_collider": "True",
+          "collider_params": "{'near_plane': 2.0, 'far_plane': 6.0}",
+          "loss_coefficients": "{'rgb_loss_coarse': 1.0, 'rgb_loss_fine': 1.0}",
+          "eval_num_rays_per_chunk": "4096",
+          "prompt": "None",
+          "warmup_length": "500",
+          "refine_every": "100",
+          "resolution_schedule": "3000",
+          "background_color": "'black'",
+          "num_downscales": "2",
+          "cull_alpha_thresh": "0.1",
+          "cull_scale_thresh": "0.5",
+          "reset_alpha_every": "30",
+          "densify_grad_thresh": "0.0008",
+          "use_absgrad": "True",
+          "densify_size_thresh": "0.01",
+          "n_split_samples": "2",
+          "sh_degree_interval": "1000",
+          "cull_screen_size": "0.15",
+          "split_screen_size": "0.05",
+          "stop_screen_size_at": "4000",
+          "random_init": "True",
+          "num_random": "50000",
+          "random_scale": "3.0",
+          "ssim_lambda": "0.2",
+          "stop_split_at": "15000",
+          "sh_degree": "3",
+          "use_scale_regularization": "False",
+          "max_gauss_ratio": "10.0",
+          "output_depth_during_training": "False",
+          "rasterize_mode": "'classic'",
+          "camera_optimizer": "CameraOptimizerConfig(_target=<class 'nerfstudio.cameras.camera_optimizers.CameraOptimizer'>, mode='off', trans_l2_penalty=0.01, rot_l2_penalty=0.001, optimizer=None, scheduler=None)",
+          "use_bilateral_grid": "False",
+          "grid_shape": "(16, 16, 8)",
+          "color_corrected_metrics": "False"
+        }
+      }
+    }
+  ],
+  "screen_initial_native_disabled_equal": null,
+  "exploratory_priority_ranking": [],
+  "full30k_promotion_authorized": false,
+  "reduced_fsgr_configuration_declared": false,
+  "independent_validation": false,
+  "scope": "Fewer additional context images to recreate observed views; all15 targets intentionally seen by teacher/student; no missing-view/independent-validation claim",
+  "reporting_test_scored": false,
+  "positive_method_claim": false,
+  "warning": "Native recreation baselines only; targets intentionally observed, no independent validation or missing-view claim; no selected FSGR budget run"
+}

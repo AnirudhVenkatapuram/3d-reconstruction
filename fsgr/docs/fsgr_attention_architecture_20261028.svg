@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1430" viewBox="0 0 1800 1430" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">FSGR attention and reconstruction-error experiment: phase 1 and separate feature-loss follow-up</title>
+  <desc id="figure-description">All 100 observed t02 images, including scoring views, train a Gaussian scene with fixed WRIVA cameras and matched 50,000-point random initialization. Frozen VGGT uses a four-image observed context, target first, with its DINOv2 visual encoder and alternating frame/global transformer blocks. Genuine camera-query attention produces map A; activation magnitude from the same forward pass is a matched control S. Detached patch RGB error E combines with attention through a declared percentile-rank product. The resulting priority steers adaptive density control. Error-only, attention-only and spatially shifted attention controls isolate the interaction. Native L1 and SSIM train the scene. Dashed multi-layer perceptual supervision is a separate future comparison, not part of phase 1. No outcome improvement is assumed.</desc>
+  <defs>
+    <marker id="solid-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 10 5 0 10Z" fill="#287367"/></marker>
+    <marker id="gray-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 10 5 0 10Z" fill="#718078"/></marker>
+    <style>
+      .title{font:600 40px Arial,Helvetica,sans-serif;fill:#173a39}
+      .subtitle{font:22px Arial,Helvetica,sans-serif;fill:#51665d}
+      .eyebrow{font:700 17px Arial,Helvetica,sans-serif;letter-spacing:1.5px;fill:#287367}
+      .heading{font:700 24px Arial,Helvetica,sans-serif;fill:#173a39}
+      .body{font:21px Arial,Helvetica,sans-serif;fill:#2a4b42}
+      .small{font:18px Arial,Helvetica,sans-serif;fill:#51665d}
+      .formula{font:600 23px Arial,Helvetica,sans-serif;fill:#9c542d}
+      .label{font:700 17px Arial,Helvetica,sans-serif;fill:#287367}
+      .future-label{font:700 17px Arial,Helvetica,sans-serif;fill:#67746d;letter-spacing:1px}
+      .box{fill:#fffefa;stroke:#b8c9bd;stroke-width:2}
+      .teacher{fill:#e7f0e9;stroke:#80a792;stroke-width:2}
+      .priority{fill:#fff0df;stroke:#c69768;stroke-width:2}
+      .control{fill:#edf0e7;stroke:#b8c9bd;stroke-width:2}
+      .solid{fill:none;stroke:#287367;stroke-width:3;marker-end:url(#solid-arrow)}
+      .future{fill:none;stroke:#718078;stroke-width:2.5;stroke-dasharray:10 8;marker-end:url(#gray-arrow)}
+      .future-box{fill:#f4f5f0;stroke:#8b9890;stroke-width:2;stroke-dasharray:10 8}
+    </style>
+  </defs>
+  <rect width="1800" height="1430" fill="#f8f7f1"/>
+
+  <text class="eyebrow" x="60" y="41">REVISED EXPERIMENTAL ARCHITECTURE · 28 OCTOBER 2026</text>
+  <text class="title" x="60" y="96">FSGR: test genuine attention where the reconstruction is wrong</text>
+  <text class="subtitle" x="60" y="132">A controlled instantiation of the original idea—not a promise of better images</text>
+
+  <!-- Row 1: observed data, actual frozen backbone and actual attention. -->
+  <rect class="box" x="60" y="180" width="400" height="165" rx="12"/>
+  <text class="heading" x="84" y="218">Complete t02 capture</text>
+  <text class="body" x="84" y="255">100 observed training photos</text>
+  <text class="small" x="84" y="288">Includes all validation/reporting targets</text>
+  <text class="small" x="84" y="318">Observed-view recreation by design</text>
+
+  <path class="solid" d="M460 260H522"/>
+  <rect class="teacher" x="530" y="180" width="690" height="165" rx="12"/>
+  <text class="heading" x="554" y="218">Frozen VGGT · Visual Geometry Grounded Transformer</text>
+  <text class="body" x="554" y="253">DINOv2 ViT image encoder → frame/global attention</text>
+  <text class="small" x="554" y="288">4 observed images per context · target first · fixed context membership</text>
+  <text class="small" x="554" y="318">Official image padding; invert padding when placing maps on the image</text>
+
+  <path class="solid" d="M1220 260H1282"/>
+  <rect class="teacher" x="1290" y="180" width="450" height="165" rx="12"/>
+  <text class="heading" x="1314" y="218">True global-attention map A</text>
+  <text class="body" x="1314" y="254">Camera-query → patch probabilities</text>
+  <text class="formula" x="1314" y="289">softmax(QKᵀ / √d)</text>
+  <text class="small" x="1314" y="320">After Q/K normalization and RoPE</text>
+
+  <!-- Controls have the same image context and geometry conventions. -->
+  <rect class="control" x="60" y="385" width="400" height="120" rx="10"/>
+  <text class="heading" x="84" y="422">Matched scene setup</text>
+  <text class="small" x="84" y="457">Fixed WRIVA poses · 50k random splats</text>
+  <text class="small" x="84" y="485">Random init is a declared SfM deviation</text>
+  <path class="solid" d="M260 505V564"/>
+
+  <path class="solid" d="M870 345V377"/>
+  <rect class="control" x="530" y="385" width="690" height="120" rx="10"/>
+  <text class="heading" x="554" y="422">Same-pass activation map S · matched comparison</text>
+  <text class="body" x="554" y="456">Feature magnitude is a proxy, not transformer attention.</text>
+  <text class="small" x="554" y="485">Same frozen model, observed context, preprocessing and map coordinates</text>
+
+  <path class="solid" d="M1515 345V564"/>
+  <text class="label" x="1533" y="452">Detached reference guide</text>
+  <text class="small" x="1533" y="479">Preserve raw mass/range</text>
+
+  <!-- Reference branch, rendered RGB and native supervision. -->
+  <path class="solid" d="M430 345V538H1060V564"/>
+  <rect x="763" y="522" width="235" height="27" fill="#f8f7f1"/>
+  <text class="label" x="776" y="542">Matching reference RGB</text>
+
+  <rect class="box" x="60" y="575" width="400" height="175" rx="12"/>
+  <text class="heading" x="84" y="615">Trainable Gaussian scene</text>
+  <text class="body" x="84" y="655">Positions · shape · opacity · color</text>
+  <text class="small" x="84" y="691">Same initial tensors and native settings</text>
+  <text class="small" x="84" y="722">Only the declared guidance switch changes</text>
+
+  <path class="solid" d="M460 660H522"/>
+  <rect class="box" x="530" y="575" width="300" height="175" rx="12"/>
+  <text class="heading" x="554" y="615">Differentiable render</text>
+  <text class="body" x="554" y="656">Current training view</text>
+  <text class="body" x="554" y="693">Predicted RGB I<tspan baseline-shift="sub" font-size="14">render</tspan></text>
+  <text class="small" x="554" y="723">Cameras remain fixed</text>
+
+  <path class="solid" d="M830 660H892"/>
+  <rect class="priority" x="900" y="575" width="320" height="175" rx="12"/>
+  <text class="heading" x="924" y="615">Current RGB error E</text>
+  <text class="body" x="924" y="656">Mean absolute channel error</text>
+  <text class="small" x="924" y="691">Pooled to a declared patch grid</text>
+  <text class="small" x="924" y="722">Detached; aligned to rendered RGB</text>
+
+  <path class="solid" d="M1220 660H1282"/>
+  <rect class="priority" x="1290" y="575" width="450" height="175" rx="12"/>
+  <text class="heading" x="1314" y="615">Attention × error priority P</text>
+  <text class="formula" x="1314" y="656">P = rank(rank(A) × rank(E))</text>
+  <text class="small" x="1314" y="691">Predeclared tie-aware ranks · stop gradient</text>
+  <text class="small" x="1314" y="722">Suppress exactly zero-error coarse patches</text>
+
+  <path class="solid" d="M680 750V824"/>
+  <path class="solid" d="M1515 750V824"/>
+  <rect class="box" x="530" y="835" width="690" height="150" rx="12"/>
+  <text class="heading" x="554" y="875">Native image loss · L1 + SSIM</text>
+  <text class="body" x="554" y="914">Compare rendered RGB with the same reference.</text>
+  <text class="small" x="554" y="950">Phase 1: VGGT feature-loss coefficient β = 0</text>
+
+  <rect class="priority" x="1290" y="835" width="450" height="150" rx="12"/>
+  <text class="heading" x="1314" y="875">Adaptive density control</text>
+  <text class="body" x="1314" y="914">Priority changes where growth is easier.</text>
+  <text class="small" x="1314" y="950">λ = 0.25 · preserve native growth bookkeeping</text>
+
+  <!-- Both native optimization and the declared allocation rule update the scene. -->
+  <path class="solid" d="M1515 985V1025H30V660H52"/>
+  <path d="M870 985V1025" fill="none" stroke="#287367" stroke-width="3"/>
+  <text class="label" x="339" y="1062">Iterative scene refinement · teacher weights stay frozen · growth is measured, not assumed better</text>
+
+  <!-- Dashes explicitly identify a follow-up, not an active phase-1 loss. -->
+  <path class="future" d="M1202 345H1250V1135H1228"/>
+  <rect class="future-box" x="530" y="1090" width="1210" height="125" rx="12"/>
+  <text class="future-label" x="554" y="1125">SEPARATE FOLLOW-UP · NOT ACTIVE IN THE PHASE-1 MAP COMPARISON</text>
+  <text class="heading" x="554" y="1162">Normalized early/late VGGT feature loss → rendered RGB → scene</text>
+  <text class="small" x="554" y="1194">Match preprocessing and layers; test weight, schedule and gradients separately. Multiple layers ≠ multiple image scales.</text>
+
+  <rect class="control" x="60" y="1260" width="1680" height="115" rx="10"/>
+  <text class="heading" x="84" y="1296">Ablations isolate the mechanism—not just the final score</text>
+  <text class="body" x="84" y="1330">Native / disabled · activation S · attention A · error E · A × E · spatially shifted A / shifted A × E</text>
+  <text class="small" x="84" y="1360">Also isolate attention-weighted L1 and attention ADC + L1. Keep training images, update budgets, hardware and seeds matched.</text>
+
+  <text class="small" x="60" y="1408">Solid: phase-1 computation and controls. Dashed: separate feature-loss experiment. All-target recreation does not establish sparse-view generalization.</text>
+</svg>

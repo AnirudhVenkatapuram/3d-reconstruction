@@ -1,0 +1,168 @@
+{
+  "status": "complete_cheap_discovery_only",
+  "rows": [
+    {
+      "task": {
+        "protocol": "reconstruction",
+        "arm": "native"
+      },
+      "status": "complete",
+      "audit_sha256": "922f97dce537d36001b0212d60867da605084800dd5b846f552585eaccba08eb",
+      "validation_metric_sha256": "615fdfba335cba05b40bedf001597e4624e372a6a1ca962e43e676316296d5b9",
+      "aggregate": {
+        "psnr": 23.728137969970703,
+        "ssim": 0.7233699083328247,
+        "lpips": 0.34028533697128294,
+        "dreamsim": 0.062391602993011476,
+        "dreamsim_std": 0.030336818846002526,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 842283,
+      "seconds": 733.5654668080024
+    },
+    {
+      "task": {
+        "protocol": "heldout",
+        "arm": "native"
+      },
+      "status": "complete",
+      "audit_sha256": "0cf9269436f586d3749d69a0344b3767f2a0399f31a38f9bb0a794614def48af",
+      "validation_metric_sha256": "55ce51e9ea5f215bb2c91f1410240c462bd923f2df0a22740b901065fbcdfdcf",
+      "aggregate": {
+        "psnr": 15.12152271270752,
+        "ssim": 0.36478905081748964,
+        "lpips": 0.5389651179313659,
+        "dreamsim": 0.29343812465667723,
+        "dreamsim_std": 0.09712885599491247,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 1271996,
+      "seconds": 869.245358270593
+    },
+    {
+      "task": {
+        "protocol": "reconstruction",
+        "arm": "disabled"
+      },
+      "status": "complete",
+      "audit_sha256": "b159dc6615152e09459fda2be7e09582e27a469088b3938f076eda5bc8e1f1ba",
+      "validation_metric_sha256": "346467cd35ba35353574b94628cbc5bb159a01983d6c689540041be819ceba82",
+      "aggregate": {
+        "psnr": 22.527628326416014,
+        "ssim": 0.6969376564025879,
+        "lpips": 0.3841592758893967,
+        "dreamsim": 0.17472548484802247,
+        "dreamsim_std": 0.2560112485763693,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 875048,
+      "seconds": 717.7838284020036
+    },
+    {
+      "task": {
+        "protocol": "heldout",
+        "arm": "disabled"
+      },
+      "status": "complete",
+      "audit_sha256": "588afc99c52313ff5a7aba3441e1d2c8c1a7ac8c715515185a2de293b84d1699",
+      "validation_metric_sha256": "fbe57473996c80f4dd3069fadea5c3569de8995aeb4e11b7329bf107f71c8060",
+      "aggregate": {
+        "psnr": 15.24727783203125,
+        "ssim": 0.3637483835220337,
+        "lpips": 0.5346868157386779,
+        "dreamsim": 0.28456673622131345,
+        "dreamsim_std": 0.08323087413619767,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 1310666,
+      "seconds": 881.5969034340233
+    },
+    {
+      "task": {
+        "protocol": "reconstruction",
+        "arm": "sal_l1"
+      },
+      "status": "complete",
+      "audit_sha256": "d9ab73bf2c002f70e4cb462e14b0a0a4bddf941e55a0a4b7aa4d0c0eeecefa1a",
+      "validation_metric_sha256": "736580b4efd4f10fe7c458d8b9d1d7b8e069c337467ab595e7f180746e0abe50",
+      "aggregate": {
+        "psnr": 22.760548400878907,
+        "ssim": 0.6967389822006226,
+        "lpips": 0.3868351221084595,
+        "dreamsim": 0.16726622581481934,
+        "dreamsim_std": 0.2322906320059701,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 851620,
+      "seconds": 806.0576293468475
+    },
+    {
+      "task": {
+        "protocol": "heldout",
+        "arm": "sal_l1"
+      },
+      "status": "complete",
+      "audit_sha256": "96074c74881550672507831091680603c3f287d00a39d8908210e015fdbc255c",
+      "validation_metric_sha256": "97c38541ac021388c4988cfcb4a3beb9fa48449dc1ed33ef5ae73a803b679243",
+      "aggregate": {
+        "psnr": 15.038176155090332,
+        "ssim": 0.36870737075805665,
+        "lpips": 0.5481153786182403,
+        "dreamsim": 0.31377439498901366,
+        "dreamsim_std": 0.13097570543989848,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 1187025,
+      "seconds": 985.0228708777577
+    },
+    {
+      "task": {
+        "protocol": "reconstruction",
+        "arm": "sal_adc"
+      },
+      "status": "complete",
+      "audit_sha256": "89cf0d78452cdf3414c9ea4e03f2aedc4562eb4aace8ffb6ad233caf97ed95b0",
+      "validation_metric_sha256": "84541c2edb2edf92affb54e368cad667072a585f277141d89e9b6f7d7e94b68a",
+      "aggregate": {
+        "psnr": 21.20932731628418,
+        "ssim": 0.6996820330619812,
+        "lpips": 0.42589187920093535,
+        "dreamsim": 0.3041092276573181,
+        "dreamsim_std": 0.31718173253360815,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 1449736,
+      "seconds": 1002.9153370261192
+    },
+    {
+      "task": {
+        "protocol": "heldout",
+        "arm": "sal_adc"
+      },
+      "status": "complete",
+      "audit_sha256": "f5184a6487ee650b08e293e5f6d231abe076a257492cd7bc58ff32693e762d0c",
+      "validation_metric_sha256": "8a261db181a0df676eb92b171086cbbdbfeceaee30d32aad2a6a32edc0e5282b",
+      "aggregate": {
+        "psnr": 13.929241561889649,
+        "ssim": 0.35401675701141355,
+        "lpips": 0.5765246868133544,
+        "dreamsim": 0.38611396551132204,
+        "dreamsim_std": 0.20076859177200784,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "final_gaussians": 2230859,
+      "seconds": 1296.7787882499397
+    }
+  ],
+  "feature_full_30k_complete": false,
+  "reporting_test_scored": false,
+  "positive_method_claim": false
+}

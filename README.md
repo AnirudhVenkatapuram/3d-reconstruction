@@ -1,3 +1,11 @@
+# Personal 3D Reconstruction Archive
+
+Code, experiment records, papers, and results summaries from my 3D reconstruction work. Large datasets, checkpoints and renders are catalogued for separate Google Drive storage; they have not been uploaded yet.
+
+See [migration and storage status](migration/README.md) for provenance, included records, and remaining transfer steps. The original project documentation follows.
+
+---
+
 # WRIVA View Synthesis Benchmark
 
 Factorial evaluation of **pose sources** × **view synthesizers** on real outdoor imagery from the [WRIVA Public Dataset](https://ieee-dataport.org/open-access/wriva-public-data) (DOI [10.21227/cjk5-gf33](https://doi.org/10.21227/cjk5-gf33)).

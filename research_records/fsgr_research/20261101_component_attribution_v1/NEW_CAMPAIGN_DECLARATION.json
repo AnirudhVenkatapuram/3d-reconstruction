@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-11-01T22:55:31.894920+00:00",
+  "stages": {
+    "growth_t02": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1",
+      "plan_sha256": "73134e36e68a0a82842002f2a5e444b760c88a96a2110fc81976880f0bedef5b",
+      "full_fits": 30,
+      "jobs": {
+        "prefix": "22259861",
+        "canary": "22259862",
+        "verify": "22259863",
+        "full": "22260102",
+        "collect": "22260103"
+      }
+    },
+    "growth_t04": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1",
+      "plan_sha256": "5243481ae7a46a61895e102da64f4483f8e8a5411092d5fdcae654a60da17b37",
+      "full_fits": 30,
+      "jobs": {
+        "prefix": "22259869",
+        "canary": "22259870",
+        "verify": "22259871"
+      }
+    },
+    "feature_interactions": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_feature_interactions_replication_v1",
+      "plan_sha256": "5a2f8ffcb6065597b9d859c3ab2b48a32c934dbd1ab094b5ca38c4394001549c",
+      "full_fits": 32,
+      "jobs": {
+        "canary": "22259889",
+        "verify": "22259890"
+      }
+    },
+    "feature_graph_zero": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_feature_graph_zero_control_v1",
+      "plan_sha256": "1bbc25e4d733c27c9990bfc47273586860e7c36cdc594af6e4d7166e20b48302",
+      "full_fits": 2,
+      "jobs": {
+        "canary": "22260091",
+        "verify": "22260092"
+      }
+    }
+  },
+  "planned_full_fits": 94,
+  "read_only_vggt_evaluations": 12,
+  "protocol_sha256": "eecfbb72741182ce180c7c20c0ada095c5b26082ada2171f359641882f99f306",
+  "reporting_test_scored": false,
+  "no_automatic_claim": true
+}

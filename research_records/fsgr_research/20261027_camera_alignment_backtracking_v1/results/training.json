@@ -1,0 +1,113 @@
+{
+  "steps": 1000,
+  "seconds": 68.32342269271612,
+  "gpu": "NVIDIA RTX A6000",
+  "translation_bound": 0.001983272135257721,
+  "rotation_bound_degrees": 1.0,
+  "learning_rate": null,
+  "optimizer": "backtracking",
+  "acceptance_fraction": 0.769,
+  "gaussian_hashes_before": {
+    "features_dc": "4c21d8beca0fc069be8f03aa43681a3b2935e4cc56353647ef00d6d8f4221c0c",
+    "features_rest": "a2c9ae5bb41d40a16bb9675e5540ab9e9e9f1efda7644ecb23ace4fee00d6bef",
+    "means": "26078c385534cdd5ba722d99b4d7017a81c5f5b366f13766877c9e3b797fa8e4",
+    "opacities": "c8b53cc7d7376bd2de4d36738b3ddd7b9cf3bd069d90a401d0435c9113ed8797",
+    "quats": "f2bcbeae3d82173006d6c193f0a967f7d5f416c75cd50e644f4c463349dadc69",
+    "scales": "fcc5664e57a65f552de6b18811a3cf984cdeae7b0c7f0aafcfca3fe24eb4bc80"
+  },
+  "gaussian_hashes_after": {
+    "features_dc": "4c21d8beca0fc069be8f03aa43681a3b2935e4cc56353647ef00d6d8f4221c0c",
+    "features_rest": "a2c9ae5bb41d40a16bb9675e5540ab9e9e9f1efda7644ecb23ace4fee00d6bef",
+    "means": "26078c385534cdd5ba722d99b4d7017a81c5f5b366f13766877c9e3b797fa8e4",
+    "opacities": "c8b53cc7d7376bd2de4d36738b3ddd7b9cf3bd069d90a401d0435c9113ed8797",
+    "quats": "f2bcbeae3d82173006d6c193f0a967f7d5f416c75cd50e644f4c463349dadc69",
+    "scales": "fcc5664e57a65f552de6b18811a3cf984cdeae7b0c7f0aafcfca3fe24eb4bc80"
+  },
+  "geometry_unchanged": true,
+  "translation_norm_median": 1.2226097169332206e-05,
+  "rotation_degrees_median": 0.0020791434217244387,
+  "train_validation_overlap": 5,
+  "train_reporting_overlap": 10,
+  "reporting_test_evaluator_loaded": false,
+  "reporting_test_scored": false,
+  "claim": "Calibration-only diagnostic; no FSGR architecture or scene-geometry improvement",
+  "log": [
+    {
+      "step": 0,
+      "image": "image_000082",
+      "photo": 0.0968230664730072,
+      "gradient_norm": 7.9269537925720215,
+      "accepted": true
+    },
+    {
+      "step": 100,
+      "image": "image_000028",
+      "photo": 0.08189953863620758,
+      "gradient_norm": 7.831330299377441,
+      "accepted": true
+    },
+    {
+      "step": 200,
+      "image": "image_000057",
+      "photo": 0.14281442761421204,
+      "gradient_norm": 0.7773100137710571,
+      "accepted": true
+    },
+    {
+      "step": 300,
+      "image": "image_000096",
+      "photo": 0.10025617480278015,
+      "gradient_norm": 3.4481382369995117,
+      "accepted": true
+    },
+    {
+      "step": 400,
+      "image": "image_000071",
+      "photo": 0.07879538089036942,
+      "gradient_norm": 4.205448627471924,
+      "accepted": true
+    },
+    {
+      "step": 500,
+      "image": "image_000085",
+      "photo": 0.1219535619020462,
+      "gradient_norm": 8.828681945800781,
+      "accepted": true
+    },
+    {
+      "step": 600,
+      "image": "image_000082",
+      "photo": 0.09652625024318695,
+      "gradient_norm": 5.456332683563232,
+      "accepted": true
+    },
+    {
+      "step": 700,
+      "image": "image_000003",
+      "photo": 0.13409973680973053,
+      "gradient_norm": 1.4325429201126099,
+      "accepted": false
+    },
+    {
+      "step": 800,
+      "image": "image_000089",
+      "photo": 0.10846926271915436,
+      "gradient_norm": 7.001564025878906,
+      "accepted": true
+    },
+    {
+      "step": 900,
+      "image": "image_000079",
+      "photo": 0.10582679510116577,
+      "gradient_norm": 1.3332757949829102,
+      "accepted": true
+    },
+    {
+      "step": 999,
+      "image": "image_000093",
+      "photo": 0.11022722721099854,
+      "gradient_norm": 9.989659309387207,
+      "accepted": true
+    }
+  ]
+}

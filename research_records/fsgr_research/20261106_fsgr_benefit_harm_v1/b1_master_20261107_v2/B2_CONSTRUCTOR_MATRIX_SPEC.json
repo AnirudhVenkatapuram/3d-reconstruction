@@ -1,0 +1,13 @@
+{
+  "phase": "B1",
+  "kind": "CPU-only B2 draft constructor and hard-block matrix",
+  "task_rows": "2 captures x 2 seeds x 4 feature-route labels; one subprocess per row",
+  "source": "../b1_b2_prepared_harness_20261107_v1/matrix_check.py",
+  "source_sha256": "7b2c492cb48a267a7764570b87614ff590227fdbba2b24f0c53d8121af4bc611",
+  "prepare_sha256": "5b28b8c7f73da2ef8419326bfa8338d729f859434230ce9263d36b94edf040c8",
+  "output": "B2_CONSTRUCTOR_MATRIX_RESULT.json",
+  "account": "ml_at_uva",
+  "partition": "standard",
+  "resources": "1 CPU, 8GB, 60 minutes; CUDA hidden; no GPU",
+  "scope": "CPU configuration construction, checkpoint/source hashes and setup/train hard-blocks only; no actual Trainer setup, deserialization, gradients or fitting"
+}

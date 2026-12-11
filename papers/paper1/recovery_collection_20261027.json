@@ -1,0 +1,49 @@
+{
+  "account": "ml_at_uva",
+  "job_id": "22069078",
+  "dependency": "afterany:22068653:22068654:22068655:22068656:22068657:22069061:22069062:22069063:22069064:22069065:22069066",
+  "script": "/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_combined_finalize/finalize.slurm",
+  "script_sha256": "a2cf865299cbc66abb9e6f7f739249d5b089e6abd3a64a2693ca69ebf0639c3a",
+  "effective_manifest": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_effective_20261027.json",
+  "original_successes_preserved": 90,
+  "versioned_recoveries": 126,
+  "status": "queued after smoke/canary-gated recovery arrays and guards",
+  "submitted_utc": "2026-10-27T20:29:07.575059+00:00",
+  "commands": [
+    [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/wriva_work/scripts/paper1_v2_overlay_recovery.py",
+      "--base",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2.json",
+      "--recovery",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_splat_recovery_20261027.json",
+      "--recovery",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_t04_empty_val_recovery_20261027.json",
+      "--output",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_effective_20261027.json",
+      "--results-dir",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/results_v2"
+    ],
+    [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/wriva_work/scripts/paper1_v2_collect_calibration.py",
+      "--output-dir",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/results_v2",
+      "--receipt",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/calibration_submissions_v2.json"
+    ],
+    [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/build_canonical_review.py",
+      "--manifest",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_effective_20261027.json"
+    ],
+    [
+      "/home/qzf7nj/.conda/envs/ns2/bin/python",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/build_publication.py",
+      "--experiment-manifest",
+      "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/experiment_manifest_v2_effective_20261027.json",
+      "--compile"
+    ]
+  ]
+}

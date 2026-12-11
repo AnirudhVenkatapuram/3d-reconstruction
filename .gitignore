@@ -57,3 +57,17 @@ github/
 # Legacy root copies (canonical in environment/)
 nerfstudio_environment.yml
 nerfstudio_pip_packages.txt
+
+# Personal archive: bulky data stays in external storage
+*.tar
+*.tar.gz
+*.zip
+*.bundle
+*.ply
+*.mp4
+*.npy
+*.h5
+*.hdf5
+.env.*
+credentials.json
+token.json

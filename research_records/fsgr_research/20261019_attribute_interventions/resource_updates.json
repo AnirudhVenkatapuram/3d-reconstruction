@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-10-19T14:34:42.521701+00:00",
+  "updates": [
+    {
+      "variant": "color_only",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21583346",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "variant": "opacity_only",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21583347",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "variant": "shape_only",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21583348",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "variant": "centers_only",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21583349",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "variant": "geometry_only",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21583350",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "variant": "all_attributes",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21583351",
+        "Partition=gpu-a6000,gpu-a40",
+        "Features=a6000|a40"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ]
+}

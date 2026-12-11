@@ -1,0 +1,637 @@
+{
+  "built_utc": "2026-10-28T15:51:04.815028+00:00",
+  "source_sha256": {
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/PLAN.json": "c96f8ba79f9bd76dceff14fa852aaad87d11351770b8adeeb4b9b62f1ffc6e9e",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/native/validation/metrics_dreamsim.json": "615fdfba335cba05b40bedf001597e4624e372a6a1ca962e43e676316296d5b9",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/native/component_audit.json": "922f97dce537d36001b0212d60867da605084800dd5b846f552585eaccba08eb",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/disabled/validation/metrics_dreamsim.json": "346467cd35ba35353574b94628cbc5bb159a01983d6c689540041be819ceba82",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/disabled/component_audit.json": "b159dc6615152e09459fda2be7e09582e27a469088b3938f076eda5bc8e1f1ba",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_l1/validation/metrics_dreamsim.json": "736580b4efd4f10fe7c458d8b9d1d7b8e069c337467ab595e7f180746e0abe50",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_l1/component_audit.json": "d9ab73bf2c002f70e4cb462e14b0a0a4bddf941e55a0a4b7aa4d0c0eeecefa1a",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_adc/validation/metrics_dreamsim.json": "84541c2edb2edf92affb54e368cad667072a585f277141d89e9b6f7d7e94b68a",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_adc/component_audit.json": "89cf0d78452cdf3414c9ea4e03f2aedc4562eb4aace8ffb6ad233caf97ed95b0",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/feature/RESOURCE_FAILURE.json": "4322f6798c7e73317738ff5a92146069a7c283fb5a64d9230aac2b6bde70f7c2",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/native/validation/metrics_dreamsim.json": "55ce51e9ea5f215bb2c91f1410240c462bd923f2df0a22740b901065fbcdfdcf",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/native/component_audit.json": "0cf9269436f586d3749d69a0344b3767f2a0399f31a38f9bb0a794614def48af",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/disabled/validation/metrics_dreamsim.json": "fbe57473996c80f4dd3069fadea5c3569de8995aeb4e11b7329bf107f71c8060",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/disabled/component_audit.json": "588afc99c52313ff5a7aba3441e1d2c8c1a7ac8c715515185a2de293b84d1699",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_l1/validation/metrics_dreamsim.json": "97c38541ac021388c4988cfcb4a3beb9fa48449dc1ed33ef5ae73a803b679243",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_l1/component_audit.json": "96074c74881550672507831091680603c3f287d00a39d8908210e015fdbc255c",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_adc/validation/metrics_dreamsim.json": "8a261db181a0df676eb92b171086cbbdbfeceaee30d32aad2a6a32edc0e5282b",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_adc/component_audit.json": "f5184a6487ee650b08e293e5f6d231abe076a257492cd7bc58ff32693e762d0c",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/feature/RESOURCE_FAILURE.json": "2e049a2085e5cfaa4ec07308459e94a86e64941d4e4368e91c244b01cf937db0",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/native/validation/metrics_dreamsim.json": "081ea1e30caf9cc8ee60d460c1deeb17af16e639e8ca9fbd7b8b8bd81441ccb8",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/native/component_audit.json": "f1f3b5d2e1eded133c1d93a4980e4cede369acc52aacae1d46d4c3da999190a7",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/disabled/validation/metrics_dreamsim.json": "b3951a47c73693dec3484f23566b5fec3e0b9e07756aeca0cbdfe716ad2e743c",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/disabled/component_audit.json": "d018506d2a316b0af8695e0f611334cf49eeaedd49b0747e376c9c5a472a4f0c",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/native/validation/metrics_dreamsim.json": "1b173dc9dcacd019501ec3d9b5ec97db89b49d60b6e2984a0ee8555028ecfa83",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/native/component_audit.json": "434977bec9b37df5a9ed9094fb9a3c6e8afe1843ef2b1db3369b311967369eda",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/disabled/validation/metrics_dreamsim.json": "d87f191497e2d711d81f6f6ad5c47836349e7a77ee1f980a41850ff58915f487",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/disabled/component_audit.json": "4bec56269541e44ab4810acccc162366085fdfef6bbb27e64b87afef6e6bb90d",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/metrics_dreamsim.json": "42f361d50d93d97d547bbd82e06d10f5f950050214328ea5f67265945923b6e1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/component_audit.json": "8750e6d3247bd0dfd3448ce935ecd1eb29ca83b94f839b7c17ff768fab7e381c",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/validation/metrics_dreamsim.json": "6e671dcb0b437d70b2a6bb91a1e5ee8989c8e06eb2fb48cd71abe4e799540ea9",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/component_audit.json": "bc2046b5876c526e9827848ef513a77cb77e21e3f2b65390a1c3f5053b2ae04b",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/native/validation/metrics_dreamsim.json": "1d8fde7dc3170db2da34b83d9de73b5a3dcea0a380666b2c643dadef2036016f",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/native/component_audit.json": "37d54fca15c4c906e28c25370d48ab19477a8fdf64a66a3a9573aeffabc6487a",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/disabled/validation/metrics_dreamsim.json": "f0269981b45262331b1aa31d6f78e3313af560aa55201334f21d1f3225fcf907",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/disabled/component_audit.json": "2c904c1e96ee5a827c5c0108cc635ca4431380847459078b979671e44e7c9f99",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/TRAINING_TRACE_COMPARISON.json": "cb06ce591f23b255c5f377419e7420fd496df88df81edce979639d9964d0dfb1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/PARITY_PROBE.json": "347562a3d3a23be5decb6f5bf3dc8b7baacaeebef7093e0816951e3735c9e676",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/PLAN.json": "a58d9dadd9d52414563268b369ffb441df4374b2e16f6d1d3c139678b7c38f71",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/validation/metrics_dreamsim.json": "022205551c37028a074d2406f32b498e215564513f5b9f47e18fa7dab6eeca66",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/component_audit.json": "c0e68aca6f2105ded982cc3ca959c81c64b34fde00673ed4c82d9d1b9e92a3ad",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/validation/metrics_dreamsim.json": "211aab08f60b19561607173f3c95dc58550073e34459656223787e1aa4369176",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/component_audit.json": "9e2648cfd15f9472f539d665d9bb68805975d588fec8a73a53ba2166cc21ebd4",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/validation/metrics_dreamsim.json": "1e78175992a2d36651bde52d60896ae9cf1c36a7962fd6c93a8da2a9350b44d5",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/component_audit.json": "9aeb67b6d582412234a4fb175716729131d416bf370b25dd6d7fc4bb08af09c1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/validation/metrics_dreamsim.json": "9b9158dc5a8fdb052ea8033e311ddee080ed9f1511f63c3c766cf9571bd9d789",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/component_audit.json": "9c3e8a6f7e952423b5e37847037b5396860d160dec31ace6ca741917976953bd",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/validation/metrics_dreamsim.json": "0d312d34b304bd366c6524919e203cc42452c76cec1822f894acc3e428002049",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/component_audit.json": "feba087047ddf8da2f4c67fc31ea411bf8fd92dc59a878ded72b18df303ee7e4",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/validation/metrics_dreamsim.json": "ea7be2f3bfbb13eeac79f2b2e46203e0ff9ce79c0b7eb336857b584ea2ad0c86",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/component_audit.json": "018cf1b9e8155421338e61968e47b50f0b4ad15ac895ad81184631604e28fb52",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/validation/metrics_dreamsim.json": "593135f048783fd7b8edd8ef30ae33956c5efc808aab92dbc2d74337965d21d1",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/component_audit.json": "95458911c9923c8bd78582e4304b0f456b735c8076feb3ad8097fa54c81848a6",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/validation/metrics_dreamsim.json": "22bb5821d390d2ce3ed5c63db3a9d94ec76d74770750e122de3aad2fdfc5d4c2",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/component_audit.json": "55f80acffd6e273d9144561272f3831d4a714b80eaa094567c461ef7a483981e",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/PLAN.json": "26e1cff94d1192d3376104fffa1dfae5fe71576bb5af923a1556f5c63f719f23",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/validation/metrics_dreamsim.json": "270b9cdd8ccdc127b12b4430357180bad82a5edf3618606670aba8302e8d40df",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/component_audit.json": "e3fd66c5ab9bdecf7b5b0fbf7c1e8ab6521a3d147f5d666d101a294bac5c3a8d",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/validation/metrics_dreamsim.json": "0aef5f44e20959ac4750fe60c88d536dc01563d90baf9e9747442b7d31b5b4ca",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/component_audit.json": "274e13b671006480d1935bf7bb5c008325038f4758c4e5a018851dbfc1bafa9b",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/RESULTS.json": "c7027932705369fa0a0f1060b6a9497d3beb0f81ed6efdfaf1965b4fa92bc873",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/results.md": "6ae73221d9b4da03f1a5ab6e3c6beb2a331b645f42f66acf08f223acc8ed2304",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/working_draft.md": "2a815f2bba53aff286711eeda7797d438665667897b3747d073f05c29f4faa79"
+  },
+  "images": {
+    "assets/188ebbf2b8cd52db36309cb0.png": {
+      "sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_l1/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_adc/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_l1/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_adc/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/validation/pairs/gt_image_000055.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/validation/pairs/gt_image_000055.png"
+      ],
+      "bytes": 927445
+    },
+    "assets/18d2f98dba14d28c574b170c.png": {
+      "sha256": "18d2f98dba14d28c574b170cc818a6c9227a205b8c294bc4e92a72af8b0a6407",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 698711
+    },
+    "assets/6868dae7303a4ebbdce5e95c.png": {
+      "sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_l1/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_adc/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_l1/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_adc/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/disabled_repeat/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/free_0001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/free_001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/disabled_repeat/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/free_0001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/free_001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/disabled_repeat/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/free_0001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/free_001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/disabled/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/disabled_repeat/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/free_0001/validation/pairs/gt_image_000061.png",
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/free_001/validation/pairs/gt_image_000061.png"
+      ],
+      "bytes": 1013855
+    },
+    "assets/82a8a1381bdb67eef43ddeb3.png": {
+      "sha256": "82a8a1381bdb67eef43ddeb3f76e1f06babe889cd7bb4d54b216074a4d00e75b",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 492437
+    },
+    "assets/4248e47ff47cd53d49be22cb.png": {
+      "sha256": "4248e47ff47cd53d49be22cb25986719389c86460e48defaff84fc76f3a2c9d7",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 784671
+    },
+    "assets/e1d310fca1615089aaf389c5.png": {
+      "sha256": "e1d310fca1615089aaf389c5efbaadb6cf8b858d85a3d84bbda56f101aba14e1",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 200761
+    },
+    "assets/bd93da1cee8c21a9a72a5246.png": {
+      "sha256": "bd93da1cee8c21a9a72a524636d69ff144df89ff1b49d16edc4e8c41582ae7b3",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_l1/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 731081
+    },
+    "assets/b046d18399bbc4ca93ad1bd5.png": {
+      "sha256": "b046d18399bbc4ca93ad1bd5852002aa25e37f0ee97b254a161654d438f54f99",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_l1/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 219536
+    },
+    "assets/5c77fa19a866a807d9ed9ae0.png": {
+      "sha256": "5c77fa19a866a807d9ed9ae0635e8f602c85601e9ae07669eb55145dadae5bbf",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_adc/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 220498
+    },
+    "assets/35f78fefc02016d786a739d5.png": {
+      "sha256": "35f78fefc02016d786a739d5fb9f5aca94bc00728333779106f28a63198705d2",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/reconstruction/sal_adc/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 215425
+    },
+    "assets/83e633a9c21935cba39e3647.png": {
+      "sha256": "83e633a9c21935cba39e36477a5ab7175ed830ad458e43a7df84ed3d9018d93d",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 742240
+    },
+    "assets/f4dbb2b6a117247e24ea78c5.png": {
+      "sha256": "f4dbb2b6a117247e24ea78c5ae74b62715eb098514017e7ae2cb1aa216eeabb1",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1202216
+    },
+    "assets/366095a872f102a49bd82788.png": {
+      "sha256": "366095a872f102a49bd8278832790e4def6e1413c905da0fd9d97862df063116",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 677430
+    },
+    "assets/34cf2d1340779e69fa4686f7.png": {
+      "sha256": "34cf2d1340779e69fa4686f74b2cd64dece34d1b8c6edde6267ccd2af283c2a4",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1243687
+    },
+    "assets/b0da70f1679f4e490a9776a7.png": {
+      "sha256": "b0da70f1679f4e490a9776a76ae468633ec438bd661637e3d011d7ac7f3999af",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_l1/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 642990
+    },
+    "assets/5c7ca862a351e6ed6b51bf5a.png": {
+      "sha256": "5c7ca862a351e6ed6b51bf5a0acf79f9f5493418d3759c79efe7edcfe01d413e",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_l1/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1168241
+    },
+    "assets/0b25c5f3b55dc736d7ab6c7b.png": {
+      "sha256": "0b25c5f3b55dc736d7ab6c7bfb08ad550e67c274651a8af493b1460f534f65fe",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_adc/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 385647
+    },
+    "assets/7eecf613827da5051eb044e6.png": {
+      "sha256": "7eecf613827da5051eb044e6a6aa00bd6e8d9a2b5824a40ede8d9ba0ed8a676c",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/cases/heldout/sal_adc/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1187532
+    },
+    "assets/96ebb26b26359dba11e95bab.png": {
+      "sha256": "96ebb26b26359dba11e95baba97a9885ca855b418687199b85a5614d708cfc6f",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 803025
+    },
+    "assets/7e437147ed22acc64f1a0d0e.png": {
+      "sha256": "7e437147ed22acc64f1a0d0efb609809d85be3c6e3fd73b7222138fe13840c06",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 217102
+    },
+    "assets/0bc25d105afd467343afa9c2.png": {
+      "sha256": "0bc25d105afd467343afa9c2e54eeef05d91eb0ca415b208ac6ad85057e6ba04",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 641505
+    },
+    "assets/b41c063286367ec9856992bc.png": {
+      "sha256": "b41c063286367ec9856992bc7c1646e9fb2cfde52a03b8927eb0992bc629ef8c",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed43/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 428192
+    },
+    "assets/f30fe9fa9429fa877c494d78.png": {
+      "sha256": "f30fe9fa9429fa877c494d783af6bf75a14f853f5f1d1467e9349273de368d52",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 539400
+    },
+    "assets/8bf38a709b457f2b5af162ef.png": {
+      "sha256": "8bf38a709b457f2b5af162efebcea322e16c5229c74d56c84d29d6d913788a76",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1233673
+    },
+    "assets/5c0f73c71d63b559924a7245.png": {
+      "sha256": "5c0f73c71d63b559924a7245d89731cf62abb8e2876f58201a80485b86f5cec7",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 784721
+    },
+    "assets/1d371d60f7a8acfa7f757f01.png": {
+      "sha256": "1d371d60f7a8acfa7f757f015a30d506196beecae34f2e9cb13d0401dcd6d9db",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed43/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1188690
+    },
+    "assets/d4215f869de41b4234279e92.png": {
+      "sha256": "d4215f869de41b4234279e92dcfee912c8f81f145128c4fa4bbf23729495f83a",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 764563
+    },
+    "assets/9a50d42af949b12b76f3c155.png": {
+      "sha256": "9a50d42af949b12b76f3c155920a1cbbd991861af5b16d22f15356acd10f077f",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 215665
+    },
+    "assets/a99fd1d546cea0026d0b9657.png": {
+      "sha256": "a99fd1d546cea0026d0b9657aa4846e27e6f5df067b2e64ccf67ee501479665d",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 822392
+    },
+    "assets/12e52c14d38305d84709660c.png": {
+      "sha256": "12e52c14d38305d84709660c7ccf2e952c399e20fa6b477c3d7e60351e3998bf",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/reconstruction_seed44/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 900982
+    },
+    "assets/d6526d942b45017f0e1a4568.png": {
+      "sha256": "d6526d942b45017f0e1a45687aec22135d7e79402370a82bef021639b77f5666",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 578917
+    },
+    "assets/1606822adbb9f5c24cb2e25e.png": {
+      "sha256": "1606822adbb9f5c24cb2e25ece0ec2ab7ea96efc7cd4602081e1715086a0e38d",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1198575
+    },
+    "assets/c60afb356f7ce32084657a08.png": {
+      "sha256": "c60afb356f7ce32084657a0843158eed171cf0d636d27b2f9aa6932eac2099c5",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 793512
+    },
+    "assets/ada5407db69b862ce05c79a0.png": {
+      "sha256": "ada5407db69b862ce05c79a0ab9ae5a5463a02c8ebc7f24baf64e5d76cb58cb5",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1/cases/heldout_seed44/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1197464
+    },
+    "assets/c001413b059a77fdafd8dcae.png": {
+      "sha256": "c001413b059a77fdafd8dcae0e6cd0bda1627becc6339b152cb31984b8087f5b",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 1029186
+    },
+    "assets/3ea8f9263eafa154808623c3.png": {
+      "sha256": "3ea8f9263eafa154808623c3f3a697daaba49ddbc26e76275c387bb6479abb28",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget50/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1213594
+    },
+    "assets/9ab03d16fd9fcd24ddcc2820.png": {
+      "sha256": "9ab03d16fd9fcd24ddcc282019fdb601d9e89371a144a0dae528b7f0282a7b7a",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 1066775
+    },
+    "assets/c8ea51088986bc828b9ca3b4.png": {
+      "sha256": "c8ea51088986bc828b9ca3b4244d392d0fce3dd4fcc6e5515afdd11924803f62",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/budget25/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1136356
+    },
+    "assets/4f02673c1c3c8e1bbddc4e99.png": {
+      "sha256": "4f02673c1c3c8e1bbddc4e996feda83a934151a1827b919baafb5a6a7de04be5",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 573831
+    },
+    "assets/1a5e43a895b08abfb15000d9.png": {
+      "sha256": "1a5e43a895b08abfb15000d9b1e9c99ed7606e06de019b7e8e077325eb4fb954",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 793884
+    },
+    "assets/85f67a115e4d664ae0f6cb49.png": {
+      "sha256": "85f67a115e4d664ae0f6cb496a86b4fd6f6e64d77f37e1f8979cf61c279d1bb4",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 571484
+    },
+    "assets/567ad0b6cdfb6bb154317b55.png": {
+      "sha256": "567ad0b6cdfb6bb154317b55533c93ce1ad1b49b35c5535fdb2ce27eaf69e664",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 752562
+    },
+    "assets/d62ddb311385c1b900345192.png": {
+      "sha256": "d62ddb311385c1b900345192cbcbe501ffa8ae8fb8d570243ae2762ab0baf0db",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 557334
+    },
+    "assets/52b815e7ccbc264d82d25648.png": {
+      "sha256": "52b815e7ccbc264d82d25648505fdd285c378d6c1d33d3a6300c8e8ac7f05b12",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l025/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 796220
+    },
+    "assets/6bec4609237056e7b17f8d24.png": {
+      "sha256": "6bec4609237056e7b17f8d242d7ca7a749bacfb750bbc5ccadb897e94b84cdbb",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 576519
+    },
+    "assets/8ae90a2dafaac1c29130b4a4.png": {
+      "sha256": "8ae90a2dafaac1c29130b4a4b990796fe7cd2fbb8de6fb28f129902fedc57a34",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/l1_l05/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 784841
+    },
+    "assets/228f10943551b0d4c24a985f.png": {
+      "sha256": "228f10943551b0d4c24a985fe6b36d4272c792f5a1bb072ebfc61a78064e2151",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 547311
+    },
+    "assets/1e0ece3cbf00226257b92505.png": {
+      "sha256": "1e0ece3cbf00226257b92505e7177c1c5c16a9b6ca7c5743cff93975e23a30c0",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l025/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 749898
+    },
+    "assets/8a07a1add433cb6809268f70.png": {
+      "sha256": "8a07a1add433cb6809268f706153b1b3e39f231471988e1ccbcdbacfb63c2617",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 562304
+    },
+    "assets/52a50c2dd6e8867e9e39eed2.png": {
+      "sha256": "52a50c2dd6e8867e9e39eed286dbdf2a32c47da920bf675241be693f560eef9b",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1/cases/screen100/adc_l1/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 755054
+    },
+    "assets/842a8d5e09e665c2c74daa12.png": {
+      "sha256": "842a8d5e09e665c2c74daa120e2be1371d1a633c55ddd420319635ab71c97973",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 777489
+    },
+    "assets/985e65596ddbc493cbe5e464.png": {
+      "sha256": "985e65596ddbc493cbe5e464e6dbb92db71c93405382fe9a90e40651fa2faf91",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget50/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 897039
+    },
+    "assets/38416c1a243a94237ff3ee65.png": {
+      "sha256": "38416c1a243a94237ff3ee655a8479d9ef950df78db2d8cd0d17e1d919b31346",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/validation/pairs/pred_image_000055.png"
+      ],
+      "bytes": 942593
+    },
+    "assets/bc0bbbdaca1210323b532d33.png": {
+      "sha256": "bc0bbbdaca1210323b532d335ada88475d5a3709ffc27d6407161d7caa527c18",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2/cases/budget25/native/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 914642
+    },
+    "assets/147a5f13f29d68c90e727c45.png": {
+      "sha256": "147a5f13f29d68c90e727c45f4e41635336afceaa9af0024a5491f4dfb45f522",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 201585
+    },
+    "assets/27a21d6ae6ed4266b6444eed.png": {
+      "sha256": "27a21d6ae6ed4266b6444eedadde2434b753d13b000f5a0f9a81ec7a5acbc560",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/disabled_repeat/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 209288
+    },
+    "assets/20a518ab5fe375482425846b.png": {
+      "sha256": "20a518ab5fe375482425846bce52db4a3fd5e936e4df19dcb2225602e4d33bbe",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/free_0001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 217124
+    },
+    "assets/80ad9d949d568789b6ddee19.png": {
+      "sha256": "80ad9d949d568789b6ddee19af3aaf2367fa74a456fd2ebc0edd189bd2cbbe4f",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_reconstruction/free_001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 217556
+    },
+    "assets/065e5527a2cf1e6a28a1a18a.png": {
+      "sha256": "065e5527a2cf1e6a28a1a18a0df757de24ac191f63bcd9edd1a9be5291721919",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1157568
+    },
+    "assets/5a413537195b25fea04923f7.png": {
+      "sha256": "5a413537195b25fea04923f7d2c7559c8b2e8a2677511e5f0295ff25b9a9c9d7",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/disabled_repeat/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1163492
+    },
+    "assets/9f574a9aae5397669a3bab3c.png": {
+      "sha256": "9f574a9aae5397669a3bab3c6b518e5aef92b9c0006fa381e50c505546a54fdf",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/free_0001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1201645
+    },
+    "assets/577249a33242aa587542836c.png": {
+      "sha256": "577249a33242aa587542836cb0c0f86396e254fc424174455d483fd2050c36cb",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s42_heldout/free_001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1195204
+    },
+    "assets/8a0352137ab67a5ad78ff6cb.png": {
+      "sha256": "8a0352137ab67a5ad78ff6cbfe6b8a4aa808aa5229e1c8b1ab0de755fef8aba1",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 766841
+    },
+    "assets/276a677d5da7494905963344.png": {
+      "sha256": "276a677d5da749490596334485fe58d92a5d7438f995dc433da858ee570f472f",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/disabled_repeat/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 677828
+    },
+    "assets/d07ee92d3dfd789a5a3e5f33.png": {
+      "sha256": "d07ee92d3dfd789a5a3e5f339dd79b14ae11a8dbb4ce04fb3ed17f9c08a374a5",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/free_0001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 555895
+    },
+    "assets/c6898a29b25095d1f6e28d3a.png": {
+      "sha256": "c6898a29b25095d1f6e28d3a61e379e82291000aa2cddf4158e16c7a85c5569a",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_reconstruction/free_001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 765383
+    },
+    "assets/9680cda6925c07a6e1d4d549.png": {
+      "sha256": "9680cda6925c07a6e1d4d549ea474b3c1e650abd84a7ef4a3f971155974c9968",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/disabled/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1136143
+    },
+    "assets/a953215ce58168f3f27ceb6b.png": {
+      "sha256": "a953215ce58168f3f27ceb6b40c462f2ae699a2dd50bac5c9c0a20421294adff",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/disabled_repeat/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1211058
+    },
+    "assets/a013b102942f40cab23ab7fb.png": {
+      "sha256": "a013b102942f40cab23ab7fbe97dc58023ab926e7e8532e860435ee236045500",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/free_0001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1215310
+    },
+    "assets/c76c8b8731ac7e324ff78b4d.png": {
+      "sha256": "c76c8b8731ac7e324ff78b4d5b1663c89ea31d2372bb12bcfa4f20a614d1178a",
+      "sources": [
+        "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1/t02_s43_heldout/free_001/validation/pairs/pred_image_000061.png"
+      ],
+      "bytes": 1237415
+    }
+  },
+  "unique_image_count": 70,
+  "image_bytes": 54191032,
+  "builder_sha256": {
+    "build.py": "235b02ce3a2914352a34f95f14640c2b76cfc653435eec974803da7de0978e96",
+    "verify_browser.py": "0428976171298ec6a0364e1edfe4ab3f149aec15643140595645bf3c29e3449d",
+    "app.js": "15aec9ed539dd5bfd68b4a011f2841457bf4f2fa8ebf887b2b1dc8eec165248d",
+    "template.html": "d6f4da218b9578e0c665b2728c44083af44185a8c1f794adf90bb2e8d06f1352",
+    "README.md": "3d399f4f40e4fd601abab89dd6ced183ae2a6dd5bd463d835573b91d44871a79",
+    "style.css": "df750c0f61ce52f864a353c04dc6a29ed3f8b8e2b2e4870d69bc482712a68e83"
+  },
+  "pixel_policy": "Exact copied scored PNGs; browser resizing only. Schematics explicitly illustrative.",
+  "reporting_test_scored_for_this_explainer": false
+}

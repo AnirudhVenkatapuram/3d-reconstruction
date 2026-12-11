@@ -1,0 +1,63 @@
+{
+  "split": "validation",
+  "step": 29999,
+  "num_images": 5,
+  "per_image": [
+    {
+      "image_stem": "image_000020",
+      "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+      "psnr": 21.79764175415039,
+      "ssim": 0.6470106244087219,
+      "lpips": 0.33966854214668274,
+      "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+      "prediction_sha256": "a3d5924db2332043c9484f5a252db2daedd65237717d8cd0e887ee0b71fcb1ce"
+    },
+    {
+      "image_stem": "image_000050",
+      "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+      "psnr": 21.840768814086914,
+      "ssim": 0.720686674118042,
+      "lpips": 0.2839309573173523,
+      "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+      "prediction_sha256": "a11cfb16ed64de612e94ce8bed6d34f7ac339405d6b7c1d51ccd379f572f7e21"
+    },
+    {
+      "image_stem": "image_000055",
+      "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+      "psnr": 29.11091423034668,
+      "ssim": 0.8513741493225098,
+      "lpips": 0.2554382383823395,
+      "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+      "prediction_sha256": "7c1dd9a5bec2f1acb8adbcfc1bcbf8225b46fe71e655d326d1ee10e63f0e9d33"
+    },
+    {
+      "image_stem": "image_000061",
+      "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+      "psnr": 18.835081100463867,
+      "ssim": 0.5633360743522644,
+      "lpips": 0.7311742901802063,
+      "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+      "prediction_sha256": "ee390edb3592a653c77c39528158ff31c3c298105a2eb3c0741cbea60becf7fd"
+    },
+    {
+      "image_stem": "image_000076",
+      "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+      "psnr": 20.875938415527344,
+      "ssim": 0.6770907640457153,
+      "lpips": 0.3267287313938141,
+      "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+      "prediction_sha256": "504e93478d333d786c7fee7b96191f136a002b4fd7f68cbb3e12a5bf2dd4e9f2"
+    }
+  ],
+  "aggregate": {
+    "psnr": 22.49206886291504,
+    "ssim": 0.6918996572494507,
+    "lpips": 0.387388151884079
+  },
+  "removed_gaussians": 100,
+  "total_gaussians": 848371,
+  "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_geometry_init_reconstruction_v1/native_rgb/training/paper1_v2_wriva_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+  "optimizer_updates": 0,
+  "reporting_test_scored": false,
+  "diagnostic": "Gaussian rank selected at a failing training camera; not a deployable pruning algorithm or geometric accuracy claim"
+}

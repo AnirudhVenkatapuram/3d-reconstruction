@@ -1,0 +1,46 @@
+{
+  "views": [
+    {
+      "stem": "image_000001",
+      "renderer_parity_max": 3.5762786865234375e-07,
+      "photo_loss": 0.050532206892967224
+    },
+    {
+      "stem": "image_000017",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.09940296411514282
+    },
+    {
+      "stem": "image_000034",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.07060405611991882
+    },
+    {
+      "stem": "image_000051",
+      "renderer_parity_max": 1.7881393432617188e-07,
+      "photo_loss": 0.06402896344661713
+    },
+    {
+      "stem": "image_000068",
+      "renderer_parity_max": 1.7881393432617188e-07,
+      "photo_loss": 0.04854840785264969
+    },
+    {
+      "stem": "image_000085",
+      "renderer_parity_max": 2.384185791015625e-07,
+      "photo_loss": 0.0671200305223465
+    }
+  ],
+  "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/fsgr_corrected_20261017_corrected_cuda128/A0_splatfacto/reconstruction/splatfacto/corrected/nerfstudio_models/step-000029999.ckpt",
+  "gaussians": 3043379,
+  "geometry_hashes": {
+    "means": "23f4db8245f04fed3cc3325fe48e71eaf8769df18a51509d90205c3ceb6becb9",
+    "quats": "3469ac45dbb9b66a3f7d30b8647535d1efd140c48e507bc9990054712ab7be0d",
+    "scales": "52564bf37642d45bed5e2c46da64a8c84feaf012750fc531e50d6c741a765e88",
+    "opacities": "559162daff6ebdf0787deec5061c48090034286d2ad175bcfc80be3a4e00c281",
+    "background": "cfebbb73e4a5cdb5862bdb03f83557d105531877fdc503f6f9d1d5f1e71ba50b"
+  },
+  "cuda_peak_bytes": 2910595584,
+  "guide": "none",
+  "claim": "Photo-only spatial allocation; no positive method claim yet"
+}

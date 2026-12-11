@@ -1,0 +1,17 @@
+\begin{table}[tb]
+\centering\small
+\caption{Historical recreation, t02, 100\% support; scored images occur in renderer fitting. Single seed; unmatched pilot controls.}
+\label{pilot_recreation}
+\begin{tabular}{lrrrrr}
+\toprule
+Pipeline & $n/N$ & DreamSim $\downarrow$ & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+\midrule
+WRIVA + NeRF & 10/10 & 0.288 & 15.65 & 0.322 & 0.700 \\
+WRIVA + 3DGS & 10/10 & 0.102 & 23.56 & 0.755 & 0.293 \\
+COLMAP + NeRF & 10/10 & 0.287 & 15.61 & 0.340 & 0.704 \\
+COLMAP + 3DGS & 10/10 & 0.113 & 21.01 & 0.656 & 0.369 \\
+VGGT + NeRF & 10/10 & 0.235 & 16.75 & 0.357 & 0.659 \\
+VGGT + 3DGS & 10/10 & 0.084 & 21.39 & 0.653 & 0.355 \\
+\bottomrule
+\end{tabular}
+\end{table}

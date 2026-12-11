@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    "bootstrap",
+    "launcher",
+    "authority",
+    "core",
+    "row_specs",
+    "contracts",
+    "paused_receipt",
+    "job_manifest",
+    "graph"
+  ],
+  "edges": [
+    [
+      "bootstrap",
+      "launcher"
+    ],
+    [
+      "launcher",
+      "authority"
+    ],
+    [
+      "authority",
+      "core"
+    ],
+    [
+      "authority",
+      "row_specs"
+    ],
+    [
+      "authority",
+      "contracts"
+    ],
+    [
+      "contracts",
+      "paused_receipt"
+    ],
+    [
+      "job_manifest",
+      "bootstrap"
+    ],
+    [
+      "job_manifest",
+      "graph"
+    ]
+  ]
+}

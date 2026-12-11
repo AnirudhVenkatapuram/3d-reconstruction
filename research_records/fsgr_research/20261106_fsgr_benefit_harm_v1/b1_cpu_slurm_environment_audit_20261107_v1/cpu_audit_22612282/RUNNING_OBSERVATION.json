@@ -1,0 +1,188 @@
+{
+  "cgroup_mounts": [
+    "29 28 0:25 / /sys/fs/cgroup/systemd rw,nosuid,nodev,noexec,relatime shared:6 - cgroup cgroup rw,xattr,release_agent=/usr/lib/systemd/systemd-cgroups-agent,name=systemd",
+    "32 28 0:28 / /sys/fs/cgroup/cpu,cpuacct rw,nosuid,nodev,noexec,relatime shared:7 - cgroup cgroup rw,cpu,cpuacct",
+    "33 28 0:29 / /sys/fs/cgroup/blkio rw,nosuid,nodev,noexec,relatime shared:8 - cgroup cgroup rw,blkio",
+    "34 28 0:30 / /sys/fs/cgroup/rdma rw,nosuid,nodev,noexec,relatime shared:9 - cgroup cgroup rw,rdma",
+    "35 28 0:31 / /sys/fs/cgroup/pids rw,nosuid,nodev,noexec,relatime shared:10 - cgroup cgroup rw,pids",
+    "36 28 0:32 / /sys/fs/cgroup/net_cls,net_prio rw,nosuid,nodev,noexec,relatime shared:11 - cgroup cgroup rw,net_cls,net_prio",
+    "37 28 0:33 / /sys/fs/cgroup/memory rw,nosuid,nodev,noexec,relatime shared:12 - cgroup cgroup rw,memory",
+    "38 28 0:34 / /sys/fs/cgroup/freezer rw,nosuid,nodev,noexec,relatime shared:13 - cgroup cgroup rw,freezer",
+    "39 28 0:35 / /sys/fs/cgroup/perf_event rw,nosuid,nodev,noexec,relatime shared:14 - cgroup cgroup rw,perf_event",
+    "40 28 0:36 / /sys/fs/cgroup/cpuset rw,nosuid,nodev,noexec,relatime shared:15 - cgroup cgroup rw,cpuset",
+    "41 28 0:37 / /sys/fs/cgroup/hugetlb rw,nosuid,nodev,noexec,relatime shared:16 - cgroup cgroup rw,hugetlb",
+    "42 28 0:38 / /sys/fs/cgroup/devices rw,nosuid,nodev,noexec,relatime shared:17 - cgroup cgroup rw,devices"
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "SLURM_ARRAY_JOB_ID": null,
+    "SLURM_ARRAY_TASK_ID": null,
+    "SLURM_JOB_ACCOUNT": "ml_at_uva",
+    "SLURM_JOB_GPUS": null,
+    "SLURM_JOB_ID": "22612282",
+    "SLURM_JOB_PARTITION": "standard-rivanna",
+    "SLURM_STEP_GPUS": null
+  },
+  "gpu_used": false,
+  "job_id": "22612282",
+  "phase": "B1_CPU_SCHEDULER_AUDIT",
+  "sacct_running": {
+    "argv": [
+      "sacct",
+      "-X",
+      "-P",
+      "-n",
+      "-j",
+      "22612282",
+      "--format=JobIDRaw,State,ElapsedRaw,AllocTRES,ExitCode"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "22612282|RUNNING|3|billing=2,cpu=1,mem=2G,node=1|0:0\n"
+  },
+  "scontrol": {
+    "argv": [
+      "scontrol",
+      "show",
+      "job",
+      "-o",
+      "22612282"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "JobId=22612282 JobName=b1-cpu-env UserId=qzf7nj(7891890) GroupId=users(100) MCS_label=N/A Priority=5703985 Nice=0 Account=ml_at_uva QOS=normal JobState=RUNNING Reason=None Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:03 TimeLimit=00:05:00 TimeMin=N/A SubmitTime=2026-11-07T11:47:43 EligibleTime=2026-11-07T11:47:43 AccrueTime=2026-11-07T11:47:43 StartTime=2026-11-07T11:48:11 EndTime=2026-11-07T11:53:12 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-07T11:48:11 Scheduler=Backfill Partition=standard-rivanna AllocNode:Sid=udc-aw32-1c0:638301 ReqNodeList=(null) ExcNodeList=(null) NodeList=udc-aw34-9c0 BatchHost=udc-aw34-9c0 NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=1,mem=2G,node=1,billing=2 AllocTRES=cpu=1,mem=2G,node=1,billing=2 Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=* MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_cpu_slurm_environment_audit_20261107_v1/audit.slurm WorkDir=/sfs/gpfs/tardis/home/qzf7nj/nerf StdErr=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_cpu_slurm_environment_audit_20261107_v1/slurm-22612282.err StdIn=/dev/null StdOut=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_cpu_slurm_environment_audit_20261107_v1/slurm-22612282.out TresPerTask=cpu=1 \n"
+  },
+  "scontrol_fields": {
+    "Account": "ml_at_uva",
+    "AccrueTime": "2026-11-07T11:47:43",
+    "AllocNode:Sid": "udc-aw32-1c0:638301",
+    "AllocTRES": "cpu=1,mem=2G,node=1,billing=2",
+    "BatchFlag": "1",
+    "BatchHost": "udc-aw34-9c0",
+    "CPUs/Task": "1",
+    "Command": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_cpu_slurm_environment_audit_20261107_v1/audit.slurm",
+    "Contiguous": "0",
+    "CoreSpec": "*",
+    "Deadline": "N/A",
+    "DelayBoot": "00:00:00",
+    "Dependency": "(null)",
+    "EligibleTime": "2026-11-07T11:47:43",
+    "EndTime": "2026-11-07T11:53:12",
+    "ExcNodeList": "(null)",
+    "ExitCode": "0:0",
+    "Features": "(null)",
+    "GroupId": "users(100)",
+    "JobId": "22612282",
+    "JobName": "b1-cpu-env",
+    "JobState": "RUNNING",
+    "LastSchedEval": "2026-11-07T11:48:11",
+    "Licenses": "(null)",
+    "LicensesAlloc": "(null)",
+    "MCS_label": "N/A",
+    "MinCPUsNode": "1",
+    "MinMemoryNode": "2G",
+    "MinTmpDiskNode": "0",
+    "Network": "(null)",
+    "Nice": "0",
+    "NodeList": "udc-aw34-9c0",
+    "NtasksPerN:B:S:C": "0:0:*:1",
+    "NumCPUs": "1",
+    "NumNodes": "1",
+    "NumTasks": "1",
+    "OverSubscribe": "OK",
+    "Partition": "standard-rivanna",
+    "Priority": "5703985",
+    "QOS": "normal",
+    "Reason": "None",
+    "Reboot": "0",
+    "ReqB:S:C:T": "0:0:*:*",
+    "ReqNodeList": "(null)",
+    "ReqTRES": "cpu=1,mem=2G,node=1,billing=2",
+    "Requeue": "1",
+    "Restarts": "0",
+    "RunTime": "00:00:03",
+    "Scheduler": "Backfill",
+    "SecsPreSuspend": "0",
+    "Socks/Node": "*",
+    "StartTime": "2026-11-07T11:48:11",
+    "StdErr": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_cpu_slurm_environment_audit_20261107_v1/slurm-22612282.err",
+    "StdIn": "/dev/null",
+    "StdOut": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_cpu_slurm_environment_audit_20261107_v1/slurm-22612282.out",
+    "SubmitTime": "2026-11-07T11:47:43",
+    "SuspendTime": "None",
+    "TimeLimit": "00:05:00",
+    "TimeMin": "N/A",
+    "TresPerTask": "cpu=1",
+    "UserId": "qzf7nj(7891890)",
+    "WorkDir": "/sfs/gpfs/tardis/home/qzf7nj/nerf"
+  },
+  "self_cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+  "self_cgroup_namespace": "cgroup:[4026531835]",
+  "self_status_fields": [
+    "NSpid:\t550255",
+    "SigBlk:\t0000000000010000",
+    "SigIgn:\t0000000001001000",
+    "SigCgt:\t0000000180806aff",
+    "Seccomp:\t0"
+  ],
+  "simulation": {
+    "child_after_samples": [
+      {
+        "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+        "pgrp": 550272,
+        "pid": 550272,
+        "ppid": 1,
+        "state": "R"
+      },
+      {
+        "pid": 550272,
+        "state": "ABSENT"
+      }
+    ],
+    "child_before": {
+      "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+      "pgrp": 550272,
+      "pid": 550272,
+      "ppid": 550268,
+      "state": "S"
+    },
+    "child_report": {
+      "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+      "pgrp": 550272,
+      "pid": 550272,
+      "ppid": 550268
+    },
+    "kind": "LOCAL_OWN_PROCESS_PARENT_SIGTERM_ONLY",
+    "parent_before": {
+      "cgroup": "12:devices:/slurm/uid_7891890/job_22612282/step_batch/task_0\n11:hugetlb:/\n10:cpuset:/slurm/uid_7891890/job_22612282/step_batch/task_0\n9:perf_event:/\n8:freezer:/slurm/uid_7891890/job_22612282/step_batch\n7:memory:/slurm/uid_7891890/job_22612282/step_batch/task_0\n6:net_cls,net_prio:/\n5:pids:/system.slice/slurm.service\n4:rdma:/\n3:blkio:/system.slice/slurm.service\n2:cpu,cpuacct:/slurm/uid_7891890/job_22612282/step_batch/task_0\n1:name=systemd:/system.slice/slurm.service\n",
+      "pgrp": 550255,
+      "pid": 550268,
+      "ppid": 550255,
+      "state": "S"
+    },
+    "parent_kill_observation": "DIRECT_CHILD_EXITED_OR_ZOMBIE",
+    "parent_pid": 550268,
+    "parent_returncode": -15,
+    "slurm_preemption_test": false
+  },
+  "source_sha256": {
+    "audit_cpu.py": "dea75e15024ba9a9b5bccb27b5466f9cb7c887440b13ca2911a061ea7bcd672b",
+    "sim_child.py": "b7aa0627f78f926469a90ab428adf1ef0f07e86018f6d24af1a64973ca145bf5",
+    "sim_parent.py": "53fc6a5fabae7d3fa5e14650aca92f2408074a22f6ef3cfec4eb04092b3f9b91",
+    "watchdog.py": "c41ed1e5943963aa4d725135f9f0192ae74fb69827f6f6ccfda4594066f90bcf"
+  },
+  "squeue": {
+    "argv": [
+      "squeue",
+      "-h",
+      "-j",
+      "22612282",
+      "-o",
+      "%i|%T|%P|%b|%j"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "22612282|RUNNING|standard-rivanna|N/A|b1-cpu-env\n"
+  },
+  "status": "OBSERVED_NEEDS_CPU_AUDIT"
+}

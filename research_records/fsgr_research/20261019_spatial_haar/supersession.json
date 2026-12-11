@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-19T03:51:12.500181+00:00",
+  "reason": "GPU global gather backward has pathological many-to-one atomic contention; replace with mathematically equivalent broadcast sum in a new source snapshot. No spatial quality results available. Reuse unchanged audit and dense control.",
+  "command": [
+    "scancel",
+    "21571464",
+    "21571465",
+    "21571466",
+    "21571467",
+    "21571468",
+    "21571469",
+    "21571471"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "superseded_by": "20261019_spatial_haar_v2"
+}

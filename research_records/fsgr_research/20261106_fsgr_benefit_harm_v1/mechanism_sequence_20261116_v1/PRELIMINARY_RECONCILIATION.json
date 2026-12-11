@@ -1,0 +1,360 @@
+{
+  "status": "PRELIMINARY_READ_ONLY_RECONCILIATION",
+  "pairs": [
+    {
+      "seed": 42,
+      "arm": "C00",
+      "core_metrics": {
+        "dreamsim_mean": 0.47523746093114216,
+        "gaussian_count": 507831,
+        "lpips": 0.6762050966421763,
+        "psnr": 13.043604278564453,
+        "ssim": 0.43882373770078026,
+        "worst_20_percent_dreamsim": 0.7484527230262756
+      },
+      "attention_metrics": {
+        "dreamsim_mean": 0.431950302918752,
+        "gaussian_count": 498668,
+        "lpips": 0.6538561224937439,
+        "psnr": 13.778331184387207,
+        "ssim": 0.43957512776056923,
+        "worst_20_percent_dreamsim": 0.7587201793988546
+      },
+      "prefix_receipts_equal": true,
+      "core_prefix": {
+        "checkpoint_sha256": "2f85ac287f7729ba4312194c601ed940f60872f00c3098d0fccefbeac01bb192",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "5e4e062000763a2508cc4807feb660144f77a653bc1194dbaad137afcbe1f892",
+        "metadata_sha256": "b1c19e3d46c640e3ac57b97c5d24174eaf2793dac0e5193165e8f07a3bc64159",
+        "photo_loss_sha256_new": "0bab625c7c2ef8e60012ff50f93330f611e5a82b64e46ef582966bb4feab39db",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "52019a993c6f20cfaa1f98fb001265f37758171cb24c3a66a98805505f68b90f"
+      },
+      "attention_prefix": {
+        "checkpoint_sha256": "2f85ac287f7729ba4312194c601ed940f60872f00c3098d0fccefbeac01bb192",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "5e4e062000763a2508cc4807feb660144f77a653bc1194dbaad137afcbe1f892",
+        "metadata_sha256": "b1c19e3d46c640e3ac57b97c5d24174eaf2793dac0e5193165e8f07a3bc64159",
+        "photo_loss_sha256_new": "0bab625c7c2ef8e60012ff50f93330f611e5a82b64e46ef582966bb4feab39db",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "52019a993c6f20cfaa1f98fb001265f37758171cb24c3a66a98805505f68b90f"
+      },
+      "core_task": {
+        "arm": "C00",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 28,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261107_merged_discovery_core44_v1/results/core/t04_s42_r0_C00_aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed42",
+        "repeat": 0,
+        "seed": 42,
+        "start_step": 1001,
+        "task_id": "t04_s42_r0_C00_aligned"
+      },
+      "attention_task": {
+        "arm": "C00",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 28,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s42_C00_aligned",
+        "policy": "aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed42",
+        "repeat": 0,
+        "seed": 42,
+        "start_step": 1001,
+        "task_id": "attention_t04_s42_C00_aligned"
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "C11",
+      "core_metrics": {
+        "dreamsim_mean": 0.4287872234980265,
+        "gaussian_count": 502557,
+        "lpips": 0.65998073220253,
+        "psnr": 13.431661033630371,
+        "ssim": 0.4432385494311651,
+        "worst_20_percent_dreamsim": 0.7383437156677246
+      },
+      "attention_metrics": {
+        "dreamsim_mean": 0.47429944276809693,
+        "gaussian_count": 502681,
+        "lpips": 0.6814212779204051,
+        "psnr": 13.167043813069661,
+        "ssim": 0.43353400429089867,
+        "worst_20_percent_dreamsim": 0.7669522762298584
+      },
+      "prefix_receipts_equal": true,
+      "core_prefix": {
+        "checkpoint_sha256": "2f85ac287f7729ba4312194c601ed940f60872f00c3098d0fccefbeac01bb192",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "5e4e062000763a2508cc4807feb660144f77a653bc1194dbaad137afcbe1f892",
+        "metadata_sha256": "b1c19e3d46c640e3ac57b97c5d24174eaf2793dac0e5193165e8f07a3bc64159",
+        "photo_loss_sha256_new": "0bab625c7c2ef8e60012ff50f93330f611e5a82b64e46ef582966bb4feab39db",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "52019a993c6f20cfaa1f98fb001265f37758171cb24c3a66a98805505f68b90f"
+      },
+      "attention_prefix": {
+        "checkpoint_sha256": "2f85ac287f7729ba4312194c601ed940f60872f00c3098d0fccefbeac01bb192",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "5e4e062000763a2508cc4807feb660144f77a653bc1194dbaad137afcbe1f892",
+        "metadata_sha256": "b1c19e3d46c640e3ac57b97c5d24174eaf2793dac0e5193165e8f07a3bc64159",
+        "photo_loss_sha256_new": "0bab625c7c2ef8e60012ff50f93330f611e5a82b64e46ef582966bb4feab39db",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "52019a993c6f20cfaa1f98fb001265f37758171cb24c3a66a98805505f68b90f"
+      },
+      "core_task": {
+        "arm": "C11",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 30,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261107_merged_discovery_core44_v1/results/core/t04_s42_r0_C11_aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed42",
+        "repeat": 0,
+        "seed": 42,
+        "start_step": 1001,
+        "task_id": "t04_s42_r0_C11_aligned"
+      },
+      "attention_task": {
+        "arm": "C11",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 30,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261113_attention_recovery_v1/attention_t04_s42_C11_aligned",
+        "policy": "aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed42",
+        "repeat": 0,
+        "seed": 42,
+        "start_step": 1001,
+        "task_id": "attention_t04_s42_C11_aligned"
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "C00",
+      "core_metrics": {
+        "dreamsim_mean": 0.4228564182917277,
+        "gaussian_count": 483114,
+        "lpips": 0.6597103695074717,
+        "psnr": 13.753731536865235,
+        "ssim": 0.4462726245323817,
+        "worst_20_percent_dreamsim": 0.6851097146670023
+      },
+      "attention_metrics": {
+        "dreamsim_mean": 0.3999663472175598,
+        "gaussian_count": 489459,
+        "lpips": 0.648578139146169,
+        "psnr": 13.708461634318034,
+        "ssim": 0.45191385348637897,
+        "worst_20_percent_dreamsim": 0.6993566751480103
+      },
+      "prefix_receipts_equal": true,
+      "core_prefix": {
+        "checkpoint_sha256": "a92a9f52f2bec3b609e7913ba635b84062eb59d8aba7a39df02ad96952259814",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "d8292c2457a8d8acac0299951ad573461a7fe5a16683ce78d9e57e4d3d71bd15",
+        "metadata_sha256": "28289ac48e714811f2129a146ce264ee3a5e782ac00459ca2f8d2406c3a48940",
+        "photo_loss_sha256_new": "7225746566128df86b39a7e2ce4cedecb9d82a313c86476a9582a77c51f53c1c",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "3bd8f76d5373e7f28f84a131ed06e191b30c081e1dc0c63aeeb4025744fcd332"
+      },
+      "attention_prefix": {
+        "checkpoint_sha256": "a92a9f52f2bec3b609e7913ba635b84062eb59d8aba7a39df02ad96952259814",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "d8292c2457a8d8acac0299951ad573461a7fe5a16683ce78d9e57e4d3d71bd15",
+        "metadata_sha256": "28289ac48e714811f2129a146ce264ee3a5e782ac00459ca2f8d2406c3a48940",
+        "photo_loss_sha256_new": "7225746566128df86b39a7e2ce4cedecb9d82a313c86476a9582a77c51f53c1c",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "3bd8f76d5373e7f28f84a131ed06e191b30c081e1dc0c63aeeb4025744fcd332"
+      },
+      "core_task": {
+        "arm": "C00",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 40,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261107_merged_discovery_core44_v1/results/core/t04_s43_r0_C00_aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed43",
+        "repeat": 0,
+        "seed": 43,
+        "start_step": 1001,
+        "task_id": "t04_s43_r0_C00_aligned"
+      },
+      "attention_task": {
+        "arm": "C00",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 40,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C00_aligned",
+        "policy": "aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed43",
+        "repeat": 0,
+        "seed": 43,
+        "start_step": 1001,
+        "task_id": "attention_t04_s43_C00_aligned"
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "C11",
+      "core_metrics": {
+        "dreamsim_mean": 0.393509578704834,
+        "worst_20_percent_dreamsim": 0.6542642116546631,
+        "psnr": 13.85301170349121,
+        "ssim": 0.44676634669303894,
+        "lpips": 0.6386334498723348,
+        "gaussian_count": 481571
+      },
+      "attention_metrics": {
+        "dreamsim_mean": 0.41783618927001953,
+        "gaussian_count": 485771,
+        "lpips": 0.6549922724564871,
+        "psnr": 13.443471209208171,
+        "ssim": 0.44388607839743294,
+        "worst_20_percent_dreamsim": 0.7429038286209106
+      },
+      "prefix_receipts_equal": true,
+      "core_prefix": {
+        "checkpoint_sha256": "a92a9f52f2bec3b609e7913ba635b84062eb59d8aba7a39df02ad96952259814",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "d8292c2457a8d8acac0299951ad573461a7fe5a16683ce78d9e57e4d3d71bd15",
+        "metadata_sha256": "28289ac48e714811f2129a146ce264ee3a5e782ac00459ca2f8d2406c3a48940",
+        "photo_loss_sha256_new": "7225746566128df86b39a7e2ce4cedecb9d82a313c86476a9582a77c51f53c1c",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "3bd8f76d5373e7f28f84a131ed06e191b30c081e1dc0c63aeeb4025744fcd332"
+      },
+      "attention_prefix": {
+        "checkpoint_sha256": "a92a9f52f2bec3b609e7913ba635b84062eb59d8aba7a39df02ad96952259814",
+        "component_digests_verified": true,
+        "first_photo_loss_basis": "same-source whole native loss dictionary digest",
+        "first_photo_loss_verified": true,
+        "first_rgb_verified": true,
+        "historical_loss_dict_sha256": "d8292c2457a8d8acac0299951ad573461a7fe5a16683ce78d9e57e4d3d71bd15",
+        "metadata_sha256": "28289ac48e714811f2129a146ce264ee3a5e782ac00459ca2f8d2406c3a48940",
+        "photo_loss_sha256_new": "7225746566128df86b39a7e2ce4cedecb9d82a313c86476a9582a77c51f53c1c",
+        "rebound_groups": [
+          "features_dc",
+          "features_rest",
+          "means",
+          "opacities",
+          "quats",
+          "scales"
+        ],
+        "sidecar_sha256": "3bd8f76d5373e7f28f84a131ed06e191b30c081e1dc0c63aeeb4025744fcd332"
+      },
+      "core_task": {
+        "arm": "C11",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 42,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_core44_recovery_v1/t04_s43_r0_C11_aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed43",
+        "repeat": 0,
+        "seed": 43,
+        "start_step": 1001,
+        "task_id": "t04_s43_r0_C11_aligned"
+      },
+      "attention_task": {
+        "arm": "C11",
+        "capture": "t04",
+        "context": "aligned",
+        "end_step": 29999,
+        "index": 42,
+        "output_dir": "/scratch/qzf7nj/wriva/fsgr_research/20261110_attention_full_v1/attention_t04_s43_C11_aligned",
+        "policy": "aligned",
+        "prefixdir": "/scratch/qzf7nj/wriva/fsgr_research/20261101_t04_paired_growth_attribution_v1/prefixes/seed43",
+        "repeat": 0,
+        "seed": 43,
+        "start_step": 1001,
+        "task_id": "attention_t04_s43_C11_aligned"
+      }
+    }
+  ],
+  "source_hashes": {
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/intervention.py": "018e73b09485b1ac8d87ccd14674ed2fa4b00190480e3801832eb68e343b8162",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/attention_full_20261110_v1/full_worker.py": "567aecfcb34858ff60a1ec08ee995ba898443884b22ebca242d94917d9bcb7dc",
+    "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/user_override_20261107_v1/discovery_core44_v1/merged_candidate_v2/worker.py": "4386dbf6e6a77520720e85090a69d8fa0254249acb86c4c648046f5582eeb8f9"
+  },
+  "known_harness_differences": [
+    "Attention wrapper computes and accumulates additional error-only priority even under aligned policy.",
+    "Attention wrapper subclasses strategy, records threshold options, and resets additional buffers.",
+    "Additional computation may change timing; source inspection alone does not prove numerical equivalence or causation."
+  ],
+  "limits": "Prefix receipt equality is metadata evidence only, not all-step execution equivalence. No discrepancy resolved by this audit alone."
+}

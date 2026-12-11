@@ -1,0 +1,65 @@
+{
+  "split": "reconstruction_validation",
+  "num_images": 5,
+  "per_image": [
+    {
+      "image_stem": "image_000020",
+      "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+      "psnr": 21.705533981323242,
+      "ssim": 0.6256873607635498,
+      "lpips": 0.36115482449531555,
+      "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+      "prediction_sha256": "0b9dae9d8b2493b9afcf7f1710e5f898d9d5acead6ead9e99b10d3d9429a4b1b"
+    },
+    {
+      "image_stem": "image_000050",
+      "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+      "psnr": 22.019086837768555,
+      "ssim": 0.7111595869064331,
+      "lpips": 0.3033023476600647,
+      "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+      "prediction_sha256": "d4956c54de6544b0cba90e7a6953cba1fecaa370cc28e1f2458f6ee3df2cf7ed"
+    },
+    {
+      "image_stem": "image_000055",
+      "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+      "psnr": 23.49456214904785,
+      "ssim": 0.7989283204078674,
+      "lpips": 0.3747463524341583,
+      "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+      "prediction_sha256": "699e26c52f09bdb49a88d154a054f8f8a0f32264e38967592a13a82cb11c3abe"
+    },
+    {
+      "image_stem": "image_000061",
+      "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+      "psnr": 26.046659469604492,
+      "ssim": 0.7515448927879333,
+      "lpips": 0.3744412362575531,
+      "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+      "prediction_sha256": "e5282f2a429706466cc5089880614897626d22be2a3a2c2814b6c3ea9cba94cf"
+    },
+    {
+      "image_stem": "image_000076",
+      "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+      "psnr": 19.852693557739258,
+      "ssim": 0.6423844695091248,
+      "lpips": 0.3633919358253479,
+      "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+      "prediction_sha256": "feab9ca41155d0a23d26f160c41c8a1cfe27cb2d6a919d5775f4ba3d38e5c445"
+    }
+  ],
+  "aggregate": {
+    "psnr": 22.62370719909668,
+    "ssim": 0.7059409260749817,
+    "lpips": 0.3554073393344879
+  },
+  "settings": {
+    "antialiased": false,
+    "cap": true
+  },
+  "gaussians": 891975,
+  "changed_scale_fraction": 0.22636395692825317,
+  "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_vggt_splatfacto_seed42/training/paper1_v2_vggt_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+  "training_steps": 0,
+  "note": "Inference diagnostic; no geometric ground truth or method novelty claim"
+}

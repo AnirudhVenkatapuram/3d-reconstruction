@@ -1,0 +1,12 @@
+{
+  "job": "21583716",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=ml_at_uva",
+    "--job-name=fsgr_control_tests",
+    "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_interventions/tests_slurm.out",
+    "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_interventions/tests_slurm.err",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_interventions/run_tests.slurm"
+  ]
+}

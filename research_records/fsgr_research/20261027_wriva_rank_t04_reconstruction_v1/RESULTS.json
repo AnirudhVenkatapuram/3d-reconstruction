@@ -1,0 +1,131 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 60.948595645837486,
+      "initial_gaussians": 460710,
+      "final_gaussians": 460710,
+      "aggregate": {
+        "psnr": 22.63503443400065,
+        "ssim": 0.6915195405483245,
+        "lpips": 0.43342744211355844,
+        "dreamsim": 0.12152095635732015,
+        "dreamsim_std": 0.09803136201568513,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "fsgr_disabled": {
+      "status": "complete",
+      "training_seconds": 61.016617770073935,
+      "initial_gaussians": 460710,
+      "final_gaussians": 460710,
+      "aggregate": {
+        "psnr": 22.635070037841796,
+        "ssim": 0.6915191570917766,
+        "lpips": 0.4334264357884725,
+        "dreamsim": 0.12151459852854411,
+        "dreamsim_std": 0.09803956874983065,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_rank": {
+      "status": "complete",
+      "training_seconds": 72.84802028443664,
+      "initial_gaussians": 460710,
+      "final_gaussians": 460710,
+      "aggregate": {
+        "psnr": 22.646611404418945,
+        "ssim": 0.6915775696436565,
+        "lpips": 0.4334443658590317,
+        "dreamsim": 0.12163413763046264,
+        "dreamsim_std": 0.0983363619205884,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "fsgr_disabled": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.5333333333333333,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.9333333333333333,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": false
+    },
+    "saliency_rank": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.5333333333333333,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.9333333333333333,
+        "large_regressions": [],
+        "pass_gate": true
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.4666666666666667,
+        "large_regressions": [],
+        "pass_gate": false
+      }
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "fsgr_disabled": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_rank": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1/human_review/index.html"
+}

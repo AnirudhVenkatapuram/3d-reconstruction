@@ -1,0 +1,751 @@
+{
+  "updated_utc": "2026-10-28T14:08:39.855082+00:00",
+  "primary": "DreamSim open_clip_vitb32 lower is better",
+  "scope": "Completed entries below are auxiliary t02 VGGT-pose diagnostics unless explicitly marked WRIVA. Primary Paper2 comparison now uses WRIVA poses, reconstruction and heldout validation screens; no reporting-test selection.",
+  "completed": [
+    {
+      "kind": "loss",
+      "option": "frozen",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/stock/base_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.13353500366211,
+        "ssim": 0.7220538854598999,
+        "lpips": 0.3363056480884552,
+        "dreamsim": 0.06367354393005371,
+        "dreamsim_std": 0.048133372279468636,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "loss",
+      "option": "native",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/stock/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.110733413696288,
+        "ssim": 0.7196720600128174,
+        "lpips": 0.33730652928352356,
+        "dreamsim": 0.0685408353805542,
+        "dreamsim_std": 0.04649755457601057,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "loss",
+      "option": "VGGT",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/residual/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.094467163085938,
+        "ssim": 0.7193791747093201,
+        "lpips": 0.3369031548500061,
+        "dreamsim": 0.06870368719100953,
+        "dreamsim_std": 0.047358230655897504,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "loss",
+      "option": "WD_R",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2/wd_r/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 21.90842208862305,
+        "ssim": 0.6821880459785461,
+        "lpips": 0.33931801915168763,
+        "dreamsim": 0.09647716283798217,
+        "dreamsim_std": 0.07359146088446544,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "combination",
+      "option": "WD_R_plus_VGGT",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_combination_v1/wd_r_residual/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 21.883316802978516,
+        "ssim": 0.6823678731918335,
+        "lpips": 0.3385893166065216,
+        "dreamsim": 0.09577831029891967,
+        "dreamsim_std": 0.07315686374464457,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "small_updates",
+      "option": "native_lr01",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/stock/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.371654891967772,
+        "ssim": 0.7259176850318909,
+        "lpips": 0.3337464272975922,
+        "dreamsim": 0.06414660215377807,
+        "dreamsim_std": 0.04823318852338576,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "small_updates",
+      "option": "VGGT_lr01",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1/stability_lr01/residual/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.371716690063476,
+        "ssim": 0.7259243726730347,
+        "lpips": 0.33360831141471864,
+        "dreamsim": 0.06407425403594971,
+        "dreamsim_std": 0.04818979091479817,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "camera",
+      "option": "pose_Adam",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1/full/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 17.58974895477295,
+        "ssim": 0.6124801635742188,
+        "lpips": 0.4691901743412018,
+        "dreamsim": 0.2425976037979126,
+        "dreamsim_std": 0.25886875682413585,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "camera",
+      "option": "pose_backtracking",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_backtracking_v1/results/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.149617004394532,
+        "ssim": 0.7221028208732605,
+        "lpips": 0.33594362139701844,
+        "dreamsim": 0.06390016078948975,
+        "dreamsim_std": 0.04856350381325862,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "rendering",
+      "option": "AA",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_render_geometry_probe_v1/results/antialiased/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 22.47909164428711,
+        "ssim": 0.6978610157966614,
+        "lpips": 0.3750294327735901,
+        "dreamsim": 0.07322542667388916,
+        "dreamsim_std": 0.048095909226161436,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "rendering",
+      "option": "needle_cap10",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_render_geometry_probe_v1/results/needle_cap10/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 22.62370719909668,
+        "ssim": 0.7059409260749817,
+        "lpips": 0.3554073393344879,
+        "dreamsim": 0.07478026151657105,
+        "dreamsim_std": 0.05081796229903532,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "rendering",
+      "option": "AA_plus_cap10",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_render_geometry_probe_v1/results/both/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 22.071670913696288,
+        "ssim": 0.6854057788848877,
+        "lpips": 0.3907812535762787,
+        "dreamsim": 0.08716330528259278,
+        "dreamsim_std": 0.05069655013135818,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "density_allocation",
+      "option": "stock",
+      "pose_source": "VGGT",
+      "protocol": "reconstruction",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/stock/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.54966468811035,
+        "ssim": 0.7288901090621949,
+        "lpips": 0.3300622940063477,
+        "dreamsim": 0.06380858421325683,
+        "dreamsim_std": 0.04564048602154059,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "density_allocation",
+      "option": "native_allocation",
+      "pose_source": "VGGT",
+      "protocol": "reconstruction",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/native_allocation/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.178203964233397,
+        "ssim": 0.7139164686203003,
+        "lpips": 0.343012273311615,
+        "dreamsim": 0.068577241897583,
+        "dreamsim_std": 0.050053921195641386,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "density_allocation",
+      "option": "guided_allocation",
+      "pose_source": "VGGT",
+      "protocol": "reconstruction",
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1/guided_allocation/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 23.22752113342285,
+        "ssim": 0.7162381529808044,
+        "lpips": 0.34008715152740476,
+        "dreamsim": 0.07038246393203736,
+        "dreamsim_std": 0.059531114415428306,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "num_views": 5
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "stock",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/stock/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.650387954711913,
+        "ssim": 0.7351519465446472,
+        "lpips": 0.31908809542655947,
+        "dreamsim": 0.05057446956634522,
+        "dreamsim_std": 0.040368293734315816,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "frozen",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/stock/base_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.380745315551756,
+        "ssim": 0.7295945525169373,
+        "lpips": 0.32355316281318663,
+        "dreamsim": 0.05149366855621338,
+        "dreamsim_std": 0.03975196456022468,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "fsgr_disabled",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/fsgr_disabled/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.650270843505858,
+        "ssim": 0.7351550579071044,
+        "lpips": 0.3190669775009155,
+        "dreamsim": 0.050622403621673584,
+        "dreamsim_std": 0.040374191212482737,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "saliency_05",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/saliency_05/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.655422592163085,
+        "ssim": 0.7352338433265686,
+        "lpips": 0.31900693774223327,
+        "dreamsim": 0.05046210289001465,
+        "dreamsim_std": 0.040533336501513556,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "saliency_10",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/saliency_10/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.658195114135744,
+        "ssim": 0.7352690935134888,
+        "lpips": 0.318971186876297,
+        "dreamsim": 0.05035268068313599,
+        "dreamsim_std": 0.040296964800032364,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "saliency_rank",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/saliency_rank/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.658377838134765,
+        "ssim": 0.7352265596389771,
+        "lpips": 0.31897920966148374,
+        "dreamsim": 0.050145971775054934,
+        "dreamsim_std": 0.0399162287608163,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "feature_contrast",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/feature_contrast/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.641540908813475,
+        "ssim": 0.7350986003875732,
+        "lpips": 0.3192160606384277,
+        "dreamsim": 0.05078481435775757,
+        "dreamsim_std": 0.040312491931822764,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "reconstruction",
+      "option": "rgb_edges",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2/rgb_edges/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 24.65341987609863,
+        "ssim": 0.7350300788879395,
+        "lpips": 0.31920105814933775,
+        "dreamsim": 0.050647616386413574,
+        "dreamsim_std": 0.040192961071082355,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "stock",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/stock/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.005650901794434,
+        "ssim": 0.36171374320983884,
+        "lpips": 0.5556116819381713,
+        "dreamsim": 0.2979779362678528,
+        "dreamsim_std": 0.09820483620383591,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "frozen",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/stock/base_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.005369949340821,
+        "ssim": 0.3629526078701019,
+        "lpips": 0.5563241064548492,
+        "dreamsim": 0.3001364231109619,
+        "dreamsim_std": 0.09801638729145261,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "fsgr_disabled",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/fsgr_disabled/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.005907821655274,
+        "ssim": 0.36167622208595274,
+        "lpips": 0.5556276202201843,
+        "dreamsim": 0.2982590913772583,
+        "dreamsim_std": 0.09824350750928504,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "saliency_05",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/saliency_05/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.006376647949219,
+        "ssim": 0.36179611682891843,
+        "lpips": 0.5556624889373779,
+        "dreamsim": 0.29800004959106446,
+        "dreamsim_std": 0.09807080280762205,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "saliency_10",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1/saliency_10/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.008809089660645,
+        "ssim": 0.36188921332359314,
+        "lpips": 0.5556256711483002,
+        "dreamsim": 0.29817713499069215,
+        "dreamsim_std": 0.09804056030777421,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "saliency_rank",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2/saliency_rank/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.00891933441162,
+        "ssim": 0.36189923286437986,
+        "lpips": 0.5556124091148377,
+        "dreamsim": 0.2981187582015991,
+        "dreamsim_std": 0.09816706224770792,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "feature_contrast",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2/feature_contrast/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.00076904296875,
+        "ssim": 0.3614940822124481,
+        "lpips": 0.5555030107498169,
+        "dreamsim": 0.29750221967697144,
+        "dreamsim_std": 0.09820958387080661,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    },
+    {
+      "kind": "WRIVA_saliency_continuation",
+      "pose_source": "WRIVA",
+      "protocol": "heldout",
+      "option": "rgb_edges",
+      "base_training_seed": 42,
+      "continuation_order_seed": 42,
+      "num_views": 5,
+      "metrics": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2/rgb_edges/final_validation/metrics_dreamsim.json",
+      "aggregate": {
+        "psnr": 15.004742622375488,
+        "ssim": 0.3615591049194336,
+        "lpips": 0.5555526196956635,
+        "dreamsim": 0.29748146533966063,
+        "dreamsim_std": 0.09863558343132485,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "selection_split": "validation",
+      "reporting_test_scored": false
+    }
+  ],
+  "active": "20261027_density_allocation_v1",
+  "active_wriva_screens": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1"
+  },
+  "confirmation_decision": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/RANK_CONFIRMATION_DECISION.json",
+  "completed_depth_discovery": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_DEPTH_DISCOVERY.json",
+  "depth_confirmation_decision": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/DEPTH_CONFIRMATION_DECISION.json",
+  "active_depth_confirmation": {
+    "t04_s42_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_reconstruction_confirmation_v1",
+    "t04_s42_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_heldout_confirmation_v1",
+    "t02_s43_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_reconstruction_confirmation_v1",
+    "t02_s43_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_heldout_confirmation_v1"
+  },
+  "completed_depth_confirmation": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_DEPTH_CONFIRMATION.json",
+  "completed_depth_channel_parity": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_channel_parity_v2/probe/RESULTS.json",
+  "active_depth_gradient_routing": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_reconstruction_routing_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_heldout_routing_v1"
+  },
+  "completed_depth_gradient_routing": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_reconstruction_routing_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_heldout_routing_v1"
+  },
+  "active_depth_routing_replication": {
+    "t04_s42_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_reconstruction_routing_confirmation_v1",
+    "t04_s42_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_heldout_routing_confirmation_v1",
+    "t02_s43_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_reconstruction_routing_confirmation_v1",
+    "t02_s43_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_heldout_routing_confirmation_v1"
+  },
+  "active_geometry_initialization": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_geometry_init_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_geometry_init_heldout_v1"
+  },
+  "active_evidence_revision_status": "free_space_unpaired_complete_mixed_shared_prefix_canary_running",
+  "completed_depth_routing_replication": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_DEPTH_ROUTING_CONFIRMATION.md",
+  "completed_camera_clearance_screen": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_clearance_screen_v1/RESULTS.md",
+  "completed_free_space_controls": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_free_space_reconstruction_v1/RESULTS.json",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_free_space_heldout_v1/RESULTS.json"
+  },
+  "free_space_status": "dense_weight001_mean_gain_does_not_pass_gates_heldout_worse_pre_guidance_divergence",
+  "paired_free_space_canary": {
+    "job_id": "22092467",
+    "account": "ml_at_uva",
+    "hardware": "A6000",
+    "status": "submitted",
+    "path": "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_canary_v1"
+  },
+  "publication_hardware_audit": "Historical Paper1 and some Paper2 controls differ in GPU model; no causal claim from old-vs-fresh score gaps. A separate A6000 Paper1 cohort is being prepared by the audit agent.",
+  "method_claim": "No reliable FSGR improvement established; reporting-test scoring remains unused for current method selection.",
+  "active_research": {
+    "paired_free_space": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1",
+      "repeat_canary_job": "22092525",
+      "full_array_job": "22092589",
+      "collector_job": "22092615",
+      "status": "complete_all16branches_no_setting_passes_all_paired_per_view_gates",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "prefixes": 4,
+      "arms_per_prefix": 4,
+      "repeat_canary_status": "passed_two_extra_zero_weight_forks_same_state_same_first_forward"
+    },
+    "camera_clearance_confirmation": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_camera_clearance_confirmation_v1",
+      "job_id": "22092568",
+      "status": "complete_all4_per_view_gates_failed",
+      "scope": "four frozen heldout fields; locked unguarded.25radius; no SGD",
+      "scoring_recovery_job": "22092803",
+      "scoring_recovery_status": "completed0:0",
+      "result": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_camera_clearance_confirmation_v1/RESULTS.json"
+    },
+    "paper1_harmonization": {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1",
+      "array_job": "22092492",
+      "collector_job": "22092493",
+      "status": "all216_A6000_complete_collection_recovery_passed",
+      "replacement_count": 105,
+      "preserved_count": 111,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "throttle": 3,
+      "nice": 1000,
+      "replacement_completed": 105,
+      "replacement_running": 0,
+      "collector_recovery": "22102322",
+      "collector_recovery_path": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collection_recovery_v1",
+      "collector_failure_reason": "Original collector required one runner hash for all cells; manifest already pins36legitimateempty-val runner hashes separately. All216actualexpectedrunnerhashesindependentlyverified. Correctedversionedcollectorretainsallchecks; no retraining.",
+      "collector_recovery_status": "complete0:0",
+      "controls_passed": true,
+      "results": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collection_recovery_v1/results"
+    },
+    "canonical_components": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2",
+      "status": "all12canaries_passed_all8cheap30k_complete_feature_full30k_deferred",
+      "canary_array": "22092881",
+      "release_controller": "22092882",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "canary_tasks": 12,
+      "cheap_full_tasks_after_pass": 8,
+      "feature_full_tasks_deferred": 4,
+      "plan_sha256": "c96f8ba79f9bd76dceff14fa852aaad87d11351770b8adeeb4b9b62f1ffc6e9e",
+      "resource_rule": "5M final population abort on all arms; no algorithmic point cap or quality-based stop; temporary split memory not bounded",
+      "tests_passed": 9,
+      "cheap_full_job": "22094198",
+      "cheap_collector_job": "22094199"
+    },
+    "original_feature_endpoints": {
+      "array_job": "22102509",
+      "collector_job": "22102510",
+      "status": "feature_two_running_full_two_queued",
+      "source": "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/original_feature_full_release_20261028_v1",
+      "original_beta": 0.1,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "concurrency": 2
+    },
+    "baseline_controls": {
+      "parity_job": "22102535",
+      "parity_status": "passed_output_and_loss_exact_grad_scale_matches_native_repeat",
+      "same_device_control_job": "22102720",
+      "same_device_status": "complete_identicalNative_runs_diverge_step1_ADC600_no_cause_of_finalgap_established",
+      "full_array": "22102536",
+      "collectors": [
+        "22102537",
+        "22102550"
+      ],
+      "status": "seed43_pair_running_remaining_queued",
+      "source": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1"
+    },
+    "validation_budget_pilot": {
+      "array_job": "22102617",
+      "collector_job": "22102638",
+      "status": "heldout_native50_running_othernative25_and9screens_queued",
+      "source": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1",
+      "training_counts": [
+        43,
+        22
+      ],
+      "targets_in_training": false,
+      "screen_updates": 3000,
+      "automatic_promotion": false
+    },
+    "recreation_budget_pilot": {
+      "array_job": "22102757",
+      "collector_job": "22102789",
+      "status": "native50_running_native25_queued",
+      "source": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2",
+      "training_and_teacher_counts": [
+        58,
+        37
+      ],
+      "context_counts": [
+        43,
+        22
+      ],
+      "validation_count": 5,
+      "reporting_count": 10,
+      "all15targets_in_training_and_teacher": true,
+      "selected_fsgr_pilots_submitted": false
+    }
+  },
+  "legacy_active_fields": "Historical compatibility keys can refer to completed studies; active_research is authoritative.",
+  "canonical_component_coverage_audit": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/ABLATION_COVERAGE_AUDIT_20261028.md",
+  "paired_canary_status": "six forks pass complete state and first RGB/camera/prior-sample parity; 23 focused paired-state/collection/control/free-space/clearance tests passed",
+  "current_method_claim": "Mixed outcomes, not uniformly worse. Shared-state weight.001 improves dense means on bothseeds; heldoutdependsseed/controlrepeat; originalperviewgatesfail. No statisticalequivalence/significance claim. No reduced-image FSGR benefit demonstrated.",
+  "latest_visual_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_free_space_visual_review/index.html",
+  "completed_camera_clearance_confirmation": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_camera_clearance_confirmation_v1/RESULTS.md",
+  "current_paper1_working_pdf": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/paper1_publication/manuscript_harmonized_20261028/manuscript_working.pdf",
+  "canonical_human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/paper1_publication/human_review_harmonized_20261028/index.html",
+  "canonical_human_review_scope": "80designatedtestpanels,364availablepredictions,116explicitunavailableof480slots;unrated;allseed42/budget100views;2captures\u00d72tracks",
+  "latest_validation": "32 focused tests passed across paired-state/collection/controls/free-space/clearance and canonical-components; working Paper1 PDF/source provenance/visual checks passed; no release/upload",
+  "proposed_sample_efficiency_protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/sample_efficiency_protocol.md",
+  "sample_efficiency_status": "native reducedbudget baselines launched in BOTH renderer-exposure tracks; FSGR budgetcomparisons await declaredconfiguration aftervalidation screening",
+  "canonical_feature_canary_finding": "beta.1 initial feature/photo RGB-gradient norm ratios about2560\u201312360; finite/frozen-guide/GT/RNG checks pass but no feature-only/Full30k quality endpoints. First-step diagnostic, not evidence for all training steps."
+}

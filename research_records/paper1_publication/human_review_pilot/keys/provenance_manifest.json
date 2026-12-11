@@ -1,0 +1,1605 @@
+{
+  "meta": {
+    "package": "paper1_human_review_pilot_v1",
+    "evidence_status": "historical_unharmonized_pilot",
+    "generated_by": "build_human_review.py",
+    "audit_path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/evidence_audit.json",
+    "audit_sha256": "21a8f883208fdf3f1f9a741bdaa598b24b1ef3ecc94a093a9daf711be608a9b5",
+    "selection": "Prespecified first/middle/last named targets 091,095,100; no metric ranking.",
+    "restriction": "Local-only image package; dataset redistribution terms still apply.",
+    "limitations": [
+      "Pipeline settings differ; these are not corrected controlled-run results.",
+      "Reference pixel grids differ; common reference is WRIVA Nerfacto. Each exact source pair is available.",
+      "Targets participate in calibration; reconstruction targets also participate in renderer fitting.",
+      "Historical protocols may differ beyond renderer target inclusion; do not interpret their difference causally.",
+      "A-F mappings shuffle per panel. Preserve keys before unblinding.",
+      "Do not attach these ratings to future v2 target IDs or checkpoints."
+    ]
+  },
+  "panels": [
+    {
+      "panel_id": "t02_holdout_100_image_000091",
+      "panel_sha256": "5016efb8a55a16537fc692f1fe28a982c27f8f32cac0bbe0fd7d1719c97d7a8e",
+      "sources": [
+        {
+          "panel_id": "t02_holdout_100_image_000091",
+          "code": "A",
+          "method": "VGGT + NeRF",
+          "image_stem": "image_000091",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "60dbe7f00305c62fd0f4b05945f5898f7083690c5a29f7c70f0c8a90cbbd675b",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "b025f608943c495b355c8e4d43365b59dbc9c89151d30224e3e3d17b01d804c8",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/config.yml",
+          "config_sha256": "266cbadd6a982093d67b20bf1c24c858b27db53ee037a197e6f56f3e55b609a1",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369/eval_img_0000.png",
+          "composite_sha256": "7286a8a01f416dda482f8a40128fb082a288738a80b5c43d7b552fa7bca514f1",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "9442cb22d511cfd435f9217d35883ea381714cc051a29f49012d675d2dac124c",
+          "blinded_pair": "pairs/t02_holdout_100_image_000091_A.png",
+          "pair_sha256": "7286a8a01f416dda482f8a40128fb082a288738a80b5c43d7b552fa7bca514f1",
+          "metrics": {
+            "psnr": 16.60154914855957,
+            "ssim": 0.2806200087070465,
+            "lpips": 0.6878913044929504,
+            "dreamsim": 0.24846386909484863
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000091",
+          "code": "B",
+          "method": "WRIVA + NeRF",
+          "image_stem": "image_000091",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "a9c6bee393982768bb1f668874079eb5af7cd478e831322a16b302b8eac24025",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "5ec3fde635748f93fddbb4fd70d990000b5addbc8f1e39c76f2288cc5244c74f",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/config.yml",
+          "config_sha256": "9e9fe7eea22a7837517b9f010e27b4b1e81ac429dba75d5c4b12772020a8a228",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288/eval_img_0000.png",
+          "composite_sha256": "b00f9977e8d7c8ca645c48e8d76f7bffcb132a9c7c8a2d6f70d2985ca7b56810",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "640f19c829701cc499f9d666eb04540310b9032e7cc74c63271b30d31408ec0c",
+          "blinded_pair": "pairs/t02_holdout_100_image_000091_B.png",
+          "pair_sha256": "b00f9977e8d7c8ca645c48e8d76f7bffcb132a9c7c8a2d6f70d2985ca7b56810",
+          "metrics": {
+            "psnr": 16.165647506713867,
+            "ssim": 0.28096306324005127,
+            "lpips": 0.6723495125770569,
+            "dreamsim": 0.19800549745559692
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000091",
+          "code": "C",
+          "method": "COLMAP + NeRF",
+          "image_stem": "image_000091",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "1c98006403d322515dedce761fcae0ee7ae661f87fc31f0f234f1b2e9ef6754a",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "0a3b95c3935983b86d8236ff24803c586672246795f1cb5864326cf910f4d39f",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/config.yml",
+          "config_sha256": "6f02c352bd76dc6d107981dbe035c7ae0e7bbb74b0718321c72b3f717f2f591c",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365/eval_img_0000.png",
+          "composite_sha256": "d25d1aba670a81e5c6c4d39a5bd6939b6e73f00ac0f917f72441ab44f8185f55",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "e773d8649ad8861064fb44a329fe6942f6011a6d86e70c9a205f5a2cca68aef8",
+          "blinded_pair": "pairs/t02_holdout_100_image_000091_C.png",
+          "pair_sha256": "d25d1aba670a81e5c6c4d39a5bd6939b6e73f00ac0f917f72441ab44f8185f55",
+          "metrics": {
+            "psnr": 15.964478492736816,
+            "ssim": 0.28820905089378357,
+            "lpips": 0.7030536532402039,
+            "dreamsim": 0.25579148530960083
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000091",
+          "code": "D",
+          "method": "COLMAP + 3DGS",
+          "image_stem": "image_000091",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "ba126234e12b259aaa2116e7610c5791ecd26d9cefd244ba5159964031760439",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "45396898da65312f2008110bf784896a18d6494f9190ffbe17aa899936736783",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/config.yml",
+          "config_sha256": "bd751b422fac168ffca95cd8342cf7ecac5bf2b893d48a22b7d942bdf48b8acb",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365/eval_img_0000.png",
+          "composite_sha256": "6372a8c5665109f828e292fbf27b6251d5dd30bfb429285f30ecd3ffbbe9ca23",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "c51d0878e0853b0dc56348dd0de2f880c7cae018fdd4d2199bf32131e4198d63",
+          "blinded_pair": "pairs/t02_holdout_100_image_000091_D.png",
+          "pair_sha256": "6372a8c5665109f828e292fbf27b6251d5dd30bfb429285f30ecd3ffbbe9ca23",
+          "metrics": {
+            "psnr": 15.21548080444336,
+            "ssim": 0.2821766436100006,
+            "lpips": 0.5855327844619751,
+            "dreamsim": 0.20479631423950195
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000091",
+          "code": "E",
+          "method": "WRIVA + 3DGS",
+          "image_stem": "image_000091",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "8b13cbf244636b207b670ed4c833c7335d10c9686599f9d338f4a9bcea28f9a4",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "36f941bb6f0f6c6e3f63ec886dbb16ed1790f245cee6ddd90abf04230e258959",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/config.yml",
+          "config_sha256": "f1155c729f26dc286bc523b85daaeee4335c623e5fdb006af21e7fe6897ea705",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288/eval_img_0000.png",
+          "composite_sha256": "3819901295c2c728ded096f727e7e9fdebe2fa76231066bf6c165da85c75876d",
+          "reference_size": [
+            1007,
+            755
+          ],
+          "prediction_size": [
+            1007,
+            755
+          ],
+          "reference_pixel_sha256": "9f5059c6194f632aceddffaac25e94cd60b414ac819a1846c89716e3b08ba526",
+          "prediction_pixel_sha256": "9b4ded92080655ad1ae2c5abeaee624a61f7785037eec4c453aceeb7480791e8",
+          "blinded_pair": "pairs/t02_holdout_100_image_000091_E.png",
+          "pair_sha256": "3819901295c2c728ded096f727e7e9fdebe2fa76231066bf6c165da85c75876d",
+          "metrics": {
+            "psnr": 15.817357063293457,
+            "ssim": 0.3068774342536926,
+            "lpips": 0.5155529975891113,
+            "dreamsim": 0.30316781997680664
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000091",
+          "code": "F",
+          "method": "VGGT + 3DGS",
+          "image_stem": "image_000091",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "4e1782a843952e72741c37b54f31dee8a686b6dc2a097d851ae6451f950c017d",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "0001fe05b504f07298054deb22a8e2e204217d99dc3b130dece6552b1afbb92a",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/config.yml",
+          "config_sha256": "bf6425de008cb41e11e71a948d16740fbe38f7e4ee3d0806a4dacdc3bf24e41d",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369/eval_img_0000.png",
+          "composite_sha256": "bcfaa2d20badd7b24011b80cdc7e882756f8ee7cbc11f88f2e82e8e84ad70d3b",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "c75875b8e2485c35ba650cbc1098a533d31a9069d42679f295bc45d817ff5c29",
+          "blinded_pair": "pairs/t02_holdout_100_image_000091_F.png",
+          "pair_sha256": "bcfaa2d20badd7b24011b80cdc7e882756f8ee7cbc11f88f2e82e8e84ad70d3b",
+          "metrics": {
+            "psnr": 15.334429740905762,
+            "ssim": 0.2499101459980011,
+            "lpips": 0.6040275692939758,
+            "dreamsim": 0.2556746006011963
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000095",
+      "panel_sha256": "473540eb276c299bee9d27f6a011b43b7f7af3887aa9ae31662b5155ac11f51e",
+      "sources": [
+        {
+          "panel_id": "t02_holdout_100_image_000095",
+          "code": "A",
+          "method": "VGGT + 3DGS",
+          "image_stem": "image_000095",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "4e1782a843952e72741c37b54f31dee8a686b6dc2a097d851ae6451f950c017d",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "0001fe05b504f07298054deb22a8e2e204217d99dc3b130dece6552b1afbb92a",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/config.yml",
+          "config_sha256": "bf6425de008cb41e11e71a948d16740fbe38f7e4ee3d0806a4dacdc3bf24e41d",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369/eval_img_0004.png",
+          "composite_sha256": "a8a94adbfb686ace6fba24cb5992e2f6c37a104923a7d0901e1c83ec454935b0",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "e46e9f267f3e01e6f7816a988766c68a731780feef26cf21d35662382db5ccc2",
+          "blinded_pair": "pairs/t02_holdout_100_image_000095_A.png",
+          "pair_sha256": "a8a94adbfb686ace6fba24cb5992e2f6c37a104923a7d0901e1c83ec454935b0",
+          "metrics": {
+            "psnr": 11.971382141113281,
+            "ssim": 0.315562903881073,
+            "lpips": 0.5953027009963989,
+            "dreamsim": 0.3106566071510315
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000095",
+          "code": "B",
+          "method": "WRIVA + NeRF",
+          "image_stem": "image_000095",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "a9c6bee393982768bb1f668874079eb5af7cd478e831322a16b302b8eac24025",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "5ec3fde635748f93fddbb4fd70d990000b5addbc8f1e39c76f2288cc5244c74f",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/config.yml",
+          "config_sha256": "9e9fe7eea22a7837517b9f010e27b4b1e81ac429dba75d5c4b12772020a8a228",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288/eval_img_0004.png",
+          "composite_sha256": "65842947eae41762422d63b2925a7a78ca74e78679b1d75edcce593162d182c2",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "57339d029c5f7be21c7dc54c98855f7d97459ac905068b076d9c2fa4b10fd3ee",
+          "blinded_pair": "pairs/t02_holdout_100_image_000095_B.png",
+          "pair_sha256": "65842947eae41762422d63b2925a7a78ca74e78679b1d75edcce593162d182c2",
+          "metrics": {
+            "psnr": 13.622265815734863,
+            "ssim": 0.30703988671302795,
+            "lpips": 0.7448010444641113,
+            "dreamsim": 0.5326011180877686
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000095",
+          "code": "C",
+          "method": "WRIVA + 3DGS",
+          "image_stem": "image_000095",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "8b13cbf244636b207b670ed4c833c7335d10c9686599f9d338f4a9bcea28f9a4",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "36f941bb6f0f6c6e3f63ec886dbb16ed1790f245cee6ddd90abf04230e258959",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/config.yml",
+          "config_sha256": "f1155c729f26dc286bc523b85daaeee4335c623e5fdb006af21e7fe6897ea705",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288/eval_img_0004.png",
+          "composite_sha256": "f6bcef032ee05f97f7bb486ca124ea1981f2226e3754868cc267dd09f616c4f5",
+          "reference_size": [
+            1007,
+            755
+          ],
+          "prediction_size": [
+            1007,
+            755
+          ],
+          "reference_pixel_sha256": "f143561cde539d337248af178f9a95da28d7a1a08a481cd6d67374b0e7af900f",
+          "prediction_pixel_sha256": "b026cfcde692e4c3388c357b663cfcbf3405f210a554fe9153dd1f65348dbb5e",
+          "blinded_pair": "pairs/t02_holdout_100_image_000095_C.png",
+          "pair_sha256": "f6bcef032ee05f97f7bb486ca124ea1981f2226e3754868cc267dd09f616c4f5",
+          "metrics": {
+            "psnr": 9.949085235595703,
+            "ssim": 0.31948333978652954,
+            "lpips": 0.6518866419792175,
+            "dreamsim": 0.6089926362037659
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000095",
+          "code": "D",
+          "method": "COLMAP + 3DGS",
+          "image_stem": "image_000095",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "ba126234e12b259aaa2116e7610c5791ecd26d9cefd244ba5159964031760439",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "45396898da65312f2008110bf784896a18d6494f9190ffbe17aa899936736783",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/config.yml",
+          "config_sha256": "bd751b422fac168ffca95cd8342cf7ecac5bf2b893d48a22b7d942bdf48b8acb",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365/eval_img_0004.png",
+          "composite_sha256": "22d8a757a32d0d58b8a5df2d700972802e423c9264b9618317ffb1b639f2846c",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "20364b6b132247c3b3985c68da5ad11b2073ecab8f1a0aa96040666e1ba712f2",
+          "blinded_pair": "pairs/t02_holdout_100_image_000095_D.png",
+          "pair_sha256": "22d8a757a32d0d58b8a5df2d700972802e423c9264b9618317ffb1b639f2846c",
+          "metrics": {
+            "psnr": 10.982955932617188,
+            "ssim": 0.2625434100627899,
+            "lpips": 0.585963785648346,
+            "dreamsim": 0.2719895839691162
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000095",
+          "code": "E",
+          "method": "COLMAP + NeRF",
+          "image_stem": "image_000095",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "1c98006403d322515dedce761fcae0ee7ae661f87fc31f0f234f1b2e9ef6754a",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "0a3b95c3935983b86d8236ff24803c586672246795f1cb5864326cf910f4d39f",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/config.yml",
+          "config_sha256": "6f02c352bd76dc6d107981dbe035c7ae0e7bbb74b0718321c72b3f717f2f591c",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365/eval_img_0004.png",
+          "composite_sha256": "4342d1a42911a8547d4e807d5db5e5815787a7ecaa889e0eba4db26b2f54c296",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "538f7ea440cec8c4a2f71a968095153f98009d7c108926a128f1b6e91eb58bb2",
+          "blinded_pair": "pairs/t02_holdout_100_image_000095_E.png",
+          "pair_sha256": "4342d1a42911a8547d4e807d5db5e5815787a7ecaa889e0eba4db26b2f54c296",
+          "metrics": {
+            "psnr": 11.567121505737305,
+            "ssim": 0.28993141651153564,
+            "lpips": 0.7319580316543579,
+            "dreamsim": 0.42919766902923584
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000095",
+          "code": "F",
+          "method": "VGGT + NeRF",
+          "image_stem": "image_000095",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "60dbe7f00305c62fd0f4b05945f5898f7083690c5a29f7c70f0c8a90cbbd675b",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "b025f608943c495b355c8e4d43365b59dbc9c89151d30224e3e3d17b01d804c8",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/config.yml",
+          "config_sha256": "266cbadd6a982093d67b20bf1c24c858b27db53ee037a197e6f56f3e55b609a1",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369/eval_img_0004.png",
+          "composite_sha256": "0234cf104f284e05e5e4eceb9deff73db70273a99410bbfff315f3f5a1b1e356",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "87d3ad82996cf7188020a2ad6c019286208f6c90a84a142e885b30347ee4e67b",
+          "blinded_pair": "pairs/t02_holdout_100_image_000095_F.png",
+          "pair_sha256": "0234cf104f284e05e5e4eceb9deff73db70273a99410bbfff315f3f5a1b1e356",
+          "metrics": {
+            "psnr": 14.63093376159668,
+            "ssim": 0.3182789981365204,
+            "lpips": 0.6980535984039307,
+            "dreamsim": 0.5035250186920166
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "t02_holdout_100_image_000100",
+      "panel_sha256": "8ae5397b798b454377be4916bc0ed39acea9af311b48ae1cfcdc7b42764d2a71",
+      "sources": [
+        {
+          "panel_id": "t02_holdout_100_image_000100",
+          "code": "A",
+          "method": "COLMAP + 3DGS",
+          "image_stem": "image_000100",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "ba126234e12b259aaa2116e7610c5791ecd26d9cefd244ba5159964031760439",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "45396898da65312f2008110bf784896a18d6494f9190ffbe17aa899936736783",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-06_000735/config.yml",
+          "config_sha256": "bd751b422fac168ffca95cd8342cf7ecac5bf2b893d48a22b7d942bdf48b8acb",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365/eval_img_0009.png",
+          "composite_sha256": "dcb047ee7d9e9501508b8644bb6de7a1f2e7bce3c56fad654c56191b2f8efdc1",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "95b9cc4038619014044c08f96b8457fc359e4df4b787e5683a8aecc7b8c1db93",
+          "blinded_pair": "pairs/t02_holdout_100_image_000100_A.png",
+          "pair_sha256": "dcb047ee7d9e9501508b8644bb6de7a1f2e7bce3c56fad654c56191b2f8efdc1",
+          "metrics": {
+            "psnr": 15.298680305480957,
+            "ssim": 0.29564791917800903,
+            "lpips": 0.5454751253128052,
+            "dreamsim": 0.15774452686309814
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19343365",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000100",
+          "code": "B",
+          "method": "WRIVA + 3DGS",
+          "image_stem": "image_000100",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "8b13cbf244636b207b670ed4c833c7335d10c9686599f9d338f4a9bcea28f9a4",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "36f941bb6f0f6c6e3f63ec886dbb16ed1790f245cee6ddd90abf04230e258959",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_nested/unnamed/splatfacto/2026-09-04_183215/config.yml",
+          "config_sha256": "f1155c729f26dc286bc523b85daaeee4335c623e5fdb006af21e7fe6897ea705",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288/eval_img_0009.png",
+          "composite_sha256": "3f4c5b9954bdd4ca6c0906dd727b454f71cdab0e05fc527049c6bbd49a1768e6",
+          "reference_size": [
+            1007,
+            755
+          ],
+          "prediction_size": [
+            1007,
+            755
+          ],
+          "reference_pixel_sha256": "69e0211858b71c867980279e66a359700120c0fc3ee2ea945c0dfb9903f60bf0",
+          "prediction_pixel_sha256": "d015de6eb8bc9a3942fb9315775776d7b05e9c5fd3fc2e29429fa091c0293807",
+          "blinded_pair": "pairs/t02_holdout_100_image_000100_B.png",
+          "pair_sha256": "3f4c5b9954bdd4ca6c0906dd727b454f71cdab0e05fc527049c6bbd49a1768e6",
+          "metrics": {
+            "psnr": 14.745030403137207,
+            "ssim": 0.2478439062833786,
+            "lpips": 0.44659602642059326,
+            "dreamsim": 0.2696993350982666
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19343288",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000100",
+          "code": "C",
+          "method": "VGGT + NeRF",
+          "image_stem": "image_000100",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "60dbe7f00305c62fd0f4b05945f5898f7083690c5a29f7c70f0c8a90cbbd675b",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "b025f608943c495b355c8e4d43365b59dbc9c89151d30224e3e3d17b01d804c8",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_065405/config.yml",
+          "config_sha256": "266cbadd6a982093d67b20bf1c24c858b27db53ee037a197e6f56f3e55b609a1",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369/eval_img_0009.png",
+          "composite_sha256": "39752b69c9db14bd9679e434e81bfd98ccb8c7a8e4e50cdc5813752581832598",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "e4c2db9f1e93f013e123c58575900fb145bd742975e3a1d652bce1cff9b3f25e",
+          "blinded_pair": "pairs/t02_holdout_100_image_000100_C.png",
+          "pair_sha256": "39752b69c9db14bd9679e434e81bfd98ccb8c7a8e4e50cdc5813752581832598",
+          "metrics": {
+            "psnr": 16.873807907104492,
+            "ssim": 0.2644428610801697,
+            "lpips": 0.7230052351951599,
+            "dreamsim": 0.14663559198379517
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19343369",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000100",
+          "code": "D",
+          "method": "VGGT + 3DGS",
+          "image_stem": "image_000100",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19343369_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "4e1782a843952e72741c37b54f31dee8a686b6dc2a097d851ae6451f950c017d",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "0001fe05b504f07298054deb22a8e2e204217d99dc3b130dece6552b1afbb92a",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-06_082524/config.yml",
+          "config_sha256": "bf6425de008cb41e11e71a948d16740fbe38f7e4ee3d0806a4dacdc3bf24e41d",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369/eval_img_0009.png",
+          "composite_sha256": "7114778a8e7c68ce3363f98c46054cd60a2424fb263aef9f6e9152ea7ea0e484",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "063da5d1ad616d7a157061da6586a2bc5c09174c4ec535923fa5573fb6f2c86f",
+          "blinded_pair": "pairs/t02_holdout_100_image_000100_D.png",
+          "pair_sha256": "7114778a8e7c68ce3363f98c46054cd60a2424fb263aef9f6e9152ea7ea0e484",
+          "metrics": {
+            "psnr": 14.841529846191406,
+            "ssim": 0.24554228782653809,
+            "lpips": 0.5666435956954956,
+            "dreamsim": 0.21516984701156616
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19343369",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000100",
+          "code": "E",
+          "method": "COLMAP + NeRF",
+          "image_stem": "image_000100",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19343365_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "1c98006403d322515dedce761fcae0ee7ae661f87fc31f0f234f1b2e9ef6754a",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "0a3b95c3935983b86d8236ff24803c586672246795f1cb5864326cf910f4d39f",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-06_000735/config.yml",
+          "config_sha256": "6f02c352bd76dc6d107981dbe035c7ae0e7bbb74b0718321c72b3f717f2f591c",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365/eval_img_0009.png",
+          "composite_sha256": "c3933429cb21b30a4aca6f32d94acd01e70eb548248a0d504bc1be26422a7a93",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "4a4e974f6c7607deae84aafb16f1bbfb0911f05fe8e82cca527aeaf97c0ee923",
+          "blinded_pair": "pairs/t02_holdout_100_image_000100_E.png",
+          "pair_sha256": "c3933429cb21b30a4aca6f32d94acd01e70eb548248a0d504bc1be26422a7a93",
+          "metrics": {
+            "psnr": 17.216840744018555,
+            "ssim": 0.31098106503486633,
+            "lpips": 0.7267497777938843,
+            "dreamsim": 0.17962920665740967
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19343365",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_holdout_100_image_000100",
+          "code": "F",
+          "method": "WRIVA + NeRF",
+          "image_stem": "image_000100",
+          "protocol": "holdout",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19343288_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "a9c6bee393982768bb1f668874079eb5af7cd478e831322a16b302b8eac24025",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "5ec3fde635748f93fddbb4fd70d990000b5addbc8f1e39c76f2288cc5244c74f",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/outputs_ds4_nested_i30k/unnamed/nerfacto/2026-09-04_165441/config.yml",
+          "config_sha256": "9e9fe7eea22a7837517b9f010e27b4b1e81ac429dba75d5c4b12772020a8a228",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288/eval_img_0009.png",
+          "composite_sha256": "059503cdbaf5be5558cda5b1dd0b650bee8e4b948f51bc25f973b09dfc32ddac",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "23e7af4ce109adcc381fae82b4157343c28c60363831c907a533c50871235926",
+          "blinded_pair": "pairs/t02_holdout_100_image_000100_F.png",
+          "pair_sha256": "059503cdbaf5be5558cda5b1dd0b650bee8e4b948f51bc25f973b09dfc32ddac",
+          "metrics": {
+            "psnr": 15.904479026794434,
+            "ssim": 0.2621760070323944,
+            "lpips": 0.7480022311210632,
+            "dreamsim": 0.1980547308921814
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19343288",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000091",
+      "panel_sha256": "024513311e95aaa48b9978e868e3496822f81291096ef966e53733a59484b512",
+      "sources": [
+        {
+          "panel_id": "t02_reconstruction_100_image_000091",
+          "code": "A",
+          "method": "WRIVA + NeRF",
+          "image_stem": "image_000091",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "99fda6d1adf87d66752745e95ec46965afa73c401a4292aaf7323c748c3e95b4",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_ds4_nested_tit_i30k/unnamed/nerfacto/2026-09-12_171435/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "6eebdcf2088af287e090f33bde8f732a329dcf946e8eee25497c8150aac05ee9",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_ds4_nested_tit_i30k/unnamed/nerfacto/2026-09-12_171435/config.yml",
+          "config_sha256": "1f0f0077c4508f6d21825bda32d4a147a0dd3d9c5c06dc51c120f36105fa7e85",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19732536/eval_img_0000.png",
+          "composite_sha256": "e9de24bab12ee89f06d7b1cbafe36a0ddb9efe4185d7d81538ba42264946db6d",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "9d4ee682c5f2a258f6b21ca87b65123c4f4f6a07510814b6e2e83add3631114d",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000091_A.png",
+          "pair_sha256": "e9de24bab12ee89f06d7b1cbafe36a0ddb9efe4185d7d81538ba42264946db6d",
+          "metrics": {
+            "psnr": 16.93714714050293,
+            "ssim": 0.28474536538124084,
+            "lpips": 0.6815066337585449,
+            "dreamsim": 0.1953749656677246
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19732536",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000091",
+          "code": "B",
+          "method": "VGGT + NeRF",
+          "image_stem": "image_000091",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19732543_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "cf9ba1e58713d227053244e0723b48b79e360c6ca0adffb4728cfb015d3e51ea",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_183503/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "546b57f439c99793436f78dbba70a3def83c6e9d1c4e8608c61021a9c18ebd29",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_183503/config.yml",
+          "config_sha256": "caaeb1d7a26c0ef00c3071f88e4607252697aedea4513132a55ff72c8e8e41b5",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19732543/eval_img_0000.png",
+          "composite_sha256": "231479ed030b5396cf303ca68bec01a3fd65753b5837cec986b334b7e2dbf913",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "48b5779a46b76c14338cb266c921516f0c868873a8291f0e34ec0472948017b4",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000091_B.png",
+          "pair_sha256": "231479ed030b5396cf303ca68bec01a3fd65753b5837cec986b334b7e2dbf913",
+          "metrics": {
+            "psnr": 17.378875732421875,
+            "ssim": 0.2980354130268097,
+            "lpips": 0.6386153101921082,
+            "dreamsim": 0.14133906364440918
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19732543",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000091",
+          "code": "C",
+          "method": "COLMAP + NeRF",
+          "image_stem": "image_000091",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19732539_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "690459049ecde58f3fcfd273a02b08e02ea78e721735f35749ce8fd41fe3fa65",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_170058/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "147ef13e20f8cc9a3b90085316c3cfd1cd0c02b59f19c1035a1a36798801d301",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_170058/config.yml",
+          "config_sha256": "a4ed8aa1502877273d64f5d1d42f3461c7161505e77844ce12c79b409a4a4039",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19732539/eval_img_0000.png",
+          "composite_sha256": "1d1246f1b6a6df9635aea968327f928b1b382b08a2c2fd73a208c3ec45416eb3",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "812840ffe2e7f99d939cbd40148e6dbc887a39226fa9691a4e259bc3820e2f48",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000091_C.png",
+          "pair_sha256": "1d1246f1b6a6df9635aea968327f928b1b382b08a2c2fd73a208c3ec45416eb3",
+          "metrics": {
+            "psnr": 15.92500114440918,
+            "ssim": 0.2985457181930542,
+            "lpips": 0.6919645667076111,
+            "dreamsim": 0.16871505975723267
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19732539",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000091",
+          "code": "D",
+          "method": "VGGT + 3DGS",
+          "image_stem": "image_000091",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19732543_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "1f155aa450e396964bad7a47720677b7f260ee8aca91c1bad378c5259eaa5adc",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-12_184152/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "e0bbe70f680b67fdcfd735331af832a3abe03a45c05d1076754ab97bcd514eb8",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-12_184152/config.yml",
+          "config_sha256": "11599610d2b386873caa095e4e92c4a6cc47828663bc03e61ee3bb6b378485a7",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19732543/eval_img_0000.png",
+          "composite_sha256": "8c8ea0d9ec761e0ea16444295420e7d79f8dcb80102444ff3e5be0a8f658a207",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "495595290ac7f47c76d85f4be482f6c6a765a59e47ac86d9330418abdb5db76b",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000091_D.png",
+          "pair_sha256": "8c8ea0d9ec761e0ea16444295420e7d79f8dcb80102444ff3e5be0a8f658a207",
+          "metrics": {
+            "psnr": 21.436433792114258,
+            "ssim": 0.5958656668663025,
+            "lpips": 0.40720686316490173,
+            "dreamsim": 0.029120564460754395
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19732543",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000091",
+          "code": "E",
+          "method": "COLMAP + 3DGS",
+          "image_stem": "image_000091",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19732539_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "6393eb91fde70217642cd4b4fe56ac7d0c6fdb0d1a9f0cc38c2b9469ab61f007",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-12_170134/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "5969042d38be9b6b8f36ed829b2e1c25e682cae95ed0a8897e565a3c694f7ab5",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-12_170134/config.yml",
+          "config_sha256": "33274b2ff0a2449fb2fcb802c6bfbf13a4f74598755fc726d92f6eb105d0eeaa",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19732539/eval_img_0000.png",
+          "composite_sha256": "8fe78eaea8a47d34486f46302fba7e52be6a941514270d4fd048d721c9b7b76f",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "6469a1b325237f401caa0a113a3025db1f95d9683dbdb91923b1fe315d3a556b",
+          "prediction_pixel_sha256": "c7f632e108ddf4191061e2ea831ccc897362880317eba2d5931355b169cd8ce0",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000091_E.png",
+          "pair_sha256": "8fe78eaea8a47d34486f46302fba7e52be6a941514270d4fd048d721c9b7b76f",
+          "metrics": {
+            "psnr": 20.39276123046875,
+            "ssim": 0.5999503135681152,
+            "lpips": 0.3884848952293396,
+            "dreamsim": 0.055055439472198486
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19732539",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000091",
+          "code": "F",
+          "method": "WRIVA + 3DGS",
+          "image_stem": "image_000091",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "b4a1333bb242fad3a3fded7d40a6e5a1eaa40a1b4c05b6a9895e039fc346f723",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "b7b5b66c94db99ebf9a898fb06e4c8ae2afda2bb95b4ce21af3953abef4a2af6",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/config.yml",
+          "config_sha256": "454dfcd54cb26da04ac57b705faf6f37de2996452eb4f1998c3e0104cfd92725",
+          "frame_index": 0,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536/eval_img_0000.png",
+          "composite_sha256": "d33cf7bb1859794f9f6449201cea12499ab34f692df1d6cc60e1cd50986c40ec",
+          "reference_size": [
+            1007,
+            755
+          ],
+          "prediction_size": [
+            1007,
+            755
+          ],
+          "reference_pixel_sha256": "9f5059c6194f632aceddffaac25e94cd60b414ac819a1846c89716e3b08ba526",
+          "prediction_pixel_sha256": "777eb9f7a80fac6bfdff3dfdefbe07dbdafb8083ee15bc767bf09f97df73d09b",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000091_F.png",
+          "pair_sha256": "d33cf7bb1859794f9f6449201cea12499ab34f692df1d6cc60e1cd50986c40ec",
+          "metrics": {
+            "psnr": 25.636127471923828,
+            "ssim": 0.8133543729782104,
+            "lpips": 0.19086463749408722,
+            "dreamsim": 0.013137578964233398
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000095",
+      "panel_sha256": "d52e79a2031ee108e5c69eb755ec98aa37f7922f1c328c5430ded77b911b0a15",
+      "sources": [
+        {
+          "panel_id": "t02_reconstruction_100_image_000095",
+          "code": "A",
+          "method": "WRIVA + NeRF",
+          "image_stem": "image_000095",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "99fda6d1adf87d66752745e95ec46965afa73c401a4292aaf7323c748c3e95b4",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_ds4_nested_tit_i30k/unnamed/nerfacto/2026-09-12_171435/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "6eebdcf2088af287e090f33bde8f732a329dcf946e8eee25497c8150aac05ee9",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_ds4_nested_tit_i30k/unnamed/nerfacto/2026-09-12_171435/config.yml",
+          "config_sha256": "1f0f0077c4508f6d21825bda32d4a147a0dd3d9c5c06dc51c120f36105fa7e85",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19732536/eval_img_0004.png",
+          "composite_sha256": "9fc472ab2e9dc6d5817e2edacb921c2f3af91b26044b301a80fde6895c57bd45",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "ed0a29eeee699af77224f2eac31c9b4d344decd03fc5bc6d729d33314912647b",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000095_A.png",
+          "pair_sha256": "9fc472ab2e9dc6d5817e2edacb921c2f3af91b26044b301a80fde6895c57bd45",
+          "metrics": {
+            "psnr": 12.162365913391113,
+            "ssim": 0.31185027956962585,
+            "lpips": 0.7275794148445129,
+            "dreamsim": 0.39152586460113525
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19732536",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000095",
+          "code": "B",
+          "method": "COLMAP + 3DGS",
+          "image_stem": "image_000095",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19732539_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "6393eb91fde70217642cd4b4fe56ac7d0c6fdb0d1a9f0cc38c2b9469ab61f007",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-12_170134/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "5969042d38be9b6b8f36ed829b2e1c25e682cae95ed0a8897e565a3c694f7ab5",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-12_170134/config.yml",
+          "config_sha256": "33274b2ff0a2449fb2fcb802c6bfbf13a4f74598755fc726d92f6eb105d0eeaa",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19732539/eval_img_0004.png",
+          "composite_sha256": "36b21fa94278dc0b0e13db479be0abf8dad1f8147f583050475d94e0bbfafac6",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "f24c8b078b82d4ae46203be28820beeaa3f349e68506e9aef06db65cf3103e1d",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000095_B.png",
+          "pair_sha256": "36b21fa94278dc0b0e13db479be0abf8dad1f8147f583050475d94e0bbfafac6",
+          "metrics": {
+            "psnr": 16.860898971557617,
+            "ssim": 0.6038093566894531,
+            "lpips": 0.43105190992355347,
+            "dreamsim": 0.24970489740371704
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19732539",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000095",
+          "code": "C",
+          "method": "WRIVA + 3DGS",
+          "image_stem": "image_000095",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "b4a1333bb242fad3a3fded7d40a6e5a1eaa40a1b4c05b6a9895e039fc346f723",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "b7b5b66c94db99ebf9a898fb06e4c8ae2afda2bb95b4ce21af3953abef4a2af6",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/config.yml",
+          "config_sha256": "454dfcd54cb26da04ac57b705faf6f37de2996452eb4f1998c3e0104cfd92725",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536/eval_img_0004.png",
+          "composite_sha256": "5d0d73b5a5954e025ee6602a9ef21ebbb9b958fccf6f99591f118d98635f7a07",
+          "reference_size": [
+            1007,
+            755
+          ],
+          "prediction_size": [
+            1007,
+            755
+          ],
+          "reference_pixel_sha256": "f143561cde539d337248af178f9a95da28d7a1a08a481cd6d67374b0e7af900f",
+          "prediction_pixel_sha256": "ab628b3b835801669cc626020fe33dc2ee25b0a034f77ff80f1943b39db7d213",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000095_C.png",
+          "pair_sha256": "5d0d73b5a5954e025ee6602a9ef21ebbb9b958fccf6f99591f118d98635f7a07",
+          "metrics": {
+            "psnr": 20.08772087097168,
+            "ssim": 0.6007400751113892,
+            "lpips": 0.4954696595668793,
+            "dreamsim": 0.2887815237045288
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000095",
+          "code": "D",
+          "method": "VGGT + 3DGS",
+          "image_stem": "image_000095",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19732543_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "1f155aa450e396964bad7a47720677b7f260ee8aca91c1bad378c5259eaa5adc",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-12_184152/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "e0bbe70f680b67fdcfd735331af832a3abe03a45c05d1076754ab97bcd514eb8",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-12_184152/config.yml",
+          "config_sha256": "11599610d2b386873caa095e4e92c4a6cc47828663bc03e61ee3bb6b378485a7",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19732543/eval_img_0004.png",
+          "composite_sha256": "908ebf21ae82d4492244fc9e43ff8c088134af924ca048d23fa6ec85863816ea",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "515e7538dbb1f94926f4d9984fd76bc1c71ef858df09c5a0e94591a89203ba60",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000095_D.png",
+          "pair_sha256": "908ebf21ae82d4492244fc9e43ff8c088134af924ca048d23fa6ec85863816ea",
+          "metrics": {
+            "psnr": 19.428653717041016,
+            "ssim": 0.6370491981506348,
+            "lpips": 0.3330420255661011,
+            "dreamsim": 0.2088310718536377
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19732543",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000095",
+          "code": "E",
+          "method": "COLMAP + NeRF",
+          "image_stem": "image_000095",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19732539_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "690459049ecde58f3fcfd273a02b08e02ea78e721735f35749ce8fd41fe3fa65",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_170058/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "147ef13e20f8cc9a3b90085316c3cfd1cd0c02b59f19c1035a1a36798801d301",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_170058/config.yml",
+          "config_sha256": "a4ed8aa1502877273d64f5d1d42f3461c7161505e77844ce12c79b409a4a4039",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19732539/eval_img_0004.png",
+          "composite_sha256": "75ffc3ce8fcb08125f15361ccd1c4a22ca53f8fc20849755ed3af7dfca379062",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "5d2b1af9895ce780abea01559cb0fd8c047c9bbb6525821edd95b04064831e22",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000095_E.png",
+          "pair_sha256": "75ffc3ce8fcb08125f15361ccd1c4a22ca53f8fc20849755ed3af7dfca379062",
+          "metrics": {
+            "psnr": 12.690316200256348,
+            "ssim": 0.306472510099411,
+            "lpips": 0.6971274614334106,
+            "dreamsim": 0.3253791928291321
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19732539",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000095",
+          "code": "F",
+          "method": "VGGT + NeRF",
+          "image_stem": "image_000095",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19732543_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "cf9ba1e58713d227053244e0723b48b79e360c6ca0adffb4728cfb015d3e51ea",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_183503/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "546b57f439c99793436f78dbba70a3def83c6e9d1c4e8608c61021a9c18ebd29",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_183503/config.yml",
+          "config_sha256": "caaeb1d7a26c0ef00c3071f88e4607252697aedea4513132a55ff72c8e8e41b5",
+          "frame_index": 4,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19732543/eval_img_0004.png",
+          "composite_sha256": "3cafb5fbd82d9e592085ee880dd9a9c4cd9a13e2ff2a4cbf34dcf57be5e21850",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "35f236daab5a1aaa10cf3fae40ea5a7b7d3e918a524b2f8c5830edfe2159fb29",
+          "prediction_pixel_sha256": "c8b042dc95e11dc475aba7f2394edf67065f2d71572bbc848407ba6a424fa2b0",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000095_F.png",
+          "pair_sha256": "3cafb5fbd82d9e592085ee880dd9a9c4cd9a13e2ff2a4cbf34dcf57be5e21850",
+          "metrics": {
+            "psnr": 16.255672454833984,
+            "ssim": 0.3776342272758484,
+            "lpips": 0.6199659705162048,
+            "dreamsim": 0.38420188426971436
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19732543",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "t02_reconstruction_100_image_000100",
+      "panel_sha256": "5b8b2d639570f674069c0d64ed3e604b00aa0952fb417c4ee2f7ad291477dd48",
+      "sources": [
+        {
+          "panel_id": "t02_reconstruction_100_image_000100",
+          "code": "A",
+          "method": "VGGT + 3DGS",
+          "image_stem": "image_000100",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/vggt_splat_explicit_nested_100pct_19732543_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "1f155aa450e396964bad7a47720677b7f260ee8aca91c1bad378c5259eaa5adc",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-12_184152/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "e0bbe70f680b67fdcfd735331af832a3abe03a45c05d1076754ab97bcd514eb8",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_vggt_locked_nested_100pct/unnamed/splatfacto/2026-09-12_184152/config.yml",
+          "config_sha256": "11599610d2b386873caa095e4e92c4a6cc47828663bc03e61ee3bb6b378485a7",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19732543/eval_img_0009.png",
+          "composite_sha256": "45330b0d63a627b80c50abffdd18dc6be991310575502265f361960c9e46736a",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "e5703b5d358a3224afb9d8b7442989ece1e8c29d2581c4b269779aba4ac94829",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000100_A.png",
+          "pair_sha256": "45330b0d63a627b80c50abffdd18dc6be991310575502265f361960c9e46736a",
+          "metrics": {
+            "psnr": 19.61551856994629,
+            "ssim": 0.5513333678245544,
+            "lpips": 0.462603360414505,
+            "dreamsim": 0.05188971757888794
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_splat_explicit_nested_100pct_19732543",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000100",
+          "code": "B",
+          "method": "WRIVA + 3DGS",
+          "image_stem": "image_000100",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/splatfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "b4a1333bb242fad3a3fded7d40a6e5a1eaa40a1b4c05b6a9895e039fc346f723",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "b7b5b66c94db99ebf9a898fb06e4c8ae2afda2bb95b4ce21af3953abef4a2af6",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_nested_tit/unnamed/splatfacto/2026-09-12_172136/config.yml",
+          "config_sha256": "454dfcd54cb26da04ac57b705faf6f37de2996452eb4f1998c3e0104cfd92725",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536/eval_img_0009.png",
+          "composite_sha256": "0ffd1d57103395571c0c1b75a28c2ab083c21cf18df877896db9a87913ae0dfa",
+          "reference_size": [
+            1007,
+            755
+          ],
+          "prediction_size": [
+            1007,
+            755
+          ],
+          "reference_pixel_sha256": "69e0211858b71c867980279e66a359700120c0fc3ee2ea945c0dfb9903f60bf0",
+          "prediction_pixel_sha256": "1bbb51d97199e0c671d5691dee77081cb75506328443d8cab3d1da96d0348f81",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000100_B.png",
+          "pair_sha256": "0ffd1d57103395571c0c1b75a28c2ab083c21cf18df877896db9a87913ae0dfa",
+          "metrics": {
+            "psnr": 22.012046813964844,
+            "ssim": 0.7578490972518921,
+            "lpips": 0.2431153655052185,
+            "dreamsim": 0.05370301008224487
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_splatfacto_explicit_nested_100pct_19732536",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000100",
+          "code": "C",
+          "method": "WRIVA + NeRF",
+          "image_stem": "image_000100",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/nerfacto_explicit_nested_100pct_19732536_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "99fda6d1adf87d66752745e95ec46965afa73c401a4292aaf7323c748c3e95b4",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_ds4_nested_tit_i30k/unnamed/nerfacto/2026-09-12_171435/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "6eebdcf2088af287e090f33bde8f732a329dcf946e8eee25497c8150aac05ee9",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_ds4_nested_tit_i30k/unnamed/nerfacto/2026-09-12_171435/config.yml",
+          "config_sha256": "1f0f0077c4508f6d21825bda32d4a147a0dd3d9c5c06dc51c120f36105fa7e85",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19732536/eval_img_0009.png",
+          "composite_sha256": "e67589bd97a72485117a8cf16115b971af1ea829394b68007f0fb9634d5157ec",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "4a9d03e69b62879b7e427e254931067c12e5273ae91e276d2f242bd057762f33",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000100_C.png",
+          "pair_sha256": "e67589bd97a72485117a8cf16115b971af1ea829394b68007f0fb9634d5157ec",
+          "metrics": {
+            "psnr": 16.819496154785156,
+            "ssim": 0.28732210397720337,
+            "lpips": 0.7391912937164307,
+            "dreamsim": 0.19439905881881714
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_nerfacto_explicit_nested_100pct_19732536",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000100",
+          "code": "D",
+          "method": "VGGT + NeRF",
+          "image_stem": "image_000100",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/vggt_nerf_explicit_nested_100pct_19732543_with_dreamsim_open_clip_vitb32.json",
+          "metric_sha256": "cf9ba1e58713d227053244e0723b48b79e360c6ca0adffb4728cfb015d3e51ea",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_183503/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "546b57f439c99793436f78dbba70a3def83c6e9d1c4e8608c61021a9c18ebd29",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_vggt_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_183503/config.yml",
+          "config_sha256": "caaeb1d7a26c0ef00c3071f88e4607252697aedea4513132a55ff72c8e8e41b5",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19732543/eval_img_0009.png",
+          "composite_sha256": "a2a4ec2d264cc60f78811449cc3f849d1ddc3fe256396775c306de99b2f2ccfc",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "4057fe67e661095e7ec0a82f4cd83649c938de1b4cd5c3fc1d506d57b0ef2e75",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000100_D.png",
+          "pair_sha256": "a2a4ec2d264cc60f78811449cc3f849d1ddc3fe256396775c306de99b2f2ccfc",
+          "metrics": {
+            "psnr": 17.649473190307617,
+            "ssim": 0.31215089559555054,
+            "lpips": 0.711784839630127,
+            "dreamsim": 0.14143753051757812
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_vggt_nerf_explicit_nested_100pct_19732543",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000100",
+          "code": "E",
+          "method": "COLMAP + 3DGS",
+          "image_stem": "image_000100",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/colmap_splat_explicit_nested_100pct_19732539_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "6393eb91fde70217642cd4b4fe56ac7d0c6fdb0d1a9f0cc38c2b9469ab61f007",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-12_170134/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "5969042d38be9b6b8f36ed829b2e1c25e682cae95ed0a8897e565a3c694f7ab5",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/gs_colmap_locked_nested_100pct/unnamed/splatfacto/2026-09-12_170134/config.yml",
+          "config_sha256": "33274b2ff0a2449fb2fcb802c6bfbf13a4f74598755fc726d92f6eb105d0eeaa",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19732539/eval_img_0009.png",
+          "composite_sha256": "b47ea907f66f63ec5d886666c0fa0b6db81936d57fbc56a6db8e3b72e2172759",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "f40c563690634b6b11937e9acbf508a3cab69eda9758164f4b2f095a26d4751e",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000100_E.png",
+          "pair_sha256": "b47ea907f66f63ec5d886666c0fa0b6db81936d57fbc56a6db8e3b72e2172759",
+          "metrics": {
+            "psnr": 18.796611785888672,
+            "ssim": 0.5299643874168396,
+            "lpips": 0.47194039821624756,
+            "dreamsim": 0.05025017261505127
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_splat_explicit_nested_100pct_19732539",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        },
+        {
+          "panel_id": "t02_reconstruction_100_image_000100",
+          "code": "F",
+          "method": "COLMAP + NeRF",
+          "image_stem": "image_000100",
+          "protocol": "reconstruction",
+          "budget": 100,
+          "metric_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/colmap_nerf_explicit_nested_100pct_19732539_with_dreamsim_open_clip_vitb32_with_dreamsim.json",
+          "metric_sha256": "690459049ecde58f3fcfd273a02b08e02ea78e721735f35749ce8fd41fe3fa65",
+          "checkpoint": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_170058/nerfstudio_models/step-000029999.ckpt",
+          "checkpoint_sha256": "147ef13e20f8cc9a3b90085316c3cfd1cd0c02b59f19c1035a1a36798801d301",
+          "config_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/outputs_colmap_locked_nested_100pct_nerf_i30k/unnamed/nerfacto/2026-09-12_170058/config.yml",
+          "config_sha256": "a4ed8aa1502877273d64f5d1d42f3461c7161505e77844ce12c79b409a4a4039",
+          "frame_index": 9,
+          "composite_path": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19732539/eval_img_0009.png",
+          "composite_sha256": "f4948e222b450e29aa53dfc71bf3283732ee95ac147c809081dfe32c0dac438d",
+          "reference_size": [
+            1008,
+            756
+          ],
+          "prediction_size": [
+            1008,
+            756
+          ],
+          "reference_pixel_sha256": "f912bca7958d258e51673f47e9fc1f4be8c1b8c0a549da7a5bf3ce5feaf655cf",
+          "prediction_pixel_sha256": "4b7efdae75b744f8a118583851e847d21c3f33a16b07aa2e82df395d38a99a55",
+          "blinded_pair": "pairs/t02_reconstruction_100_image_000100_F.png",
+          "pair_sha256": "f4948e222b450e29aa53dfc71bf3283732ee95ac147c809081dfe32c0dac438d",
+          "metrics": {
+            "psnr": 15.98459529876709,
+            "ssim": 0.26401880383491516,
+            "lpips": 0.7627636790275574,
+            "dreamsim": 0.20369577407836914
+          },
+          "metric_implementation": {
+            "pair_dir": null,
+            "composite_dir": "/scratch/qzf7nj/wriva/wriva_work_exports/t02_v01_s00_input_nested_100_train_incl/metrics_eval_locked_v2_explicit_split/renders_colmap_nerf_explicit_nested_100pct_19732539",
+            "device": "cuda",
+            "cache_dir": "/scratch/qzf7nj/models/dreamsim",
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "unknown"
+          }
+        }
+      ]
+    }
+  ]
+}

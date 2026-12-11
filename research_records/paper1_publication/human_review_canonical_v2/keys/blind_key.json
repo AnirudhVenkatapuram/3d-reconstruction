@@ -1,0 +1,522 @@
+{
+  "meta": {
+    "package": "paper1_human_review_canonical_v2",
+    "evidence_status": "canonical_v2",
+    "summary_sha256": "5f99ddab9e72202501c2470e795b80afdd0c73d8f1622515bc9e9fe1ab6605a8",
+    "manifest_sha256": "1b5bfd3e773dcebc298415c5b50fd66db7fa5e98a9578c4152caf5b5fcb8a9d6",
+    "selection": "First/middle/last lexicographically sorted designated targets; no metric ranking",
+    "budgets": [
+      100
+    ],
+    "seeds": [
+      42
+    ],
+    "waiting_groups": []
+  },
+  "keys": [
+    {
+      "panel_id": "t02_heldout_100_42_image_000030",
+      "code": "A",
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000030",
+      "code": "B",
+      "cell_id": "t02_100_heldout_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000030",
+      "code": "C",
+      "cell_id": "t02_100_heldout_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000030",
+      "code": "D",
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000030",
+      "code": "E",
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000030",
+      "code": "F",
+      "cell_id": "t02_100_heldout_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000047",
+      "code": "A",
+      "cell_id": "t02_100_heldout_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000047",
+      "code": "B",
+      "cell_id": "t02_100_heldout_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000047",
+      "code": "C",
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000047",
+      "code": "D",
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000047",
+      "code": "E",
+      "cell_id": "t02_100_heldout_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000047",
+      "code": "F",
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000092",
+      "code": "A",
+      "cell_id": "t02_100_heldout_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000092",
+      "code": "B",
+      "cell_id": "t02_100_heldout_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000092",
+      "code": "C",
+      "cell_id": "t02_100_heldout_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000092",
+      "code": "D",
+      "cell_id": "t02_100_heldout_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000092",
+      "code": "E",
+      "cell_id": "t02_100_heldout_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_heldout_100_42_image_000092",
+      "code": "F",
+      "cell_id": "t02_100_heldout_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000030",
+      "code": "A",
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000030",
+      "code": "B",
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000030",
+      "code": "C",
+      "cell_id": "t02_100_reconstruction_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000030",
+      "code": "D",
+      "cell_id": "t02_100_reconstruction_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000030",
+      "code": "E",
+      "cell_id": "t02_100_reconstruction_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000030",
+      "code": "F",
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000047",
+      "code": "A",
+      "cell_id": "t02_100_reconstruction_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000047",
+      "code": "B",
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000047",
+      "code": "C",
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000047",
+      "code": "D",
+      "cell_id": "t02_100_reconstruction_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000047",
+      "code": "E",
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000047",
+      "code": "F",
+      "cell_id": "t02_100_reconstruction_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000092",
+      "code": "A",
+      "cell_id": "t02_100_reconstruction_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000092",
+      "code": "B",
+      "cell_id": "t02_100_reconstruction_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000092",
+      "code": "C",
+      "cell_id": "t02_100_reconstruction_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000092",
+      "code": "D",
+      "cell_id": "t02_100_reconstruction_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000092",
+      "code": "E",
+      "cell_id": "t02_100_reconstruction_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t02_reconstruction_100_42_image_000092",
+      "code": "F",
+      "cell_id": "t02_100_reconstruction_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000007",
+      "code": "A",
+      "cell_id": "t04_100_heldout_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000007",
+      "code": "B",
+      "cell_id": "t04_100_heldout_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000007",
+      "code": "C",
+      "cell_id": "t04_100_heldout_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000007",
+      "code": "D",
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000007",
+      "code": "E",
+      "cell_id": "t04_100_heldout_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000007",
+      "code": "F",
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000178",
+      "code": "A",
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000178",
+      "code": "B",
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000178",
+      "code": "C",
+      "cell_id": "t04_100_heldout_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000178",
+      "code": "D",
+      "cell_id": "t04_100_heldout_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000178",
+      "code": "E",
+      "cell_id": "t04_100_heldout_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000178",
+      "code": "F",
+      "cell_id": "t04_100_heldout_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000291",
+      "code": "A",
+      "cell_id": "t04_100_heldout_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000291",
+      "code": "B",
+      "cell_id": "t04_100_heldout_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000291",
+      "code": "C",
+      "cell_id": "t04_100_heldout_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000291",
+      "code": "D",
+      "cell_id": "t04_100_heldout_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000291",
+      "code": "E",
+      "cell_id": "t04_100_heldout_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_heldout_100_42_image_000291",
+      "code": "F",
+      "cell_id": "t04_100_heldout_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000007",
+      "code": "A",
+      "cell_id": "t04_100_reconstruction_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000007",
+      "code": "B",
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000007",
+      "code": "C",
+      "cell_id": "t04_100_reconstruction_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000007",
+      "code": "D",
+      "cell_id": "t04_100_reconstruction_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000007",
+      "code": "E",
+      "cell_id": "t04_100_reconstruction_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000007",
+      "code": "F",
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000178",
+      "code": "A",
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000178",
+      "code": "B",
+      "cell_id": "t04_100_reconstruction_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000178",
+      "code": "C",
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000178",
+      "code": "D",
+      "cell_id": "t04_100_reconstruction_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000178",
+      "code": "E",
+      "cell_id": "t04_100_reconstruction_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000178",
+      "code": "F",
+      "cell_id": "t04_100_reconstruction_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000291",
+      "code": "A",
+      "cell_id": "t04_100_reconstruction_wriva_nerfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000291",
+      "code": "B",
+      "cell_id": "t04_100_reconstruction_vggt_nerfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "nerfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000291",
+      "code": "C",
+      "cell_id": "t04_100_reconstruction_vggt_splatfacto_seed42",
+      "pose_source": "vggt",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000291",
+      "code": "D",
+      "cell_id": "t04_100_reconstruction_colmap_splatfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000291",
+      "code": "E",
+      "cell_id": "t04_100_reconstruction_wriva_splatfacto_seed42",
+      "pose_source": "wriva",
+      "renderer": "splatfacto"
+    },
+    {
+      "panel_id": "t04_reconstruction_100_42_image_000291",
+      "code": "F",
+      "cell_id": "t04_100_reconstruction_colmap_nerfacto_seed42",
+      "pose_source": "colmap",
+      "renderer": "nerfacto"
+    }
+  ]
+}

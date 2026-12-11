@@ -1,0 +1,7 @@
+# Resumed attribute training controls
+
+Protocol: six diagnostic controls, 600 updates each from step29999. All use the same explicit seed42 camera sequence, original resumed Adam moments and counters, original native loss/LRs/scheduler, and the fixed background of the previous full-native reference. Gaussian density refinement has already stopped at step15000. Freeze inactive attributes by disabling their gradients; retain loaded optimizer state. Disable the otherwise unconditional projected-mean retain_grad callback after refinement has stopped. The native post-backward refinement callback already returns at these steps.
+
+Controls: opacity; scales and rotations; opacity+scales+rotations; all geometry including positions; SH colors; colors+opacity+shape with anchored positions. Reuse original full-native fixed-background result, baseline and bounded dense adapter with provenance. No evaluation metric is part of the training objective. Training/validation/test reconstruction views remain unchanged and their overlap is intentional. All selection uses validation only; no generalization claim.
+
+Assert inactive parameter hashes and Adam counters remain unchanged. Log active trainable counts and optimizer states, full native checkpoints, hardware and timing. These are retrained attribute ablations, not a new architecture. No automatic replication. Further architecture work requires a concrete result from these controls. Slurm account ml_at_uva, A6000/A40, at most ten minutes per GPU branch.

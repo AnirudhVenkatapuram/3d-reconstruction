@@ -1,0 +1,9 @@
+# Diffuse-footprint capacity oracle: qualified pilot
+
+Both native GPU capacity controls completed and passed all frozen-parameter, loaded-Adam and camera-order checks. Seven-variable native refinement (DC3+opacity1+log-scales3) gives validation DreamSim0.0614743 and reporting-test0.0487256. Eleven-variable refinement, also updating quaternion4, gives validation0.0617201/test0.0490385 and fails the4/5-improving-views criterion. All93 unit tests pass.
+
+The seven-variable subset passes the unchanged capacity gates: within1% of strongest full-appearance control,95% improvement retention,4/5 validation views improve, no large per-view regression and<=25% of full-native active parameters. It optimizes21,303,653 variables versus179,559,361 for full native (8.43x reduction), or8x fewer than the position-fixed full-appearance reference. Centers, rotations and45 angular SH coefficients remain frozen. Original trained scene is retained; this is not scene compression.
+
+The strongest full-appearance reference is validation0.0616927/test0.0493137; ordinary fixed-background native is0.0623639/0.0514218; the original frozen base is0.0777647/0.0538618. The seven-variable mean validation advantage over the strongest reference is only~0.35%, on one scene/seed;82.8% of its total baseline improvement comes from image90. No statistical-significance, generalization, novelty or speedup claim follows. Original reconstruction overlaps are intentional and unchanged; selection uses validation only.
+
+This is a native parameter-subset capacity oracle, not yet a new efficient adapter head. It supports implementing a state-preserving diffuse-plus-footprint correction head with exact render/Jacobian/export checks and an optimized constant-color derivative path. That implementation must be compared against an optimized native subset baseline and replicated across scenes/seeds before a paper claim. No automatic replication was launched.

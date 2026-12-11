@@ -1,0 +1,3544 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "task": {
+        "seed": 42,
+        "arm": "rdr_zero",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "fe47eb3c043ff758760767ba70edc8b948f8d580ee0347318f861b4b960e6af9",
+      "final_gaussians": 1329026,
+      "seconds": 1172.7978633549064,
+      "peak_allocated_bytes": 2643354112,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.247702598571777,
+        "ssim": 0.3687030017375946,
+        "lpips": 0.5317972421646118,
+        "dreamsim": 0.2599138617515564,
+        "dreamsim_std": 0.09102159577877046,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.125154495239258,
+          "ssim": 0.3011697232723236,
+          "lpips": 0.4900861382484436,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "5113cce1a3c0bea13572ba423d19bb2217d57623eeeb7542af1cfb42662b4ad6",
+          "dreamsim": 0.15493464469909668
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.544384002685547,
+          "ssim": 0.29613247513771057,
+          "lpips": 0.5487359762191772,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "5ba29c7b9c9ce33eb6694ee1519eb7dca68c81a0d23418258944bf0586cef7e5",
+          "dreamsim": 0.38825953006744385
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.33525276184082,
+          "ssim": 0.5783514380455017,
+          "lpips": 0.5444909334182739,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "3bee6ccfa09d2242695ff611c9a939b00ed6b7215bcf76ce244e773495798cc2",
+          "dreamsim": 0.20300841331481934
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.027706146240234,
+          "ssim": 0.38691768050193787,
+          "lpips": 0.573560357093811,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "69e33d39192f83962aa4546061b54c56d425ba4e4c966fc99d232c797fb38a28",
+          "dreamsim": 0.3478547930717468
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.206015586853027,
+          "ssim": 0.28094369173049927,
+          "lpips": 0.5021128058433533,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "9579387d857edbb323a6976f062a75e7477d8926eb2fb92a8e5b247796024069",
+          "dreamsim": 0.2055119276046753
+        }
+      ],
+      "validation_metric_sha256": "7887dc5a23147fc67c410b9cfb73b83996bc008ba9217c01b019492be914d657"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "rdr_zero_repeat",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "217dbce939164d695a589c21dc88fcebd889e3b448d83c7db03817359c066a1d",
+      "final_gaussians": 1244584,
+      "seconds": 1044.6133264690288,
+      "peak_allocated_bytes": 2546487808,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.02395191192627,
+        "ssim": 0.359930819272995,
+        "lpips": 0.5323321402072907,
+        "dreamsim": 0.26858546733856203,
+        "dreamsim_std": 0.0907777712670673,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.339431762695312,
+          "ssim": 0.30192846059799194,
+          "lpips": 0.48001763224601746,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "128f620d2b739f2155087ed5dbf4de132f9e59900e79a3e21f25b2c76088e81b",
+          "dreamsim": 0.15033340454101562
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.398187637329102,
+          "ssim": 0.29156720638275146,
+          "lpips": 0.5546862483024597,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "7f6cf06da8fe80471d368ee1f1c4582724ff371f3c5c877862bd1550bfc26f5e",
+          "dreamsim": 0.391910195350647
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.020774841308594,
+          "ssim": 0.5512203574180603,
+          "lpips": 0.5609694123268127,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "700043b21f5432374449bed7b0b7b0905b6cb8716d4a267392b144696c5b4ab2",
+          "dreamsim": 0.24251198768615723
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.373507499694824,
+          "ssim": 0.3776338994503021,
+          "lpips": 0.5645415186882019,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "d70a8b4e6d8140cfc7b6809f0c4d7b8a0feba35e0b1b9cb6c70f66925d1b91d4",
+          "dreamsim": 0.35361820459365845
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 13.987857818603516,
+          "ssim": 0.27730417251586914,
+          "lpips": 0.5014458894729614,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "9b1b0534fe2484c8c9cec515683943ceb36fba40551817afabd1e915870def72",
+          "dreamsim": 0.2045535445213318
+        }
+      ],
+      "validation_metric_sha256": "540dd09be36eea42d87f126fc3b3d0f83ee3896eb66b975aa2ac325b6e8f9a01"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "rdr_only",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "a0be2696b22e6f10ca970bcb366cf90c04ae71b0aa5cca0cb56b2274b4ad9aa8",
+      "final_gaussians": 1222917,
+      "seconds": 1739.6523084044456,
+      "peak_allocated_bytes": 3722143744,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.396354675292969,
+        "ssim": 0.3723551630973816,
+        "lpips": 0.5252249002456665,
+        "dreamsim": 0.25019524097442625,
+        "dreamsim_std": 0.09570921479631628,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.62578010559082,
+          "ssim": 0.3087844252586365,
+          "lpips": 0.48072755336761475,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "277c6b1657a113fe2170a0648579a456ce4ced4390ba001b2335eaaecc21a30e",
+          "dreamsim": 0.13272804021835327
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.615693092346191,
+          "ssim": 0.2992801368236542,
+          "lpips": 0.5589975714683533,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "c0af11d3e881bb7c96e3074f287971cf3267271cbfbf4a09dcdcb1bdbca4db56",
+          "dreamsim": 0.37841784954071045
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.419206619262695,
+          "ssim": 0.5632407069206238,
+          "lpips": 0.5258920788764954,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "28c638022edf64e5d6360ced27d44a29bc0b8affcf670881afc16e52a2035581",
+          "dreamsim": 0.18683862686157227
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.873217582702637,
+          "ssim": 0.4121311902999878,
+          "lpips": 0.5550976991653442,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "36d134f9a04ebd19e9e4f2522775d345b276e2d54b46513698f0879fa698c988",
+          "dreamsim": 0.3477846384048462
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.4478759765625,
+          "ssim": 0.27833935618400574,
+          "lpips": 0.5054095983505249,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "fbc8ec9d01ceff459c4bd04e483c548d12dd64c694109104c48ceb6dff4896e2",
+          "dreamsim": 0.20520704984664917
+        }
+      ],
+      "validation_metric_sha256": "9588d24de82eaefd9908d9d42afe541e0b8c33d6cb2c3cd4c54dee2859bc1d24"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "rdr_attention_zero",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "821fc0b1b328d6b6df61938fb35afaaad60436c933f900631fb502010d1e150c",
+      "final_gaussians": 1517561,
+      "seconds": 1210.2545304510277,
+      "peak_allocated_bytes": 3182632448,
+      "priority_audit": {
+        "active_steps": 30000,
+        "zero_priority_steps": 0,
+        "map_sizes": [
+          [
+            189,
+            252
+          ],
+          [
+            378,
+            504
+          ],
+          [
+            756,
+            1008
+          ]
+        ],
+        "samples": [
+          {
+            "step": 0,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0005391457816585898,
+            "maximum": 0.9978796243667603,
+            "mean": 0.5000011324882507,
+            "std": 0.28014686703681946,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.24580597877502441,
+              "error_max": 0.6361246109008789,
+              "pooled_error_mean": 0.24557386338710785,
+              "pooled_error_max": 0.6088855862617493,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000011324882507,
+              "priority_std": 0.2801439166069031,
+              "priority_min": 0.0005391457816585898,
+              "priority_max": 0.9978796243667603,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 100,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001725424313917756,
+            "maximum": 0.9990074634552002,
+            "mean": 0.500010073184967,
+            "std": 0.27394476532936096,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.16146817803382874,
+              "error_max": 0.7441678047180176,
+              "pooled_error_mean": 0.1612369269132614,
+              "pooled_error_max": 0.6298945546150208,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.500010073184967,
+              "priority_std": 0.27394187450408936,
+              "priority_min": 0.001725424313917756,
+              "priority_max": 0.9990074634552002,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 500,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0008533287327736616,
+            "maximum": 0.9962373971939087,
+            "mean": 0.49999457597732544,
+            "std": 0.2731616199016571,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11595933139324188,
+              "error_max": 0.847237765789032,
+              "pooled_error_mean": 0.1154790073633194,
+              "pooled_error_max": 0.4629659652709961,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999457597732544,
+              "priority_std": 0.2731587588787079,
+              "priority_min": 0.0008533287327736616,
+              "priority_max": 0.9962373971939087,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 600,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001311315456405282,
+            "maximum": 0.9978115558624268,
+            "mean": 0.5000207424163818,
+            "std": 0.2739284038543701,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.1193862110376358,
+              "error_max": 0.8241682052612305,
+              "pooled_error_mean": 0.11942758411169052,
+              "pooled_error_max": 0.5427075028419495,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5000000596046448,
+              "priority_mean": 0.5000207424163818,
+              "priority_std": 0.2739255130290985,
+              "priority_min": 0.001311315456405282,
+              "priority_max": 0.9978115558624268,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 1000,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0012435230892151594,
+            "maximum": 0.9983416795730591,
+            "mean": 0.5000035762786865,
+            "std": 0.27089911699295044,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.12116898596286774,
+              "error_max": 0.7402150630950928,
+              "pooled_error_mean": 0.12123407423496246,
+              "pooled_error_max": 0.41321367025375366,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5000000596046448,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000035762786865,
+              "priority_std": 0.2708962559700012,
+              "priority_min": 0.0012435230892151594,
+              "priority_max": 0.9983416795730591,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 14999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.000552026613149792,
+            "maximum": 0.9992151856422424,
+            "mean": 0.49999967217445374,
+            "std": 0.267164945602417,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.053247224539518356,
+              "error_max": 0.8174629211425781,
+              "pooled_error_mean": 0.05320689082145691,
+              "pooled_error_max": 0.37334293127059937,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999967217445374,
+              "priority_std": 0.26716476678848267,
+              "priority_min": 0.000552026613149792,
+              "priority_max": 0.9992151856422424,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 29999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0,
+            "maximum": 0.9995133280754089,
+            "mean": 0.49925124645233154,
+            "std": 0.27937760949134827,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.06568451225757599,
+              "error_max": 0.8526093363761902,
+              "pooled_error_mean": 0.06558869034051895,
+              "pooled_error_max": 0.3825731873512268,
+              "zero_error_coarse_fraction": 0.032870709896087646,
+              "active_error_coarse_fraction": 0.9671293497085571,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.49925196170806885,
+              "priority_mean": 0.49925124645233154,
+              "priority_std": 0.27937743067741394,
+              "priority_min": 0.0,
+              "priority_max": 0.9995133280754089,
+              "priority_nonzero_fraction": 0.9791916012763977,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          }
+        ],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.244214248657226,
+        "ssim": 0.36779165267944336,
+        "lpips": 0.5369381844997406,
+        "dreamsim": 0.27372103929519653,
+        "dreamsim_std": 0.10264249508041541,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.447689056396484,
+          "ssim": 0.3094710409641266,
+          "lpips": 0.46924927830696106,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "385111ca94a6faee62a815530004b8de36543784b37b708c859ad76bf12cdff2",
+          "dreamsim": 0.12750887870788574
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.564943313598633,
+          "ssim": 0.2912299931049347,
+          "lpips": 0.5479624271392822,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "d53b6209f2e4f34f0fd735796e6f9b2416241fe47c444db84db95ec93eb174d3",
+          "dreamsim": 0.40174949169158936
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.575687408447266,
+          "ssim": 0.5864766836166382,
+          "lpips": 0.5842727422714233,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "1a2e3dbc004f956c27e60c73cf4f195f3fd01e4fecdd3f18e9a270dfe6ebfaa6",
+          "dreamsim": 0.2711983919143677
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.656513214111328,
+          "ssim": 0.3785419166088104,
+          "lpips": 0.5920203924179077,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "bc11a5aff83cb4b9ac4f6ff1fa6f1d72d99caa6b304c2f61c720ae2499333593",
+          "dreamsim": 0.3697695732116699
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 13.976238250732422,
+          "ssim": 0.2732386291027069,
+          "lpips": 0.49118608236312866,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "84d08d3b60db6090bcb7b89d1c48e3723453af53dba49c5afdd004f4f3abfe7b",
+          "dreamsim": 0.19837886095046997
+        }
+      ],
+      "validation_metric_sha256": "11912726fd3c9f14444e90cb33bdcb0dd0079cfec8626cdc19ae0a8da3a80247"
+    },
+    {
+      "task": {
+        "seed": 42,
+        "arm": "rdr_attention",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed42"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "80a77c64ce59d81ecbae783a74aa46432e46051057da6ac92333e0b784328fff",
+      "final_gaussians": 1340443,
+      "seconds": 1704.812733296305,
+      "peak_allocated_bytes": 3115109888,
+      "priority_audit": {
+        "active_steps": 30000,
+        "zero_priority_steps": 0,
+        "map_sizes": [
+          [
+            189,
+            252
+          ],
+          [
+            378,
+            504
+          ],
+          [
+            756,
+            1008
+          ]
+        ],
+        "samples": [
+          {
+            "step": 0,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0005391457816585898,
+            "maximum": 0.9978796243667603,
+            "mean": 0.5000011324882507,
+            "std": 0.28014686703681946,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.24580597877502441,
+              "error_max": 0.6361246109008789,
+              "pooled_error_mean": 0.24557386338710785,
+              "pooled_error_max": 0.6088855862617493,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000011324882507,
+              "priority_std": 0.2801439166069031,
+              "priority_min": 0.0005391457816585898,
+              "priority_max": 0.9978796243667603,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 100,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001725424313917756,
+            "maximum": 0.9990074634552002,
+            "mean": 0.500010073184967,
+            "std": 0.27394384145736694,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.16146647930145264,
+              "error_max": 0.744078516960144,
+              "pooled_error_mean": 0.16123530268669128,
+              "pooled_error_max": 0.6298491358757019,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5000000596046448,
+              "priority_mean": 0.500010073184967,
+              "priority_std": 0.2739409804344177,
+              "priority_min": 0.001725424313917756,
+              "priority_max": 0.9990074634552002,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 500,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0008533287327736616,
+            "maximum": 0.9962855577468872,
+            "mean": 0.4999944269657135,
+            "std": 0.27321821451187134,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11596854031085968,
+              "error_max": 0.8470300436019897,
+              "pooled_error_mean": 0.11547617614269257,
+              "pooled_error_max": 0.4627758264541626,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.4999944269657135,
+              "priority_std": 0.2732153534889221,
+              "priority_min": 0.0008533287327736616,
+              "priority_max": 0.9962855577468872,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 600,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0012987538939341903,
+            "maximum": 0.9979724287986755,
+            "mean": 0.5000211000442505,
+            "std": 0.2739458382129669,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11939816176891327,
+              "error_max": 0.8268237113952637,
+              "pooled_error_mean": 0.11939999461174011,
+              "pooled_error_max": 0.5451098680496216,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5000000596046448,
+              "coarse_priority_mean": 0.5000000596046448,
+              "priority_mean": 0.5000211000442505,
+              "priority_std": 0.2739429473876953,
+              "priority_min": 0.0012987538939341903,
+              "priority_max": 0.9979724287986755,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 1000,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001218884252011776,
+            "maximum": 0.997976541519165,
+            "mean": 0.5000041723251343,
+            "std": 0.2717858850955963,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11788598448038101,
+              "error_max": 0.7568545341491699,
+              "pooled_error_mean": 0.1179676279425621,
+              "pooled_error_max": 0.4265061914920807,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5000000596046448,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000041723251343,
+              "priority_std": 0.2717830538749695,
+              "priority_min": 0.001218884252011776,
+              "priority_max": 0.997976541519165,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 14999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0005498822429217398,
+            "maximum": 0.9990336298942566,
+            "mean": 0.49999988079071045,
+            "std": 0.2672188878059387,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.05404302850365639,
+              "error_max": 0.8337582349777222,
+              "pooled_error_mean": 0.05401424318552017,
+              "pooled_error_max": 0.3742010295391083,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999988079071045,
+              "priority_std": 0.2672187089920044,
+              "priority_min": 0.0005498822429217398,
+              "priority_max": 0.9990336298942566,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 29999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0,
+            "maximum": 0.9995895028114319,
+            "mean": 0.49915605783462524,
+            "std": 0.2766537070274353,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.06260354816913605,
+              "error_max": 0.8155943751335144,
+              "pooled_error_mean": 0.062484513968229294,
+              "pooled_error_max": 0.33198651671409607,
+              "zero_error_coarse_fraction": 0.036523010581731796,
+              "active_error_coarse_fraction": 0.9634770154953003,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.4991569519042969,
+              "priority_mean": 0.49915605783462524,
+              "priority_std": 0.276653528213501,
+              "priority_min": 0.0,
+              "priority_max": 0.9995895028114319,
+              "priority_nonzero_fraction": 0.9725528955459595,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          }
+        ],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.433209991455078,
+        "ssim": 0.37288816571235656,
+        "lpips": 0.5347045660018921,
+        "dreamsim": 0.2841094970703125,
+        "dreamsim_std": 0.09843548423235665,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.65099334716797,
+          "ssim": 0.30964943766593933,
+          "lpips": 0.4724399447441101,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "b5928359d7982be168694c34a0cc57262024c29c0eb5b83033d94d04f3b27ca0",
+          "dreamsim": 0.1325695514678955
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.45101261138916,
+          "ssim": 0.298651784658432,
+          "lpips": 0.5534646511077881,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "1823af9bcc58e067250873c8da7293907b185921531ea135a925471a1d8f3905",
+          "dreamsim": 0.38536083698272705
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.232498168945312,
+          "ssim": 0.5830684304237366,
+          "lpips": 0.5627453327178955,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "d3c3964fc0e0e5f77a098664c12c32c4d10962ddb1323a6a99a18e3e454ef0d8",
+          "dreamsim": 0.32395851612091064
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.070573806762695,
+          "ssim": 0.39245766401290894,
+          "lpips": 0.5958372354507446,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "677210b00e1e0c3bb460899d6d393ace81e006808e62563dea3945fe01e47b16",
+          "dreamsim": 0.3717583417892456
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.760972023010254,
+          "ssim": 0.280613511800766,
+          "lpips": 0.4890356659889221,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "819eeaec2f801e3502d0f84b353445ade2b6be8615efa09762722ce6100875ca",
+          "dreamsim": 0.2069002389907837
+        }
+      ],
+      "validation_metric_sha256": "b4a6b5101ba32b2f268359366c778f3970eccafebb0fafa64276af1bae9204c1"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "rdr_zero",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "cef3031f223aa0916c03b8f576f596907cb186dc97fd66ed5a64f3d9377819f4",
+      "final_gaussians": 1227327,
+      "seconds": 1111.1612323392183,
+      "peak_allocated_bytes": 2524444160,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.65323429107666,
+        "ssim": 0.36432183980941774,
+        "lpips": 0.5582472145557403,
+        "dreamsim": 0.33378124237060547,
+        "dreamsim_std": 0.13031652223616463,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.30023956298828,
+          "ssim": 0.2994995415210724,
+          "lpips": 0.49541768431663513,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "8522e10d691b9cb7d9f776070f045328a2242b73797ca5f7b85c0602c69809f5",
+          "dreamsim": 0.15963506698608398
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.190634727478027,
+          "ssim": 0.29442721605300903,
+          "lpips": 0.5526362657546997,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "a6428777a289cc6f0b824fe3849377ed03e1f00ea4a60bc88826aa8dd0108d6b",
+          "dreamsim": 0.39995038509368896
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 14.1190185546875,
+          "ssim": 0.5563917756080627,
+          "lpips": 0.6456350088119507,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "1b2b3c9dd79aa7ec76a9b60d8de4c39a7300a01468bf2852d36fa4e8f5c0c4e1",
+          "dreamsim": 0.5067346692085266
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.430571556091309,
+          "ssim": 0.39477813243865967,
+          "lpips": 0.5910320281982422,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "98ee997106b6b8b043c27dd3f3cb41d69fdf66cb17bea64786cf502e2faf142c",
+          "dreamsim": 0.3966420888900757
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.225707054138184,
+          "ssim": 0.2765125334262848,
+          "lpips": 0.5065150856971741,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "5ad466f07aa27711065540795e78825ab4254a8923462590606a326e4efca73b",
+          "dreamsim": 0.2059440016746521
+        }
+      ],
+      "validation_metric_sha256": "0dc6386cae05bafa445d41bffc81ab76e591eccac7e10823cfbee93a45ba2baf"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "rdr_zero_repeat",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "3392540f9951b3acf377ab09536ae8fb57ae2b2e895143f7e96a04c02128f29a",
+      "final_gaussians": 1292181,
+      "seconds": 1051.515113933012,
+      "peak_allocated_bytes": 2799250944,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.82585792541504,
+        "ssim": 0.35617762207984927,
+        "lpips": 0.5543421030044555,
+        "dreamsim": 0.29739583730697633,
+        "dreamsim_std": 0.10630510977239957,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.332910537719727,
+          "ssim": 0.29913151264190674,
+          "lpips": 0.49284058809280396,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "03dd755f796342320f8222b8b43439ec28912ab3aeb804b1015ceb8e0cb0cebc",
+          "dreamsim": 0.15581738948822021
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.58002758026123,
+          "ssim": 0.2918390929698944,
+          "lpips": 0.5558118224143982,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "07afc230c0339578d0ecd80b794a69e9d70578e1c2a13c3fe665aa5f615085e0",
+          "dreamsim": 0.3859023451805115
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.482236862182617,
+          "ssim": 0.545450747013092,
+          "lpips": 0.6102532148361206,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "38d1af2e80402acd1fd9324b6e2c4a55fb072fea6be7df850bee7a3d998c06c2",
+          "dreamsim": 0.34854280948638916
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 13.28934097290039,
+          "ssim": 0.3643937408924103,
+          "lpips": 0.6111466884613037,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "8f068562a35507aa071a45a4578f83912104645ce64aeba6f2d11838a507484f",
+          "dreamsim": 0.4123937487602234
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.44477367401123,
+          "ssim": 0.28007301688194275,
+          "lpips": 0.5016582012176514,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "909af077bb59a8d848167ddfcc9078b5e2a42e570e72022dbed45c19fa7904a1",
+          "dreamsim": 0.18432289361953735
+        }
+      ],
+      "validation_metric_sha256": "84027fbac6e4733426cc5a777a6001b4c3219df39ff43d78ea506d8c1e479b26"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "rdr_only",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "cbeedc098aff38dfbb439230b9460140eddbd77c5b5a75de1e8259a0d6328c1d",
+      "final_gaussians": 1175346,
+      "seconds": 1438.417871337384,
+      "peak_allocated_bytes": 2766223872,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.774287033081055,
+        "ssim": 0.3633218824863434,
+        "lpips": 0.5444188952445984,
+        "dreamsim": 0.3372864365577698,
+        "dreamsim_std": 0.16268683679734047,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.19615364074707,
+          "ssim": 0.3058967888355255,
+          "lpips": 0.4876997470855713,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "1a7c28b8b1955d08d5c4c3a38febfba1fc5de5514e3ec4cb6eb6e1400baf7dcd",
+          "dreamsim": 0.13477885723114014
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.553701400756836,
+          "ssim": 0.30045220255851746,
+          "lpips": 0.5472071170806885,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "406fba52d3d311a158bcbc365b5f47c65f2ba80c8a2c8d3477ee44f75d0607fd",
+          "dreamsim": 0.3763301968574524
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.160160064697266,
+          "ssim": 0.5339943766593933,
+          "lpips": 0.6374551057815552,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "b6dfef7767aeef28bf32846dc36d5f1d32a4ca7595d773b217f83513202407bb",
+          "dreamsim": 0.6116822957992554
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.609463691711426,
+          "ssim": 0.3970175087451935,
+          "lpips": 0.5392878651618958,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "206da165400d9deca23705f24e59142e98f081c932fd949e24da89bd3acc7f56",
+          "dreamsim": 0.3464549779891968
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.351956367492676,
+          "ssim": 0.27924853563308716,
+          "lpips": 0.5104446411132812,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "d678636b1236601857c1169c24634f442ecf1bfee8afde22eb51b5cd86ccb6ca",
+          "dreamsim": 0.2171858549118042
+        }
+      ],
+      "validation_metric_sha256": "e7fb7b6540d4cc96949db558dd14d4e13f846648a96e6804301b14e02e31e544"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "rdr_attention_zero",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "521d67c82cdd540a2824670620790e753494201dd7ee12651ba4c495032c5f49",
+      "final_gaussians": 1304422,
+      "seconds": 1383.5065791895613,
+      "peak_allocated_bytes": 2334711808,
+      "priority_audit": {
+        "active_steps": 30000,
+        "zero_priority_steps": 0,
+        "map_sizes": [
+          [
+            189,
+            252
+          ],
+          [
+            378,
+            504
+          ],
+          [
+            756,
+            1008
+          ]
+        ],
+        "samples": [
+          {
+            "step": 0,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0006391359493136406,
+            "maximum": 0.9985173344612122,
+            "mean": 0.4999900758266449,
+            "std": 0.28136178851127625,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.2071223109960556,
+              "error_max": 0.6445473432540894,
+              "pooled_error_mean": 0.2074766904115677,
+              "pooled_error_max": 0.6343361139297485,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.4999900758266449,
+              "priority_std": 0.28135883808135986,
+              "priority_min": 0.0006391359493136406,
+              "priority_max": 0.9985173344612122,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 100,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.002744840458035469,
+            "maximum": 0.9968487024307251,
+            "mean": 0.49999549984931946,
+            "std": 0.27591389417648315,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.16595377027988434,
+              "error_max": 0.7713541984558105,
+              "pooled_error_mean": 0.16679328680038452,
+              "pooled_error_max": 0.6839396357536316,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999549984931946,
+              "priority_std": 0.27591100335121155,
+              "priority_min": 0.002744840458035469,
+              "priority_max": 0.9968487024307251,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 500,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0012435230892151594,
+            "maximum": 0.9986603260040283,
+            "mean": 0.5000020861625671,
+            "std": 0.2718393802642822,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.12809190154075623,
+              "error_max": 0.7209585905075073,
+              "pooled_error_mean": 0.1281461864709854,
+              "pooled_error_max": 0.44087275862693787,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000020861625671,
+              "priority_std": 0.271836519241333,
+              "priority_min": 0.0012435230892151594,
+              "priority_max": 0.9986603260040283,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 600,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0006651673465967178,
+            "maximum": 0.9995155930519104,
+            "mean": 0.5000403523445129,
+            "std": 0.27287930250167847,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.10849640518426895,
+              "error_max": 0.6920758485794067,
+              "pooled_error_mean": 0.10850629955530167,
+              "pooled_error_max": 0.5725182294845581,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000403523445129,
+              "priority_std": 0.27287644147872925,
+              "priority_min": 0.0006651673465967178,
+              "priority_max": 0.9995155930519104,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 1000,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.005858267191797495,
+            "maximum": 0.9994946122169495,
+            "mean": 0.5000401735305786,
+            "std": 0.2655218839645386,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.100214384496212,
+              "error_max": 0.70176762342453,
+              "pooled_error_mean": 0.10015437006950378,
+              "pooled_error_max": 0.5867056846618652,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000401735305786,
+              "priority_std": 0.2655191123485565,
+              "priority_min": 0.005858267191797495,
+              "priority_max": 0.9994946122169495,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 14999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.00129634456243366,
+            "maximum": 0.9995076656341553,
+            "mean": 0.5000007748603821,
+            "std": 0.2731425166130066,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.047297246754169464,
+              "error_max": 0.7724830508232117,
+              "pooled_error_mean": 0.04733695462346077,
+              "pooled_error_max": 0.5451436638832092,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000007748603821,
+              "priority_std": 0.27314233779907227,
+              "priority_min": 0.00129634456243366,
+              "priority_max": 0.9995076656341553,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 29999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.00037850174703635275,
+            "maximum": 0.9995570778846741,
+            "mean": 0.49999967217445374,
+            "std": 0.2732217013835907,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.03475705161690712,
+              "error_max": 0.8248010873794556,
+              "pooled_error_mean": 0.03475726395845413,
+              "pooled_error_max": 0.21732094883918762,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999967217445374,
+              "priority_std": 0.27322152256965637,
+              "priority_min": 0.00037850174703635275,
+              "priority_max": 0.9995570778846741,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          }
+        ],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.608529853820801,
+        "ssim": 0.35525110363960266,
+        "lpips": 0.556974458694458,
+        "dreamsim": 0.34588027000427246,
+        "dreamsim_std": 0.16529019451890614,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.260862350463867,
+          "ssim": 0.29921332001686096,
+          "lpips": 0.4855494499206543,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "386cc4d69a4c948ff7ba92a69b80a042fb1f60f60b93fc53643644d857ceae7d",
+          "dreamsim": 0.15198153257369995
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.659985542297363,
+          "ssim": 0.2838672399520874,
+          "lpips": 0.5456704497337341,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "f2d35596d1c8e3aab416ad39a6174834d774d609be541f5a942e256d845ed9f7",
+          "dreamsim": 0.38480228185653687
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.393628120422363,
+          "ssim": 0.55615234375,
+          "lpips": 0.6710531115531921,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "b37dcba9765ba6d4429c1df4dec0bee99778c79f9a21ca10dc856e047dd4a0e4",
+          "dreamsim": 0.6148711442947388
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.264008522033691,
+          "ssim": 0.3572912812232971,
+          "lpips": 0.5866406559944153,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "6a02922a738ef6a2628d760535b80ec9c9a68c9485dda51412b4d2cf4de8dab5",
+          "dreamsim": 0.3854053020477295
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.464164733886719,
+          "ssim": 0.2797313332557678,
+          "lpips": 0.4959586262702942,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "14117a679aa101361cb9fb27ba4c66d7a1a59ebb83921873e7bb5d1159050c59",
+          "dreamsim": 0.19234108924865723
+        }
+      ],
+      "validation_metric_sha256": "24173a7eec159b3026665bec5a2bc5663a8a70a687811e34cf6bc4b4fa2412eb"
+    },
+    {
+      "task": {
+        "seed": 43,
+        "arm": "rdr_attention",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed43"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "90adf9f998ffc46921aa42c673383b10719163a65805f3ec22ab45de06951827",
+      "final_gaussians": 1272282,
+      "seconds": 1677.3177407239564,
+      "peak_allocated_bytes": 2780909056,
+      "priority_audit": {
+        "active_steps": 30000,
+        "zero_priority_steps": 0,
+        "map_sizes": [
+          [
+            189,
+            252
+          ],
+          [
+            378,
+            504
+          ],
+          [
+            756,
+            1008
+          ]
+        ],
+        "samples": [
+          {
+            "step": 0,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0006391359493136406,
+            "maximum": 0.9985173344612122,
+            "mean": 0.4999900758266449,
+            "std": 0.28136178851127625,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.2071223109960556,
+              "error_max": 0.6445473432540894,
+              "pooled_error_mean": 0.2074766904115677,
+              "pooled_error_max": 0.6343361139297485,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.4999900758266449,
+              "priority_std": 0.28135883808135986,
+              "priority_min": 0.0006391359493136406,
+              "priority_max": 0.9985173344612122,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 100,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0027412287890911102,
+            "maximum": 0.9968487024307251,
+            "mean": 0.49999552965164185,
+            "std": 0.2759149968624115,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.16595560312271118,
+              "error_max": 0.7713435888290405,
+              "pooled_error_mean": 0.16679483652114868,
+              "pooled_error_max": 0.6840059161186218,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5000000596046448,
+              "priority_mean": 0.49999552965164185,
+              "priority_std": 0.2759121060371399,
+              "priority_min": 0.0027412287890911102,
+              "priority_max": 0.9968487024307251,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 500,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001218884252011776,
+            "maximum": 0.9986452460289001,
+            "mean": 0.5000021457672119,
+            "std": 0.2718805968761444,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.12812179327011108,
+              "error_max": 0.7218044996261597,
+              "pooled_error_mean": 0.1281774938106537,
+              "pooled_error_max": 0.44090691208839417,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000021457672119,
+              "priority_std": 0.2718777358531952,
+              "priority_min": 0.001218884252011776,
+              "priority_max": 0.9986452460289001,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 600,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0006651673465967178,
+            "maximum": 0.9995155930519104,
+            "mean": 0.5000402927398682,
+            "std": 0.2728877663612366,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.10848809778690338,
+              "error_max": 0.692215085029602,
+              "pooled_error_mean": 0.10850067436695099,
+              "pooled_error_max": 0.5725380182266235,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000402927398682,
+              "priority_std": 0.27288490533828735,
+              "priority_min": 0.0006651673465967178,
+              "priority_max": 0.9995155930519104,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 1000,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.00671148207038641,
+            "maximum": 0.9983179569244385,
+            "mean": 0.500035285949707,
+            "std": 0.26773136854171753,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.10216350108385086,
+              "error_max": 0.7297691106796265,
+              "pooled_error_mean": 0.10212942212820053,
+              "pooled_error_max": 0.6274500489234924,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.500035285949707,
+              "priority_std": 0.2677285671234131,
+              "priority_min": 0.00671148207038641,
+              "priority_max": 0.9983179569244385,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 14999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.001793262897990644,
+            "maximum": 0.9995037317276001,
+            "mean": 0.5000002980232239,
+            "std": 0.2740735709667206,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.04681842029094696,
+              "error_max": 0.7813699245452881,
+              "pooled_error_mean": 0.04684949293732643,
+              "pooled_error_max": 0.5431462526321411,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000002980232239,
+              "priority_std": 0.27407339215278625,
+              "priority_min": 0.001793262897990644,
+              "priority_max": 0.9995037317276001,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 29999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0004205504956189543,
+            "maximum": 0.9995176792144775,
+            "mean": 0.5000008344650269,
+            "std": 0.27598100900650024,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.04201878607273102,
+              "error_max": 0.6505085229873657,
+              "pooled_error_mean": 0.04200077801942825,
+              "pooled_error_max": 0.34177204966545105,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000008344650269,
+              "priority_std": 0.2759808301925659,
+              "priority_min": 0.0004205504956189543,
+              "priority_max": 0.9995176792144775,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          }
+        ],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.060995483398438,
+        "ssim": 0.3651650309562683,
+        "lpips": 0.5457121849060058,
+        "dreamsim": 0.3227106809616089,
+        "dreamsim_std": 0.15029112243215736,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.393653869628906,
+          "ssim": 0.3020334541797638,
+          "lpips": 0.48315203189849854,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "10c5355d83b28f8d02c0fdc88db24553e1ca59231d97064a0cef3a013d83a974",
+          "dreamsim": 0.154945969581604
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.514410018920898,
+          "ssim": 0.291843056678772,
+          "lpips": 0.54364413022995,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "a0a45900613293c0cb7c01e3772f89f8e3bb9e4eec75d95b72ee0b9b9788a5a5",
+          "dreamsim": 0.354045569896698
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 14.646405220031738,
+          "ssim": 0.5600636005401611,
+          "lpips": 0.6495401263237,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "1a49095a03f2f0253aec27d897d81ccdfa52ee1243ff4589cf9c4474eaa2c4ea",
+          "dreamsim": 0.5791319608688354
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.196609497070312,
+          "ssim": 0.39709484577178955,
+          "lpips": 0.5671655535697937,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "d56f83e0de6bc126801a776699ca78b3803268361cdd849e218e3c6cc536f6a8",
+          "dreamsim": 0.33640140295028687
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.553898811340332,
+          "ssim": 0.2747901976108551,
+          "lpips": 0.48505908250808716,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "05aa42cd1f3ebb08595cbb3e4e947aa1e41bb5d76433f8b5d8179ffa8e198a1c",
+          "dreamsim": 0.18902850151062012
+        }
+      ],
+      "validation_metric_sha256": "90017e92fe5f1789ff466a5dadff710dcae9c977bb39840daed21c1832e6a2d8"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "rdr_zero",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "d15e6744dc65414b4260b991e2982fa7ea3170b2de38b11f8034b751758d9463",
+      "final_gaussians": 1188304,
+      "seconds": 919.4713352359831,
+      "peak_allocated_bytes": 2400984064,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.838068199157714,
+        "ssim": 0.3621977686882019,
+        "lpips": 0.5530955195426941,
+        "dreamsim": 0.331617271900177,
+        "dreamsim_std": 0.14952628078942717,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.39488410949707,
+          "ssim": 0.3037469685077667,
+          "lpips": 0.5067675709724426,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "87f362b802016dff65a5c50b654f672c581ff6015943876b40c99d7179a05c4a",
+          "dreamsim": 0.16806411743164062
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.569478988647461,
+          "ssim": 0.2907388508319855,
+          "lpips": 0.5547446608543396,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "abad966dd9b4e6bd98eb6c38b89a1ddfb8556e8593e0af244f2fd1986cc20170",
+          "dreamsim": 0.38280773162841797
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.128800392150879,
+          "ssim": 0.5467424392700195,
+          "lpips": 0.6535789370536804,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "a32ace3713ef0e694ca7066fb97960e82eed3b0314e531797d2594e98d56be5f",
+          "dreamsim": 0.5815564393997192
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.764801025390625,
+          "ssim": 0.39297741651535034,
+          "lpips": 0.5442304611206055,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "027aabfeb36fc5b818a8621414b115989598e6c529d64d26b25a7204549275ba",
+          "dreamsim": 0.33524179458618164
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.332376480102539,
+          "ssim": 0.27678316831588745,
+          "lpips": 0.5061559677124023,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "aa12e8c88984febd9c56126f7e3a47fd4f71580af97b34da4992759b1ab0910a",
+          "dreamsim": 0.19041627645492554
+        }
+      ],
+      "validation_metric_sha256": "32694a00be0dadf38e37c02dc47cb078758bdf50edf730a8224b68351266be54"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "rdr_zero_repeat",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "ab7a7a5a10c4ac8544e0293a808c78def096b27a2bc98270597c9aa72fe248df",
+      "final_gaussians": 1313264,
+      "seconds": 1263.4792751334608,
+      "peak_allocated_bytes": 2569295872,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.356580924987792,
+        "ssim": 0.36701432466506956,
+        "lpips": 0.5399276375770569,
+        "dreamsim": 0.2893452763557434,
+        "dreamsim_std": 0.0845853997604273,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.103843688964844,
+          "ssim": 0.29967203736305237,
+          "lpips": 0.5104742646217346,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "3d243da2e96f5ae3c2f6de88eeecc0bb44397a162de9f1756b5563fef5d4a3ce",
+          "dreamsim": 0.17988967895507812
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.606476783752441,
+          "ssim": 0.30011868476867676,
+          "lpips": 0.5453804731369019,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "9b17e31284cd2e53e95235131fd7ec8d4b950ece7125ebd8a0609c6dc2eef42e",
+          "dreamsim": 0.40884172916412354
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.45433235168457,
+          "ssim": 0.5660232901573181,
+          "lpips": 0.5601070523262024,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "b1b688a746aefe4e77253a7a9699407746a6d7f9e3c1e2122f201edb22e21175",
+          "dreamsim": 0.27973824739456177
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 15.219808578491211,
+          "ssim": 0.39243897795677185,
+          "lpips": 0.5738745331764221,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "d3d1b71ef8cbab495ef55c36efd07b675c7eaa0a6e8643dfa243dfa3104ee52a",
+          "dreamsim": 0.3577619194984436
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.398443222045898,
+          "ssim": 0.2768186330795288,
+          "lpips": 0.5098018646240234,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "c718ac4b8904c8747b237efd003d6e3e01ad3585f9905247edcf4cfc1751a2da",
+          "dreamsim": 0.22049480676651
+        }
+      ],
+      "validation_metric_sha256": "adbd5d4ac7eea9e1f04ca93493e034aaf1ce0c9f7d9ff86491d11da2ecf2ae05"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "rdr_only",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "169cefcdb8f4658f4293a7181eb6c3f998550d42b4088c64d679a76887697825",
+      "final_gaussians": 1257089,
+      "seconds": 1560.3002403749852,
+      "peak_allocated_bytes": 2806226432,
+      "priority_audit": {
+        "active_steps": 0,
+        "zero_priority_steps": 0,
+        "map_sizes": [],
+        "samples": [],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.208909034729004,
+        "ssim": 0.36742846965789794,
+        "lpips": 0.5430145621299743,
+        "dreamsim": 0.27271448373794555,
+        "dreamsim_std": 0.08220816527896377,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 15.902913093566895,
+          "ssim": 0.29873374104499817,
+          "lpips": 0.513214111328125,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "45e3fc8dd96597f4cd3e2c7f16c5c25afe3d5588e9f19941a2019bb6c17f49f0",
+          "dreamsim": 0.17443454265594482
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.626542091369629,
+          "ssim": 0.30000412464141846,
+          "lpips": 0.5523955225944519,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "0c9de385ed75be9710b43e3e3c24a789da0626ffcc4de435f5aea3f1d11e2174",
+          "dreamsim": 0.3953729271888733
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 16.11738395690918,
+          "ssim": 0.5671076774597168,
+          "lpips": 0.5694700479507446,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "3ca04e7ada4c5f6f24695b9b772badb35fbc476a325ce1ad29e525929d1cbf00",
+          "dreamsim": 0.24881547689437866
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.80808162689209,
+          "ssim": 0.39242714643478394,
+          "lpips": 0.5740678310394287,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "bf13d2e817f915ce12182df4ab6b24cddc6f641efeab92b302ef1ec4a8f36c2e",
+          "dreamsim": 0.33772653341293335
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.589624404907227,
+          "ssim": 0.2788696587085724,
+          "lpips": 0.5059252977371216,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "ef78cd9793d9e87431622e02b3f2dec677c7fe0eb5e72ce080755ce5f082b673",
+          "dreamsim": 0.20722293853759766
+        }
+      ],
+      "validation_metric_sha256": "f386275a1e31d1554729dd0b0f0ce696fca641f8e4ff5c0ef36b90fc94be53e2"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "rdr_attention_zero",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "bd2efc031ce00d2a51c071380689bd9c80bbd3d80fda6c902dd731f4590370cd",
+      "final_gaussians": 1451070,
+      "seconds": 1059.039738284424,
+      "peak_allocated_bytes": 2949560832,
+      "priority_audit": {
+        "active_steps": 30000,
+        "zero_priority_steps": 0,
+        "map_sizes": [
+          [
+            189,
+            252
+          ],
+          [
+            378,
+            504
+          ],
+          [
+            756,
+            1008
+          ]
+        ],
+        "samples": [
+          {
+            "step": 0,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001307465136051178,
+            "maximum": 0.9983049035072327,
+            "mean": 0.49999532103538513,
+            "std": 0.2812967598438263,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.1911640614271164,
+              "error_max": 0.6266075968742371,
+              "pooled_error_mean": 0.19216890633106232,
+              "pooled_error_max": 0.5871507525444031,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999532103538513,
+              "priority_std": 0.2812938094139099,
+              "priority_min": 0.001307465136051178,
+              "priority_max": 0.9983049035072327,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 100,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0016526848776265979,
+            "maximum": 0.9985973834991455,
+            "mean": 0.5000171065330505,
+            "std": 0.2827039957046509,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.1184031292796135,
+              "error_max": 0.6369223594665527,
+              "pooled_error_mean": 0.11870914697647095,
+              "pooled_error_max": 0.5249918699264526,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5000000596046448,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000171065330505,
+              "priority_std": 0.2827010154724121,
+              "priority_min": 0.0016526848776265979,
+              "priority_max": 0.9985973834991455,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 500,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0014804576057940722,
+            "maximum": 0.9974235892295837,
+            "mean": 0.49999433755874634,
+            "std": 0.2768535315990448,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.14127738773822784,
+              "error_max": 0.722096860408783,
+              "pooled_error_mean": 0.14119312167167664,
+              "pooled_error_max": 0.5855600237846375,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999433755874634,
+              "priority_std": 0.2768506109714508,
+              "priority_min": 0.0014804576057940722,
+              "priority_max": 0.9974235892295837,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 600,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.00048527849139645696,
+            "maximum": 0.9979569911956787,
+            "mean": 0.49999257922172546,
+            "std": 0.278748095035553,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.13924816250801086,
+              "error_max": 0.7440451383590698,
+              "pooled_error_mean": 0.13877832889556885,
+              "pooled_error_max": 0.7103416323661804,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999257922172546,
+              "priority_std": 0.278745174407959,
+              "priority_min": 0.00048527849139645696,
+              "priority_max": 0.9979569911956787,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 1000,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0008711057016626,
+            "maximum": 0.997983455657959,
+            "mean": 0.5000059008598328,
+            "std": 0.28103601932525635,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11560138314962387,
+              "error_max": 0.764426589012146,
+              "pooled_error_mean": 0.11540208011865616,
+              "pooled_error_max": 0.6486931443214417,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000059008598328,
+              "priority_std": 0.28103306889533997,
+              "priority_min": 0.0008711057016626,
+              "priority_max": 0.997983455657959,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 14999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.000608951086178422,
+            "maximum": 0.9995937943458557,
+            "mean": 0.5000008344650269,
+            "std": 0.2802393138408661,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.14474891126155853,
+              "error_max": 0.9399144053459167,
+              "pooled_error_mean": 0.1447548270225525,
+              "pooled_error_max": 0.6463167071342468,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5000000596046448,
+              "priority_mean": 0.5000008344650269,
+              "priority_std": 0.28023913502693176,
+              "priority_min": 0.000608951086178422,
+              "priority_max": 0.9995937943458557,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 29999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0004212394414935261,
+            "maximum": 0.9995455741882324,
+            "mean": 0.5000005960464478,
+            "std": 0.27549222111701965,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.0357755683362484,
+              "error_max": 0.8142043948173523,
+              "pooled_error_mean": 0.03576323017477989,
+              "pooled_error_max": 0.16608555614948273,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5000000596046448,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000005960464478,
+              "priority_std": 0.2754920423030853,
+              "priority_min": 0.0004212394414935261,
+              "priority_max": 0.9995455741882324,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          }
+        ],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 15.032119750976562,
+        "ssim": 0.3591464638710022,
+        "lpips": 0.5456021189689636,
+        "dreamsim": 0.289999258518219,
+        "dreamsim_std": 0.09294394928983735,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.188323974609375,
+          "ssim": 0.29880231618881226,
+          "lpips": 0.4907618463039398,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "a3cbf091f2c292887a8065cb4231e240fda4f2b731c233277b8c41c4dad2427b",
+          "dreamsim": 0.1734781265258789
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.51012897491455,
+          "ssim": 0.29236161708831787,
+          "lpips": 0.5542905330657959,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "603c8ef8dad8b4fc79ea691dfb2a2513d50142fe161b72b411365b67ad85bf9a",
+          "dreamsim": 0.3740740418434143
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 15.964165687561035,
+          "ssim": 0.5625185370445251,
+          "lpips": 0.5886887311935425,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "a8430ad0bf43e2bf6658440182681d82ca65696363e7090e60889fabe9c7f7dc",
+          "dreamsim": 0.31745487451553345
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.355164527893066,
+          "ssim": 0.37280458211898804,
+          "lpips": 0.6026014089584351,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "837ade16828736405147c0313fbe450cf3a93ad8767fef64a4221154cfedec53",
+          "dreamsim": 0.39685189723968506
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.142815589904785,
+          "ssim": 0.2692452669143677,
+          "lpips": 0.49166807532310486,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "722641389eb8e7091d42d262aaecc676869d4c09c5c8dd111892afca7e8c67d1",
+          "dreamsim": 0.18813735246658325
+        }
+      ],
+      "validation_metric_sha256": "99caed0c376c0300649c7f049a57ac09b6a33232ba79479765141ede3a49c205"
+    },
+    {
+      "task": {
+        "seed": 44,
+        "arm": "rdr_attention",
+        "case": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/cases/seed44"
+      },
+      "status": "complete",
+      "failures": {},
+      "audit_sha256": "9cb2fba46b7499fee815a1e2eefe6714bb23ad6e2d61e9299d38c8b1e5434dcf",
+      "final_gaussians": 1313271,
+      "seconds": 1741.5518985977396,
+      "peak_allocated_bytes": 3400602624,
+      "priority_audit": {
+        "active_steps": 30000,
+        "zero_priority_steps": 0,
+        "map_sizes": [
+          [
+            189,
+            252
+          ],
+          [
+            378,
+            504
+          ],
+          [
+            756,
+            1008
+          ]
+        ],
+        "samples": [
+          {
+            "step": 0,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.001307465136051178,
+            "maximum": 0.9983049035072327,
+            "mean": 0.49999532103538513,
+            "std": 0.2812967598438263,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.1911640614271164,
+              "error_max": 0.6266075968742371,
+              "pooled_error_mean": 0.19216890633106232,
+              "pooled_error_max": 0.5871507525444031,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.49999532103538513,
+              "priority_std": 0.2812938094139099,
+              "priority_min": 0.001307465136051178,
+              "priority_max": 0.9983049035072327,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 100,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0016526848776265979,
+            "maximum": 0.9985973834991455,
+            "mean": 0.5000171661376953,
+            "std": 0.28270357847213745,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11840502172708511,
+              "error_max": 0.6369423866271973,
+              "pooled_error_mean": 0.11871128529310226,
+              "pooled_error_max": 0.5250124335289001,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000171661376953,
+              "priority_std": 0.2827005982398987,
+              "priority_min": 0.0016526848776265979,
+              "priority_max": 0.9985973834991455,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 500,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0015541044995188713,
+            "maximum": 0.9974212646484375,
+            "mean": 0.4999942481517792,
+            "std": 0.2768445611000061,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.14129658043384552,
+              "error_max": 0.7249242663383484,
+              "pooled_error_mean": 0.14121416211128235,
+              "pooled_error_max": 0.5856028199195862,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.4999942481517792,
+              "priority_std": 0.2768416702747345,
+              "priority_min": 0.0015541044995188713,
+              "priority_max": 0.9974212646484375,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 600,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.00048527849139645696,
+            "maximum": 0.9979569911956787,
+            "mean": 0.4999927878379822,
+            "std": 0.2787705361843109,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.13926957547664642,
+              "error_max": 0.7438502311706543,
+              "pooled_error_mean": 0.13879847526550293,
+              "pooled_error_max": 0.7103740572929382,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.4999927878379822,
+              "priority_std": 0.27876758575439453,
+              "priority_min": 0.00048527849139645696,
+              "priority_max": 0.9979569911956787,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 1000,
+            "mode": "attention_error",
+            "shape": [
+              189,
+              252
+            ],
+            "minimum": 0.0014771363930776715,
+            "maximum": 0.9981147646903992,
+            "mean": 0.5000072717666626,
+            "std": 0.27986201643943787,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                189,
+                252
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.11129316687583923,
+              "error_max": 0.7685575485229492,
+              "pooled_error_mean": 0.11127233505249023,
+              "pooled_error_max": 0.5361095070838928,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5000000596046448,
+              "error_rank_mean": 0.5000000596046448,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000072717666626,
+              "priority_std": 0.27985909581184387,
+              "priority_min": 0.0014771363930776715,
+              "priority_max": 0.9981147646903992,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 14999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0004648678295779973,
+            "maximum": 0.9995046854019165,
+            "mean": 0.5000008940696716,
+            "std": 0.27932459115982056,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.13170187175273895,
+              "error_max": 0.8348220586776733,
+              "pooled_error_mean": 0.13167734444141388,
+              "pooled_error_max": 0.6329802870750427,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000008940696716,
+              "priority_std": 0.27932441234588623,
+              "priority_min": 0.0004648678295779973,
+              "priority_max": 0.9995046854019165,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          },
+          {
+            "step": 29999,
+            "mode": "attention_error",
+            "shape": [
+              756,
+              1008
+            ],
+            "minimum": 0.0013069028500467539,
+            "maximum": 0.9995577335357666,
+            "mean": 0.5000008940696716,
+            "std": 0.27806520462036133,
+            "diagnostics": {
+              "mode": "attention_error",
+              "definition": "tie-aware attention/error rank product then rerank",
+              "render_shape": [
+                756,
+                1008
+              ],
+              "attention_shape": [
+                518,
+                518
+              ],
+              "coarse_grid": [
+                37,
+                37
+              ],
+              "rgb_error": "mean absolute channel error after caller compositing/masking",
+              "error_mean": 0.03284093365073204,
+              "error_max": 0.8676170706748962,
+              "pooled_error_mean": 0.03284080699086189,
+              "pooled_error_max": 0.17550767958164215,
+              "zero_error_coarse_fraction": 0.0,
+              "active_error_coarse_fraction": 1.0,
+              "perfect_reconstruction": false,
+              "attention_constant_on_grid": false,
+              "error_constant_on_grid": false,
+              "attention_rank_mean": 0.5,
+              "error_rank_mean": 0.5,
+              "coarse_priority_mean": 0.5,
+              "priority_mean": 0.5000008940696716,
+              "priority_std": 0.278065025806427,
+              "priority_min": 0.0013069028500467539,
+              "priority_max": 0.9995577335357666,
+              "priority_nonzero_fraction": 1.0,
+              "detached": true,
+              "zero_error_patches_suppressed": true,
+              "attention_probability": false,
+              "equal_gaussian_count_guaranteed": false
+            }
+          }
+        ],
+        "native_rgb_loss_unchanged": true,
+        "actual_training_gt": true,
+        "gradient_detached": true
+      },
+      "aggregate": {
+        "psnr": 14.743389129638672,
+        "ssim": 0.3658474743366241,
+        "lpips": 0.5721527755260467,
+        "dreamsim": 0.3197671413421631,
+        "dreamsim_std": 0.11957529945124304,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      },
+      "per_image": [
+        {
+          "image_stem": "image_000020",
+          "source_sha256": "e285cff25dcf3060276c4ffdc416040eaf0afc38524a225273183d689ba4930a",
+          "psnr": 16.42308807373047,
+          "ssim": 0.30183082818984985,
+          "lpips": 0.47772350907325745,
+          "ground_truth_sha256": "57a90c62a1b0bb65e157bd14444d83f3d8056673b4fcc350316cd261b874d642",
+          "prediction_sha256": "0ffd693271fc9a32339d7a06b998c51444b75a322d13309aff526c88b3d68fcd",
+          "dreamsim": 0.15378642082214355
+        },
+        {
+          "image_stem": "image_000050",
+          "source_sha256": "c41d44b5f3b35d9a760ed3386974c6659f16b4073f166e177e0fb644ca334cd2",
+          "psnr": 14.62692928314209,
+          "ssim": 0.30256107449531555,
+          "lpips": 0.5510504841804504,
+          "ground_truth_sha256": "6aaed610b60e029b3e0f45fa89e40bb70d49ad29e65ba3684264cfe2b3732cda",
+          "prediction_sha256": "a01ada93828d7c5e7d7d985cece353631bf87e4a55fb46b30217c43333d6d852",
+          "dreamsim": 0.3798433542251587
+        },
+        {
+          "image_stem": "image_000055",
+          "source_sha256": "c84c158c41160a940b83c934899797a5f78c6763c19a04c7bba419e9e0880c76",
+          "psnr": 13.339601516723633,
+          "ssim": 0.5523619651794434,
+          "lpips": 0.7414830923080444,
+          "ground_truth_sha256": "188ebbf2b8cd52db36309cb0042e27a5e417acf6d8664499298b9d5a02489943",
+          "prediction_sha256": "470f728716e0bd23397faca7efcdb3c135bdc914703636f531f2d98049a5f35f",
+          "dreamsim": 0.45476144552230835
+        },
+        {
+          "image_stem": "image_000061",
+          "source_sha256": "fa57c4b05328875980897438f3c8ab090c8149a2fac2f3e1eee1a3b6097334d7",
+          "psnr": 14.538143157958984,
+          "ssim": 0.3875386416912079,
+          "lpips": 0.5991820096969604,
+          "ground_truth_sha256": "6868dae7303a4ebbdce5e95cc3e89194a06e971d4bbbca7b0d2a82e811c5d962",
+          "prediction_sha256": "10899b00f48772388ffc9ecf600244349a9a439368cb0260dc9a67d750994590",
+          "dreamsim": 0.40935182571411133
+        },
+        {
+          "image_stem": "image_000076",
+          "source_sha256": "37f8bd89ecd3fe0dfee8a3de466f6df55b41da6ab6aad06013e9f793de43cfd5",
+          "psnr": 14.789183616638184,
+          "ssim": 0.2849448621273041,
+          "lpips": 0.491324782371521,
+          "ground_truth_sha256": "1f38e85557ccdeeb12598a711c8ce377d845b9b07e57aeb5fbd3fc3f1ccd97be",
+          "prediction_sha256": "1ac7614c31643fbfb521c0fff0fbd1c223a15d06ed7516d99d2c0acb3d81bb37",
+          "dreamsim": 0.2010926604270935
+        }
+      ],
+      "validation_metric_sha256": "6beb0555e6cd613716f5c141a6c0590559bdc58689890dcfd4aa99e764dee606"
+    }
+  ],
+  "paired_comparisons": [],
+  "reporting_test_scored": false,
+  "evaluation_images_intentionally_in_training": false,
+  "independent_validation": true,
+  "automatic_method_promotion": false,
+  "significance_claim": false,
+  "source_sha256": {
+    "ATTENTION_DERIVATION.json": "680e85bcc00fb92fba094e8ab953a5a21779b7279c7202f046aed969e73a7e6e",
+    "scripts/submit_canonical_components.py": "f627e3a7b9d96fff2b4e8fa97509cc4f29d9494f3e5784b47c2154497b6e03b0",
+    "scripts/consistency_attention_study.py": "0ff5683eeab44157b06856e6bde77f58e1ecce97e596101ad546e1401f34caf3",
+    "scripts/run_attention_components_derived.py": "4093e9796c0c67caf0945b0501148fa13bacb0f5c871d05e894479c4399ca3bf",
+    "scripts/run_canonical_components.py": "0898d9047e8721e69898a61f990dd85b3e34ea3b9fd71450c7bb3c3ab3d7f4c4",
+    "scripts/submit_global_attention_ablation.py": "dad68407581d37638143946ea086f100a9f49e15b0c77358d33d0a77217729bb",
+    "scripts/attention_followup.py": "07a33a39bd6182a30cf3c473e0c31176ada064f77e49eef410e4c48c108b2474",
+    "scripts/validate_depth_control.py": "8e865fa45d527bc805411addc1003f3086fa79d66b95c730625dd8e5320662a2",
+    "scripts/paper1_v2_run.py": "68f99a6f3b5cc54b0b74c3d01307675045e1d3741752d41ed3eac17548e42e86",
+    "scripts/paper1_v2_dreamsim.py": "e238721428019244a602c1238fc54fa128a9dc12636ce4e72436ff207085d622",
+    "scripts/run_global_attention_ablation.py": "8071b2f218f1a0490b3f9344228939b4fe6438b1e1b40043de6a8524e13ce6a4",
+    "python/fsgr/config.py": "04a41b00d752f2f2ac5bb9215ca7ad748cd603c8637aca6d47a694871b88a937",
+    "python/fsgr/residual_guidance.py": "cdffcca472bd629caee6ef665b0f4309fbcc70a2164be3258f6f4ffc9ca6c1f8",
+    "python/fsgr/__init__.py": "5c32cc87ef9677b96f52953e21ff02faddd9c4312bb827950150a801ff1d5b4a",
+    "python/fsgr/perceptual_objectives.py": "200d12a188b877f97de5b687a70aa0df29519f75ffcef6dc409a7825108159e0",
+    "python/fsgr/feature_steered_strategy.py": "425487fc9f286037e04cfb843508717d91b711763f9b3aeb67d2020c935d047b",
+    "python/fsgr/depth_guidance.py": "af8a3383137ac3a89511541e6ab4ecb21a8868853716c03f6d0a32943c041549",
+    "python/fsgr/feature_extraction.py": "acb70fb75001a2b294411568330bc43c745c3275e7370c4655b2fdfa17268f12",
+    "python/fsgr/vggt_backbone.py": "07dacb545ce0ee916762c1aad3c3a10ecd7c3f60a5e32e22336e48bae1ec3306",
+    "python/fsgr/feature_cache.py": "be2d66fdfb3b002016b4bf0e5f73667afc4ee67e86cad23517832525532b11e8",
+    "python/fsgr/precompute_features.py": "b74811c7fa16a3891c5923060a4ee774f40674ac5c9a4a17f2619b0dcde5ba97",
+    "python/fsgr/losses.py": "f53fed294b84f06d72c5675cb5ca565329d9b3b4d4ff9f88e67861d2c4e848d4",
+    "python/fsgr/method_config.py": "23350650f23d575dba08e7a8f7fa87aa907d0099061cb0d4dd6b360f3b7ae5b5",
+    "python/fsgr/model.py": "9d0d19daa2ec1d427a3f8b27246b2e4569dd3de85526d3d597f4a6492dc1fd64",
+    "python/fsgr/research/paired_state.py": "e733bb8f134d1078953b3ef4a95577b8ac6e7857370f6d7ce714440e9b6ae6c0",
+    "python/fsgr/research/controls.py": "30cc84e2388be584fe81d0a39f58d2d132e6d498852102046aaeea149c354afa",
+    "python/fsgr/research/spatial.py": "48acd755ac288dee32f46b3e6124da987293f4e06e91eda7abe180b8297a4c5c",
+    "python/fsgr/research/footprint.py": "46fb53ffaa78d1edbf5d86244cb3f60d470f5e130c2b5a081ffac1aca1355e3a",
+    "python/fsgr/research/pilot.py": "674e714434fa417c4092c39c563fa47c6d58e3596f93bb6ffb2c0fae7c895cfd",
+    "python/fsgr/research/camera_clearance.py": "f8a1f9a9a6ebccf74a699cfffb06283f828ab1ce2678d82df8179271a2b789b0",
+    "python/fsgr/research/rendering.py": "316c3158c13949bb0adf00910fb3aeceda941c936d55f97f8bc9022c7835dd00",
+    "python/fsgr/research/depth_rendering.py": "9b3adc88fe5a41cdecc6518b0a5ee1bbf4b973ddd4eacf344da9c46113cbe5bf",
+    "python/fsgr/research/geometry_initialization.py": "bfe56f9b6e3a36d81f10fb0be6111f83ac9eb2cdf09f7dc41784cf3f9efd4dab",
+    "python/fsgr/research/render_consistency.py": "29d12591a6516465cf1ef79a903431eff6aeb0dd42056e52d6c7b9348ebc7a28",
+    "python/fsgr/research/attention_priority.py": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410",
+    "python/fsgr/research/free_space.py": "97bff9ca377e52cfc53d57a0ba9efe0ca860130eb2939c69342ccdbee6a4cea1",
+    "python/fsgr/research/depth_geometry.py": "0b536bf132a31e1c7e992a215a9a1efad6ab06658ed19d0655da1d56bdce6ddb",
+    "python/fsgr/research/__init__.py": "340e47f743462895aafcb887f6c73ca56a8a57ac07e7004ae5416c199b595865",
+    "python/fsgr/research/gaussian_dropout.py": "c870aef0a49a60e585db62c6609c350b7aad0018dd7843a59b61376167a7d0bb",
+    "python/fsgr/research/guide_maps.py": "e4ae52930edb9fb141d3ffa791491609a648841d3353cdf1e23b19e1e91a21a9",
+    "python/fsgr/research/appearance.py": "fff0bfc702c14b38ba169015e3c6b95d1620281cab9cc44b71ed1306b368b6a2",
+    "python/fsgr/standalone/train_standalone.py": "cf61a697ddf5f5ee61035756a66142c2371e5acd9ebce7a49c6c539f380b2789",
+    "python/fsgr/standalone/__init__.py": "985a5fed7f59667c6450b686a153209c4e17ce760aae427f30c9c3bc972cce4c",
+    "python/fsgr/standalone/data.py": "ba04bace2b71d29a74350b726a7fcf20c1ff2f8ec1ea5010824ee67b6d2eb9ed",
+    "python/fsgr/standalone/render_standalone.py": "73af3afb0c207df803f090a6f5afec5a83fbd436e90800947ec8aeb919b70e69",
+    "python/vggt/heads/dpt_head.py": "b83ff030043f2ba808afb0c0ebc2f40f1d2ddc9d0b4b847bdfd53670f2d03e17",
+    "python/vggt/heads/track_head.py": "5838f10401ad4c614e5608314f7b27b9195af8839e8bbb3321bfb6aad41a3e59",
+    "python/vggt/heads/camera_head.py": "d177f3d64d53210209b7bbb8496faaaec91f3fc51d04a4ee8d9d6b70f053e132",
+    "python/vggt/heads/utils.py": "2dce4c0dca1974a5250cc5d5d95bd3417e3ba9494978437a12d5ab6bbff4d4df",
+    "python/vggt/heads/head_act.py": "428bdb087f457b809a66e22d7d01147c1cb4dab43bb0d98bc61c7f05d8383a1e",
+    "python/vggt/heads/track_modules/blocks.py": "7c00a9edec0c4ce0ba773063ba72e578004731dc3f9a6386478f2c1d2f06e948",
+    "python/vggt/heads/track_modules/base_track_predictor.py": "8afb4311f71b74a85a2faf12386e72a782678e8d5e223a95645b951e6fbae185",
+    "python/vggt/heads/track_modules/modules.py": "3b86a7580cee368ddb97a37a879b82943a8f82ca539979ecdd3218c27a4aa811",
+    "python/vggt/heads/track_modules/__init__.py": "3cb62676c3fad403516673b2e99cdb6cbc0b71f814c3bb7f551bfa1e8495e062",
+    "python/vggt/heads/track_modules/utils.py": "0480f9c7a452310affc4cf4566c6ba37fde80675c476123ee61a4eab121f4917",
+    "python/vggt/utils/geometry.py": "c6f505182e4e926629c04adbdf633eb80238da3a3c87eb8337b6f130ab01ab93",
+    "python/vggt/utils/visual_track.py": "b6b6103f62dfa470565100a1c6166c87fad234fcef75ffb78af70157ac2746de",
+    "python/vggt/utils/helper.py": "5182cf8d6a35b9100922d8056c6d91cdfda2b53ff5dde21c061e976e47ef0bb0",
+    "python/vggt/utils/rotation.py": "ad3a904e243c6654f0aa5f1d0206ace5f2d61011bc1bf8f492b40e0b76cb2070",
+    "python/vggt/utils/pose_enc.py": "845fc3a46cb851bebf0720b8fc2b9f34334ae8e11f1982376ba59f90ff18f22b",
+    "python/vggt/utils/load_fn.py": "d57b7a16c2e04333a2e68d365aa21f1dd61759e984f744cbcbe6b66d787f37ef",
+    "python/vggt/layers/layer_scale.py": "83586eaa81ef11828b1001f3dd85747ba362df23ddb57c8454b2eba279f5a558",
+    "python/vggt/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+    "python/vggt/layers/attention.py": "883b82b8fd1d833e4b7060a97cff44aa677288e2f91415763d0deac48d111469",
+    "python/vggt/layers/patch_embed.py": "c2543ec293951d081db662b2125027625f6e632971630facaa7f911c2377d335",
+    "python/vggt/layers/__init__.py": "e3c28c7b775165b6844000eb69f44d104d6c3803ac7da5d59f6ac3ecfb46d9d8",
+    "python/vggt/layers/block.py": "4f2303fb83b63655d17aac7d4937772093dcc5b27c73b6ea2f727a4068131b51",
+    "python/vggt/layers/swiglu_ffn.py": "af287ee5b7e6a2a5608ed78cf8d392a00191718825a3889c224ccaa0fd914089",
+    "python/vggt/layers/vision_transformer.py": "857932a5a7cf8fa062535464b4831493544715cdfb729648a83a10098a5eae87",
+    "python/vggt/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+    "python/vggt/layers/rope.py": "c56b073724f4d56cc531e381835a2c3dc348f192aefd9e855e3e59ab3c7d6641",
+    "python/vggt/models/vggt.py": "dbc92d6214882161d9042b1bc60cc932a9fd6bb609fc913d14906328f7833607",
+    "python/vggt/models/aggregator.py": "c994d7231eda2380f208355a64bce3cd7c4b97ef06393355e632415bfc1513e5",
+    "python/vggt/dependency/vggsfm_tracker.py": "6ca09da1d20e4fd2aceb3e7a0ea240738d5d2a766ce5d378ee548a41bf64b283",
+    "python/vggt/dependency/track_predict.py": "8ee1dc033ef059a895c8176625e13d7bcef135a59c1bb30b6ecf75c8a09fc628",
+    "python/vggt/dependency/__init__.py": "3302fe9db9c9a08956c81e3ee7a3cd3fde0e830ab65f692cc89959c984464da1",
+    "python/vggt/dependency/vggsfm_utils.py": "6a5bf8d2a669672aae8cfc4e66192a065a3f64268792fe5b64f86fe326d1b569",
+    "python/vggt/dependency/distortion.py": "d95ab35395ea5887138e0855599298a91d55bb9c49e0c4025af5f2e1879bf5e8",
+    "python/vggt/dependency/projection.py": "000536f56bdaa25b6f53b388c385d97f828e7b17f47d45dfd9deeeca702732c7",
+    "python/vggt/dependency/np_to_pycolmap.py": "bbb233d3a36aad00a89caf252ecc7e3ba6518bbd3c9be32eaf3efe46ef3a3b3d",
+    "python/vggt/dependency/track_modules/base_track_predictor.py": "55dae69b226352e4a7d78fc4444a45d3b9decb054c78785ad09a9ea3943779e7",
+    "python/vggt/dependency/track_modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python/vggt/dependency/track_modules/track_refine.py": "9eb0f1be662c2665402b61980001f118e61d4b02e051caf1f0de7c9e1b38ae37",
+    "python/vggt/dependency/track_modules/modules.py": "3fed3272583f4ff98e149105439548f75221f7fab49d34a140571fb630ba0629",
+    "python/vggt/dependency/track_modules/utils.py": "d6f2f2c87000d96c6e744e658c338416dbd05626b8df66b9c979132e4ab25d3a",
+    "python/vggt/dependency/track_modules/blocks.py": "52f7c528830c57131393a33c3a0a2add6af27e04f77b754cf2c636cccaedc0e4"
+  },
+  "plan_sha256": "4b4db9f4a0aee63ca8c223a399f2abd58869073f3ff732586fe59bc558b80b09"
+}

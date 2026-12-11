@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-11-07T16:18:40.969674+00:00",
+  "job_id": "22611952",
+  "phase": "B1",
+  "status": "ERROR_PRESERVED",
+  "error": "ValueError: path escapes input root: images/image_000001.png",
+  "teacher_hashes_match": true,
+  "completed_scene_count": 0,
+  "result": "local_artifacts/fsgr_research/20261106_fsgr_benefit_harm_v1/b1_discovery_data_audit_20261107/RESULT_22611952.json",
+  "result_sha256": "9f5d128bbc606d39a5b15851d03b02baf13c7d8104113f088fa59d8388306f47",
+  "accounting": "JobID|JobName|State|ExitCode|Elapsed|AllocTRES\n22611952|b1-discovery-data|FAILED|1:0|00:00:22|billing=2,cpu=1,mem=4G,node=1\n",
+  "gpu_hours": 0,
+  "next": "Investigate known symlink layouts and if justified make versioned allowlist repair; no phase release."
+}

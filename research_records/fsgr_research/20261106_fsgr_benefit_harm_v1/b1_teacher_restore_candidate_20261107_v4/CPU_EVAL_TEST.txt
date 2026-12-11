@@ -1,0 +1,16 @@
+Could not load tinycudann: Unknown compute capability. Ensure PyTorch with CUDA support is installed.
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:32: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float32)
+/home/qzf7nj/.conda/envs/ns2/lib/python3.11/site-packages/nerfstudio/field_components/activations.py:38: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+test_public_entry_blocked (test_eval_hook.EvalTests.test_public_entry_blocked) ... ok
+test_teacher_eval_setup (test_eval_hook.EvalTests.test_teacher_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmp9y3rb8wf/step-000000123.ckpt
+ok
+test_teacher_free_eval_setup (test_eval_hook.EvalTests.test_teacher_free_eval_setup) ... ✅ Done loading checkpoint from /tmp/tmps8lpcl5r/step-000000123.ckpt
+ok
+test_wrong_step_refuses_before_load (test_eval_hook.EvalTests.test_wrong_step_refuses_before_load) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.036s
+
+OK

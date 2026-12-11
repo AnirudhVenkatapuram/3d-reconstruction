@@ -1,0 +1,40 @@
+{
+  "cache_job": "22118429",
+  "cache_plan_sha256": "d74e225e89eb6e47bee39ce361aa020b46733f2eb297e8ae4ee6cb24216d3dcd",
+  "pins": {
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/scripts/submit_global_attention_ablation.py": "d1c03f59feee19daf1723816cc97c8206f8fc0f02b4dfeba71e537aae8cfa713",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/scripts/run_global_attention_ablation.py": "fe2205a9a83f0bea394f9ad4b5539352f0bea5f6d8c7004c61bc1441fb9f6eec",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/fsgr/research/attention_priority.py": "65d62b8a4f69ef5ed9c14b5291260c05e3347dd77c67e4cb84c8444fc35f0410",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/heldout_important_regions_protocol_20261028.md": "e355e94c3560e7e45e3191090cd374f42f0311af7422f75aa356a5753d4073e0",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/PLAN.json": "d74e225e89eb6e47bee39ce361aa020b46733f2eb297e8ae4ee6cb24216d3dcd"
+  },
+  "command": [
+    "/home/qzf7nj/.conda/envs/ns2/bin/python",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t02_heldout_attention_release_v1/source/submit_global_attention_ablation.py",
+    "--prepare",
+    "--submit",
+    "--repo",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf",
+    "--cache-manifest",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1/cache_manifest.json",
+    "--stage",
+    "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_ablation_v1",
+    "--canary-concurrency",
+    "3",
+    "--full-concurrency",
+    "3",
+    "--arms",
+    "native",
+    "disabled",
+    "attention_adc",
+    "error_adc",
+    "attention_error_adc",
+    "shifted_attention_error_adc"
+  ],
+  "account": "ml_at_uva",
+  "training_stage": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_ablation_v1",
+  "canaries": 6,
+  "full_runs": 18,
+  "scope": "Heldout global and prospective independently annotated local fidelity; no automatic quality selection; five validation targets only; reporting targets unscored",
+  "tests_passed": 40
+}

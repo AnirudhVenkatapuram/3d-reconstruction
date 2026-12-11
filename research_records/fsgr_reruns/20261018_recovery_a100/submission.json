@@ -1,0 +1,142 @@
+{
+  "jobs": {
+    "score_completed": "21534239",
+    "preflight": "21534240",
+    "train:A3_perceptual": "21534241",
+    "evaluate:A3_perceptual": "21534242",
+    "train:A4_full": "21534243",
+    "evaluate:A4_full": "21534244",
+    "summary": "21534245"
+  },
+  "attempts": [
+    {
+      "key": "score_completed",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=gpu",
+        "--constraint=a6000",
+        "--gres=gpu:1",
+        "--cpus-per-task=4",
+        "--mem=32G",
+        "--time=01:00:00",
+        "--job-name=fsgr_recover_scores",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/score_completed.py"
+      ],
+      "stdout": "21534239\n"
+    },
+    {
+      "key": "preflight",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=gpu",
+        "--constraint=a100_80gb",
+        "--job-name=fsgr_recover_preflight",
+        "--export=ALL,FSGR_RUN_DIR=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100,FSGR_STAGE=preflight,FSGR_VARIANT=,FSGR_CUDA_ARCH_LIST=8.0",
+        "--time=01:00:00",
+        "--mem=32G",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/source/scripts/sbatch_fsgr_corrected.slurm"
+      ],
+      "stdout": "21534240\n"
+    },
+    {
+      "key": "train:A3_perceptual",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=gpu",
+        "--constraint=a100_80gb",
+        "--job-name=fsgr_recover_A3_perceptual",
+        "--export=ALL,FSGR_RUN_DIR=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100,FSGR_STAGE=train,FSGR_VARIANT=A3_perceptual,FSGR_CUDA_ARCH_LIST=8.0",
+        "--dependency=afterok:21534240",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/source/scripts/sbatch_fsgr_corrected.slurm"
+      ],
+      "stdout": "21534241\n"
+    },
+    {
+      "key": "evaluate:A3_perceptual",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=gpu",
+        "--constraint=a100_80gb",
+        "--job-name=fsgr_recover_A3_perceptual",
+        "--export=ALL,FSGR_RUN_DIR=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100,FSGR_STAGE=evaluate,FSGR_VARIANT=A3_perceptual,FSGR_CUDA_ARCH_LIST=8.0",
+        "--time=04:00:00",
+        "--dependency=afterok:21534241",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/source/scripts/sbatch_fsgr_corrected.slurm"
+      ],
+      "stdout": "21534242\n"
+    },
+    {
+      "key": "train:A4_full",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=gpu",
+        "--constraint=a100_80gb",
+        "--job-name=fsgr_recover_A4_full",
+        "--export=ALL,FSGR_RUN_DIR=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100,FSGR_STAGE=train,FSGR_VARIANT=A4_full,FSGR_CUDA_ARCH_LIST=8.0",
+        "--dependency=afterok:21534240",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/source/scripts/sbatch_fsgr_corrected.slurm"
+      ],
+      "stdout": "21534243\n"
+    },
+    {
+      "key": "evaluate:A4_full",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=gpu",
+        "--constraint=a100_80gb",
+        "--job-name=fsgr_recover_A4_full",
+        "--export=ALL,FSGR_RUN_DIR=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100,FSGR_STAGE=evaluate,FSGR_VARIANT=A4_full,FSGR_CUDA_ARCH_LIST=8.0",
+        "--time=04:00:00",
+        "--dependency=afterok:21534243",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/source/scripts/sbatch_fsgr_corrected.slurm"
+      ],
+      "stdout": "21534244\n"
+    },
+    {
+      "key": "summary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/logs/%x_%j.err",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--time=00:10:00",
+        "--job-name=fsgr_recovery_summary",
+        "--dependency=afterany:21534239:21534242:21534244",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_reruns/20261018_recovery_a100/collect_results.py"
+      ],
+      "stdout": "21534245\n"
+    }
+  ]
+}

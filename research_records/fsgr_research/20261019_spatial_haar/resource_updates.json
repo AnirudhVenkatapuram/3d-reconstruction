@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-10-19T03:46:06.809199+00:00",
+  "reason": "Short photo-only pilots; 10-minute reservation improves backfill opportunity",
+  "updates": [
+    {
+      "variant": "global_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21571464",
+        "TimeLimit=00:10:00"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "coarse_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21571465",
+        "TimeLimit=00:10:00"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "uniform_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21571466",
+        "TimeLimit=00:10:00"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "random_refined_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21571467",
+        "TimeLimit=00:10:00"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "adaptive_photo",
+      "command": [
+        "scontrol",
+        "update",
+        "JobId=21571468",
+        "TimeLimit=00:10:00"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,1390 @@
+{
+  "run": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication",
+  "active_evidence_revision": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_revision_v2",
+  "active_evidence_revision_status": "free_space_unpaired_complete_mixed_shared_prefix_canary_running",
+  "completed_attribute_interventions": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_interventions",
+  "completed_appearance_controls": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_appearance_controls",
+  "completed_spatial_cohort": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_spatial_haar_v2",
+  "completed_matched_guide_cohort": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_bounded_matched",
+  "completed_attribute_training": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_attribute_training",
+  "superseded_footprint_cohort": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint",
+  "completed_footprint_cohort": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_v2",
+  "completed_history_cohort": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_footprint_history",
+  "completed_diffuse_oracle": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_footprint_oracle",
+  "replication_state": "complete_integrity_pass_robustness_gate_failed_t02",
+  "replication_conclusion": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261019_diffuse_replication/CONCLUSION.md",
+  "active_evidence_combination": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_combination_v1",
+  "active_evidence_cycle": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_evidence_cycle_v1",
+  "active_camera_alignment_probe": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_probe_v1",
+  "active_scene_sweeps": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_scene_sweeps_v2",
+  "active_density_allocation": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_density_allocation_v1",
+  "active_camera_backtracking": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_alignment_backtracking_v1",
+  "paper2_primary_comparison": "FSGR vs Splatfacto with identical WRIVA poses; reconstruction and heldout separate",
+  "active_wriva_saliency_screens": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_heldout_v1"
+  },
+  "active_wriva_guide_placement": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v2",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_heldout_v2"
+  },
+  "active_rank_t04_confirmation": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t04_heldout_v1"
+  },
+  "active_rank_fresh_seed_confirmation": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_heldout_v1"
+  },
+  "active_wriva_sweeps": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_sweeps_heldout_v1"
+  },
+  "active_rank_seed43_recovery": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_reconstruction_recovery_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_rank_t02_seed43_heldout_recovery_v1"
+  },
+  "active_vggt_depth_canary": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_vggt_depth_canary_v1",
+  "completed_guide_rotation_probe": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_guide_rotation_probe_v1",
+  "rank_confirmation": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_RANK_CONFIRMATION.md",
+  "active_depth_controls": {
+    "v1": {
+      "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_reconstruction_v1",
+      "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_heldout_v1"
+    },
+    "v2": {
+      "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_reconstruction_v2",
+      "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_heldout_v2"
+    }
+  },
+  "depth_discovery_report": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_DEPTH_DISCOVERY.md",
+  "depth_confirmation_decision": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/DEPTH_CONFIRMATION_DECISION.json",
+  "active_depth_confirmation": {
+    "t04_s42_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_reconstruction_confirmation_v1",
+    "t04_s42_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_heldout_confirmation_v1",
+    "t02_s43_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_reconstruction_confirmation_v1",
+    "t02_s43_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_heldout_confirmation_v1"
+  },
+  "active_geometry_sweeps": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_geometry_sweeps_reconstruction_v1/renderings/index.html",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_geometry_sweeps_heldout_v1/renderings/index.html"
+  },
+  "updated_utc": "2026-11-05T21:11:07.080656+00:00",
+  "active_depth_gradient_routing": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_reconstruction_routing_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_heldout_routing_v1"
+  },
+  "depth_confirmation_report": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_DEPTH_CONFIRMATION.md",
+  "depth_confirmation_status": "complete_locked_diagnostic_replication_no_reliable_depth_prior_gain",
+  "completed_depth_channel_parity": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_depth_channel_parity_v2/probe/RESULTS.md",
+  "paper2_working_draft": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/working_draft.md",
+  "completed_depth_gradient_routing": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_reconstruction_routing_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_heldout_routing_v1"
+  },
+  "depth_routing_replication_decision": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/DEPTH_ROUTING_REPLICATION_DECISION.json",
+  "active_depth_routing_replication": {
+    "t04_s42_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_reconstruction_routing_confirmation_v1",
+    "t04_s42_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t04_seed42_heldout_routing_confirmation_v1",
+    "t02_s43_reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_reconstruction_routing_confirmation_v1",
+    "t02_s43_heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_depth_t02_seed43_heldout_routing_confirmation_v1"
+  },
+  "active_geometry_initialization": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_geometry_init_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_geometry_init_heldout_v1"
+  },
+  "completed_training_prior_consistency": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_training_depth_consistency_v1",
+  "completed_depth_routing_replication": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/WRIVA_DEPTH_ROUTING_CONFIRMATION.md",
+  "completed_geometry_initialization": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_geometry_init_reconstruction_v1",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_geometry_init_heldout_v1"
+  },
+  "active_camera_clearance_screen": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_clearance_screen_v1",
+  "active_gaussian_lesion_diagnostics": [
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_projected_mass_lesion_v1",
+    "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_contribution_lesion_v2"
+  ],
+  "lesion_scoring_recovery": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_lesion_scoring_recovery_v1",
+  "completed_camera_clearance_screen": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_camera_clearance_screen_v1/RESULTS.md",
+  "completed_free_space_controls": {
+    "reconstruction": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_free_space_reconstruction_v1/RESULTS.json",
+    "heldout": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_free_space_heldout_v1/RESULTS.json"
+  },
+  "free_space_status": "dense_weight001_mean_gain_does_not_pass_gates_heldout_worse_pre_guidance_divergence",
+  "paired_free_space_canary": {
+    "job_id": "22092467",
+    "account": "ml_at_uva",
+    "hardware": "A6000",
+    "status": "submitted",
+    "path": "/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_canary_v1"
+  },
+  "publication_hardware_audit": "Historical Paper1 and some Paper2 controls differ in GPU model; no causal claim from old-vs-fresh score gaps. A separate A6000 Paper1 cohort is being prepared by the audit agent.",
+  "method_claim": "Mixed means and failed attribution/replication checks; no important-region or general reconstruction benefit established for tested FSGR variants.",
+  "active_research": {
+    "paired_free_space": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_paired_free_space_v1",
+      "repeat_canary_job": "22092525",
+      "full_array_job": "22092589",
+      "collector_job": "22092615",
+      "status": "complete_all16branches_no_setting_passes_all_paired_per_view_gates",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "prefixes": 4,
+      "arms_per_prefix": 4,
+      "repeat_canary_status": "passed_two_extra_zero_weight_forks_same_state_same_first_forward"
+    },
+    "camera_clearance_confirmation": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_camera_clearance_confirmation_v1",
+      "job_id": "22092568",
+      "status": "complete_all4_per_view_gates_failed",
+      "scope": "four frozen heldout fields; locked unguarded.25radius; no SGD",
+      "scoring_recovery_job": "22092803",
+      "scoring_recovery_status": "completed0:0",
+      "result": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_camera_clearance_confirmation_v1/RESULTS.json"
+    },
+    "paper1_harmonization": {
+      "run": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1",
+      "array_job": "22092492",
+      "collector_job": "22092493",
+      "status": "all216_A6000_complete_collection_recovery_passed",
+      "replacement_count": 105,
+      "preserved_count": 111,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "throttle": 3,
+      "nice": 1000,
+      "replacement_completed": 105,
+      "replacement_running": 0,
+      "collector_recovery": "22102322",
+      "collector_recovery_path": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collection_recovery_v1",
+      "collector_failure_reason": "Original collector required one runner hash for all cells; manifest already pins36legitimateempty-val runner hashes separately. All216actualexpectedrunnerhashesindependentlyverified. Correctedversionedcollectorretainsallchecks; no retraining.",
+      "collector_recovery_status": "complete0:0",
+      "controls_passed": true,
+      "results": "/scratch/qzf7nj/wriva/paper1_v2/hardware/20261028_a6000_harmonization_v1/collection_recovery_v1/results"
+    },
+    "canonical_components": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2",
+      "status": "all12canaries_passed_8cheap30kcomplete_4feature_fullresourcefailures",
+      "canary_array": "22092881",
+      "release_controller": "22092882",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "canary_tasks": 12,
+      "cheap_full_tasks_after_pass": 8,
+      "feature_full_tasks_deferred": 4,
+      "plan_sha256": "c96f8ba79f9bd76dceff14fa852aaad87d11351770b8adeeb4b9b62f1ffc6e9e",
+      "resource_rule": "5M final population abort on all arms; no algorithmic point cap or quality-based stop; temporary split memory not bounded",
+      "tests_passed": 9,
+      "cheap_full_job": "22094198",
+      "cheap_collector_job": "22094199"
+    },
+    "original_feature_endpoints": {
+      "array_job": "22102509",
+      "collector_job": "22102510",
+      "status": "all4resourcefailures_retained_originalcollectorcomplete",
+      "source": "/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_original_components_v2/original_feature_full_release_20261028_v1",
+      "original_beta": 0.1,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "concurrency": 2,
+      "failure_reason": "Feature R/H step3200 requested5880015/5271174;FullR2700 request5046177;FullH3200request5926674. All>shared5M limit; no30kqualityscores."
+    },
+    "baseline_controls": {
+      "parity_job": "22102535",
+      "parity_status": "passed_output_and_loss_exact_grad_scale_matches_native_repeat",
+      "same_device_control_job": "22102720",
+      "same_device_status": "complete_identicalNative_runs_diverge_step1_ADC600_no_cause_of_finalgap_established",
+      "full_array": "22102536",
+      "collectors": [
+        "22102537",
+        "22102550"
+      ],
+      "status": "all8_repeat30k_complete_audits_passed",
+      "source": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_baseline_controls_v1",
+      "findings": "Disabled beats native in bothnewseeds43/44 andtracks; seed42 reconstruction ordering reverses; equalinitialstates/cameraorder, earlynumeric/countdivergence; localized061/055failures"
+    },
+    "validation_budget_pilot": {
+      "array_job": "22102617",
+      "collector_job": "22102638",
+      "status": "all11complete_collectorcomplete_no_method_claim;3k_beta1e-5_DS.363230_vs_native.365286_requires_confirmation",
+      "source": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_validation_budget_pilot_v1",
+      "training_counts": [
+        43,
+        22
+      ],
+      "targets_in_training": false,
+      "screen_updates": 3000,
+      "automatic_promotion": false,
+      "best_small_beta_screen": 1e-05,
+      "best_small_beta_screen_dreamsim": 0.3632296442985535
+    },
+    "recreation_budget_pilot": {
+      "array_job": "22102757",
+      "collector_job": "22102789",
+      "status": "both_native_reducedbudgets_complete_no_fsgr_comparison_yet",
+      "source": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261028_wriva_recreation_budget_pilot_v2",
+      "training_and_teacher_counts": [
+        58,
+        37
+      ],
+      "context_counts": [
+        43,
+        22
+      ],
+      "validation_count": 5,
+      "reporting_count": 10,
+      "all15targets_in_training_and_teacher": true,
+      "selected_fsgr_pilots_submitted": false
+    },
+    "genuine_attention_t02": {
+      "cache_stage": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_global_attention_cache_v1",
+      "cache_job": "22112939",
+      "cache_status": "complete100genuineattentionandcontextmatchedmagnitude; GPUforwardexact/RNG/freezeparitypass",
+      "run": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_global_attention_ablation_v1",
+      "canary_array": "22113254",
+      "release_controller": "22113255",
+      "status": "all30full30k_and_collector_complete;no_reliable_gain_over_native",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "training_images": 100,
+      "all_validation_reporting_targets_in_student_and_teacher": true,
+      "teacher_context_size": 4,
+      "arms": 10,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "full_updates": 30000,
+      "full_concurrency": 6,
+      "primary_contrast": "attention_error_adc versus error_adc",
+      "feature_beta": 0,
+      "quality_stopping": false,
+      "significance_claim": false,
+      "plan_sha256": "25f015867ad9fb921d4e715d6a25befd246a5de2f5b69e883ac4b878ec44da7c",
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/global_attention_t02_protocol_20261028.md",
+      "full_array": "22113852",
+      "collector": "22113853",
+      "canary_status": "all10passed_actualADC600;matchinginitialstates/nativeRGB/finite/detachedalignedpriority",
+      "map_audit": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_attention_map_audit/index.html",
+      "revised_architecture": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/fsgr_attention_architecture_20261028.svg",
+      "map_findings": "diffuseactualattention;entropy.9928-.9974;sharedcentralbandLOOmedianr.8884,rowprofile84.71%variance;notsemanticimportanceproof;futuretemplatecontrolifgain",
+      "quality_endpoints": 30,
+      "progress_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_attention_progress_review_v1/index.html",
+      "progress_review_scope": "Dated18of30snapshot; current count stored separately",
+      "interim_findings": "Seed42 attention\u00d7error .056535 vs error .047981/native .041422;seed43 .125119 vs error .200570/native .047135. Partial cohort mixed vs error, not reliable method gain; severe localized061 failures in multiple arms.",
+      "final_mean_dreamsim": {
+        "native": 0.042888641357421875,
+        "disabled": 0.1831202228864034,
+        "magnitude_adc": 0.12889484961827596,
+        "attention_adc": 0.1397811532020569,
+        "shifted_attention_adc": 0.08990664482116699,
+        "attention_l1": 0.11668043136596679,
+        "attention_adc_l1": 0.16149221658706664,
+        "error_adc": 0.10821166435877483,
+        "attention_error_adc": 0.07688536643981933,
+        "shifted_attention_error_adc": 0.1411356012026469
+      },
+      "final_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_attention_visual_assessment_v1/index.html"
+    },
+    "heldout_important_regions": {
+      "cache_stage": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_cache_v1",
+      "cache_job": "22118429",
+      "release_job": "22118435",
+      "release_stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t02_heldout_attention_release_v1",
+      "run": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_ablation_v1",
+      "status": "complete_all18_fixed30k",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "training_count": 85,
+      "targets_in_student_or_teacher_training": false,
+      "validation_count": 5,
+      "reporting_count": 10,
+      "reporting_test_scored": false,
+      "arms": [
+        "native",
+        "disabled",
+        "attention_adc",
+        "error_adc",
+        "attention_error_adc",
+        "shifted_attention_error_adc"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "full_updates": 30000,
+      "full_concurrency": 3,
+      "tests_passed": 40,
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/heldout_important_regions_protocol_20261028.md",
+      "reference_only_roi_page": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_heldout_reference_roi_review_v1/index.html",
+      "roi_annotation_status": "Human regions pending; identical five AI-defined exploratory crops scored across all54t02 fits; no confirmatory importance claim",
+      "browser_qa": "passed15progressselectors_and15ROIreferences/draw/export/remove/mobile_nooverflow/JSexceptions0",
+      "cache_status": "complete85training_only;GPUforward/RNGparitypassed;independent_manifest_and_all15_target_exclusion_checks_passed",
+      "cache_validation": "all85orderedcontexts_contain_only_student_training_RGB;3cachetypesandhashespass",
+      "canary_array": "22118469",
+      "release_controller": "22118470",
+      "full_array": "22118585",
+      "collector": "22118586",
+      "quality_endpoints": 18,
+      "first_seed42_dreamsim": {
+        "native": 0.3358881831169128,
+        "disabled": 0.28830093145370483,
+        "attention_adc": 0.2626964569091797,
+        "error_adc": 0.33420236110687257,
+        "attention_error_adc": 0.26802215576171873,
+        "shifted_attention_error_adc": 0.3023973941802979
+      },
+      "visual_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_attention_complete_review_v1/index.html",
+      "visual_review_findings": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_attention_complete_review_v1/FINDINGS.md",
+      "visual_review_scope": "Unblinded AI qualitative review of all5heldoutvalidationviews plus selectedrecreationpanels. Independently chosen human importance ROIs absent; exploratorycropsnoformalregionalmetricclaim.",
+      "interim_finding": "Superseded by all3seed results; early positive is not consistent over disabled.",
+      "latest_status": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_attention_visual_assessment_v2/LATEST_STATUS.json",
+      "current_full_throttle": 6,
+      "pending_job_time_limit": "01:00:00",
+      "administrative_scheduling_events": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_t02_attention_scheduling_v1",
+      "latest_validation_endpoints": [
+        {
+          "seed": 42,
+          "arm": "native",
+          "dreamsim": 0.3358881831169128,
+          "metric_sha256": "550c913ab69c2314b8b7eb605618fa929298e5e5dc0f5608cc75482b9e0c89f0"
+        },
+        {
+          "seed": 42,
+          "arm": "disabled",
+          "dreamsim": 0.28830093145370483,
+          "metric_sha256": "d3ccf10e8e82719e5fed83834f56ae49d8ba35291f8cceb1b010a02d3a4bc0cd"
+        },
+        {
+          "seed": 42,
+          "arm": "attention_adc",
+          "dreamsim": 0.2626964569091797,
+          "metric_sha256": "6f913d20df9c4ee9f0f39b8191c89dc0513d4064c07b9a8cd021ec411bd645e9"
+        },
+        {
+          "seed": 42,
+          "arm": "error_adc",
+          "dreamsim": 0.33420236110687257,
+          "metric_sha256": "aa8a9d9cbb6594f367dd77a32bfb9f1310cf769ddb370255c0d1a9a2d54c14b8"
+        },
+        {
+          "seed": 42,
+          "arm": "attention_error_adc",
+          "dreamsim": 0.26802215576171873,
+          "metric_sha256": "464d793f414755667bb81c2e1eea34cde659608149afb35790c5f32393848a0d"
+        },
+        {
+          "seed": 42,
+          "arm": "shifted_attention_error_adc",
+          "dreamsim": 0.3023973941802979,
+          "metric_sha256": "b3012eecd8afd0f72e8c6cb46cdd562de3ea2a1af31f8f1c8b8255bd592b1520"
+        },
+        {
+          "seed": 43,
+          "arm": "native",
+          "dreamsim": 0.2991660714149475,
+          "metric_sha256": "dd0fe3285346eb0b70be18ec7b9fc45107481c63662edd15f179c6b07eaef0d1"
+        },
+        {
+          "seed": 43,
+          "arm": "disabled",
+          "dreamsim": 0.25645447969436647,
+          "metric_sha256": "afa9622bd51ecfe5bde0582d9729e0093b461c23ba4ec047c6b8c4ae28c559b5"
+        }
+      ],
+      "final_mean_dreamsim": {
+        "native": 0.3069345951080322,
+        "disabled": 0.2806322892506917,
+        "attention_adc": 0.2863274892171224,
+        "error_adc": 0.3343506058057149,
+        "attention_error_adc": 0.2894314606984456,
+        "shifted_attention_error_adc": 0.2941665887832642
+      }
+    },
+    "attention_followup": {
+      "run": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_attention_followup_v1",
+      "plan_sha256": "acf0b9bcb789c95d172ecc346e8f97be7ae6893b9f66669ebb07988dca6a8e81",
+      "status": "complete_all18_fixed30k",
+      "canary_array": "22123408",
+      "release_controller": "22123410",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "arms": [
+        "shifted_attention_adc",
+        "magnitude_adc",
+        "uniform_adc",
+        "template_adc",
+        "attention_l0125",
+        "attention_l05"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "full_runs": 18,
+      "full_updates": 30000,
+      "full_concurrency": 3,
+      "canary_outcomes": [
+        {
+          "arm": "shifted_attention_adc",
+          "status": "passed",
+          "iterations": 601,
+          "sha256": "b02441743854d08fbe4735fcf7d060a2c3825ae005f421eada421806ca58c5d2"
+        },
+        {
+          "arm": "magnitude_adc",
+          "status": "passed",
+          "iterations": 601,
+          "sha256": "b6a2a4904d2976a0bd932888ae1d03063cd0c3eaa3c522ac1b319cc56283fab2"
+        },
+        {
+          "arm": "attention_l0125",
+          "status": "passed",
+          "iterations": 601,
+          "sha256": "4de466cf2531dfb694fc8ead712f00f97eff2711e02989e947c47a08bd3dfd51"
+        },
+        {
+          "arm": "template_adc",
+          "status": "passed",
+          "iterations": 601,
+          "sha256": "04469af069798cb39146547043be4ec3ab6d22228f3508afa7f43cbf0a44878e"
+        },
+        {
+          "arm": "uniform_adc",
+          "status": "passed",
+          "iterations": 601,
+          "sha256": "7297b633fa94685936bdef85d6a40cdf1f3e6190ff40c57b1079d0e0cbfde973"
+        },
+        {
+          "arm": "attention_l05",
+          "status": "passed",
+          "iterations": 601,
+          "sha256": "682f573f5d5228d3f270ffca6ebbe15946c2a440dc9d4dd02ba7e1b68e0dec41"
+        }
+      ],
+      "tests_passed": 48,
+      "original_source_files_verified_unchanged": 82,
+      "reference_cohort": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_heldout_attention_ablation_v1",
+      "baseline_reuse": "fixedsame_seednative/disabled/attention.25fromoriginalheldoutcohort;noqualityselection",
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/attention_followup_protocol_20261028.md",
+      "future_regularization_research_note": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/attention_next_mechanism_note_20261028.md",
+      "teacher_student_training_images": 85,
+      "reporting_test_scored": false,
+      "automatic_method_promotion": false,
+      "importance_preference_question": "pending_optional_user_reply;training_proceeds;independent_region_annotations_not_received",
+      "full_array": "22123733",
+      "collector": "22123734",
+      "canary_status": "all6pass_actualADC600/nativeRGB/finite/matched_initialstate_to_original_native",
+      "matches_original_native_initial_state": true,
+      "full_runs_submitted": 18,
+      "full_runs_completed": 18,
+      "all_expected_endpoints_complete": true
+    },
+    "quota_attention": {
+      "run": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t02_quota_attention_v2",
+      "status": "complete_all18_fixed30k_allgrowth_invariants_pass",
+      "canary_array": "22125627",
+      "gate": "22125628",
+      "full_array": "22125714",
+      "collector": "22125716",
+      "invariant_audit": "22125760",
+      "canary_steps": 5001,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "final_mean_dreamsim": {
+        "quota_uniform": 0.28003649711608886,
+        "quota_attention": 0.2932872255643209,
+        "quota_shifted": 0.2716414093971253,
+        "quota_attention_l05": 0.29618971745173134,
+        "quota_error": 0.2776438395182292,
+        "quota_attention_error": 0.3122466206550598
+      },
+      "current_state_counts_preserved": true,
+      "exact_final_population_matching_claim": false,
+      "interpretation": "Aligned quota attention fails; shifted guide beats aligned in all3 seeds",
+      "superseded_unsubmitted_v1": "20261028_t02_quota_attention_v1"
+    },
+    "t04_attention_transport": {
+      "run": "/scratch/qzf7nj/wriva/fsgr_research/20261028_t04_attention_transport_v1",
+      "status": "complete_all18_fixed30k",
+      "cache_job": "22125599",
+      "canary_array": "22125706",
+      "gate": "22125707",
+      "full_array": "22125735",
+      "collector": "22125736",
+      "training_count": 255,
+      "validation_count": 15,
+      "reporting_count": 30,
+      "targets_in_student_or_teacher_training": false,
+      "reporting_test_scored": false,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "same_campus_not_independent_site": true,
+      "final_mean_dreamsim": {
+        "native": 0.40639549493789673,
+        "disabled": 0.4152000453737047,
+        "attention_adc": 0.4349007023705377,
+        "error_adc": 0.4095224618911743,
+        "attention_error_adc": 0.41131554709540474,
+        "shifted_attention_error_adc": 0.3966320236523946
+      },
+      "interpretation": "Static attention worse than native all3 seeds; shifted product better than aligned all3"
+    },
+    "structural_crop_diagnostics": {
+      "status": "complete_all54_cases_270_pairs",
+      "baseline_job": "22125817",
+      "quota_job": "22125818",
+      "runs": [
+        "20261028_t02_structural_crops_baseline_v1",
+        "20261028_t02_structural_crops_quota_v1"
+      ],
+      "human_verified": false,
+      "confirmatory_importance_claim": false,
+      "crop_dreamsim": {
+        "disabled": 0.20565380255381266,
+        "attention_adc": 0.22014087041219074,
+        "attention_error_adc": 0.2004962166150411
+      },
+      "interpretation": "Product improves crop mean in2of3 seeds while worsening whole mean; exploratory small gain, no significance claim"
+    },
+    "dropout_attention": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1",
+      "status": "complete_all15_fixed30k",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "jobs": {
+        "canary": {
+          "job_id": "22140325",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=00:10:00",
+            "--job-name=fsgr_attn_follow_canary",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/canary_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-4%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22140326",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:20:00",
+            "--job-name=fsgr_attn_follow_verify",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/verify_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/verify_%A_%a.err",
+            "--dependency=afterany:22140325",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/verify.sh"
+          ]
+        },
+        "verify_recovery": {
+          "job_id": "22141049",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:10:00",
+            "--job-name=fsgr_drop_gate_recovery",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/gate_recovery_v1/recover_%j.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/gate_recovery_v1/recover_%j.err",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/gate_recovery_v1/recover.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22141098",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=01:00:00",
+            "--job-name=fsgr_attn_follow_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-14%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22141099",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:20:00",
+            "--job-name=fsgr_attn_follow_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/logs/collect_%A_%a.err",
+            "--dependency=afterany:22141098:22118585",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/collect.sh"
+          ]
+        }
+      },
+      "arms": 5,
+      "full_runs_after_gate": 15,
+      "full_updates": 30000,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "dropout_probability": 0.1,
+      "warmup": 1000,
+      "ramp": 1000,
+      "compensation": "none",
+      "source_isolated": true,
+      "reporting_test_scored": false,
+      "quality_endpoints": 15,
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/dropout_attention_protocol_20261029.md",
+      "crop_release_job": "22141050",
+      "crop_stage": "/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_structural_crops_dropout_v1",
+      "zero_repeat_canary_comparison": {
+        "seed": 42,
+        "canary_only": true,
+        "updates": 2201,
+        "initial_audits_identical": true,
+        "first_loss_or_population_difference": 2,
+        "camera_sequence_equal": true,
+        "final_gaussian_counts": [
+          373483,
+          378513
+        ],
+        "final_training_losses": [
+          0.1695634424686432,
+          0.1648339033126831
+        ],
+        "quality_endpoint": false,
+        "interpretation": "Identical recipe and seed do not ensure identical CUDA optimization trajectories; no held-out quality claim from canary training losses."
+      },
+      "canary_status": "all5_COMPLETE0:0;nativeRGBstep0/initialstate/finite/ADC/full.1dropout/privateCUDA_RNG/primitiveorderpass",
+      "gate_recovery": {
+        "path": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attention_v1/gate_recovery_v1",
+        "reason": "Inherited gate hardcoded601 instead of declared2201; both iteration and dynamic-priority checks now use frozen plan.canary_steps; all other checks retained",
+        "retrained": false,
+        "quality_selection": false
+      },
+      "gate_recovery_job": "22141049",
+      "failed_original_gate_job": "22140326",
+      "failed_gate_reason": "Frozen helper inherited601-step comparisons while plandeclared2201; fixed onlythosecomparisons in versionedrecovery; originalsource/logspreserved",
+      "crop_release_original_job": "22140482",
+      "crop_release_original_status": "cancelled_due_failed_original_gate",
+      "independent_gate_check": "all5pass;declared2201accepted;incorrect601rejected",
+      "crop_job": "22141149",
+      "latest_validation_endpoints": [
+        {
+          "seed": 42,
+          "arm": "drop_zero",
+          "aggregate": {
+            "psnr": 15.061103248596192,
+            "ssim": 0.3675710320472717,
+            "lpips": 0.5296014249324799,
+            "dreamsim": 0.2706040143966675,
+            "dreamsim_std": 0.09263773315942796,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "0cec23945213ba947eb8ee3c8c59d52d637d9f37863581a2d5e25b219ebc2147"
+        },
+        {
+          "seed": 42,
+          "arm": "drop_zero_repeat",
+          "aggregate": {
+            "psnr": 15.29689426422119,
+            "ssim": 0.3702859222888947,
+            "lpips": 0.5250838160514831,
+            "dreamsim": 0.26932560205459594,
+            "dreamsim_std": 0.09371013959423816,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "e982c89c47681421f6989d730e6ae0d66538c09f882037c16bcb28639480621a"
+        },
+        {
+          "seed": 42,
+          "arm": "drop_only",
+          "aggregate": {
+            "psnr": 14.506243705749512,
+            "ssim": 0.39041783213615416,
+            "lpips": 0.5790874481201171,
+            "dreamsim": 0.3440821886062622,
+            "dreamsim_std": 0.1876982372468814,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "f86504ba064fa7204e7da363944d933f92312b364b942e21bbcaefe349304ac1"
+        },
+        {
+          "seed": 42,
+          "arm": "attention_error_zero",
+          "aggregate": {
+            "psnr": 15.178364753723145,
+            "ssim": 0.3610565483570099,
+            "lpips": 0.5334949254989624,
+            "dreamsim": 0.27991825342178345,
+            "dreamsim_std": 0.1013825795161004,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "e580352c545e856aaa6a4950506f0c8a824a378b9414a0b3124cc7b4f3dfa3a0"
+        },
+        {
+          "seed": 42,
+          "arm": "attention_error_drop",
+          "aggregate": {
+            "psnr": 15.389489936828614,
+            "ssim": 0.38635464310646056,
+            "lpips": 0.5427374124526978,
+            "dreamsim": 0.25954748392105104,
+            "dreamsim_std": 0.09235339447034646,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "537fbb4cdea543ec59e90181b259d3679578cd02c3769f879753804f6f9f9ebc"
+        },
+        {
+          "seed": 43,
+          "arm": "drop_zero",
+          "aggregate": {
+            "psnr": 15.23136100769043,
+            "ssim": 0.3652805268764496,
+            "lpips": 0.5416393339633941,
+            "dreamsim": 0.27401808500289915,
+            "dreamsim_std": 0.08972918470940663,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "a1e4c40aeae0939527bcccb55f7aed639a927568c7c8230dd233c94149bf10a3"
+        },
+        {
+          "seed": 43,
+          "arm": "drop_zero_repeat",
+          "aggregate": {
+            "psnr": 14.75572166442871,
+            "ssim": 0.3645919859409332,
+            "lpips": 0.5584076344966888,
+            "dreamsim": 0.3362642526626587,
+            "dreamsim_std": 0.14346663669601575,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "363faa7c66344cd1e84d08e48b04f0858f142dba4f58d616f31a01899753ae75"
+        },
+        {
+          "seed": 43,
+          "arm": "drop_only",
+          "aggregate": {
+            "psnr": 14.85020046234131,
+            "ssim": 0.38704503178596494,
+            "lpips": 0.5726800322532654,
+            "dreamsim": 0.3198698997497559,
+            "dreamsim_std": 0.14902880101108618,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "1d7c3c32f03ddf8b2d5dff91069f681109ffa8a066da9de455fa031739c7bd5e"
+        },
+        {
+          "seed": 43,
+          "arm": "attention_error_zero",
+          "aggregate": {
+            "psnr": 14.945896339416503,
+            "ssim": 0.36042505502700806,
+            "lpips": 0.5472794532775879,
+            "dreamsim": 0.29888612031936646,
+            "dreamsim_std": 0.09973658229342575,
+            "dreamsim_type": "open_clip_vitb32",
+            "dreamsim_version": "0.2.1"
+          },
+          "metric_sha256": "fd4b9513fd01848bf53102e4495f881cf5455f90600e1de3edd657aa34a9490e"
+        }
+      ],
+      "latest_snapshot": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_dropout_completed_review_v1/index.html",
+      "first_complete_seed": 42,
+      "first_seed42_dreamsim": {
+        "drop_zero": 0.2706040143966675,
+        "drop_zero_repeat": 0.26932560205459594,
+        "drop_only": 0.3440821886062622,
+        "attention_error_zero": 0.27991825342178345,
+        "attention_error_drop": 0.25954748392105104
+      },
+      "first_seed42_crop_dreamsim": {
+        "drop_zero": 0.17964670658111573,
+        "drop_zero_repeat": 0.2060340166091919,
+        "attention_error_drop": 0.2430273175239563
+      },
+      "publication_ready": false,
+      "snapshot_browser_qa": "passed30selectors/allPNGdecode/mobile390nooverflow/zeroJSexceptions",
+      "final_mean_dreamsim": {
+        "drop_zero": 0.3106855789820353,
+        "drop_zero_repeat": 0.31348811388015746,
+        "drop_only": 0.30618379910786947,
+        "attention_error_zero": 0.2832835038503011,
+        "attention_error_drop": 0.29633756875991824
+      },
+      "final_crop_dreamsim": {
+        "drop_zero": 0.230213205019633,
+        "drop_zero_repeat": 0.2495197335879008,
+        "drop_only": 0.23475951353708902,
+        "attention_error_zero": 0.24334142605463663,
+        "attention_error_drop": 0.25431532859802247
+      }
+    },
+    "dropout_attribution": {
+      "run": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1",
+      "status": "complete_all6_fixed30k",
+      "jobs": {
+        "canary": {
+          "job_id": "22149336",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=00:10:00",
+            "--job-name=fsgr_attn_follow_canary",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/canary_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-1%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22149337",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:20:00",
+            "--job-name=fsgr_attn_follow_verify",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/verify_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/verify_%A_%a.err",
+            "--dependency=afterany:22149336",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/verify.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22149916",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=01:00:00",
+            "--job-name=fsgr_attn_follow_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-5%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22149917",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:20:00",
+            "--job-name=fsgr_attn_follow_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/logs/collect_%A_%a.err",
+            "--dependency=afterany:22149916:22118585",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_dropout_attribution_v1/collect.sh"
+          ]
+        }
+      },
+      "arms": [
+        "error_drop",
+        "shifted_attention_error_drop"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "crop_job": "22152024",
+      "settings_match_original_dropout": true,
+      "reporting_test_scored": false,
+      "quality_endpoints": 6,
+      "final_mean_dreamsim": {
+        "error_drop": 0.31670476992925006,
+        "shifted_attention_error_drop": 0.27630136410395306
+      },
+      "shifted_beats_aligned_all3seeds": true
+    },
+    "conditional_dropout_next_steps": {
+      "joint_stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_dropout_joint_decision_v1",
+      "joint_job": "22152025",
+      "status": "original_screen_failed_consistency_fallback_all15complete",
+      "policy": "Require lower whole-image mean and2of3 seed improvements against all6 controls; exploratory eligibility for transport, not statistical/publication decision",
+      "transport_prepared_stage": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t04_dropout_locked_transport_v1",
+      "transport_preparation_job": "22149763",
+      "transport_quality_jobs_submitted": false,
+      "transport_counts": {
+        "arms": 7,
+        "seeds": 3,
+        "full_fits": 21,
+        "training": 255,
+        "validation": 15,
+        "reporting_unscored": 30
+      },
+      "fallback_prepared_stage": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1",
+      "fallback_preparation_job": "22151349",
+      "fallback_quality_jobs_submitted": true,
+      "fallback_counts": {
+        "arms": 5,
+        "seeds": 3,
+        "full_fits": 15
+      },
+      "fallback": "Native unmasked GT loss plus coupled full/dropout L1/SSIM consistency0.1; full unmasked error map; independently audited two-render ADC/RNG/background routing",
+      "one_next_stage_only": true,
+      "incomplete_endpoint_does_not_trigger_new_architecture": true,
+      "conditional_crop_routing_job": "22153078",
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/conditional_dropout_next_steps_20261029.md",
+      "selected_next_stage": "fallback",
+      "fallback_quality_endpoints": 15,
+      "fallback_jobs": {
+        "canary": {
+          "job_id": "22154883",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=00:10:00",
+            "--job-name=fsgr_attn_follow_canary",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/canary_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/canary_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-4%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/canary.sh"
+          ]
+        },
+        "verify": {
+          "job_id": "22154884",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:20:00",
+            "--job-name=fsgr_attn_follow_verify",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/verify_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/verify_%A_%a.err",
+            "--dependency=afterany:22154883",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/verify.sh"
+          ]
+        },
+        "full": {
+          "job_id": "22155329",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=gpu",
+            "--cpus-per-task=4",
+            "--mem=32G",
+            "--time=01:00:00",
+            "--job-name=fsgr_attn_follow_full",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/full_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/full_%A_%a.err",
+            "--constraint=a6000",
+            "--gres=gpu:1",
+            "--array=0-14%3",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/full.sh"
+          ]
+        },
+        "collect": {
+          "job_id": "22155330",
+          "command": [
+            "sbatch",
+            "--parsable",
+            "--account=ml_at_uva",
+            "--partition=standard",
+            "--cpus-per-task=2",
+            "--mem=16G",
+            "--time=00:20:00",
+            "--job-name=fsgr_attn_follow_collect",
+            "--output=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/collect_%A_%a.out",
+            "--error=/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/logs/collect_%A_%a.err",
+            "--dependency=afterany:22155329:22118585",
+            "--kill-on-invalid-dep=yes",
+            "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261029_t02_render_consistency_v1/collect.sh"
+          ]
+        }
+      },
+      "fallback_final_mean_dreamsim": {
+        "rdr_zero": 0.30843745867411293,
+        "rdr_zero_repeat": 0.2851088603337606,
+        "rdr_only": 0.28673205375671384,
+        "rdr_attention_zero": 0.30320018927256265,
+        "rdr_attention": 0.3088624397913615
+      },
+      "fallback_final_crop_dreamsim": {
+        "rdr_zero": 0.23464937607447306,
+        "rdr_zero_repeat": 0.216255784034729,
+        "rdr_only": 0.21469302972157797,
+        "rdr_attention_zero": 0.23108961979548137,
+        "rdr_attention": 0.251833430926005
+      },
+      "no_training_jobs_currently_queued": false,
+      "new_work_is_separate_campaign": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_remaining_tests_campaign_v1"
+    },
+    "shift_mechanism": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_v1",
+      "status": "complete_read_only_diagnostics_training_mechanism_unresolved",
+      "report": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_v1/review/index.html",
+      "findings": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_v1/review/FINDINGS.md",
+      "jobs": [
+        "22167488",
+        "22167494",
+        "22167495",
+        "22167512_0",
+        "22167512_1",
+        "22167512_2",
+        "22167512_3",
+        "22167512_4",
+        "22167512_5"
+      ],
+      "all_jobs_complete": true,
+      "training_maps": 85,
+      "validation_pairs": 15,
+      "diagnostic_variants": 630,
+      "replayed_models": 6,
+      "reporting_test_scored": false,
+      "teacher_maps_on_heldout_images": false,
+      "models_modified": false,
+      "new_training_submitted": false,
+      "browser_checks": 139,
+      "frequency_sigma4_all15": {
+        "aligned": 0.29633761644363404,
+        "shifted": 0.27630138397216797,
+        "shifted_low_aligned_high": 0.27908912499745686,
+        "aligned_low_shifted_high": 0.3080739378929138
+      }
+    },
+    "remaining_tests_campaign": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_remaining_tests_campaign_v1",
+      "status": "complete_all78_final30k_endpoints_and_collector",
+      "planned_full_endpoints": 78,
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "studies": {
+        "paired_shift": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t02_paired_shift_v2",
+          "status": "all_final30k_complete_integrity_pass",
+          "expected_full_fits": 33,
+          "jobs": {
+            "prefix42": "22173246",
+            "prefix43": "22173247",
+            "prefix44": "22173248",
+            "canary": "22173249",
+            "verify": "22173250",
+            "full": "22173633",
+            "collect": "22173634"
+          },
+          "reporting_test_scored": false,
+          "completed_full_fits": 33
+        },
+        "t04_replication": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t04_dropout_diagnostic_replication_v1",
+          "status": "all_final30k_complete_integrity_pass",
+          "expected_full_fits": 21,
+          "jobs": {
+            "canary": "22173037",
+            "verify": "22173329",
+            "canary_timeout_retry": "22173328",
+            "full": "22173475",
+            "collect": "22173476"
+          },
+          "reporting_test_scored": false,
+          "completed_full_fits": 21
+        },
+        "feature_budget": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t02_feature_budget_completion_v1",
+          "status": "complete_all20_final30k",
+          "expected_full_fits": 20,
+          "jobs": {
+            "canary": "22173212",
+            "verify": "22173213",
+            "full": "22176285",
+            "collect": "22176286"
+          },
+          "reporting_test_scored": false,
+          "seed_scope": "seed42 discovery only; not replicated quality evidence",
+          "completed_full_fits": 8,
+          "completed": 20,
+          "pending": 0
+        },
+        "feature_zero_control": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_t02_feature_budget_zero_control_v1",
+          "status": "all_final30k_complete_integrity_pass",
+          "expected_full_fits": 4,
+          "jobs": {
+            "canary": "22173288",
+            "verify": "22173289",
+            "full": "22173478",
+            "collect": "22173479"
+          },
+          "reporting_test_scored": false,
+          "completed_full_fits": 4
+        }
+      },
+      "route_report_job": "22173710",
+      "human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_paper2_human_review_v1/index.html",
+      "independent_site_status": "Fresh export inventory confirms t02/t04 A01 tags only; no independent-site run submitted",
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/remaining_tests_protocol_20261029.md",
+      "reporting_test_scored": false,
+      "completed_full_endpoints": 66,
+      "expected_full_endpoints": 78,
+      "latest_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261030_remaining_tests_review_v1/index.html",
+      "final_report_job": "22176358",
+      "completed": 78,
+      "pending": 0,
+      "final_report_status": "COMPLETED0:0",
+      "results": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_remaining_tests_campaign_v1/RESULTS.json"
+    },
+    "human_review_received": {
+      "source": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_paper2_human_review_v1/responses/paper2_human_review_s (1).json",
+      "source_sha256": "ca1f8de7959e6d2358c56db8c61438ace2d18a25110cdfe1afbdb441d856f134",
+      "validated": true,
+      "reviewers": 1,
+      "whole_ratings": 60,
+      "local_ratings": 134,
+      "missing_local_ratings": 10,
+      "matched_local_ratings_used": 128,
+      "cohort": "Earlier independently trained t02 heldout native/disabled/attention_error_drop/shifted_attention_error_drop; NOT the new paired-state or t04 fits.",
+      "prior_exposure": "seen",
+      "analysis": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261030_remaining_tests_review_v1/HUMAN_REVIEW_ANALYSIS.json",
+      "raw_response_modified": false
+    },
+    "native_win_inventory": {
+      "scope": "Completed canonical WRIVA image-feature/attention/densification/regularization studies28\u201330October. Earlier geometric-prior revisions and legacy export protocols are outside this inventory.",
+      "comparisons": 64,
+      "positive_mean_comparisons": 25,
+      "findings": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261030_native_win_inventory_v1/FINDINGS.md",
+      "all_comparisons": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261030_native_win_inventory_v1/all_comparisons.csv",
+      "definition": "Better means lower final whole-image validation DreamSim than the declared native reference for the same capture,protocol,seed and exact reference pixels. Not an all-metric,causal,significance or visual-superiority claim.",
+      "shared_prefix_native_claim": false,
+      "new_training_submitted": false
+    },
+    "component_attribution": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1",
+      "status": "complete_all94_final30k_verified_all5collectors_complete",
+      "planned_full_fits": 94,
+      "studies": {
+        "20261101_t02_paired_growth_attribution_v1": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t02_paired_growth_attribution_v1",
+          "expected": 30,
+          "status": "complete_all_declared_final30k_endpoints",
+          "jobs": {
+            "prefix": "22259861",
+            "canary": "22259862",
+            "verify": "22259863",
+            "full": "22260102",
+            "collect": "22260103"
+          },
+          "verified_complete": 30,
+          "scheduler_counts": {
+            "COMPLETED": 30
+          },
+          "collector_output_exists": true
+        },
+        "20261101_t04_paired_growth_attribution_v1": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_t04_paired_growth_attribution_v1",
+          "expected": 30,
+          "status": "complete_all_declared_final30k_endpoints",
+          "jobs": {
+            "prefix": "22259869",
+            "canary": "22259870",
+            "verify": "22259871",
+            "full": "22260479",
+            "collect": "22260480"
+          },
+          "verified_complete": 30,
+          "scheduler_counts": {
+            "COMPLETED": 30
+          },
+          "collector_output_exists": true
+        },
+        "20261101_feature_interactions_replication_v1": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_feature_interactions_replication_v1",
+          "expected": 32,
+          "status": "complete_all_declared_final30k_endpoints",
+          "jobs": {
+            "canary": "22259889",
+            "verify": "22259890",
+            "full": "22260747",
+            "collect": "22260748"
+          },
+          "verified_complete": 32,
+          "scheduler_counts": {
+            "COMPLETED": 32
+          },
+          "collector_output_exists": true
+        },
+        "20261101_feature_graph_zero_control_v1": {
+          "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_feature_graph_zero_control_v1",
+          "expected": 2,
+          "status": "complete_all_declared_final30k_endpoints",
+          "jobs": {
+            "canary": "22260091",
+            "verify": "22260092",
+            "full": "22260391",
+            "collect": "22260392"
+          },
+          "verified_complete": 2,
+          "scheduler_counts": {
+            "COMPLETED": 2
+          },
+          "collector_output_exists": true
+        }
+      },
+      "route_job": "22260204",
+      "account": "ml_at_uva",
+      "hardware": "A6000",
+      "protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/component_attribution_protocol_20261101.md",
+      "reporting_test_scored": false,
+      "automatic_method_promotion": false,
+      "final_report_job": "22260827",
+      "status_snapshot": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_94fit_completion_audit_v1/STATUS.json",
+      "status_snapshot_utc": "2026-11-05T21:11:07.080656+00:00",
+      "verified_complete": 94,
+      "scheduler_counts": {
+        "COMPLETED": 94
+      },
+      "audit_failures": 0,
+      "remaining_work": "C94-01 complete; C94-02/03 mechanism analysis, C94-04 final-image review and C94-05 synthesis remain open. No new training authorized by this status update.",
+      "final_report_status": "COMPLETED0:0",
+      "final_report": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/NEW_ATTRIBUTION_RESULTS.json"
+    },
+    "vggt_validation_reference": {
+      "stage": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_vggt_validation_reference_v1",
+      "status": "complete12readonly_saved_checkpoint_evaluations",
+      "completed": 12,
+      "training_updates": 0,
+      "meaning": "Native Nerfstudio Splatfacto with VGGT poses and random50k initialization; matched Paper2 validation images",
+      "calibration_exposure": "Target-assisted VGGT camera estimation; heldout renderer fitting excludes targets",
+      "results": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261101_component_attribution_v1/PIPELINE_COMPARISONS.json"
+    }
+  },
+  "legacy_active_fields": "Historical compatibility keys can refer to completed studies; active_research is authoritative.",
+  "canonical_component_coverage_audit": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/ABLATION_COVERAGE_AUDIT_20261028.md",
+  "paired_canary_status": "six forks pass complete state and first RGB/camera/prior-sample parity; 23 focused paired-state/collection/control/free-space/clearance tests passed",
+  "current_method_claim": "AUTH94 complete. t04 shiftedquota3/3native+native-repeat/2of3all4controls,22of45viewpairs; t02samebranch1of3andworsemean. Freshheldout feature-only seeds43/44beatbothnative runs butseed44losesdisabledrepeat,discoveryseed42lostnative. L1+feature dense gain failsheldout. No consistent general/attention-specific/Full gain established.",
+  "latest_visual_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261102_all_experiments_explorer_v1/index.html",
+  "completed_camera_clearance_confirmation": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261028_camera_clearance_confirmation_v1/RESULTS.md",
+  "current_paper1_working_pdf": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/paper1_publication/manuscript_harmonized_20261028/manuscript_working.pdf",
+  "canonical_human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/paper1_publication/human_review_harmonized_20261028/index.html",
+  "canonical_human_review_scope": "80designatedtestpanels,364availablepredictions,116explicitunavailableof480slots;unrated;allseed42/budget100views;2captures\u00d72tracks",
+  "latest_validation": "All94 final29999 validation endpoints independently verified,1540scoredPNGhashes,all94savedreportmetric/auditrowsmatchoriginalJSON. All5collectorsCOMPLETED0:0;no remainingcampaignjobs/no newtraining/scoring.",
+  "proposed_sample_efficiency_protocol": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/sample_efficiency_protocol.md",
+  "sample_efficiency_status": "native50_25_complete_bothtracks; recreation improves as includedtargets getmoreupdates; heldout50slightlybetter25worse; no FSGR reducedimagebenefitdemonstrated",
+  "canonical_feature_canary_finding": "beta.1 initial feature/photo RGB-gradient norm ratios about2560\u201312360; finite/frozen-guide/GT/RNG checks pass but no feature-only/Full30k quality endpoints. First-step diagnostic, not evidence for all training steps.",
+  "latest_paper2_endpoint_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261105_94fit_completion_audit_v1/COMPLETION.md",
+  "paper2_visual_explainer": {
+    "built_utc": "2026-10-28T15:51:04.815028+00:00",
+    "html": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/paper2_visual_explainer_20261028/index.html",
+    "archive": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/paper2_visual_explainer_20261028.zip",
+    "archive_bytes": 55933557,
+    "archive_sha256": "b3f7dbeb33c1e1bbb3a3f4aa4bd9b2bf93e363a23689c7b21164c33ef93b6ebf",
+    "png_assets": 70,
+    "interactive_browser_checks": 32,
+    "browser_qa": "passed",
+    "artifact_qa": "passed",
+    "offline": true,
+    "jobs_changed": false
+  },
+  "architecture_audit": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/fsgr/docs/architecture_research_audit_20261028.md",
+  "paper1_workshop_assessment": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper1/CVPR2027_WORKSHOP_ASSESSMENT_20261028.md",
+  "completed_attention_review": {
+    "path": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_attention_complete_review_v1",
+    "heldout_endpoints": 72,
+    "crop_cases": 54,
+    "crop_pairs": 270,
+    "browser_qa": "passed75selectorcombinations/allimagesdecode/390pxnooverflow/zeroJSexceptions"
+  },
+  "novelty_update": "/sfs/gpfs/tardis/home/qzf7nj/nerf/github/jhapl-nerf/papers/paper2/NOVELTY_UPDATE_20261029.md",
+  "latest_shift_mechanism_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_shift_mechanism_v1/review/index.html",
+  "latest_human_review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_paper2_human_review_v1/index.html",
+  "native_win_inventory": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261030_native_win_inventory_v1/FINDINGS.md",
+  "coordination": {
+    "agents_instructions": "/sfs/gpfs/tardis/home/qzf7nj/nerf/AGENTS.md",
+    "goals_and_task_board": "/sfs/gpfs/tardis/home/qzf7nj/nerf/GOALS.md",
+    "new_research": "paused_for_cross_session_organization",
+    "existing_authorized_jobs": "AUTH94 all94fits andall5collectors complete; no remaining AUTH94 jobs",
+    "master": "original project conversation",
+    "worker_handoffs": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/session_handoffs"
+  },
+  "all_fsgr_experiment_explorer": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261102_all_experiments_explorer_v1/index.html",
+  "all_fsgr_portable_download": {
+    "folder": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/downloads/fsgr_experiment_explorer_20261102",
+    "archive": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/downloads/fsgr_experiment_explorer_20261102.zip",
+    "archive_bytes": 3809389821,
+    "archive_sha256": "74b79cd2c87b85308131f60934ccbb39c53906c5502b9a60cfe566b6f43013a9",
+    "full_resolution": true,
+    "offline_browser_qa": "passed_file_url_http_https_blocked",
+    "snapshot_unchanged": true
+  },
+  "all_fsgr_explorer_snapshot": "2NovemberHTML/ZIP preserved90of94snapshot; use finalNEW_ATTRIBUTION_RESULTS plus5Novembercompletionaudit for final94 endpoints"
+}

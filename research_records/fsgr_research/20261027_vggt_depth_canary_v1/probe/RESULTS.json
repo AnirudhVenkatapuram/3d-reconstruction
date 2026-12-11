@@ -1,0 +1,149 @@
+{
+  "scope": "Training-only geometric-prior feasibility canary; WRIVA cameras retained. No optimization or ground-truth geometry claim.",
+  "training_images_only": true,
+  "reporting_test_scored": false,
+  "anchors": [
+    "images/image_000001.png",
+    "images/image_000081.png",
+    "images/image_000013.png"
+  ],
+  "scale_from_three_training_camera_baselines": 0.8977981696163342,
+  "calibration": {
+    "baseline_scale_ratios": [
+      0.9018098307976112,
+      0.8977981696163342,
+      0.8935114168249327
+    ],
+    "anchor_singular_values": [
+      1.8754780749904176,
+      0.13576300474259245,
+      0.0
+    ]
+  },
+  "camera_alignment_residuals": [
+    0.010158152551516716,
+    0.005589013230135356,
+    0.007655653995494261,
+    0.01219451386584473,
+    0.027010266756512545,
+    0.048417089143397776,
+    0.021614162647427392,
+    0.025843901914374565
+  ],
+  "median_camera_disagreement_over_capture_radius": 0.04664380762359228,
+  "orientation_disagreement_degrees": [
+    2.188721547333805,
+    1.6295177451676588,
+    1.3353835773974183,
+    3.8251463605408023,
+    2.809078496849513,
+    0.9633241876351898,
+    3.8972382223795585,
+    1.0691266505008925
+  ],
+  "capture_camera_radius": 0.3624133431183672,
+  "peak_cuda_bytes": 7912624640,
+  "aggregator_dtype": "bfloat16 autocast, fp32 heads",
+  "rows": [
+    {
+      "image": "images/image_000001.png",
+      "source_sha256": "0231a26f337a702feba73442a421ce9eba6393eff4b64d5cfda8ca551e146e7f",
+      "depth_quantiles": [
+        0.08982953429222107,
+        0.3164323568344116,
+        1.0280076205730435
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 1.0,
+      "points": 500
+    },
+    {
+      "image": "images/image_000081.png",
+      "source_sha256": "656fdc41c07fb7b05bd6fc229097fdbd8b2a95b1beabf430d0ef63f0c05c7cb5",
+      "depth_quantiles": [
+        0.059610212035477166,
+        0.3780529648065567,
+        1.8065161228179927
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 1.0,
+      "points": 500
+    },
+    {
+      "image": "images/image_000013.png",
+      "source_sha256": "fbd5c679e5acd7edea5f5af1bb06777824aa46633ca9ba30618c7f3cd882c3d4",
+      "depth_quantiles": [
+        0.10666367821395398,
+        0.2927800267934799,
+        0.836420929431915
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 2.221423196792602,
+      "points": 500
+    },
+    {
+      "image": "images/image_000002.png",
+      "source_sha256": "bee8cdc737ecb2eb07ecd7efed934579aac375a15e2b2ae60899a1c5ade1cdab",
+      "depth_quantiles": [
+        0.08535334393382073,
+        0.2328874096274376,
+        0.9441188395023346
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 1.0,
+      "points": 500
+    },
+    {
+      "image": "images/image_000024.png",
+      "source_sha256": "fbcc1de0bc4e9ea818b3d20224bd1316c09e48303a228197c8f6a8a8fae432c1",
+      "depth_quantiles": [
+        0.1059202279895544,
+        0.40569327771663666,
+        0.5800527185201645
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 1.3610469102859497,
+      "points": 500
+    },
+    {
+      "image": "images/image_000051.png",
+      "source_sha256": "0b430f51bb2f9745125eb8d168ef6aa6d3fbbb6f3788d3b153fec04e28d1704d",
+      "depth_quantiles": [
+        0.14453491494059562,
+        0.42591826617717743,
+        1.0835861444473265
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 1.0,
+      "points": 500
+    },
+    {
+      "image": "images/image_000077.png",
+      "source_sha256": "e8ea8d4e910f588bc0ce939968118c1e606b05d8bec0f7e4aeab87d422994f7a",
+      "depth_quantiles": [
+        0.08209827207028866,
+        0.18335164338350296,
+        0.5362581133842468
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 3.4178239822387697,
+      "points": 500
+    },
+    {
+      "image": "images/image_000100.png",
+      "source_sha256": "5d3b83a1734c64ac1e69e9cdf2322ef79261f924a8983ebca291d65e52e810d5",
+      "depth_quantiles": [
+        0.11138567216694355,
+        0.4860996603965759,
+        0.8811756968498218
+      ],
+      "valid_fraction": 0.749034749034749,
+      "confidence_threshold": 1.0123276114463806,
+      "points": 500
+    }
+  ],
+  "references": [
+    "https://ojs.aaai.org/index.php/AAAI/article/view/38074",
+    "https://openaccess.thecvf.com/content/CVPR2024/html/Li_DNGaussian_Optimizing_Sparse-View_3D_Gaussian_Radiance_Fields_with_Global-Local_Depth_CVPR_2024_paper.html"
+  ]
+}

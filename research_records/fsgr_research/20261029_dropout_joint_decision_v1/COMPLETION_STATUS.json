@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-10-29T18:53:11.873946+00:00",
+  "original_complete": 15,
+  "attribution_complete": 6,
+  "consistency_complete": 15,
+  "crop_pairs_complete": 180,
+  "final_mean_dreamsim": {
+    "dropout": {
+      "drop_zero": 0.3106855789820353,
+      "drop_zero_repeat": 0.31348811388015746,
+      "drop_only": 0.30618379910786947,
+      "attention_error_zero": 0.2832835038503011,
+      "attention_error_drop": 0.29633756875991824,
+      "error_drop": 0.31670476992925006,
+      "shifted_attention_error_drop": 0.27630136410395306
+    },
+    "consistency": {
+      "rdr_zero": 0.30843745867411293,
+      "rdr_zero_repeat": 0.2851088603337606,
+      "rdr_only": 0.28673205375671384,
+      "rdr_attention_zero": 0.30320018927256265,
+      "rdr_attention": 0.3088624397913615
+    }
+  },
+  "transport_submitted": false,
+  "no_more_training_queued": true,
+  "review": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261029_dropout_completed_review_v1/index.html",
+  "original_decision_preserved": true
+}

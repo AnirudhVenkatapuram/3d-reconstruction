@@ -1,0 +1,40 @@
+{
+  "phase": "U3",
+  "status": "NOT_FROZEN_NOT_RELEASED",
+  "decision": "U1 closed with infrastructure/data gap; preserved design record only",
+  "history_cross": {
+    "donors": ["U2 Z repeat 0", "U2 A repeat 0"],
+    "cases": 4,
+    "feature_conditions": ["off", "on"],
+    "execution_repeats": [0, 1],
+    "planned_full_fits": 32,
+    "map_reapplication": false
+  },
+  "local_event_forks": {
+    "donor": "U2 native repeat 0",
+    "cases": 4,
+    "target_events": [3000, 10000],
+    "arms": ["gradient-ranked", "gradient-ranked-repeat", "aligned-ranked", "shifted-ranked", "uniform-random"],
+    "planned_forks": 40,
+    "post_event_photometric_steps": 500,
+    "further_topology_changes": false
+  },
+  "planned_gpu_hour_cap": 38,
+  "correctness_probe_cap": 4,
+  "required_before_freeze": [
+    "witness actual scheduled event steps; if absent, predeclare next actual events before U2 starts",
+    "complete native pre-event state including model, optimizer, scheduler, scaler, strategy, RNG, cameras/queues and required sidecars",
+    "frozen donor tapes with authenticated source/input/accounting and explicit bounded-probe semantics",
+    "common eligible parent pool, deterministic ties, disjoint clone/split masks, exact typed operation counts and order",
+    "legal child ancestry and prune-slot correspondence across branches; no padding or hidden fallback",
+    "actual common-wrapper replay with complete restore and first RGB/loss match",
+    "500-step topology lock, held-out metric/exposure protocol, 5M resource guard and CPU audit DAG",
+    "written U1 PASS and later U2 donor receipts before U3 release"
+  ],
+  "interpretation_limits": [
+    "joint replay controls a bundle of history choices and cannot isolate parent identity by itself",
+    "local equal typed counts do not equalize primitive footprint, effective capacity, global history or rendering cost",
+    "parent-choice effects are local to the tested states and recipe",
+    "training-loss RMS or repeat agreement alone cannot establish held-out explanation"
+  ]
+}

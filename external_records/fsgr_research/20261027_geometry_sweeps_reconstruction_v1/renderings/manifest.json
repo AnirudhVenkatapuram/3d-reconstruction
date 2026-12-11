@@ -1,0 +1,50 @@
+{
+  "camera_path_sha256": "d20f94ee356e4d0172b01778ecaee48c323b5bcbc7f8c8ec961db5674ce3f9a4",
+  "shared_depth_display_range": [
+    0.06356911137700082,
+    0.9038578867912292
+  ],
+  "records": {
+    "frozen_base": {
+      "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/paper1_v2/recovery/20261027_splat_ninja_v1/training/t02_100_reconstruction_wriva_splatfacto_seed42/training/paper1_v2_wriva_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+      "step": 29999,
+      "frames": 96,
+      "gpu": "NVIDIA RTX A6000",
+      "gaussians": 897804,
+      "median_anisotropy": 12.254417419433594,
+      "p95_anisotropy": 849.02197265625,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "native_33k": {
+      "checkpoint": "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_saliency_reconstruction_v1/stock/native_output/continued_stock/splatfacto/resume/nerfstudio_models/step-000032999.ckpt",
+      "step": 32999,
+      "frames": 96,
+      "gpu": "NVIDIA RTX A6000",
+      "gaussians": 897804,
+      "median_anisotropy": 12.576552391052246,
+      "p95_anisotropy": 918.1095581054688,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "native_depth_output": {
+      "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_depth_reconstruction_v1/stock_depth_output/training/paper1_v2_wriva_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+      "step": 29999,
+      "frames": 96,
+      "gpu": "NVIDIA RTX A6000",
+      "gaussians": 902696,
+      "median_anisotropy": 12.635844230651855,
+      "p95_anisotropy": 844.4436645507812,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    },
+    "geometry_prior_001": {
+      "checkpoint": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_depth_reconstruction_v1/depth_001/training/paper1_v2_wriva_reconstruction_s42/splatfacto/fixed/nerfstudio_models/step-000029999.ckpt",
+      "step": 29999,
+      "frames": 96,
+      "gpu": "NVIDIA RTX A6000",
+      "gaussians": 842687,
+      "median_anisotropy": 12.814291000366211,
+      "p95_anisotropy": 840.3890380859375,
+      "note": "Primitive-shape statistics are diagnostics, not geometry-accuracy metrics."
+    }
+  },
+  "geometry_ground_truth_available": false
+}

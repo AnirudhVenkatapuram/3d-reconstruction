@@ -1,0 +1,131 @@
+{
+  "status": "complete_discovery_only",
+  "arms": {
+    "stock": {
+      "status": "complete",
+      "training_seconds": 98.98014916852117,
+      "initial_gaussians": 1186672,
+      "final_gaussians": 1186672,
+      "aggregate": {
+        "psnr": 14.81152515411377,
+        "ssim": 0.35719541907310487,
+        "lpips": 0.5457517385482789,
+        "dreamsim": 0.3116640090942383,
+        "dreamsim_std": 0.12169838646927929,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "fsgr_disabled": {
+      "status": "complete",
+      "training_seconds": 99.00110874697566,
+      "initial_gaussians": 1186672,
+      "final_gaussians": 1186672,
+      "aggregate": {
+        "psnr": 14.811598777770996,
+        "ssim": 0.3571971595287323,
+        "lpips": 0.5457667827606201,
+        "dreamsim": 0.31170685291290284,
+        "dreamsim_std": 0.12169852242873902,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    },
+    "saliency_rank": {
+      "status": "complete",
+      "training_seconds": 106.90341428481042,
+      "initial_gaussians": 1186672,
+      "final_gaussians": 1186672,
+      "aggregate": {
+        "psnr": 14.815363693237305,
+        "ssim": 0.357405549287796,
+        "lpips": 0.5456716001033783,
+        "dreamsim": 0.31145223379135134,
+        "dreamsim_std": 0.12142688578188644,
+        "dreamsim_type": "open_clip_vitb32",
+        "dreamsim_version": "0.2.1"
+      }
+    }
+  },
+  "comparisons": {
+    "fsgr_disabled": {
+      "vs_native": {
+        "mean_improved": false,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.2,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "advance_to_replication": false
+    },
+    "saliency_rank": {
+      "vs_native": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "vs_frozen": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [],
+        "pass_gate": false
+      },
+      "advance_to_replication": false,
+      "vs_disabled": {
+        "mean_improved": true,
+        "fraction_not_worse": 0.4,
+        "large_regressions": [],
+        "pass_gate": false
+      }
+    }
+  },
+  "positive_quality_claim": false,
+  "integrity": {
+    "stock": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "fsgr_disabled": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    },
+    "saliency_rank": {
+      "same_source": true,
+      "same_gaussian_count": true,
+      "same_initial_adam": true,
+      "same_final_adam_counters": true,
+      "same_camera_sequence": true,
+      "same_training_images": true,
+      "same_validation_images": true,
+      "all_steps_recorded": true,
+      "density_target_reached": true,
+      "reporting_test_not_scored": true,
+      "reporting_test_evaluator_not_loaded": true
+    }
+  },
+  "human_review": "/sfs/weka/scratch/qzf7nj/wriva/fsgr_research/20261027_wriva_rank_t02_seed43_heldout_recovery_v1/human_review/index.html"
+}

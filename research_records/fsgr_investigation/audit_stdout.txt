@@ -1,0 +1,58 @@
+{
+  "probes": {
+    "perceptual": {
+      "wrapper_tokens_require_grad": false,
+      "wrapper_loss_requires_grad": false,
+      "direct_frozen_model_input_gradient_norm": 0.25326013565063477
+    },
+    "beta_gradient_max_difference": 0.0,
+    "saliency": {
+      "render_wh": [
+        1008,
+        756
+      ],
+      "cache_wh": [
+        518,
+        518
+      ],
+      "render_pixels": [
+        [
+          100.0,
+          100.0
+        ],
+        [
+          504.0,
+          378.0
+        ],
+        [
+          800.0,
+          600.0
+        ],
+        [
+          1007.0,
+          755.0
+        ]
+      ],
+      "actual_samples": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "expected_samples": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "approx_guided_area_fraction": 0.35210905349794236
+    }
+  },
+  "cache": {
+    "entries": 100,
+    "mean_saliency": 0.6815182191133499,
+    "min_image_mean": 0.5826684236526489,
+    "max_image_mean": 0.7540225386619568
+  }
+}
+Wrote /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_investigation/audit.json and /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_investigation/per_view.csv

@@ -1,0 +1,38 @@
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{5cm}rrrr}
+\caption{Completed mixed-hardware canonical full-budget measurements. Conditional and six-method-common DreamSim are means and sample standard deviations across training seeds 42/43/44. Counts are printed for each seed; the common set has 8 targets for t02 and 3 for t04. Full-target WRIVA/VGGT means remain visible. GPU allocation is imbalanced; these are descriptive measurements, not isolated algorithm effects.}\label{tab:canonicalcore}\\
+\toprule
+Capture / track / source / renderer & $n/N$ & Conditional $D$ & Common $n$ & Common $D$ \\
+\midrule
+\endfirsthead
+\toprule
+Capture / track / source / renderer & $n/N$ & Conditional $D$ & Common $n$ & Common $D$ \\
+\midrule
+\endhead
+t02 / heldout / colmap / nerfacto & 8,8,8/10 & 0.3439 $\pm$ 0.0145 & 8,8,8 & 0.3439 $\pm$ 0.0145 \\
+t02 / heldout / colmap / splatfacto & 8,8,8/10 & 0.2862 $\pm$ 0.0192 & 8,8,8 & 0.2862 $\pm$ 0.0192 \\
+t02 / heldout / vggt / nerfacto & 10,10,10/10 & 0.4326 $\pm$ 0.0140 & 8,8,8 & 0.4127 $\pm$ 0.0137 \\
+t02 / heldout / vggt / splatfacto & 10,10,10/10 & 0.3623 $\pm$ 0.0099 & 8,8,8 & 0.3325 $\pm$ 0.0096 \\
+t02 / heldout / wriva / nerfacto & 10,10,10/10 & 0.4369 $\pm$ 0.0148 & 8,8,8 & 0.4209 $\pm$ 0.0218 \\
+t02 / heldout / wriva / splatfacto & 10,10,10/10 & 0.3735 $\pm$ 0.0116 & 8,8,8 & 0.3468 $\pm$ 0.0135 \\
+t02 / reconstruction / colmap / nerfacto & 8,8,8/10 & 0.1929 $\pm$ 0.0323 & 8,8,8 & 0.1929 $\pm$ 0.0323 \\
+t02 / reconstruction / colmap / splatfacto & 8,8,8/10 & 0.0361 $\pm$ 0.0076 & 8,8,8 & 0.0361 $\pm$ 0.0076 \\
+t02 / reconstruction / vggt / nerfacto & 10,10,10/10 & 0.2835 $\pm$ 0.0237 & 8,8,8 & 0.2756 $\pm$ 0.0242 \\
+t02 / reconstruction / vggt / splatfacto & 10,10,10/10 & 0.0889 $\pm$ 0.0478 & 8,8,8 & 0.1081 $\pm$ 0.0598 \\
+t02 / reconstruction / wriva / nerfacto & 10,10,10/10 & 0.2557 $\pm$ 0.0189 & 8,8,8 & 0.2401 $\pm$ 0.0110 \\
+t02 / reconstruction / wriva / splatfacto & 10,10,10/10 & 0.0581 $\pm$ 0.0349 & 8,8,8 & 0.0688 $\pm$ 0.0435 \\
+t04 / heldout / colmap / nerfacto & 3,3,3/30 & 0.4818 $\pm$ 0.0420 & 3,3,3 & 0.4818 $\pm$ 0.0420 \\
+t04 / heldout / colmap / splatfacto & 3,3,3/30 & 0.3966 $\pm$ 0.0522 & 3,3,3 & 0.3966 $\pm$ 0.0522 \\
+t04 / heldout / vggt / nerfacto & 30,30,30/30 & 0.7140 $\pm$ 0.0094 & 3,3,3 & 0.7814 $\pm$ 0.0097 \\
+t04 / heldout / vggt / splatfacto & 30,30,30/30 & 0.6669 $\pm$ 0.0061 & 3,3,3 & 0.7109 $\pm$ 0.0084 \\
+t04 / heldout / wriva / nerfacto & 30,30,30/30 & 0.5564 $\pm$ 0.0129 & 3,3,3 & 0.5361 $\pm$ 0.0199 \\
+t04 / heldout / wriva / splatfacto & 30,30,30/30 & 0.4267 $\pm$ 0.0129 & 3,3,3 & 0.5373 $\pm$ 0.0139 \\
+t04 / reconstruction / colmap / nerfacto & 3,3,3/30 & 0.3825 $\pm$ 0.0262 & 3,3,3 & 0.3825 $\pm$ 0.0262 \\
+t04 / reconstruction / colmap / splatfacto & 3,3,3/30 & 0.0805 $\pm$ 0.0610 & 3,3,3 & 0.0805 $\pm$ 0.0610 \\
+t04 / reconstruction / vggt / nerfacto & 30,30,30/30 & 0.6924 $\pm$ 0.0041 & 3,3,3 & 0.7750 $\pm$ 0.0049 \\
+t04 / reconstruction / vggt / splatfacto & 30,30,30/30 & 0.2138 $\pm$ 0.0122 & 3,3,3 & 0.3671 $\pm$ 0.0357 \\
+t04 / reconstruction / wriva / nerfacto & 30,30,30/30 & 0.4865 $\pm$ 0.0160 & 3,3,3 & 0.5185 $\pm$ 0.0228 \\
+t04 / reconstruction / wriva / splatfacto & 30,30,30/30 & 0.1367 $\pm$ 0.0023 & 3,3,3 & 0.3286 $\pm$ 0.0354 \\
+\bottomrule
+\end{longtable}
+}

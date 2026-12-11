@@ -1,0 +1,526 @@
+AttentionGS: Towards Initialization-Free 3D Gaussian Splatting via Structural Attention
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1 Introduction
+2 Related Work
+2.1 Structure from Motion
+2.2 Novel view synthesis
+3 Methodology
+3.1 Preliminary
+3.2 Geometric Attention Module
+3.3 Opacity-weighted Gradients Strategy
+3.4 Appearance Attention Module
+4 Experiments
+4.1 Experimental Settings
+4.2 Quantitative Results
+4.3 Qualitative Results.
+4.4 Ablation Studies
+5 Conclusion
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2506.23611v1 [cs.CV] 30 Jun 2025
+AttentionGS: Towards Initialization-Free 3D Gaussian Splatting via Structural Attention
+4684CCS: Computing methodologies Point-based modelsCCS: Computing methodologies Point-based modelsCCS: Computing methodologies Rasterization
+Ziao Liu
+email: 2019302141299@whu.edu.cn
+Affiliation: Wuhan University, Wuhan, Hubei, China
+,
+Zhenjia Li
+email: lizhenjia003@ke.com
+Affiliation: BEKE.inc, Beijing, Beijing, China
+,
+Yifeng Shi
+email: shiyifeng003@ke.com
+Affiliation: BEKE.inc, Beijing, Beijing, China
+and
+Xiangang Li
+email: lixiangang002@ke.com
+Affiliation: BEKE.inc, Beijing, Beijing, China
+Figure 1. The comparison between 3DGS and our method in terms of structural recovery is illustrated, with both approaches utilizing random point cloud initialization. The results after 7000 iterations are presented. We use blue dots to represent Gaussian centers, demonstrating whether the Gaussian points are correctly distributed.
+Abstract.
+3D Gaussian Splatting (3DGS) is a powerful alternative to Neural Radiance Fields (NeRF), excelling in complex scene reconstruction and efficient rendering. However, it relies on high-quality point clouds from Structure-from-Motion (SfM), limiting its applicability. SfM also fails in texture-deficient or constrained-view scenarios, causing severe degradation in 3DGS reconstruction. To address this limitation, we propose AttentionGS, a novel framework that eliminates the dependency on high-quality initial point clouds by leveraging structural attention for direct 3D reconstruction from randomly initialization. In the early training stage, we introduce geometric attention to rapidly recover the global scene structure. As training progresses, we incorporate texture attention to refine fine-grained details and enhance rendering quality. Furthermore, we employ opacity-weighted gradients to guide Gaussian densification, leading to improved surface reconstruction. Extensive experiments on multiple benchmark datasets demonstrate that AttentionGS significantly outperforms state-of-the-art methods, particularly in scenarios where point cloud initialization is unreliable. Our approach paves the way for more robust and flexible 3D Gaussian Splatting in real-world applications.
+Keywords: 3D Gaussian Splatting, Scene Reconstruction, Geometric Attention
+1. Introduction
+Novel view synthesis stands as a pivotal challenge in the domain of 3D vision, focusing on the task of inferring continuous geometric and appearance representations of a scene from sparse 2D observations. Although neural radiance fields(Mildenhall et al., 2021; Fu et al., 2023; Lin et al., 2021; Chen and Lee, 2023; Song et al., 2023) (NeRF) have achieved remarkable rendering quality through implicit neural representations, their reliance on multilayer perceptron architectures inherently limits computational efficiency, posing significant challenges for real-time interaction. In contrast, 3D Gaussian Splatting(Kerbl et al., 2023; Yu et al., 2024; Zhang et al., 2024b) (3DGS) introduces an innovative approach by combining explicit Gaussian primitive parameterization with a differentiable rasterization pipeline. This method achieves real-time rendering capabilities while maintaining high-quality reconstruction, thereby paving the way for advanced scene modeling.
+3D Gaussian Splatting (3DGS) typically requires initialization with high-quality point clouds, which are commonly obtained using laser scanning. However, such methods incur substantial financial and operational costs, limiting their practicality for large-scale deployment. A more widely adopted alternative is to generate point clouds from images using Structure-from-Motion (SfM)-based approaches, such as COLMAP. While these methods still introduce considerable computational overhead,which can even rival the computational cost of training 3DGS itself. Furthermore, in scenes with low-texture regions or complex geometries, SfM often fails to reconstruct satisfactory point clouds, posing significant challenges to the overall 3DGS reconstruction process.
+In response to the limitations posed by the dependence on high-quality initial point clouds, we introduce AttentionGS, a novel framework designed to perform direct 3D reconstruction from random initialization by leveraging structural attention mechanisms. As shown in Fig1(b), our method achieves better structural reconstruction in the early stages of training, leading to further improvements in rendering quality. AttentionGS first integrates a Geometric Attention Module to ensure robust structural fidelity. This module accelerates structure learning near object boundaries and enhances the recovery of geometric details from random initialization. An Opacity-Weighted Gradient Strategy is then introduced to further capture and represent surface details accurately, which improves the reconstruction of surface structures by refining the densification mechanism. Finally, to mitigate the delayed reconstruction of appearance attributes resulting from the emphasis on structural learning, we introduce an Appearance Attention Module. By leveraging channel-specific weights in the RGB space, this module aligns more effectively with the Gaussian color representation, enabling rapid appearance recovery once the scene structure has been accurately reconstructed.To summarize, the main contributions of this work are as follows:
+•
+We propose a Geometric Attention Module and an Opacity-Weighted Gradient Strategy to resolve the contradiction between structural recovery and the optimization of photometric attributes in 3DGS, enhancing overall reconstruction and rendering performance.
+•
+We introduce an Appearance Attention Module to enable rapid recovery of appearance attributes after the structure has been accurately reconstructed.
+•
+Our method achieves state-of-the-art performance on the challenging Mip-NeRF 360 and LLFF datasets under conditions of random and noisy point cloud initialization, demonstrating its ability to eliminate dependency on high-quality point clouds.
+2. Related Work
+2.1. Structure from Motion
+Structure-from-Motion (SfM) techniques (Schonberger and Frahm, 2016; Agarwal et al., 2011; Frahm et al., 2010) have become one of the most widely used algorithms for reconstructing 3D scenes due to their ability to generate accurately aligned point clouds and precise camera poses. Typical SfM methods output the pose for each input image and a sparse point cloud containing rough color and position information for each point. Despite their effectiveness, the incremental nature of SfM and the computational intensity of the bundle adjustment process significantly increase its time complexity, often reaching O⁡(n4)O(n^{4}) with respect to the number of cameras involved.
+To address these limitations, learning-based methods such as DUSt3R (Wang et al., 2024; Zhang et al., 2024a)have been developed to enhance the capabilities of 3D reconstruction from images. DUSt3R leverages deep learning techniques to perform Dense Unconstrained Stereo 3D Reconstruction, which allows it to generate accurate 3D models from un-calibrated and un-posed cameras. This is achieved through a neural network that learns to map 2D image patterns to 3D shapes in a unified model, eliminating the need for explicit triangulation.However, despite these advancements, DUSt3R still faces challenges when it comes to processing a large number of images simultaneously. The computational demands and memory requirements can become significant, limiting its scalability for very large datasets. Additionally, there is a degree of scale distortion that can occur, which affects the absolute accuracy of the reconstructed 3D models.
+2.2. Novel view synthesis
+Neural Radiance Fields (NeRF) and its derivatives have made significant advancements in novel view synthesis (NVS), setting new standards for rendering high-quality images from novel viewpoints. NeRF methods achieve impressive visual fidelity through volumetric scene representations (Mildenhall et al., 2021). Building on this foundation, some works focus on optimizing camera positions and poses to enhance viewpoint synthesis accuracy (Fu et al., 2023; Lin et al., 2021; Chen and Lee, 2023; Song et al., 2023). Concurrently, other studies aim to improve rendering quality by refining neural network architectures to enhance image detail and realism (Barron et al., 2021; Barron et al., 2023; Xu et al., 2024). Additionally, to meet the demands of real-time applications, certain efforts concentrate on speed optimization, employing algorithmic and hardware acceleration to reduce computational resource consumption (Müller et al., 2022).
+Despite the significant visual advancements of NeRF methods, they often require extensive computational resources and dense sampling, limiting their applicability in real-time scenarios. In contrast, 3DGS (Kerbl et al., 2023) offers a more efficient solution by representing scenes with Gaussian functions. This method excels in rendering speed and detail preservation, making it a compelling alternative to traditional NeRF approaches. Recent advancements in 3DGS have further improved its capabilities. Some works have focused on anti-aliasing techniques to enhance visual quality (Zhang et al., 2024b; Chen et al., 2025; Yu et al., 2024), while others have developed methods to reduce storage requirements, making 3DGS more practical for large-scale applications (Xie et al., 2024). These developments highlight the ongoing efforts to refine 3DGS, addressing its limitations and expanding its applicability. However, 3DGS’s heavy reliance on the quality of the initial point cloud poses a significant limitation in practical applications. This dependency motivates the development of our method, which aims to mitigate the reliance on high-quality initial point clouds while maintaining the rendering and detail advantages of 3DGS.
+Figure 2. Overview of AttentionGS.
+3. Methodology
+In response to the limitations posed by the dependency on high-quality initial point clouds, we introduce AttentionGS, a novel framework designed to perform direct 3D reconstruction from random initialization. This approach leverages structural attention mechanisms, thereby obviating the necessity for high-quality initial point clouds. Our methodology is structured around three pivotal components: the geometric attention module, the opacity-weighted gradient strategy, and the appearance attention module.
+3.1. Preliminary
+3DGS is a sophisticated technique employed to efficiently represent and render 3D scenes through the utilization of Gaussian functions. Each Gaussian is defined by its mean position, covariance, and radiance properties, collectively approximating the continuous radiance field of a scene. This method is particularly effective in managing complex geometries and lighting conditions inherent in 3D reconstruction tasks.
+Mathematically, a Gaussian function GG in 3D space is expressed as:
+(1)
+G⁡(𝐱)=exp⁡(−12​(𝐱−𝝁)⊤​𝚺−1​(𝐱−𝝁))G(\mathbf{x})=\exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\top}\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)
+where 𝐱\mathbf{x} represents a point in 3D space, 𝝁\boldsymbol{\mu} is the mean vector indicating the Gaussian’s center, and 𝚺\boldsymbol{\Sigma} is the covariance matrix that defines the shape and orientation of the Gaussian.
+A critical aspect of the 3DGS framework is the Gaussian densification strategy, which facilitates adaptive refinement of the scene representation. Within this framework, the decision to split a Gaussian is contingent upon the average magnitude of the gradient of the normalized device coordinates (NDC) for the viewpoints in which the Gaussian is involved. Specifically, for a Gaussian ii under viewpoint kk, the NDC coordinates are denoted as 𝝁n​d​ci,k\boldsymbol{\mu}_{ndc}^{i,k}, and the associated loss under viewpoint kk is represented by LkL_{k}.
+During the adaptive density control process, which is executed every predetermined number of iterations, Gaussian ii is evaluated across MiM^{i} viewpoints. The threshold τp​o​s\tau_{pos} is predefined to ascertain when a Gaussian should be split. The condition for densification is articulated as:
+(2)
+1Mi​∑k=1Mi‖∇𝝁n​d​ci,kLk‖>τp​o​s\frac{1}{M^{i}}\sum_{k=1}^{M^{i}}\left\|\nabla_{\boldsymbol{\mu}_{ndc}^{i,k}}L_{k}\right\|>\tau_{pos}
+where ∇𝝁n​d​ci,kLk\nabla_{\boldsymbol{\mu}_{ndc}^{i,k}}L_{k} denotes the gradient of the loss with respect to the NDC coordinates. If this condition is met, the Gaussian is bifurcated, allowing for a more nuanced representation of the scene.
+3.2. Geometric Attention Module
+Our observations indicate that Gaussian point clouds exhibit a propensity to adjust their color rather than their position when fitting images. This tendency can impede the accurate recovery of geometric structures, particularly when initialized with random point clouds. To mitigate this issue, we have developed the Geometric Attention Module.
+Initially, we employ the Canny operator to extract edge details from RGB images. The Canny operator is defined as follows:
+(3)
+Canny​(I)=NonMaxSuppression​(GradientMagnitude​(I))\text{Canny}(I)=\text{NonMaxSuppression}(\text{GradientMagnitude}(I))
+where GradientMagnitude​(I)\text{GradientMagnitude}(I) signifies the gradient magnitude of image II, and NonMaxSuppression is utilized to suppress non-maximum values. To further enhance the influence of detected edges, we apply an outward convolution operation on the output of the Canny operator. This convolution step is designed to expand the influence range of the edges, thereby allowing the edge information to impact a broader area of the image. The convolution operation can be mathematically represented as:
+(4)
+EdgeEnhanced​(I)=Convolve​(Canny​(I),K)\text{EdgeEnhanced}(I)=\text{Convolve}(\text{Canny}(I),K)
+where Convolve denotes the convolution operation and KK is the convolution kernel designed to expand the edge influence.
+Subsequently, we compute and normalize the difference in edge details between the ground truth (GT) image and the RGB image. The weight calculation formula is given by:
+(5)
+w⁡(x,y)=|EdgeEnhancedGT​(x,y)−EdgeEnhancedRGB​(x,y)|max⁡(|EdgeEnhancedGT−EdgeEnhancedRGB|)w(x,y)=\frac{|\text{EdgeEnhanced}_{\text{GT}}(x,y)-\text{EdgeEnhanced}_{\text{RGB}}(x,y)|}{\max(|\text{EdgeEnhanced}_{\text{GT}}-\text{EdgeEnhanced}_{\text{RGB}}|)}
+where EdgeEnhancedGT\text{EdgeEnhanced}_{\text{GT}} and EdgeEnhancedRGB\text{EdgeEnhanced}_{\text{RGB}} denote the enhanced edge detection results of the GT image and the RGB image, respectively, and w⁡(x,y)w(x,y) is the weight at position (x,y)(x,y).
+The geometric weighted L1 loss is computed as:
+(6)
+Lgeo=∑x,yw⁡(x,y)⋅|IGT​(x,y)−IRGB​(x,y)|L_{\text{geo}}=\sum_{x,y}w(x,y)\cdot|I_{\text{GT}}(x,y)-I_{\text{RGB}}(x,y)|
+This straightforward yet effective method aims to expedite the recovery of structures from random point clouds. Guided by the Geometric Attention Module, our method can achieve more efficient structural recovery with random point cloud initialization.
+3.3. Opacity-weighted Gradients Strategy
+To further augment the effectiveness of geometric recovery, we have refined the densification strategy of 3DGS. The original 3DGS calculates cumulative gradients using viewpoint-based weighting. While this approach effectively influences Gaussian distribution when the initial point cloud is of high quality, it may lead to similar densification tendencies between occluded and foreground Gaussians when initialized with random point clouds, thereby impeding accurate surface structure recovery.
+To address this challenge, inspired by PixelGS, we incorporated the effect of opacity into the calculation of cumulative gradients. Specifically, we utilize the transmittance of each Gaussian at each pixel as a weighting factor to adjust the contribution of the gradient. The formula is articulated as follows:
+(7)
+∑k=1Miti,k×‖∇𝝁n​d​ci,kLk‖∑k=1Miti,k>τp​o​s\frac{\sum_{k=1}^{M^{i}}t_{i,k}\times\left\|\nabla_{\boldsymbol{\mu}_{ndc}^{i,k}}L_{k}\right\|}{\sum_{k=1}^{M^{i}}t_{i,k}}>\tau_{pos}
+where ti,kt_{i,k} represents the transmittance of the Gaussian at pixel kk, ∇𝝁n​d​ci,kLk\nabla_{\boldsymbol{\mu}_{ndc}^{i,k}}L_{k} is the gradient at viewpoint kk, and τp​o​s\tau_{pos} is the splitting threshold.
+By incorporating transmittance as a weighting factor, we can more accurately distinguish between occluded and foreground Gaussians, allowing surface points to split more readily into correct positions, thereby significantly enhancing the precision of geometric structure recovery.
+3.4. Appearance Attention Module
+In the preceding sections, we successfully achieved rapid recovery of scene geometry using the Geometric Attention Module and Opacity-weighted Gradients Strategy. However, this strong emphasis on geometric structure may compromise the recovery of texture and color information. To address this issue, we propose the Appearance Attention Module to balance the recovery of geometric and appearance information.
+The core of the Appearance Attention Module lies in adjusting weights based on the differences in RGB images. Specifically, we compute the absolute differences between the ground truth (GT) image and the RGB image and normalize them to serve as weights. Each color channel is calculated separately, as follows:
+(8)
+wapp​(x,y,c)=|IGT​(x,y,c)−IRGB​(x,y,c)|max⁡(|IGT−IRGB|)w_{\text{app}}(x,y,c)=\frac{|I_{\text{GT}}(x,y,c)-I_{\text{RGB}}(x,y,c)|}{\max(|I_{\text{GT}}-I_{\text{RGB}}|)}
+where wapp​(x,y,c)w_{\text{app}}(x,y,c) is the weight at position (x,y)(x,y) and channel cc, and IGTI_{\text{GT}} and IRGBI_{\text{RGB}} are the GT and RGB images, respectively.
+The rationale for employing channel-specific weights in the RGB space is to further align with the Gaussian color representation. At this stage, the spherical harmonics used in our model have reached a relatively high order, which allows for a more nuanced representation of color variations. Calculating weights separately for each RGB channel, as opposed to using the mean pixel error across all channels as a uniform weight, offers superior convergence properties. This approach ensures that the subtle differences in color channels are captured more accurately, leading to a more precise reconstruction of the scene’s appearance.
+By focusing on channel-specific discrepancies, the Appearance Attention Module effectively enhances the model’s ability to capture fine-grained color details. The separate treatment of RGB channels allows the model to adaptively adjust the influence of each channel based on its specific error, thereby improving the overall convergence rate and stability of the optimization process.
+Based on these weights, we define the appearance-weighted L1 loss to better capture texture and color details:
+(9)
+Lapp=∑x,y,cwapp​(x,y,c)⋅|IGT​(x,y,c)−IRGB​(x,y,c)|L_{\text{app}}=\sum_{x,y,c}w_{\text{app}}(x,y,c)\cdot|I_{\text{GT}}(x,y,c)-I_{\text{RGB}}(x,y,c)|
+Inspired by the Sigmoid(Yin et al., 2003), we devised a dynamic adjustment function to progressively activate the Appearance Attention Module following geometric recovery. The formulation of this function is as follows:
+(10)
+f⁡(i)=11+exp⁡(2×s×(iN−m))f(i)=\frac{1}{1+\exp\left(2\times s\times\left(\frac{i}{N}-m\right)\right)}
+where ii is the current iteration number, ss is the steepness parameter, NN is the total number of iterations, and mm is the decay node, determining the iteration point at which the Appearance Attention Module begins to significantly influence.
+This dynamic adjustment ensures that the model initially focuses on recovering the geometric structure, which is crucial for establishing a solid foundation of the scene. As the iterations progress and the geometric structure becomes more stable, the influence of the Appearance Attention Module increases, allowing the model to refine the texture and color details without compromising the structural integrity.
+Finally, the complete loss function combines the geometric and appearance attention modules, ensuring that while recovering geometric structures, the method also effectively maintains texture and color details:
+(11)
+L=L1+f⁡(i)⋅Lgeo+(1−f⁡(i))⋅LappL=L_{1}+f(i)\cdot L_{\text{geo}}+(1-f(i))\cdot L_{\text{app}}
+By incorporating the Appearance Attention Module, our method can maintain texture and color recovery while preserving geometric accuracy. This comprehensive approach ensures a balanced recovery of both structural and appearance attributes, thereby enhancing the overall fidelity of the reconstructed 3D scenes.
+4. Experiments
+Table 1. Quantitative results on the Mip-NeRF 360 dataset. For each metric, the best in bold.
+Mip-NeRF 360(Avg.)
+Bycicle
+Bonsai
+Stump
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+Random
+3DGS
+24.89
+0.778
+0.167
+22.06
+0.562
+0.366
+23.96
+0.841
+0.126
+21.19
+0.609
+0.249
+Pixel-GS
+26.63
+0.829
+0.115
+23.67
+0.687
+0.223
+26.24
+0.865
+0.092
+22.21
+0.669
+0.189
+Mip-GS
+24.61
+0.789
+0.106
+22.48
+0.697
+0.149
+18.93
+0.628
+0.161
+21.12
+0.614
+0.228
+Ours
+28.73
+0.866
+0.083
+25.13
+0.743
+0.167
+32.82
+0.953
+0.031
+26.47
+0.761
+0.108
+Noise
+3DGS
+27.09
+0.819
+0.127
+23.87
+0.697
+0.191
+29.83
+0.923
+0.054
+24.38
+0.672
+0.212
+Pixel-GS
+26.48
+0.828
+0.114
+24.51
+0.739
+0.161
+25.05
+0.841
+0.121
+24.94
+0.721
+0.145
+Mip-GS
+25.82
+0.837
+0.109
+25.65
+0.802
+0.093
+24.21
+0.826
+0.131
+23.12
+0.713
+0.128
+Ours
+28.79
+0.867
+0.078
+25.33
+0.751
+0.144
+32.51
+0.948
+0.034
+26.77
+0.762
+0.105
+Colmap
+3DGS
+28.86
+0.874
+0.083
+25.03
+0.753
+0.167
+31.75
+0.949
+0.039
+26.74
+0.769
+0.132
+Ours
+28.99
+0.881
+0.068
+25.40
+0.775
+0.128
+31.77
+0.951
+0.033
+27.12
+0.785
+0.102
+4.1. Experimental Settings
+Datasets and benchmarks. We conducted a thorough evaluation of our method across 15 real-world scenes, encompassing all scenes from the Mip-NeRF 360 dataset (Barron et al., 2022) (comprising 8 scenes) and the LLFF dataset (Yen-Chen et al., 2021) (comprising 7 scenes). These datasets are widely recognized in the field of 3D reconstruction for their diverse range of scenes, which vary in complexity and detail. The Mip-NeRF 360 dataset, in particular, provides a comprehensive platform for assessing our method’s capability to capture intricate geometric and appearance details. Meanwhile, the LLFF dataset is utilized to simulate scenarios with limited viewpoints, presenting a challenging environment to test our method’s proficiency in recovering scene geometry and appearance under constrained visual information.
+Evaluation metrics. We evaluated the quality of reconstruction using three key metrics: PSNR↑\uparrow, SSIM↑\uparrow(Wang et al., 2004), and LPIPS↓\downarrow(Zhang et al., 2018). PSNR is a measure of pixel-level errors, providing insight into the accuracy of the reconstruction, although it does not fully align with human visual perception as it treats all errors uniformly as noise. SSIM, on the other hand, accounts for structural transformations in luminance, contrast, and structure, offering a metric that more closely mirrors human perception of image quality. LPIPS employs a pre-trained deep neural network to extract features and assess high-level semantic differences between images, providing a similarity measure that is more aligned with human perceptual assessment compared to PSNR and SSIM.
+Implementation details.Our method uses the 3DGS framework as a baseline, and we maintain consistency with the original 3DGS parameters, using the default settings provided by 3DGS. Specifically, the parameter m in Eq.10 is set to 0.25, ensuring that the Geometric Attention Module is fully effective before 3DGS ceases its densification process.The Sparse-Large-Variance (SLV) initialization strategy(Jung et al., 2024) is designed to enhance point cloud reconstruction by initializing the Gaussian set with fewer components and larger variances. This approach prioritizes the learning of low-frequency components, thereby facilitating the early capture of the overall structure of the target point cloud during the optimization process. Given its alignment with our objectives, we employ SLV for random point cloud initialization in all subsequent experiments.All experiments are conducted on NVIDIA A100 GPUs, each equipped with 40GB of memory.
+Figure 3. PSNR Evolution in Bonsai Scene Under Random Initialization.
+4.2. Quantitative Results
+We compared our method against several representative approaches, including 3DGS(Kerbl et al., 2023), Pixel-GS(Zhang et al., 2024b), and Mip-splatting(Yu et al., 2024). All comparative methods were implemented using their official versions, and we adhered to the same training/testing split as Mip-NeRF 360, selecting one out of every eight photos for testing.
+Main results.Table 1 presents the quantitative evaluation on the Mip-NeRF 360 dataset, highlighting the metrics of PSNR, SSIM, and LPIPS. Under random point cloud initialization, our method demonstrates a notable PSNR enhancement of 3.84, an SSIM increase of 0.088, and a LPIPS reduction of 0.084 compared to the 3DGS approach. Similarly, with noisy initialization, our method achieves a PSNR improvement of 1.70, an SSIM increase of 0.048, and a LPIPS reduction of 0.049. In three particularly challenging scenes, our approach basically surpasses other methods across all metrics, delivering performance comparable to or exceeding that of 3DGS initialized with COLMAP. Although MipGS exhibits slightly superior qualitative results in the bicycle scene, it significantly underperforms in other scenarios, underscoring the enhanced robustness of our method in handling random point cloud and noise initialization conditions. These substantial improvements highlight the robustness and efficacy of our approach in reconstructing scenes from random point clouds, ensuring reliable scene reconstruction even under challenging conditions.
+Analysis of Structural Recovery Impact.Fig.3 showing the PSNR evolution for both training and testing sets across iterations for the Bonsai scene under random initialization conditions. Notably, methods such as 3DGS, PixelGS, and MipGS exhibit test PSNR values that stagnate prematurely, reflecting a propensity to overfit the training data. This overfitting arises because these methods, failing to recover structural information early in the optimization process, disproportionately focus on optimizing color attributes. As a result, they are unable to facilitate accurate structural recovery, leading to a disparity between training and testing performance.
+In contrast, our method demonstrates a consistent trend between train and test PSNR values across iterations. This consistency underscores the efficacy of our approach in achieving early structural recovery, thereby mitigating overfitting. Ensuring robust generalization to unseen data is particularly vital in novel view synthesis tasks, where the capability to accurately predict and render new perspectives is paramount. By employing a structured attention mechanism, our method adeptly balances the optimization of both color and structural attributes, culminating in superior performance across both training and testing datasets.
+Table 2. Quantitative results on the Mip-NeRF 360 and LLFF dataset. For each metric, the best in bold.
+Mip-NeRF 360
+LLFF
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+3DGS(Random)
+24.89
+0.778
+0.167
+10.68
+0.396
+0.624
+Ours(Random)
+28.79
+0.867
+0.078
+23.18
+0.739
+0.170
+3DGS(Colmap)
+28.86
+0.874
+0.083
+22.51
+0.748
+0.182
+Generalization validation experiment.Table 2 presents a comparative analysis of 3DGS with random point cloud initialization, 3DGS with COLMAP initialization, and our method with random point cloud initialization. The results demonstrate that on both the Mip-NeRF 360 and LLFF datasets, our method significantly outperforms 3DGS with random initialization and performs comparably to 3DGS initialized with COLMAP. Notably, on the LLFF dataset, our method significantly surpasses 3DGS. This is attributed to the LLFF dataset’s limited training frames and narrow viewpoints, which pose challenges for 3DGS in accurately reconstructing structures. These findings illustrate our method’s capability to reconstruct structures under constrained viewpoints and its consistent generalization performance across multiple datasets.
+Through these comprehensive comparisons, we validate the superior performance of our proposed method under various initialization conditions, particularly in complex and limited-view scenarios. This demonstrates its comprehensive advantages in geometric and appearance recovery, establishing it as a robust and versatile solution for real-time 3D reconstruction tasks.
+4.3. Qualitative Results.
+In this section, we present the qualitative results from the Mip-NeRF 360 and LLFF datasets, as illustrated in Fig.4. These results compare the rendering capabilities of our proposed method against the 3DGS technique, both under random initialization conditions. Our approach consistently outperforms in recovering intricate details and complex structures, underscoring its robustness and accuracy.
+For the Mip-NeRF 360 dataset, in the Bicycle scene, our method excels in precisely reconstructing small and intricate structures, such as the fine details of grass. This highlights our method’s proficiency in capturing subtle textures and elements that are often challenging to render accurately. In the Garden scene, our approach effectively restores the planar structures of distant houses, demonstrating its ability to maintain structural integrity and spatial coherence even in complex environments. This capability is particularly significant as it showcases our method’s strength in handling large-scale scenes with varying depth and perspective. Furthermore, in the Bonsai scene, our method surpasses 3DGS in reconstructing geometric structures, such as the legs of a piano.
+For the LLFF dataset, we focused on the Fern and Fortress scenes, which are characterized by limited frames and narrow viewpoints. These conditions pose significant challenges for 3DGS, which struggles to reconstruct the scene structures accurately from random point clouds. In contrast, our method effectively overcomes these limitations, successfully reconstructing the intricate details of the Fern scene’s foliage and the architectural integrity of the Fortress scene. This demonstrates our method’s robustness in handling scenarios with sparse data and constrained perspectives, ensuring high-fidelity novel view rendering even under challenging conditions.
+These qualitative findings strongly align with our quantitative analysis, further corroborating the efficacy of our method.
+Figure 4. Qualitative comparison between Attention-GS (Ours) and 3DGS on the Mip-NeRF 360 and LLFF Dataset.
+Table 3. Quantitative results on the Mip-NeRF 360 dataset. For each metric, the best in bold.
+Mip-NeRF 360(Avg.)
+Bycicle
+Bonsai
+Stump
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+PSNR↑\uparrow
+SSIM↑\uparrow
+LPIPS↓\downarrow
+3DGS
+24.89
+0.778
+0.167
+22.06
+0.562
+0.366
+23.96
+0.841
+0.126
+21.19
+0.609
+0.249
+3DGS+Geo
+26.67
+0.791
+0.088
+24.92
+0.723
+0.203
+31.43
+0.945
+0.041
+25.11
+0.722
+0.121
+3DGS+Geo+Opacity-grad
+28.08
+0.855
+0.087
+25.08
+0.732
+0.185
+31.64
+0.946
+0.038
+26.29
+0.759
+0.109
+Ours
+28.73
+0.866
+0.083
+25.13
+0.743
+0.167
+32.82
+0.953
+0.031
+26.47
+0.761
+0.108
+4.4. Ablation Studies
+To assess the effectiveness of each component in our method, we conducted ablation studies on the Mip-NeRF 360 dataset, with results detailed in Table 3. By incrementally integrating each component, we evaluated their individual contributions to overall performance, especially under random point cloud initialization conditions.
+The results reveal a consistent improvement in evaluation metrics as components are added, underscoring the independent effectiveness of each module in enhancing model performance and recovering geometric structures from randomly initialized point clouds. Starting with the baseline 3DGS, we recorded a PSNR of 24.89, SSIM of 0.778, and LPIPS of 0.167. Introducing the Geometric Attention module increased PSNR to 26.67, SSIM to 0.791, and reduced LPIPS to 0.088, highlighting its capability in capturing spatial relationships and aiding geometric structure recovery. Further enhancement was observed with the addition of Opacity-weighted Gradients, boosting PSNR to 28.08, SSIM to 0.855, and reducing LPIPS to 0.087. Our complete method achieved the highest performance, with a PSNR of 28.73, SSIM of 0.866, and LPIPS of 0.083, confirming the synergistic effect of all components in enhancing model robustness and accuracy. In the Bonsai scene, our method achieved a PSNR of 32.82 and an SSIM of 0.953, significantly outperforming the baseline, demonstrating superior capability in handling complex geometries and diverse appearances from random point clouds.
+The ablation study validates the independent and combined advantages of each component, proving the method’s applicability and robustness in complex 3D scene reconstruction tasks. These experiments highlight our method’s comprehensive performance benefits, particularly in recovering accurate geometric structures and appearances from random initializations.
+5. Conclusion
+In this paper, we presented AttentionGS, a robust framework that addresses the limitations of traditional 3D Gaussian Splatting methods, particularly their dependency on high-quality initial point clouds. By integrating a geometry attention-guided global structure reconstruction method, an appearance attention-driven adaptive optimization strategy, and an opacity-aware densification criterion, our approach significantly enhances rendering quality and structural fidelity. Extensive experiments on standard datasets demonstrate that AttentionGS consistently outperforms existing methods, especially under challenging conditions such as random initialization of point clouds. Our method not only excels in recovering details and structures with poor-quality point clouds, proving its robustness and accuracy, but also extends the applicability of 3DGS in the domain of novel view synthesis by eliminating the reliance on initial point cloud quality. This advancement broadens the scope of 3DGS applications, making a meaningful contribution to the field of 3D vision.
+References
+Agarwal et al. (2011)
+Sameer Agarwal, Yasutaka Furukawa, Noah Snavely, Ian Simon, Brian Curless, Steven M Seitz, and Richard Szeliski. 2011.
+Building rome in a day.
+Commun. ACM 54, 10 (2011), 105–112.
+Barron et al. (2021)
+Jonathan T Barron, Ben Mildenhall, Matthew Tancik, Peter Hedman, Ricardo Martin-Brualla, and Pratul P Srinivasan. 2021.
+Mip-nerf: A multiscale representation for anti-aliasing neural radiance fields. In Proceedings of the IEEE/CVF International Conference on Computer Vision. 5855–5864.
+Barron et al. (2022)
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter Hedman. 2022.
+Mip-nerf 360: Unbounded anti-aliased neural radiance fields. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. 5470–5479.
+Barron et al. (2023)
+Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P Srinivasan, and Peter Hedman. 2023.
+Zip-NeRF: Anti-aliased grid-based neural radiance fields.
+arXiv preprint arXiv:2304.06706 (2023).
+Chen and Lee (2023)
+Yu Chen and Gim Hee Lee. 2023.
+DBARF: Deep Bundle-Adjusting Generalizable Neural Radiance Fields. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 24–34.
+Chen et al. (2025)
+Yuedong Chen, Haofei Xu, Chuanxia Zheng, Bohan Zhuang, Marc Pollefeys, Andreas Geiger, Tat-Jen Cham, and Jianfei Cai. 2025.
+Mvsplat: Efficient 3d gaussian splatting from sparse multi-view images. In European Conference on Computer Vision. Springer, 370–386.
+Frahm et al. (2010)
+Jan-Michael Frahm, Pierre Fite-Georgel, David Gallup, Tim Johnson, Rahul Raguram, Changchang Wu, Yi-Hung Jen, Enrique Dunn, Brian Clipp, Svetlana Lazebnik, et al. 2010.
+Building rome on a cloudless day. In Computer Vision–ECCV 2010: 11th European Conference on Computer Vision, Heraklion, Crete, Greece, September 5-11, 2010, Proceedings, Part IV 11. Springer, 368–381.
+Fu et al. (2023)
+Hongyu Fu, Xin Yu, Lincheng Li, and Li Zhang. 2023.
+CBARF: Cascaded Bundle-Adjusting Neural Radiance Fields from Imperfect Camera Poses.
+arXiv preprint arXiv:2310.09776 (2023).
+Jung et al. (2024)
+Jaewoo Jung, Jisang Han, Honggyu An, Jiwon Kang, Seonghoon Park, and Seungryong Kim. 2024.
+Relaxing accurate initialization constraint for 3d gaussian splatting.
+arXiv preprint arXiv:2403.09413 (2024).
+Kerbl et al. (2023)
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 2023.
+3d gaussian splatting for real-time radiance field rendering.
+ACM Trans. Graph. 42, 4 (2023), 139–1.
+Lin et al. (2021)
+Chen-Hsuan Lin, Wei-Chiu Ma, Antonio Torralba, and Simon Lucey. 2021.
+Barf: Bundle-adjusting neural radiance fields. In Proceedings of the IEEE/CVF International Conference on Computer Vision. 5741–5751.
+Mildenhall et al. (2021)
+Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng. 2021.
+Nerf: Representing scenes as neural radiance fields for view synthesis.
+Commun. ACM 65, 1 (2021), 99–106.
+Müller et al. (2022)
+Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller. 2022.
+Instant Neural Graphics Primitives with a Multiresolution Hash Encoding.
+ACM Trans. Graph. 41, 4, Article 102 (July 2022), 15 pages.
+doi:10.1145/3528223.3530127
+Schonberger and Frahm (2016)
+Johannes L Schonberger and Jan-Michael Frahm. 2016.
+Structure-from-motion revisited. In Proceedings of the IEEE conference on computer vision and pattern recognition. 4104–4113.
+Song et al. (2023)
+Liang Song, Guangming Wang, Jiuming Liu, Zhenyang Fu, Yanzi Miao, et al. 2023.
+SC-NeRF: Self-Correcting Neural Radiance Field with Sparse Views.
+arXiv preprint arXiv:2309.05028 (2023).
+Wang et al. (2024)
+Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud. 2024.
+Dust3r: Geometric 3d vision made easy. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 20697–20709.
+Wang et al. (2004)
+Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Simoncelli. 2004.
+Image quality assessment: from error visibility to structural similarity.
+IEEE transactions on image processing 13, 4 (2004), 600–612.
+Xie et al. (2024)
+Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, and Ziwei Liu. 2024.
+GaussianCity: Generative Gaussian splatting for unbounded 3D city generation.
+arXiv preprint arXiv:2406.06526 (2024).
+Xu et al. (2024)
+Bo Xu, Ziao Liu, Mengqi Guo, Jiancheng Li, and Gim Hee Lee. 2024.
+URS-NeRF: Unordered Rolling Shutter Bundle Adjustment for Neural Radiance Fields. In European Conference on Computer Vision. Springer, 458–475.
+Yen-Chen et al. (2021)
+Lin Yen-Chen, Pete Florence, Jonathan T Barron, Alberto Rodriguez, Phillip Isola, and Tsung-Yi Lin. 2021.
+inerf: Inverting neural radiance fields for pose estimation. In 2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). IEEE, 1323–1330.
+Yin et al. (2003)
+Xinyou Yin, JAN Goudriaan, Egbert A Lantinga, JAN Vos, and Huub J Spiertz. 2003.
+A flexible sigmoid function of determinate growth.
+Annals of botany 91, 3 (2003), 361–371.
+Yu et al. (2024)
+Zehao Yu, Anpei Chen, Binbin Huang, Torsten Sattler, and Andreas Geiger. 2024.
+Mip-splatting: Alias-free 3d gaussian splatting. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. 19447–19456.
+Zhang et al. (2024a)
+Junyi Zhang, Charles Herrmann, Junhwa Hur, Varun Jampani, Trevor Darrell, Forrester Cole, Deqing Sun, and Ming-Hsuan Yang. 2024a.
+Monst3r: A simple approach for estimating geometry in the presence of motion.
+arXiv preprint arXiv:2410.03825 (2024).
+Zhang et al. (2018)
+Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang. 2018.
+The unreasonable effectiveness of deep features as a perceptual metric. In Proceedings of the IEEE conference on computer vision and pattern recognition. 586–595.
+Zhang et al. (2024b)
+Zheng Zhang, Wenbo Hu, Yixing Lao, Tong He, and Hengshuang Zhao. 2024b.
+Pixel-gs: Density control with pixel-aware gradient for 3d gaussian splatting. In European Conference on Computer Vision. Springer, 326–342.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

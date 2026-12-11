@@ -87,6 +87,7 @@ def _build_argparser() -> argparse.ArgumentParser:
     p.add_argument("--patch-size", type=int, default=14)
     p.add_argument("--semantic-layer", type=int, default=-1)
     p.add_argument("--structural-layer", type=int, default=0)
+    p.add_argument("--saliency-kind", choices=["activation", "saliency_rank", "feature_contrast", "rgb_edges"], default="activation")
     p.add_argument("--device", type=str, default="cuda")
     p.add_argument("--max-images", type=int, default=0, help="Process at most N images (0 = all)")
     p.add_argument("--all-frames", action="store_true", help="Process every image, not just train_filenames")
@@ -108,6 +109,12 @@ def _default_vggt_factory(args: argparse.Namespace) -> Tuple[Callable, Callable]
         img_size=args.image_size,
         patch_size=args.patch_size,
     )
+    # Offline extraction uses layer zero for structural features and all
+    # layers for its attention proxy. Recent VGGT checkouts retain only a
+    # sparse set by default; retain every layer without renumbering them.
+    aggregator = getattr(model, "aggregator", None)
+    if aggregator is not None and hasattr(aggregator, "cached_layer_indices"):
+        aggregator.cached_layer_indices = set(range(aggregator.depth))
     return model, vggt_aggregate
 
 
@@ -153,6 +160,7 @@ def main(
     logger.info("FSGR precompute: VGGT on %s", model_device)
 
     n_done = 0
+    failures = []
     for img_path in image_paths:
         stem = img_path.stem
         if stem in cache and not args.overwrite:
@@ -160,9 +168,11 @@ def main(
         chw = _load_image_chw(img_path, args.image_size)
         x = torch.from_numpy(chw).unsqueeze(0).unsqueeze(0).to(model_device)  # (1, 1, 3, H, W)
         try:
-            tokens_list, patch_start_idx = aggregate_fn(vggt_model, x)
+            with torch.no_grad():
+                tokens_list, patch_start_idx = aggregate_fn(vggt_model, x)
         except Exception as exc:
             logger.error("VGGT forward failed for %s: %s", img_path, exc)
+            failures.append(str(img_path))
             continue
         guides = extract_guide_features(
             tokens_list=list(tokens_list),
@@ -174,6 +184,12 @@ def main(
             patch_size=args.patch_size,
         )
         guide = guides[0][0]
+        if args.saliency_kind != "activation":
+            from .research.guide_maps import derive_map
+            # Match the original two-stage experiment's fp16 feature-cache
+            # round trip exactly when generating a transformed guide directly.
+            guide.saliency = derive_map(args.saliency_kind, guide.semantic.half().float(),
+                torch.from_numpy(chw), (args.image_size, args.image_size))
         cache.save(
             stem=stem,
             guide=guide,
@@ -186,6 +202,8 @@ def main(
             logger.info("FSGR precompute: %d / %d", n_done, len(image_paths))
 
     logger.info("FSGR precompute done: %d / %d cached -> %s", n_done, len(image_paths), out_dir)
+    if failures:
+        raise RuntimeError(f"Incomplete guide cache: {len(failures)} failed images: {failures}")
     return 0
 
 

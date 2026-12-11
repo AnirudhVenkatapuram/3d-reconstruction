@@ -1,0 +1,96 @@
+{
+  "jobs": {
+    "guides": "22081190",
+    "canary": "22081191",
+    "pilot": "22081192",
+    "report": "22081193"
+  },
+  "attempts": [
+    {
+      "key": "guides",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=4",
+        "--mem=16G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:30:00",
+        "--job-name=fsgr_derive_guides",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/source/scripts/guides.sh"
+      ],
+      "stdout": "22081190\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "canary",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000|a40",
+        "--cpus-per-task=4",
+        "--mem=32G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:15:00",
+        "--job-name=fsgr_evidence_canary",
+        "--dependency=afterok:22081190",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/source/scripts/canary.sh"
+      ],
+      "stdout": "22081191\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "pilot",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=gpu",
+        "--gres=gpu:1",
+        "--constraint=a6000|a40",
+        "--cpus-per-task=4",
+        "--mem=32G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=01:00:00",
+        "--job-name=fsgr_evidence_pilot",
+        "--array=0-2%1",
+        "--dependency=afterok:22081191",
+        "--kill-on-invalid-dep=yes",
+        "/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/source/scripts/pilot.sh"
+      ],
+      "stdout": "22081192\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "key": "report",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=ml_at_uva",
+        "--partition=standard",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        "--output=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.out",
+        "--error=/sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/logs/%x_%A_%a.err",
+        "--time=00:05:00",
+        "--job-name=fsgr_evidence_report",
+        "--dependency=afterany:22081192:22080637",
+        "--wrap=/home/qzf7nj/.conda/envs/ns2/bin/python /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1/source/scripts/collect_evidence_revision.py /sfs/gpfs/tardis/home/qzf7nj/nerf/local_artifacts/fsgr_research/20261027_wriva_guide_placement_reconstruction_v1"
+      ],
+      "stdout": "22081193\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ]
+}
