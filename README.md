@@ -2,7 +2,7 @@
 
 **Diagnosing Registration-Induced Selection in Novel View Synthesis**
 
-Structure from motion determines which images a renderer can train on. We measure the rendering cost of that selection by replacing COLMAP-retained images with equally sized random subsets under the same reference calibration. Across four WRIVA and Princeton365 captures, every tested matched-count comparison favored the random subset on all four capture-mean metrics. The effect of correcting training poses varied across captures.
+Structure from motion determines which images a renderer can train on. We measure the rendering cost of that selection by replacing COLMAP-retained images with equally sized random subsets under the same reference calibration. Across four WRIVA and Princeton365 captures, every tested matched-count comparison favored the random subset on all four capture-mean metrics. In an exploratory Princeton365 analysis, the farthest third of targets from retained training cameras had the largest mean gain in all 24 capture–renderer–metric comparisons. The effect of correcting training poses varied across captures.
 
 [Paper](paper/paper.pdf) · [Supplement](paper/supplement.pdf) · [Reproduction guide](docs/reproduction.md) · [Results and data dictionary](docs/results.md)
 
@@ -33,4 +33,4 @@ A successful check reconciles **144 capture-mean metric contrasts** with the ori
 | [`docs/`](docs/) | Setup, reproduction steps, and an index from paper claims to files |
 | [`archived/`](archived/) | Earlier reconstruction benchmark, execution history and separate FSGR work |
 
-The score-level reproduction is self-contained. Rerunning the models requires the upstream WRIVA and Princeton365 imagery and the CUDA environment described in the guide. The public supplement includes the qualitative target scores and image hashes used to regenerate the examples from the original renders.
+The score-level reproduction is self-contained. Rerunning the models requires the upstream WRIVA and Princeton365 imagery and the CUDA environment described in the guide. The supplement includes the rendered comparison panel. See the [source-image notices](figures/IMAGE_CREDITS.md) and the [scored example ledger](evidence/qualitative_samples.csv).

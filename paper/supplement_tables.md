@@ -1,4 +1,6 @@
-## S8. Absolute scores and full training support
+\clearpage
+
+## S9. Absolute scores and full training support
 
 Absolute scores average targets first, then available training seeds. The R mean weights the three draws equally. PSNR is in dB. Larger PSNR and SSIM are better, and smaller DreamSim and LPIPS are better.
 
@@ -67,7 +69,7 @@ Absolute scores average targets first, then available training seeds. The R mean
 | Princeton365 98 | Nerfacto | 0.0239 | 0.0223 | 107.3% |
 | Princeton365 98 | Splatfacto | 0.0299 | 0.0436 | 68.5% |
 
-## S9. Retained training pose statistics
+## S10. Retained training pose statistics
 
 Numbers show medians and 10th–90th percentiles. Center distances are in the native reference units within each dataset. Adjacent relative rotation is computed on successive retained training images in frame order. The orientation-fit and adjacent analyses cover Princeton365.
 
@@ -85,7 +87,7 @@ Numbers show medians and 10th–90th percentiles. Center distances are in the na
 | 131 | 0.476 [0.195, 1.059] | 8.71 [2.66, 21.90] | 1.30 [0.44, 10.20] |
 | 98 | 0.509 [0.196, 0.714] | 1.39 [0.45, 2.30] | 0.18 [0.06, 0.77] |
 
-## S10. Technical screen outcomes
+## S11. Technical screen outcomes
 
 P35 denotes Princeton365 sequence 35 and the other sequence IDs use the same notation. NAVI rows list the screened object identity. The bundle contains full capture names.
 
@@ -110,3 +112,47 @@ P35 denotes Princeton365 sequence 35 and the other sequence IDs use the same not
 | schleich spinosaurus action figure | 12 | 19 | 8 | fewer than 15 retained training |
 | school bus | 5 | 24 | 8 | fewer than 15 retained training |
 | weisshai great white shark | 29 | 0 | 13 | fewer than 5 omitted training |
+
+## S12. Target-distance comparisons on Princeton365
+
+Each value averages the three seed-42 matched-count draws per target and then the targets within a distance third. Positive values indicate improvement. The six capture–renderer comparisons share images and trained models within captures.
+
+| Sequence | Renderer | Metric | Nearest third | Middle third | Farthest third |
+|---|---|---|---|---|---|
+| 35 | Nerfacto | DreamSim | +0.0030 | -0.0015 | +0.2033 |
+| 35 | Nerfacto | PSNR | +0.1197 | -0.2623 | +7.6272 |
+| 35 | Nerfacto | SSIM | -0.0029 | -0.0049 | +0.1512 |
+| 35 | Nerfacto | LPIPS | -0.0002 | +0.0020 | +0.2358 |
+| 35 | Splatfacto | DreamSim | -0.0038 | +0.0001 | +0.1567 |
+| 35 | Splatfacto | PSNR | -1.0240 | -0.7893 | +12.0664 |
+| 35 | Splatfacto | SSIM | -0.0169 | -0.0114 | +0.1522 |
+| 35 | Splatfacto | LPIPS | -0.0024 | -0.0056 | +0.2050 |
+| 131 | Nerfacto | DreamSim | +0.0040 | +0.0108 | +0.1197 |
+| 131 | Nerfacto | PSNR | -0.3009 | +0.0619 | +3.8855 |
+| 131 | Nerfacto | SSIM | -0.0055 | -0.0004 | +0.0872 |
+| 131 | Nerfacto | LPIPS | -0.0015 | +0.0058 | +0.1021 |
+| 131 | Splatfacto | DreamSim | -0.0024 | +0.0574 | +0.1083 |
+| 131 | Splatfacto | PSNR | -0.1958 | +1.4237 | +3.4277 |
+| 131 | Splatfacto | SSIM | -0.0062 | +0.0190 | +0.0561 |
+| 131 | Splatfacto | LPIPS | -0.0041 | +0.0561 | +0.1106 |
+| 98 | Nerfacto | DreamSim | -0.0079 | -0.0162 | +0.0990 |
+| 98 | Nerfacto | PSNR | -0.3252 | -0.5109 | +1.5105 |
+| 98 | Nerfacto | SSIM | -0.0024 | -0.0089 | +0.0679 |
+| 98 | Nerfacto | LPIPS | -0.0106 | -0.0173 | +0.0840 |
+| 98 | Splatfacto | DreamSim | -0.0064 | +0.0076 | +0.0919 |
+| 98 | Splatfacto | PSNR | -0.4267 | -0.3342 | +2.0150 |
+| 98 | Splatfacto | SSIM | -0.0063 | -0.0048 | +0.0613 |
+| 98 | Splatfacto | LPIPS | -0.0064 | +0.0039 | +0.0833 |
+
+## S13. Fixed-checkpoint query alignment
+
+Scores use the same evaluation pixels and terminal model weights before and after remapping A queries. B trains with reference poses. A positive remap gain indicates lower DreamSim. All four metrics and individual-view scores are in the evidence CSVs.
+
+| Sequence | Renderer | Archived A | Remapped A | Reference B | Remap gain |
+|---|---|---|---|---|---|
+| 35 | Nerfacto | 0.1670 | 0.1549 | 0.1229 | +0.0122 |
+| 35 | Splatfacto | 0.1807 | 0.1420 | 0.1010 | +0.0387 |
+| 131 | Nerfacto | 0.7145 | 0.7161 | 0.1262 | -0.0015 |
+| 131 | Splatfacto | 0.6919 | 0.6807 | 0.1359 | +0.0113 |
+| 98 | Nerfacto | 0.5957 | 0.5330 | 0.1295 | +0.0627 |
+| 98 | Splatfacto | 0.5478 | 0.6053 | 0.2288 | -0.0576 |

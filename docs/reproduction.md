@@ -13,12 +13,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r reproduction/requirements-figures.txt
 python figures/plot_primary.py
+python figures/plot_distance.py
 python figures/plot_target_coverage.py
 python figures/plot_support_geometry.py
 ./paper/build.sh
 ```
 
-The plotting commands regenerate the protocol, primary DreamSim, sequence 98 target effect and support maps. The PDF build requires Pandoc and XeLaTeX on `PATH` and writes to `paper/`. Fonts and PDF metadata may differ across TeX installations. The checked-in pose-audit plot and qualitative image ledger use the original sparse camera models and scored outputs. Their CLI scripts are [audit_poses.py](../evidence/audit_poses.py) and [plot_renderings.py](../figures/plot_renderings.py). The numeric pose diagnostics and image ledger are available directly from [evidence/](../evidence/).
+The plotting commands regenerate the protocol, primary DreamSim, distance-stratified DreamSim, sequence 98 target effect and support maps. The PDF build requires Pandoc and XeLaTeX on `PATH` and writes to `paper/`. Fonts and PDF metadata may differ across TeX installations. The checked-in pose-audit plot and qualitative image ledger use the original sparse camera models and scored outputs. Their CLI scripts are [audit_poses.py](../evidence/audit_poses.py) and [plot_renderings.py](../figures/plot_renderings.py). The numeric pose diagnostics and image ledger are available directly from [evidence/](../evidence/).
 
 ## 3. Recreate canonical RGB inputs
 
@@ -100,3 +101,24 @@ The release checks were run on the score reconstruction, pack validation, all Pr
 ## Calibration provenance
 
 The Princeton365 screen used pycolmap 3.10.0 on the canonically undistorted images, with per-image PINHOLE cameras, exhaustive CPU matching, an 8,192-feature budget, a maximum feature image dimension of 1,600 pixels, first octave 0, eight CPU threads, and incremental mapping with extra-parameter refinement disabled. The retained training support is the intersection of the largest registered component with the preassigned training split. Condition A uses its archived estimated training extrinsics re-expressed using the training-center alignment. The renderer then uses the canonical reference intrinsics. WRIVA t04 uses the fixed-intrinsics COLMAP control and the same largest-component policy. Both datasets include all view identities in the distributed packs, with scoring and validation identities listed explicitly. See the paper and its [technical screen](../evidence/technical_screen.csv) for the inclusion thresholds.
+
+## Query-alignment sensitivity
+
+This diagnostic keeps a trained condition A checkpoint fixed. It fits an orientation-based rotation on the retained training cameras and fits positive scale and translation to their centers with the rotation held fixed. It then maps the original reference evaluation queries through the inverse transform. The original training camera metadata, evaluation RGB, and query intrinsics remain the same.
+
+For each Princeton365 sequence, use verified canonical PNGs and the original condition A run folder. This requires the compatible training environment and its terminal checkpoint.
+
+```bash
+python reproduction/remap_queries.py --capture princeton365-98 \
+  --images "$REPRO_DATA/princeton365-98/images" \
+  --output "$REPRO_DATA/packs/princeton98-orientation-queries"
+
+python reproduction/runner/paper1_v2_evaluate.py \
+  --config "$A_CONFIG" \
+  --query-pack "$REPRO_DATA/packs/princeton98-orientation-queries" \
+  --output "$REPRO_DATA/orientation-query-evaluation"
+"$PAPER1_DREAMSIM_PYTHON" reproduction/runner/paper1_v2_dreamsim.py \
+  --evaluation "$REPRO_DATA/orientation-query-evaluation"
+```
+
+Point `A_CONFIG` to the original condition A trainer config beside its checkpoint. The [paired collector](../reproduction/compare_query_alignment.py) takes the original run directories, remapped evaluations named `alt-<scene>_<renderer>/`, and an output folder. It checks identical checkpoint and scoring targets for both query mappings.

@@ -5,7 +5,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, Rectangle
 import numpy as np
 
@@ -57,36 +56,35 @@ def draw_protocol():
 def draw_effects():
     with (HERE.parent / "evidence/paired_summary.csv").open() as handle:
         rows = [r for r in csv.DictReader(handle) if r["metric"] == "dreamsim"]
-    fig, ax = plt.subplots(figsize=(8.1, 4.15), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(8.45, 3.9), layout="constrained", sharey=True)
     locations, labels = [], []
     for i, capture in enumerate(("WRIVA t04", "Princeton365 35", "Princeton365 131", "Princeton365 98")):
         for j, renderer in enumerate(("nerfacto", "splatfacto")):
-            y = 2*i + .68*i + j
+            y = 2.52*i + j
             locations.append(y)
             labels.append(f"{capture} · {renderer.title()}")
-            selection = [r for r in rows if (r["capture"], r["renderer"]) == (capture, renderer)]
-            for prefix, mask, drift, color, marker in (
-                ("Pose", lambda r: r["first"] == "A", -.16, COLORS[1], "D"),
-                ("Support", lambda r: r["first"] == "B" and r["second"].startswith("R"), .16, COLORS[2], "o"),
+            selection = [r for r in rows if (r["capture"],r["renderer"]) == (capture,renderer)]
+            for ax, mask, color, marker in (
+                (axes[0], lambda r:r["first"] == "A", COLORS[1], "D"),
+                (axes[1], lambda r:r["first"] == "B" and r["second"].startswith("R"), COLORS[2], "o"),
             ):
                 values = [float(r["mean"]) for r in selection if mask(r)]
-                ax.hlines(y + drift, min(values), max(values), color=color, lw=2.3)
-                ax.scatter(sorted({min(values),max(values)}), [y+drift]*len({min(values),max(values)}),
-                           color=color, marker=marker, s=21, zorder=3)
+                ax.hlines(y, min(values), max(values), color=color, alpha=.48, lw=1.45)
+                spread = np.linspace(-.18,.18,len(values)) if len(values) > 1 else [0.]
+                ax.scatter(values, y + np.asarray(spread), color=color, marker=marker, s=16,
+                           linewidths=.3, edgecolors="white", zorder=3)
         if i < 3:
-            ax.axhline(y + .84, color="#e6e9ee", lw=.8)
-    ax.set(yticks=locations, yticklabels=labels, xlabel="Mean DreamSim improvement")
-    ax.invert_yaxis()
-    ax.set_xlim(-.027, .616)
-    ax.grid(axis="x", color="#e0e5eb", linewidth=.7)
-    ax.axvline(0, color="#77818f", linewidth=1.)
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    ax.spines["bottom"].set_color("#99a2ac")
-    ax.legend(handles=[
-        Line2D([],[],color=COLORS[1],marker="D",label="Pose replacement (A → B)"),
-        Line2D([],[],color=COLORS[2],marker="o",label="Support replacement (B → R1–R3)"),
-    ], bbox_to_anchor=(0,1.01), loc="lower left", ncol=2, frameon=False)
+            for ax in axes:
+                ax.axhline(y+.76, color="#e6e9ee", lw=.8)
+    axes[0].set(yticks=locations, yticklabels=labels)
+    axes[0].invert_yaxis()
+    for ax,title,limits in zip(axes,("Pose replacement","Support replacement"),((-.026,.615),(-.009,.237))):
+        ax.set(xlim=limits,title=title,xlabel="Mean DreamSim improvement")
+        ax.grid(axis="x", color="#e0e5eb", linewidth=.7)
+        ax.axvline(0, color="#77818f", linewidth=1.)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.spines["bottom"].set_color("#99a2ac")
     save(fig, "primary_dreamsim")
 
 

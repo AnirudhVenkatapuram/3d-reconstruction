@@ -22,6 +22,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--query-pack', type=Path, help='Override data with a pack containing identical inputs and remapped test poses')
     args=p.parse_args()
     if args.output.exists():
         raise SystemExit(f'Refusing existing evaluation output: {args.output}')
@@ -32,7 +33,15 @@ def main():
     from torchmetrics.functional.image import peak_signal_noise_ratio, structural_similarity_index_measure
     from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
     from nerfstudio.utils.eval_utils import eval_setup
-    config,pipeline,checkpoint,step=eval_setup(args.config,test_mode='test')
+    def use_query_pack(config):
+        pack = args.query_pack.resolve()
+        config.data = pack
+        config.pipeline.datamanager.data = pack
+        config.pipeline.datamanager.dataparser.data = pack
+        return config
+
+    config,pipeline,checkpoint,step=eval_setup(
+        args.config, test_mode='test', update_config_callback=use_query_pack if args.query_pack else None)
     pipeline.eval()
     manager=pipeline.datamanager
     lpips=LearnedPerceptualImagePatchSimilarity(net_type='alex',normalize=True).to(pipeline.device)

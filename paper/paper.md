@@ -1,12 +1,16 @@
 ---
-title: "Are Successfully Registered Views Good Training Views? Diagnosing Registration-Induced Selection in Novel View Synthesis"
+title: "Are Successfully Registered Views Good Training Views?"
 geometry: margin=0.74in
 fontsize: 10pt
+header-includes:
+  - \usepackage{needspace}
 ---
 
 ## Abstract
 
-Structure from motion (SfM) retains images that support camera registration. How useful are those same images for training a renderer? We measure the downstream cost of registration-induced training-view selection with two interventions. We replace estimated extrinsics at fixed image identities, then replace retained images at fixed count and reference calibration. Across four WRIVA and Princeton365 captures, uniformly drawn alternatives improve mean DreamSim, PSNR, SSIM, and LPIPS in all 36 tested draw–renderer–seed comparisons. On the severely fragmented WRIVA capture, changing support helps more than replacing estimated poses. Under the archived center alignment, pose replacement has the larger effect in five of six Princeton365 capture–renderer comparisons. Exploratory spatial analysis shows that gains can concentrate in viewpoints far from retained cameras even when the median target does not improve. These findings motivate measuring the rendering utility of registered views alongside pose agreement and registration completeness.
+Structure from motion (SfM) retains images that support camera registration. How useful are those same images for training a renderer? We measure the downstream cost of registration-induced training-view selection with two interventions. We replace estimated extrinsics at fixed image identities, then replace retained images at fixed count and reference calibration. Across four WRIVA and Princeton365 captures, uniformly drawn alternatives improve mean DreamSim, PSNR, SSIM, and LPIPS in all 36 tested draw–renderer–seed comparisons. On the severely fragmented WRIVA capture, changing support helps more than replacing estimated poses. Under the archived center alignment, pose replacement has the larger effect in five of six Princeton365 capture–renderer comparisons. In an exploratory analysis of Princeton365, the farthest third of targets from retained training cameras had the largest mean gains for every capture, renderer, and metric. Gains could concentrate in a few viewpoints even when the median target did not improve. These findings motivate measuring the rendering utility of registered views alongside pose agreement and registration completeness.
+
+![**Same view budget, different training support.** Nerfacto renders the farthest sequence 98 target from two 257-view subsets with reference calibration. The random draw gives a lower DreamSim score at this target. The example was selected after scoring. Reference frame from Princeton365 [9].](../figures/render_teaser.png){width=98%}
 
 ## 1. Introduction
 
@@ -24,7 +28,7 @@ The contributions are a controlled protocol for measuring the two effects, cross
 
 ## 3. Diagnostic protocol
 
-Figure 1 shows the interventions. For each capture, we take the training views contained in the largest COLMAP component and draw three frozen uniform subsets of the same size from the planned training pool. Sampling is without replacement within a draw. Draws can overlap each other and the retained support. They can include images for which COLMAP returned no retained pose.
+Figure 2 shows the interventions. For each capture, we take the training views contained in the largest COLMAP component and draw three frozen uniform subsets of the same size from the planned training pool. Sampling is without replacement within a draw. Draws can overlap each other and the retained support. They can include images for which COLMAP returned no retained pose.
 
 ![**Diagnostic protocol.** A and B share training images. B and the random arms share training count and reference calibration. All arms render the same reference scoring views. The camera layout is schematic.](../figures/diagnostic_protocol.png){width=89%}
 
@@ -33,6 +37,8 @@ Condition C uses reference extrinsics for the full training pool and measures th
 For a loss $L$, the pose gain is $L(A)-L(B)$ and the support gain is $L(B)-L(R_i)$. Positive values favor the second model. DreamSim and LPIPS are losses. For PSNR and SSIM we reverse the sign. The full-support comparison contextualizes the selection contrast. The effects are conditional on this sequence of interventions, and the pose and support effects may interact.
 
 **Capture eligibility.** t04 is a high-fragmentation WRIVA capture [8]. The cross-dataset experiment uses all three of the six Princeton365 [9] novel view synthesis sequences meeting the frozen thresholds of at least 15 retained training views, at least five omitted training views, and at least eight reference scoring views. The supplement lists all 19 technical-screen outcomes across Princeton365 and NAVI. Princeton365 sequences are distinct captures. Their physical-site independence is unverified.
+
+\Needspace{10\baselineskip}
 
 **Table 1. Training and scoring image counts.**
 
@@ -51,11 +57,13 @@ For a loss $L$, the pose gain is $L(A)-L(B)$ and the support gain is $L(B)-L(R_i
 
 ### Matched-count support replacement
 
-![**Primary DreamSim contrasts.** Pose replacement uses fixed view identities. Support replacement uses fixed view count and reference calibration. Marks and intervals represent observed values and ranges over the tested draws and seeds. Positive values indicate lower DreamSim.](../figures/primary_dreamsim.png){width=82%}
+![**Primary DreamSim contrasts.** Pose replacement uses fixed view identities. Support replacement uses fixed view count and reference calibration. Dots show individual measured draw or seed contrasts, and lines span their observed ranges. Horizontal scales differ. Positive values indicate lower DreamSim.](../figures/primary_dreamsim.png){width=82%}
 
 All 36 draw-by-renderer-by-seed comparisons improve every capture-mean metric relative to retained support with reference extrinsics. Selection remains measurable even on Princeton365 98, where 94.8% of planned training images were retained and random draws share 244–245 of their 257 images with the retained set. On t04 the draws have much larger mean gains, ranging from 0.0644 to 0.1360 for Nerfacto and 0.1492 to 0.2187 for Splatfacto in DreamSim. The screened captures represent different registration losses and acquisition conditions. Their results do not establish a completeness scaling law.
 
 The matched-count draws recover 65–97% of the full-support DreamSim gain in seven of eight capture–renderer groups and 107% for Nerfacto on sequence 98. In that case the mean support gain is 0.0239 versus 0.0223 for full support. These fractions compare observed gains against B and depend on the baseline and draw. The supplement reports absolute scores for every metric.
+
+\Needspace{10\baselineskip}
 
 **Table 2. Paired DreamSim changes and target counts.** Ranges summarize tested draws and seeds. Median changes are computed over targets for each contrast. Target counts use strictly positive gains.
 
@@ -70,19 +78,21 @@ The matched-count draws recover 65–97% of the full-support DreamSim gain in se
 | 98 | Nerfacto | +.4663 | +.0176 to +.0310 | −.00571 to $-1.8\times 10^{-7}$ | 7–15/31 |
 | 98 | Splatfacto | +.3190 | +.0125 to +.0469 | −.0032 to +.0104 | 13–18/31 |
 
-### Pose replacement
-
-Replacing training extrinsics on t04 changes mean DreamSim by less than 0.009 in absolute value at every seed. Under the archived center-based alignment, pose replacement yields larger improvements than support replacement in five of six Princeton365 capture–renderer combinations. We traced both sparse models to the saved packs and reproduced the camera conventions and transforms. An orientation-based global fit reduces median rotation disagreement from 41.16° to 8.71° on sequence 131 and from 84.79° to 1.39° on sequence 98, with larger median center residuals. The large pose gains on these captures are conditional on the archived center alignment. We report the geometry audit in the supplement and limit interpretation of the pose gains to the trained arm.
-
-### Coverage and target-level changes
+### Support replacement benefits distant targets
 
 On t04, the retained subset has 609 verified image pairs with at least 15 inliers among 946 possible pairs. The matched draws have 28–33 such pairs. Median pairwise reference camera-center distance is 14.4 m for retained support and 69.2–72.6 m for the draws. In all three Princeton365 sequences, retained support likewise has denser verified matching and narrower camera dispersion than every matched draw.
 
-Within each Princeton365 sequence we partition scoring cameras into thirds by distance to their nearest retained training camera. Averaging the three draws per target, the farthest third shows the largest mean DreamSim improvement in all six capture–renderer comparisons. This descriptive partition uses retained support as the common distance reference. Distance measures camera proximity, and image content, visibility and redundancy also differ across training subsets.
+Within each Princeton365 sequence we rank scoring cameras by 3D distance to their nearest retained training camera and split them into thirds. We average the three paired changes per target, then take the mean within each third. The farthest third gains the most in all 24 capture–renderer–metric comparisons, including all six for DreamSim. DreamSim gains in that third range from 0.092 to 0.203. The nearest third ranges from −0.008 to +0.004. The contrasts share targets and fitted models. The analysis is exploratory, and the alternative subsets also differ in scene visibility and image content.
+
+![**Improvement by distance to COLMAP-retained support.** The farthest third gains the most in each Princeton365 sequence and renderer. Points average the three matched-count draws at seed 42. The supplement reports all four metrics.](../figures/distance_effects.png){width=90%}
 
 Sequence 98 illustrates why mean and typical target behavior can diverge. For Nerfacto draw R2, mean DreamSim improves by 0.0176, median improvement is −0.0057, and 7 of 31 targets improve. The two largest gains occur on the two targets farthest from retained cameras. All three Nerfacto draws have a positive mean and negative median on this sequence. An evaluation intended to characterize local rendering reliability can report target-level distributions and camera support alongside global averages.
 
-The supplement shows the camera map and reports scores for representative rendering comparisons, including a target harmed by support replacement.
+The supplement includes the camera map and representative renderings, including a target harmed by support replacement.
+
+### Pose replacement
+
+Replacing training extrinsics on t04 changes mean DreamSim by less than 0.009 in absolute value at every seed. Under the archived center-based alignment, pose replacement yields larger improvements than support replacement in five of six Princeton365 capture–renderer combinations. We traced both sparse models to the saved packs and reproduced the camera conventions and transforms. An orientation-based global fit reduces median rotation disagreement from 41.16° to 8.71° on sequence 131 and from 84.79° to 1.39° on sequence 98, with larger median center residuals. We rerendered the existing A checkpoints with reference queries mapped through the alternative fit. On 98 this improved DreamSim by 0.063 for Nerfacto and worsened it by 0.058 for Splatfacto. On 131 the changes were within 0.012. The resulting gaps to B on 98 and 131 still span 0.377–0.590. The query-only test isolates sensitivity to this global alignment choice. It cannot correct relative camera geometry or change the learned scene.
 
 ## 5. Limitations and conclusion
 

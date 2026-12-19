@@ -7,8 +7,9 @@
 | Matched-count gain relative to full support | [DreamSim gains and fractions](../evidence/dreamsim_full_support.csv) | [Absolute scores](../evidence/absolute_scores.csv) |
 | Distribution of target changes | [Per-target changes](../evidence/per_target_deltas.csv), [sequence 98 figure](../figures/princeton98_target_coverage.pdf) | [Coverage groups](../evidence/distance_stratification.csv), [camera geometry](../evidence/camera_geometry.csv) |
 | Alignment sensitivity | [Frusta and rotation distributions](../figures/pose_audit.pdf) | [Capture statistics](../evidence/pose_disagreement.csv), [per-camera rotation and center disagreement](../evidence/princeton_pose_disagreement_per_camera.csv) |
+| Fixed-checkpoint query alignment | [Alignment comparison](../evidence/query_alignment_sensitivity.csv) | [Per-target scores](../evidence/query_alignment_targets.csv), [replay instructions](reproduction.md#query-alignment-sensitivity) |
 | Capture selection | [Technical screen and exclusions](../evidence/technical_screen.csv) | [Archived 216-fit benchmark aggregates](../evidence/inputs/end_to_end_216_aggregates.csv) |
-| Qualitative examples | [Sample identities, scores, and image checksums](../evidence/qualitative_samples.csv) | [Panel generation](../figures/plot_renderings.py) |
+| Qualitative renderings | [Figure](../figures/qualitative_renderings.pdf), [Sample identities, scores, and image checksums](../evidence/qualitative_samples.csv) | [Panel generation](../figures/plot_renderings.py) |
 
 ## Experimental arms
 
