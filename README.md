@@ -2,21 +2,35 @@
 
 **Diagnosing Registration-Induced Selection in Novel View Synthesis**
 
-This repository is the canonical source for Paper 1. The paper studies which observations survive structure from motion and what that choice costs a renderer at fixed training image count and reference calibration. Across four captures from WRIVA and Princeton365, all 36 tested subset–renderer–seed comparisons favor uniformly drawn alternatives on all four capture-mean metrics.
+Structure from motion determines which images a renderer can train on. We measure the rendering cost of that selection by replacing COLMAP-retained images with equally sized random subsets under the same reference calibration. Across four WRIVA and Princeton365 captures, every tested matched-count comparison favored the random subset on all four capture-mean metrics. The effect of correcting training poses varied across captures.
 
-- [Manuscript PDF](paper.pdf) and [editable manuscript](paper.md)
-- [Supplement PDF](supplement.pdf) and [editable supplement](supplement.md)
-- [Primary DreamSim figure](figures/primary_dreamsim.pdf) and [pose alignment audit](figures/pose_audit.pdf)
-- [Absolute scores](evidence/absolute_scores.csv), [paired contrasts](evidence/paired_summary.csv), and [technical screening](evidence/technical_screen.csv)
+[Paper](paper/paper.pdf) · [Supplement](paper/supplement.pdf) · [Reproduction guide](docs/reproduction.md) · [Results and data dictionary](docs/results.md)
 
-The checked-in PDFs use the workshop review layout. Venue-specific formatting and submission remain pending.
+![Mean DreamSim gains from replacing estimated poses or replacing training views. Marks and ranges describe observed fits.](figures/primary_dreamsim.png)
 
-## Reproduce the reported scores
+## Quick start
 
-Run `python3 evidence/summarize.py` to reconstruct the statistics from the checked-in per-target scores and check the results against the original collectors. The script uses only the Python standard library. Run `./build_review.sh` with Pandoc and XeLaTeX to rebuild the PDFs and a local HTML copy. The plotting scripts for the main and coverage figures use NumPy and Matplotlib.
+Rebuild the reported numerical tables and verify the camera packs using **Python 3.11 or newer**. This check needs no GPU, dataset download, or Python packages.
 
-The public supplement contains the qualitative sample scores, PNG checksums, and code for regenerating the panel with access to the original scored RGB files. Benchmark imagery and image-bearing review materials are stored separately. The raw-pose audit also requires the original camera models and experiment packs. Recorded training configurations and environment versions are under [evidence/config](evidence/config).
+```bash
+git clone --depth 1 --filter=blob:none --sparse \
+  https://github.com/AnirudhVenkatapuram/3d-reconstruction.git
+cd 3d-reconstruction
+git sparse-checkout set evidence figures paper reproduction docs
+python3 reproduction/check.py
+```
 
-## Archived work
+A successful check reconciles **144 capture-mean metric contrasts** with the original collectors and validates **25 frozen camera packs**. The contrasts are grouped by subset, renderer and seed within four captures. For figure regeneration, rebuilding the PDFs, or rerunning GPU training from the published splits, follow the [reproduction guide](docs/reproduction.md).
 
-The [previous reconstruction project](archived/README.md) is preserved in `archived/`, including the original benchmark, experiment records, and separate FSGR work.
+## Find the material you need
+
+| Path | Contents |
+|---|---|
+| [`paper/`](paper/) | Manuscript and supplement, editable sources, and PDF build script |
+| [`figures/`](figures/) | Plots, plot inputs, and scripts |
+| [`evidence/`](evidence/) | Exported target scores, paired effects, absolute scores and audit tables |
+| [`reproduction/`](reproduction/) | Camera packs, image hashes, preprocessing code and renderer replay |
+| [`docs/`](docs/) | Setup, reproduction steps, and an index from paper claims to files |
+| [`archived/`](archived/) | Earlier reconstruction benchmark, execution history and separate FSGR work |
+
+The score-level reproduction is self-contained. Rerunning the models requires the upstream WRIVA and Princeton365 imagery and the CUDA environment described in the guide. The public supplement includes the qualitative target scores and image hashes used to regenerate the examples from the original renders.

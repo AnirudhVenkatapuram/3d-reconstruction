@@ -1,0 +1,33 @@
+name: Reproduce Paper 1 tables
+
+on:
+  push:
+    paths:
+      - 'evidence/**'
+      - 'paper/**'
+      - 'reproduction/**'
+      - '.github/workflows/reproduce.yml'
+  pull_request:
+    paths:
+      - 'evidence/**'
+      - 'paper/**'
+      - 'reproduction/**'
+      - '.github/workflows/reproduce.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            evidence
+            paper
+            reproduction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python reproduction/check.py

@@ -26,7 +26,7 @@ The contributions are a controlled protocol for measuring the two effects, cross
 
 Figure 1 shows the interventions. For each capture, we take the training views contained in the largest COLMAP component and draw three frozen uniform subsets of the same size from the planned training pool. Sampling is without replacement within a draw. Draws can overlap each other and the retained support. They can include images for which COLMAP returned no retained pose.
 
-![**Diagnostic protocol.** A and B share training images. B and the random arms share training count and reference calibration. All arms render the same reference scoring views. The camera layout is schematic.](figures/diagnostic_protocol.png){width=89%}
+![**Diagnostic protocol.** A and B share training images. B and the random arms share training count and reference calibration. All arms render the same reference scoring views. The camera layout is schematic.](../figures/diagnostic_protocol.png){width=89%}
 
 Condition C uses reference extrinsics for the full training pool and measures the headroom from restoring all planned observations.
 
@@ -51,7 +51,7 @@ For a loss $L$, the pose gain is $L(A)-L(B)$ and the support gain is $L(B)-L(R_i
 
 ### Matched-count support replacement
 
-![**Primary DreamSim contrasts.** Pose replacement uses fixed view identities. Support replacement uses fixed view count and reference calibration. Marks and intervals represent observed values and ranges over the tested draws and seeds. Positive values indicate lower DreamSim.](figures/primary_dreamsim.png){width=82%}
+![**Primary DreamSim contrasts.** Pose replacement uses fixed view identities. Support replacement uses fixed view count and reference calibration. Marks and intervals represent observed values and ranges over the tested draws and seeds. Positive values indicate lower DreamSim.](../figures/primary_dreamsim.png){width=82%}
 
 All 36 draw-by-renderer-by-seed comparisons improve every capture-mean metric relative to retained support with reference extrinsics. Selection remains measurable even on Princeton365 98, where 94.8% of planned training images were retained and random draws share 244–245 of their 257 images with the retained set. On t04 the draws have much larger mean gains, ranging from 0.0644 to 0.1360 for Nerfacto and 0.1492 to 0.2187 for Splatfacto in DreamSim. The screened captures represent different registration losses and acquisition conditions. Their results do not establish a completeness scaling law.
 

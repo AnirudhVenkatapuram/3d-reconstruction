@@ -39,7 +39,7 @@ To regenerate all score summaries, run `python evidence/summarize.py` from the b
 
 The image ledger in `evidence/qualitative_samples.csv` identifies each target and the original ground-truth and prediction hashes. The public supplement provides the paired scores and a script that rebuilds the qualitative panel from the original scored images.
 
-![**Camera coverage and per-target DreamSim on sequence 98.** The same target colors appear in both panels. The camera map is a principal-axis projection, and the effect plot uses the original three-dimensional distances. Positive changes favor random draw R2. This example was selected after scoring.](figures/princeton98_target_coverage.png){width=100%}
+![**Camera coverage and per-target DreamSim on sequence 98.** The same target colors appear in both panels. The camera map is a principal-axis projection, and the effect plot uses the original three-dimensional distances. Positive changes favor random draw R2. This example was selected after scoring.](../figures/princeton98_target_coverage.png){width=100%}
 
 ## S6. Coordinate conventions and pose disagreement
 
@@ -47,9 +47,9 @@ For all Princeton365 retained training identities, we independently reconstruct 
 
 For sensitivity, we refit the global rotation using all retained training orientations, then refit scale and translation to the retained centers with that rotation held fixed. Sequence 98 shows low disagreement under this rotation fit and low disagreement between adjacent relative rotations, which are invariant to a common rotation. Its median center residual increases. Sequence 131 also shows reduced disagreement under the orientation fit, with residual rotation variation. These checks show that the archived rotation angles partly reflect the fit used to join coordinate frames. The renderer contrasts apply to the archived center-aligned arm. The orientation-based sensitivity analysis uses only poses.
 
-![**Princeton365 pose audit.** Top, the archived estimated poses (rust) and reference poses (blue), with a uniformly spaced subset of training frusta projected onto the reference camera center plane. Bottom, distributions of rotation disagreement under the archived center fit and the orientation-based fit.](figures/pose_audit.png){width=100%}
+![**Princeton365 pose audit.** Top, the archived estimated poses (rust) and reference poses (blue), with a uniformly spaced subset of training frusta projected onto the reference camera center plane. Bottom, distributions of rotation disagreement under the archived center fit and the orientation-based fit.](../figures/pose_audit.png){width=100%}
 
-![**Matched-count camera geometry across captures.** Colors identify the training images used by retained support and by random draw R2. Gray markers indicate other planned training images and open markers indicate scoring cameras. Rows share the same projection within each capture.](figures/support_geometry.png){width=100%}
+![**Matched-count camera geometry across captures.** Colors identify the training images used by retained support and by random draw R2. Gray markers indicate other planned training images and open markers indicate scoring cameras. Rows share the same projection within each capture.](../figures/support_geometry.png){width=100%}
 
 ## S7. Training configuration
 
