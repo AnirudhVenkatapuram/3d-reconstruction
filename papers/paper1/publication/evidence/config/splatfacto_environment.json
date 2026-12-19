@@ -1,0 +1,26 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:45:40) [GCC 14.3.0]",
+  "packages": {
+    "nerfstudio": "1.1.5",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "gsplat": "1.4.0",
+    "tinycudann": "2.0",
+    "numpy": "1.26.4",
+    "opencv-python": null,
+    "Pillow": "12.1.1",
+    "torchmetrics": "1.9.0",
+    "dreamsim": null
+  },
+  "gpu": "NVIDIA RTX A6000",
+  "cuda": "12.4",
+  "cuda_arch_list": "8.0;8.6",
+  "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+  "compiler_version": "g++ (GCC) 11.4.0",
+  "nerf_implementation": null,
+  "sources": {
+    "nerfstudio.models.splatfacto": "85aa04d985e970955a2d9fff1a70daf7bf2ef7273885a92a54b9ae2c96faa070",
+    "nerfstudio.models.nerfacto": "cd01492b50a93c110929aacfa8ed0a2500d03570e3c26e58af933e051544c529",
+    "nerfstudio.data.datamanagers.full_images_datamanager": "6c1294a15fc2b2c25f33abc359d926140d1a668b7f38ec6e20565175583c9426"
+  }
+}

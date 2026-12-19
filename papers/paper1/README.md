@@ -1,4 +1,9 @@
-# Paper 1 working package
+# Paper 1
+
+**[Current paper, supplement, and reproducibility package](publication/README.md)**
+
+The records below describe the earlier 216-fit benchmark and pilot studies. The publication directory contains the current manuscript and build instructions.
+
 
 The [CVPR 2027 workshop assessment](CVPR2027_WORKSHOP_ASSESSMENT_20261028.md)
 recommends a focused diagnostic case study, identifies the remaining manuscript

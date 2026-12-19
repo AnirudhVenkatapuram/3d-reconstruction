@@ -2,6 +2,8 @@
 
 Code, experiment records, papers, and results summaries from my 3D reconstruction work. Large datasets, checkpoints and renders are catalogued for separate Google Drive storage; they have not been uploaded yet.
 
+**Paper 1:** [Are Successfully Registered Views Good Training Views?](papers/paper1/publication/README.md) includes the current manuscript, supplement, and score-level reproducibility package.
+
 See [migration and storage status](migration/README.md) for provenance, included records, and remaining transfer steps. The original project documentation follows.
 
 ---
