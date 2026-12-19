@@ -1,8 +1,8 @@
 # Paper 1
 
-**[Current paper, supplement, and reproducibility package](publication/README.md)**
+**[Current paper, supplement, and reproducibility package](../../../README.md)**
 
-The records below describe the earlier 216-fit benchmark and pilot studies. The publication directory contains the current manuscript and build instructions.
+The records below describe the earlier 216-fit benchmark and pilot studies. The repository root contains the current manuscript and build instructions.
 
 
 The [CVPR 2027 workshop assessment](CVPR2027_WORKSHOP_ASSESSMENT_20261028.md)

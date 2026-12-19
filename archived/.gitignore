@@ -1,0 +1,73 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+slurm_logs/
+outputs/
+renders/
+stress_runs/
+wandb/
+
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.log
+.env
+.github_token
+create_github_issues.py
+assignee_mapping.json
+
+# Large / local-only artifacts
+data/**/*
+!data/README.md
+# GT|pred panels include WRIVA frames — keep out of git
+assets/figures/failure_taxonomy/**
+!assets/figures/failure_taxonomy/README.md
+wriva_work/figures_locked_v2/
+wriva_work/*.md
+wriva_work/*.csv
+wriva_work/*.tsv
+wriva_work/*.json
+wriva_work/slurm_logs/
+
+# Legacy onboarding (Lego synthetic)
+tiny_nerf_data.npz
+create_biased_dataset.py
+create_subsampled_datasets.py
+setup_nerfstudio_rivanna.sh
+srun_script.py
+output.json
+training_biased.log
+PLAN.md
+PROGRESS_STATUS.md
+COMMAND_LIST.md
+ENVIRONMENT_SETUP.md
+RIVANNA_DOCKER_SETUP.md
+GITHUB_ISSUES_README.md
+assignee_mapping.json.example
+
+# Nested git stub (merged into root)
+github/
+
+# Legacy root copies (canonical in environment/)
+nerfstudio_environment.yml
+nerfstudio_pip_packages.txt
+
+# Personal archive: bulky data stays in external storage
+*.tar
+*.tar.gz
+*.zip
+*.bundle
+*.ply
+*.mp4
+*.npy
+*.h5
+*.hdf5
+.env.*
+credentials.json
+token.json
